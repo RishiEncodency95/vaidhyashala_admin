@@ -33,6 +33,17 @@ interface FormValues {
   galleryImage2: string;
   galleryImage3: string;
   video: string;
+  howToStep1: string;
+  howToStep2: string;
+  howToStep3: string;
+  keyIngredients: string;
+  precautions: string;
+  netQuantity: string;
+  formulationType: string;
+  manufacturer: string;
+  shelfLife: string;
+  batchExpiry: string;
+  countryOfOrigin: string;
   isActive: boolean;
   order: string;
 }
@@ -56,6 +67,17 @@ const BLANK: FormValues = {
   galleryImage2: "",
   galleryImage3: "",
   video: "",
+  howToStep1: "",
+  howToStep2: "",
+  howToStep3: "",
+  keyIngredients: "",
+  precautions: "",
+  netQuantity: "",
+  formulationType: "",
+  manufacturer: "",
+  shelfLife: "",
+  batchExpiry: "",
+  countryOfOrigin: "India",
   isActive: true,
   order: "",
 };
@@ -79,6 +101,17 @@ const fromProduct = (p: Product): FormValues => ({
   galleryImage2: p.galleryImage2 ?? "",
   galleryImage3: p.galleryImage3 ?? "",
   video: p.video ?? "",
+  howToStep1: p.howToStep1 ?? "",
+  howToStep2: p.howToStep2 ?? "",
+  howToStep3: p.howToStep3 ?? "",
+  keyIngredients: p.keyIngredients ?? "",
+  precautions: p.precautions ?? "",
+  netQuantity: p.netQuantity ?? "",
+  formulationType: p.formulationType ?? "",
+  manufacturer: p.manufacturer ?? "",
+  shelfLife: p.shelfLife ?? "",
+  batchExpiry: p.batchExpiry ?? "",
+  countryOfOrigin: p.countryOfOrigin ?? "India",
   isActive: p.isActive !== false,
   order: p.order ? String(p.order) : "",
 });
@@ -223,6 +256,25 @@ export default function ProductForm({ productId }: { productId?: string }) {
       galleryImage2: t(values.galleryImage2),
       galleryImage3: t(values.galleryImage3),
       video: t(values.video),
+      howToStep1: t(values.howToStep1),
+      howToStep2: t(values.howToStep2),
+      howToStep3: t(values.howToStep3),
+      keyIngredients: values.keyIngredients
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .join("\n"),
+      precautions: values.precautions
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .join("\n"),
+      netQuantity: t(values.netQuantity),
+      formulationType: t(values.formulationType),
+      manufacturer: t(values.manufacturer),
+      shelfLife: t(values.shelfLife),
+      batchExpiry: t(values.batchExpiry),
+      countryOfOrigin: t(values.countryOfOrigin) || "India",
       isActive: values.isActive,
       ...(values.order.trim() ? { order: Number(values.order.trim()) } : {}),
     };
@@ -274,7 +326,7 @@ export default function ProductForm({ productId }: { productId?: string }) {
           <div className="flex items-center gap-2">
             {isEdit && values.isActive && (
               <a
-                href={`${PUBLIC_SITE_URL}/products#catalogue`}
+                href={`${PUBLIC_SITE_URL}/products/${slug || "#catalogue"}`}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-bold text-[#414b5e] hover:bg-slate-50"
@@ -407,6 +459,132 @@ export default function ProductForm({ productId }: { productId?: string }) {
               <Field label="Note (green box)" help="One line per line, e.g. a second line “For external use only.” for oils.">
                 <Textarea value={values.usageNotes} onChange={set("usageNotes")} placeholder={POPUP_DEFAULTS.usageNotes} rows={2} maxLength={1000} />
               </Field>
+            </Section>
+
+            <Section
+              title="Specifications & Usage Guide"
+              hint="Shown on the product detail page under 'Product Specifications & Usage Guide' (How to Use, Key Ingredients, Precautions, Specifications table)."
+            >
+              <div className="space-y-3">
+                <FieldLabel>How to Use (3 Steps)</FieldLabel>
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                  <div>
+                    <label className="mb-1 block text-[11px] font-medium text-[#6c7587]">Step 1</label>
+                    <TextInput
+                      value={values.howToStep1}
+                      onChange={set("howToStep1")}
+                      placeholder="e.g. Take 20–30 ml (2–3 tablespoons)"
+                      maxLength={300}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-medium text-[#6c7587]">Step 2</label>
+                    <TextInput
+                      value={values.howToStep2}
+                      onChange={set("howToStep2")}
+                      placeholder="e.g. Mix with 100–150 ml of water"
+                      maxLength={300}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-medium text-[#6c7587]">Step 3</label>
+                    <TextInput
+                      value={values.howToStep3}
+                      onChange={set("howToStep3")}
+                      placeholder="e.g. Consume twice daily (morning & evening)"
+                      maxLength={300}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <Field
+                  label="Key Ingredients"
+                  help="One ingredient per line, e.g. Amla (Emblica officinalis)"
+                >
+                  <Textarea
+                    value={values.keyIngredients}
+                    onChange={set("keyIngredients")}
+                    placeholder={`Amla (Emblica officinalis)\nHaritaki (Terminalia chebula)\nBibhitaki (Terminalia bellirica)`}
+                    rows={4}
+                    maxLength={1500}
+                  />
+                </Field>
+
+                <Field
+                  label="Precautions"
+                  help="One precaution point per line"
+                >
+                  <Textarea
+                    value={values.precautions}
+                    onChange={set("precautions")}
+                    placeholder={`Consult a healthcare professional if you are under any medication or have a medical condition.\nPregnant or breastfeeding women should take advice from a healthcare professional before use.\nDo not exceed the recommended daily serving.\nStore in a cool, dry place away from direct sunlight.`}
+                    rows={4}
+                    maxLength={2000}
+                  />
+                </Field>
+              </div>
+
+              <div>
+                <FieldLabel>Product Specifications Table</FieldLabel>
+                <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  <div>
+                    <label className="mb-1 block text-[11px] font-medium text-[#6c7587]">Net Quantity</label>
+                    <TextInput
+                      value={values.netQuantity}
+                      onChange={set("netQuantity")}
+                      placeholder="e.g. 750 ml or 60 Tablets"
+                      maxLength={120}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-medium text-[#6c7587]">Formulation Type</label>
+                    <TextInput
+                      value={values.formulationType}
+                      onChange={set("formulationType")}
+                      placeholder="e.g. Classical Ayurvedic Formulation or Tablet"
+                      maxLength={160}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-medium text-[#6c7587]">Manufacturer / Marketer</label>
+                    <TextInput
+                      value={values.manufacturer}
+                      onChange={set("manufacturer")}
+                      placeholder="e.g. As per product label"
+                      maxLength={200}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-medium text-[#6c7587]">Shelf Life</label>
+                    <TextInput
+                      value={values.shelfLife}
+                      onChange={set("shelfLife")}
+                      placeholder="e.g. 24 months / As per product label"
+                      maxLength={120}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-medium text-[#6c7587]">Batch No. / Mfg. / Expiry</label>
+                    <TextInput
+                      value={values.batchExpiry}
+                      onChange={set("batchExpiry")}
+                      placeholder="e.g. Available on bottle label"
+                      maxLength={160}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-medium text-[#6c7587]">Country of Origin</label>
+                    <TextInput
+                      value={values.countryOfOrigin}
+                      onChange={set("countryOfOrigin")}
+                      placeholder="e.g. India"
+                      maxLength={120}
+                    />
+                  </div>
+                </div>
+              </div>
             </Section>
 
             <Section title="Visibility">

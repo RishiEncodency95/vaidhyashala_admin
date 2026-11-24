@@ -33,6 +33,17 @@ export interface Product {
   galleryImage3: string;
   /** Uploaded video URL or YouTube link (empty = none) */
   video?: string;
+  howToStep1?: string;
+  howToStep2?: string;
+  howToStep3?: string;
+  keyIngredients?: string;
+  precautions?: string;
+  netQuantity?: string;
+  formulationType?: string;
+  manufacturer?: string;
+  shelfLife?: string;
+  batchExpiry?: string;
+  countryOfOrigin?: string;
   isActive: boolean;
   order: number;
 }
