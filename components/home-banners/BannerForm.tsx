@@ -10,7 +10,10 @@ import { PUBLIC_SITE_URL } from "@/lib/cmsPages";
 import { home2Api, type HomeBanner, type HomeBannerInput } from "@/lib/home2Api";
 import { FieldLabel, ImageUploadField, TextInput, Textarea, Toggle } from "@/components/pages-cms/fields";
 import BannerPreview from "./BannerPreview";
+import SlideTimingField from "./SlideTimingField";
 import {
+  BANNER_FIELD_NAMES,
+  BANNER_LIMITS,
   STATUS_STYLE,
   bannerStatus,
   formatDateTime,
@@ -123,6 +126,17 @@ function Field({ label, required, help, children }: { label: string; required?: 
   );
 }
 
+/** Red note under a field whose text is longer than its limit (banners saved before the limits) */
+function OverLimit({ value, max }: { value: string; max: number }) {
+  const over = value.trim().length - max;
+  if (over <= 0) return null;
+  return (
+    <p className="mt-1 text-[10.5px] font-bold text-red-600">
+      {over} character{over === 1 ? "" : "s"} too long — shorten it to {max} or fewer.
+    </p>
+  );
+}
+
 function LinkShortcuts({ value, onPick, consultation }: { value: string; onPick: (v: string) => void; consultation: boolean }) {
   return (
     <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -152,18 +166,18 @@ function DateTimeField({ value, onChange, placeholder }: { value: string; onChan
         type="datetime-local"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-[35px] w-full max-w-[260px] bg-white px-[10px] text-[12px] font-medium text-[#414b5e] shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(27,31,35,0.15)] outline-none focus:shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(143,169,142,1)]"
+        className="h-[35px] min-w-[190px] flex-1 max-w-[240px] bg-white px-[10px] text-[12px] font-medium text-[#414b5e] shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(27,31,35,0.15)] outline-none focus:shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(143,169,142,1)]"
       />
       {value ? (
         <button
           type="button"
           onClick={() => onChange("")}
-          className="inline-flex h-[35px] items-center gap-1 border border-[#e5e6e2] bg-white px-2.5 text-[11px] font-bold text-[#6c7587] hover:bg-slate-50"
+          className="inline-flex h-[35px] shrink-0 items-center gap-1 whitespace-nowrap border border-[#e5e6e2] bg-white px-2.5 text-[11px] font-bold text-[#6c7587] hover:bg-slate-50"
         >
           <X className="h-3.5 w-3.5" /> Clear
         </button>
       ) : (
-        <span className="text-[11px] font-medium text-[#8a93a3]">{placeholder}</span>
+        <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#8a93a3]">{placeholder}</span>
       )}
     </div>
   );
@@ -208,8 +222,17 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
   const endIso = localInputToIso(values.endAt);
   const status = now === null ? null : bannerStatus({ isActive: values.isActive, startAt: startIso, endAt: endIso }, now);
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const overLimitFields = (Object.entries(BANNER_LIMITS) as Array<[keyof typeof BANNER_LIMITS, number]>)
+    .filter(([field, max]) => values[field].trim().length > max)
+    .map(([field]) => BANNER_FIELD_NAMES[field]);
 
   const validate = (): string | null => {
+    for (const [field, max] of Object.entries(BANNER_LIMITS) as Array<[keyof typeof BANNER_LIMITS, number]>) {
+      const length = values[field].trim().length;
+      if (length > max) {
+        return `${BANNER_FIELD_NAMES[field]} is ${length} characters. Keep it within ${max} so the banner design stays the same.`;
+      }
+    }
     if (!values.titleLine1.trim() && !values.titleLine2.trim() && !values.titleHighlight.trim()) {
       return "Please enter the banner title (at least one title line).";
     }
@@ -346,22 +369,32 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
           {/* FORM */}
           <div className="min-w-0 space-y-4">
             <Section title="Text" hint="The words on the banner, top to bottom.">
+              {overLimitFields.length > 0 && (
+                <div className="rounded-[6px] border border-red-200 bg-red-50 px-3 py-2.5 text-[11.5px] font-medium text-red-800">
+                  This banner was saved before the character limits, so some text is too long for the design:{" "}
+                  <span className="font-bold">{overLimitFields.join(", ")}</span>. Shorten the fields marked in red to save it.
+                </div>
+              )}
               <Field label="Eyebrow (small text above the title)" help="Optional. e.g. Rooted in Ayurveda. Focused on you.">
-                <TextInput value={values.eyebrow} onChange={set("eyebrow")} placeholder="e.g. Rooted in Ayurveda. Focused on you." maxLength={120} />
+                <TextInput value={values.eyebrow} onChange={set("eyebrow")} placeholder="e.g. Rooted in Ayurveda. Focused on you." maxLength={BANNER_LIMITS.eyebrow} strict />
+                  <OverLimit value={values.eyebrow} max={BANNER_LIMITS.eyebrow} />
               </Field>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <Field label="Title line 1" required>
-                  <TextInput value={values.titleLine1} onChange={set("titleLine1")} placeholder="e.g. Your care." maxLength={80} />
+                  <TextInput value={values.titleLine1} onChange={set("titleLine1")} placeholder="e.g. Your care." maxLength={BANNER_LIMITS.titleLine1} strict />
+                  <OverLimit value={values.titleLine1} max={BANNER_LIMITS.titleLine1} />
                 </Field>
                 <Field label="Title line 2">
-                  <TextInput value={values.titleLine2} onChange={set("titleLine2")} placeholder="e.g. Our Ayurvedic" maxLength={80} />
+                  <TextInput value={values.titleLine2} onChange={set("titleLine2")} placeholder="e.g. Our Ayurvedic" maxLength={BANNER_LIMITS.titleLine2} strict />
+                  <OverLimit value={values.titleLine2} max={BANNER_LIMITS.titleLine2} />
                 </Field>
                 <Field label="Title highlight (italic)">
-                  <TextInput value={values.titleHighlight} onChange={set("titleHighlight")} placeholder="e.g. approach." maxLength={80} />
+                  <TextInput value={values.titleHighlight} onChange={set("titleHighlight")} placeholder="e.g. approach." maxLength={BANNER_LIMITS.titleHighlight} strict />
+                  <OverLimit value={values.titleHighlight} max={BANNER_LIMITS.titleHighlight} />
                 </Field>
               </div>
               <p className="-mt-2 text-[10.5px] font-medium text-[#8a93a3]">
-                Each title part starts on a new line; the highlight is shown in italics. Keep each line short (about 20 characters) so it fits on phones.
+                Each title part starts on a new line; the highlight is shown in italics. The character limits keep every line on one line, as in the current design.
               </p>
               <Field label="Subtitle" help="1–2 short sentences under the title.">
                 <Textarea
@@ -369,15 +402,18 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
                   onChange={set("subtitle")}
                   placeholder="e.g. Doctor consultations, Panchakarma therapies and Ayurvedic medicines, with care tailored to you."
                   rows={2}
-                  maxLength={400}
+                  maxLength={BANNER_LIMITS.subtitle}
+                  strict
                 />
+                <OverLimit value={values.subtitle} max={BANNER_LIMITS.subtitle} />
               </Field>
             </Section>
 
             <Section title="Buttons" hint="Leave a button's text empty to hide that button.">
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <Field label="First button text (dark)">
-                  <TextInput value={values.primaryButtonLabel} onChange={set("primaryButtonLabel")} placeholder="e.g. Book a Consultation" maxLength={60} />
+                  <TextInput value={values.primaryButtonLabel} onChange={set("primaryButtonLabel")} placeholder="e.g. Book a Consultation" maxLength={BANNER_LIMITS.primaryButtonLabel} strict />
+                  <OverLimit value={values.primaryButtonLabel} max={BANNER_LIMITS.primaryButtonLabel} />
                 </Field>
                 <Field
                   label="First button link"
@@ -396,7 +432,8 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
                   <LinkShortcuts value={values.primaryButtonLink} onPick={set("primaryButtonLink")} consultation />
                 </Field>
                 <Field label="Second button text (light)">
-                  <TextInput value={values.secondaryButtonLabel} onChange={set("secondaryButtonLabel")} placeholder="e.g. Explore Therapies" maxLength={60} />
+                  <TextInput value={values.secondaryButtonLabel} onChange={set("secondaryButtonLabel")} placeholder="e.g. Explore Therapies" maxLength={BANNER_LIMITS.secondaryButtonLabel} strict />
+                  <OverLimit value={values.secondaryButtonLabel} max={BANNER_LIMITS.secondaryButtonLabel} />
                 </Field>
                 <Field label="Second button link" help="Empty = /treatments.">
                   <TextInput value={values.secondaryButtonLink} onChange={set("secondaryButtonLink")} placeholder="e.g. /treatments" maxLength={300} />
@@ -444,13 +481,18 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
                   </span>
                 </div>
               </div>
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <Field label="Start showing from">
-                  <DateTimeField value={values.startAt} onChange={set("startAt")} placeholder="Empty = right away" />
-                </Field>
-                <Field label="Stop showing after">
-                  <DateTimeField value={values.endAt} onChange={set("endAt")} placeholder="Empty = never ends" />
-                </Field>
+              {/* Side by side only when both fit with their Clear button; otherwise one per row */}
+              <div className="flex flex-wrap gap-x-6 gap-y-4">
+                <div className="min-w-[min(300px,100%)] flex-1">
+                  <Field label="Start showing from">
+                    <DateTimeField value={values.startAt} onChange={set("startAt")} placeholder="Empty = right away" />
+                  </Field>
+                </div>
+                <div className="min-w-[min(300px,100%)] flex-1">
+                  <Field label="Stop showing after">
+                    <DateTimeField value={values.endAt} onChange={set("endAt")} placeholder="Empty = never ends" />
+                  </Field>
+                </div>
               </div>
               {status && (
                 <div className="flex items-start gap-2 rounded-[6px] border border-[#e8e5df] bg-[#fafaf8] px-3 py-2.5 text-[11.5px] font-medium text-[#414b5e]">
@@ -467,6 +509,10 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
                   </p>
                 </div>
               )}
+            </Section>
+
+            <Section title="Slideshow timing" hint="How long each banner stays before the next one slides in. One setting for all banners.">
+              <SlideTimingField />
             </Section>
           </div>
 

@@ -6,6 +6,7 @@ export function Textarea({
   mono = false,
   maxLength = 450,
   noLimit = false,
+  strict = false,
 }: {
   value: string;
   onChange: (value: string) => void;
@@ -14,9 +15,11 @@ export function Textarea({
   mono?: boolean;
   maxLength?: number;
   noLimit?: boolean;
+  /** The limit is a hard one: older, longer text shows as over the limit and can only get shorter */
+  strict?: boolean;
 }) {
   const currentLength = (value || "").length;
-  const maxAllowed = noLimit ? 10000 : Math.max(currentLength, maxLength);
+  const maxAllowed = noLimit ? 10000 : strict ? maxLength : Math.max(currentLength, maxLength);
   const isAtLimit = !noLimit && currentLength >= maxAllowed;
 
   return (
@@ -27,7 +30,7 @@ export function Textarea({
         placeholder={placeholder}
         rows={rows}
         onChange={(event) => {
-          if (noLimit || event.target.value.length <= maxAllowed) {
+          if (noLimit || event.target.value.length <= maxAllowed || (strict && event.target.value.length < currentLength)) {
             onChange(event.target.value);
           }
         }}
@@ -40,7 +43,7 @@ export function Textarea({
               : "bg-[#f1f5f9] text-[#64748b]"
             }`}
         >
-          {currentLength}/{maxAllowed}
+          {currentLength}/{strict ? maxLength : maxAllowed}
         </span>
       )}
     </div>

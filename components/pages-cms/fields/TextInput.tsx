@@ -4,15 +4,18 @@ export function TextInput({
   placeholder,
   maxLength = 120,
   hideLimit = false,
+  strict = false,
 }: {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
   maxLength?: number;
   hideLimit?: boolean;
+  /** The limit is a hard one: older, longer text shows as over the limit (e.g. 36/15) and can only get shorter */
+  strict?: boolean;
 }) {
   const currentLength = (value || "").length;
-  const maxAllowed = hideLimit ? 5000 : Math.max(currentLength, maxLength);
+  const maxAllowed = hideLimit ? 5000 : strict ? maxLength : Math.max(currentLength, maxLength);
   const isAtLimit = !hideLimit && currentLength >= maxAllowed;
 
   return (
@@ -23,7 +26,8 @@ export function TextInput({
         maxLength={maxAllowed}
         placeholder={placeholder}
         onChange={(event) => {
-          if (event.target.value.length <= maxAllowed) {
+          // Text already over a strict limit may still be shortened
+          if (event.target.value.length <= maxAllowed || (strict && event.target.value.length < currentLength)) {
             onChange(event.target.value);
           }
         }}
@@ -52,7 +56,7 @@ export function TextInput({
               : "bg-[#f1f5f9] text-[#64748b]"
             }`}
         >
-          {currentLength}/{maxAllowed}
+          {currentLength}/{strict ? maxLength : maxAllowed}
         </span>
       )}
     </div>

@@ -2,6 +2,31 @@ import type { HomeBanner } from "@/lib/home2Api";
 
 /* Shared by the Home Banners list and form */
 
+/**
+ * Longest text that still fits the Home hero design: the website's own banner text plus a few
+ * characters (a title line over its limit wraps onto an extra line). Same limits as the backend
+ * (backend/src/modules/home2/home2.schema.ts → BANNER_LIMITS).
+ */
+export const BANNER_LIMITS = {
+  eyebrow: 40,
+  titleLine1: 15,
+  titleLine2: 16,
+  titleHighlight: 14,
+  subtitle: 100,
+  primaryButtonLabel: 24,
+  secondaryButtonLabel: 22,
+} as const;
+
+export const BANNER_FIELD_NAMES: Record<keyof typeof BANNER_LIMITS, string> = {
+  eyebrow: "Eyebrow",
+  titleLine1: "Title line 1",
+  titleLine2: "Title line 2",
+  titleHighlight: "Title highlight",
+  subtitle: "Subtitle",
+  primaryButtonLabel: "First button text",
+  secondaryButtonLabel: "Second button text",
+};
+
 export type BannerStatus = "live" | "scheduled" | "expired" | "off";
 
 /** Where a banner stands at `now`: what the website does with it */

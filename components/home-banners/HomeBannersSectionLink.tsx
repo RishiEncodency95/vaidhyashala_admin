@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Images, Loader2, Plus } from "lucide-react";
 import { home2Api, type HomeBanner } from "@/lib/home2Api";
 import ProductImage from "@/components/products/ProductImage";
+import SlideTimingField from "./SlideTimingField";
 import { DEFAULT_BANNER_IMAGE, STATUS_STYLE, bannerStatus, bannerTitle } from "./bannerUtils";
 
 /**
@@ -73,6 +74,10 @@ export default function HomeBannersSectionLink() {
             Manage Home Banners <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
+      </div>
+
+      <div className="mt-3 border-t border-[#f0f0ec] pt-3">
+        <SlideTimingField compact />
       </div>
 
       {banners && banners.length > 0 && (

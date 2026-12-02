@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Poppins } from "next/font/google";
 import { ArrowRight, Monitor, Smartphone } from "lucide-react";
 import ProductImage from "@/components/products/ProductImage";
 import { DEFAULT_BANNER_IMAGE } from "./bannerUtils";
@@ -19,6 +20,9 @@ export interface BannerPreviewValues {
 }
 
 const GREEN = "text-[#0F382B]";
+
+/** The website's only typeface, so the preview wraps text where the website does */
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"], display: "swap" });
 
 /**
  * The banner as the website's Home page shows it. Desktop is the 1400 px wide layout scaled
@@ -52,14 +56,14 @@ export default function BannerPreview({ values }: { values: BannerPreviewValues 
       </div>
 
       {view === "desktop" ? (
-        <div className="@container relative aspect-[1400/580] w-full overflow-hidden rounded-[6px] border border-[#e6dfd1] bg-[#FAF7F2]">
+        <div className={`${poppins.className} @container relative aspect-[1400/580] w-full overflow-hidden rounded-[6px] border border-[#e6dfd1] bg-[#FAF7F2]`}>
           <ProductImage src={image} alt={values.imageAlt} className="absolute inset-0 h-full w-full object-cover object-right" />
           <div className="relative flex h-full flex-col justify-center px-[2.3cqw]">
             <div className="max-w-[48cqw]">
               {values.eyebrow && (
                 <p className="text-[0.96cqw] font-bold uppercase tracking-[0.14cqw] text-[#A58351]">{values.eyebrow}</p>
               )}
-              <p className={`mt-[0.7cqw] font-serif text-[4.85cqw] font-medium leading-[1.06] tracking-[-0.02em] ${GREEN}`}>
+              <p className={`mt-[0.7cqw] text-[4.85cqw] font-medium leading-[1.06] tracking-[-0.02em] ${GREEN}`}>
                 {lines.map((l, i) => (
                   <span key={i} className="block">
                     {l}
@@ -91,7 +95,7 @@ export default function BannerPreview({ values }: { values: BannerPreviewValues 
         </div>
       ) : (
         <div className="flex justify-center">
-          <div className="relative min-h-[440px] w-[360px] overflow-hidden rounded-[14px] border-[6px] border-[#1f2937] bg-[#FAF7F2]">
+          <div className={`${poppins.className} relative min-h-[440px] w-[360px] overflow-hidden rounded-[14px] border-[6px] border-[#1f2937] bg-[#FAF7F2]`}>
             <ProductImage
               src={values.mobileImage || image}
               alt={values.imageAlt}
@@ -102,7 +106,7 @@ export default function BannerPreview({ values }: { values: BannerPreviewValues 
               {values.eyebrow && (
                 <p className="text-[12.5px] font-bold uppercase tracking-[2px] text-[#A58351]">{values.eyebrow}</p>
               )}
-              <p className={`mt-2.5 font-serif text-[40px] font-medium leading-[1.06] tracking-[-0.02em] ${GREEN}`}>
+              <p className={`mt-2.5 text-[40px] font-medium leading-[1.06] tracking-[-0.02em] ${GREEN}`}>
                 {lines.map((l, i) => (
                   <span key={i} className="block">
                     {l}
@@ -135,7 +139,7 @@ export default function BannerPreview({ values }: { values: BannerPreviewValues 
       <p className="mt-2 text-[10.5px] font-medium text-[#8a93a3]">
         {values.image ? "" : "No image yet: the website's default banner picture is shown. "}
         {view === "mobile" && !values.mobileImage ? "No mobile image: phones show the desktop image. " : ""}
-        Fonts may differ slightly from the website.
+        Shown in the website&apos;s font (Poppins).
       </p>
     </div>
   );

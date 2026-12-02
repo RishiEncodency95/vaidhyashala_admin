@@ -3,13 +3,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, ArrowDown, ArrowUp, Copy, ExternalLink, Loader2, Pencil, Plus, Save, Trash2 } from "lucide-react";
+import { AlertTriangle, ArrowDown, ArrowUp, Copy, ExternalLink, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import Swal from "sweetalert2";
 import { ApiRequestError } from "@/lib/api";
 import { PUBLIC_SITE_URL } from "@/lib/cmsPages";
 import { home2Api, type HomeBanner } from "@/lib/home2Api";
 import { FieldLabel, Toggle } from "@/components/pages-cms/fields";
 import ProductImage from "@/components/products/ProductImage";
+import SlideTimingField from "@/components/home-banners/SlideTimingField";
 import {
   DEFAULT_BANNER_IMAGE,
   STATUS_STYLE,
@@ -71,19 +72,13 @@ export default function HomeBannersPage() {
   const [now, setNow] = useState(0);
   // Slideshow settings (Home page → hero section)
   const [heroOn, setHeroOn] = useState(true);
-  const [seconds, setSeconds] = useState("6");
-  const [savedSettings, setSavedSettings] = useState({ heroOn: true, seconds: "6" });
-  const [savingSettings, setSavingSettings] = useState(false);
+  const [savingHero, setSavingHero] = useState(false);
 
   const load = useCallback(async () => {
     try {
       const [list, page] = await Promise.all([home2Api.listBanners(), home2Api.getPage()]);
       setBanners(list);
-      const hero = page.sections.hero ?? {};
-      const settings = { heroOn: hero.isActive !== false, seconds: String(Number(hero.autoplaySeconds) || 6) };
-      setHeroOn(settings.heroOn);
-      setSeconds(settings.seconds);
-      setSavedSettings(settings);
+      setHeroOn(page.sections.hero?.isActive !== false);
       setNow(Date.now());
       setLoadError("");
     } catch (err) {
@@ -108,24 +103,19 @@ export default function HomeBannersPage() {
     return c;
   }, [banners.length, statuses]);
   const rows = tab === "all" ? banners : banners.filter((b) => statuses.get(b._id) === tab);
-  const settingsChanged = heroOn !== savedSettings.heroOn || seconds !== savedSettings.seconds;
 
-  const saveSettings = async () => {
-    const n = Number(seconds);
-    if (!/^\d+$/.test(seconds.trim()) || n < 3 || n > 30) {
-      Swal.fire({ title: "Please check the timing", text: "Slide time must be a whole number from 3 to 30 seconds.", icon: "warning" });
-      return;
-    }
-    setSavingSettings(true);
+  // Saved straight away, like the slide time next to it
+  const toggleHero = async (on: boolean) => {
+    setSavingHero(true);
+    setHeroOn(on);
     try {
-      await home2Api.updateSection("hero", { isActive: heroOn, autoplaySeconds: n });
-      setSavedSettings({ heroOn, seconds: String(n) });
-      setSeconds(String(n));
-      Toast.fire({ icon: "success", iconColor: "#34d399", title: "Banner settings saved" });
+      await home2Api.updateSection("hero", { isActive: on });
+      Toast.fire({ icon: "success", iconColor: "#34d399", title: on ? "Banners shown on the Home page" : "Banner section switched off" });
     } catch (err) {
-      Swal.fire({ title: "Could not save the settings", text: errorText(err, "Please try again."), icon: "error" });
+      setHeroOn(!on);
+      Toast.fire({ icon: "error", iconColor: "#f87171", title: errorText(err, "Could not save the setting.") });
     } finally {
-      setSavingSettings(false);
+      setSavingHero(false);
     }
   };
 
@@ -225,48 +215,27 @@ export default function HomeBannersPage() {
 
         {/* SLIDESHOW SETTINGS */}
         {!loading && !loadError && (
-          <div className="mb-[14px] flex flex-wrap items-end gap-x-8 gap-y-3 rounded-[8px] border border-[#e8e5df] bg-[#fafaf8] px-4 py-3">
+          <div className="mb-[14px] flex flex-wrap items-start gap-x-10 gap-y-3 rounded-[8px] border border-[#e8e5df] bg-[#fafaf8] px-4 py-3">
             <div>
               <FieldLabel>Show banners on the Home page</FieldLabel>
-              <div className="flex h-[32px] items-center gap-2">
-                <Toggle checked={heroOn} onChange={setHeroOn} />
+              <div className="flex h-[28px] items-center gap-2">
+                <Toggle checked={heroOn} onChange={toggleHero} />
                 <span className={`text-[12px] font-bold ${heroOn ? "text-[#16a34a]" : "text-[#dc2626]"}`}>{heroOn ? "On" : "Off"}</span>
+                {savingHero && <Loader2 className="h-3.5 w-3.5 animate-spin text-[#6c7587]" />}
               </div>
             </div>
-            <div>
-              <FieldLabel>Change slide every</FieldLabel>
-              <div className="flex h-[32px] items-center gap-2">
-                <input
-                  type="number"
-                  min={3}
-                  max={30}
-                  value={seconds}
-                  onChange={(e) => setSeconds(e.target.value)}
-                  className="h-[32px] w-[70px] rounded-[5px] border border-[#e5e6e2] bg-white px-2 text-[12px] font-semibold text-[#414b5e] outline-none focus:border-[#8fa98e]"
-                />
-                <span className="text-[12px] font-medium text-[#6c7587]">seconds (3–30, when more than one banner is live)</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={saveSettings}
-              disabled={!settingsChanged || savingSettings}
-              className="inline-flex h-[32px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-bold text-white shadow-sm transition hover:bg-[#12593a] disabled:opacity-40"
-            >
-              {savingSettings ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
-              Save settings
-            </button>
+            <SlideTimingField compact />
           </div>
         )}
 
         {/* WARNINGS */}
-        {!loading && !loadError && !savedSettings.heroOn && (
+        {!loading && !loadError && !heroOn && (
           <div className="mb-[14px] flex items-start gap-2 rounded-[8px] border border-red-200 bg-red-50 px-4 py-3 text-[12.5px] font-medium text-red-800">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             The banner section is switched off, so the Home page shows no banner at all.
           </div>
         )}
-        {!loading && !loadError && savedSettings.heroOn && counts.live === 0 && (
+        {!loading && !loadError && heroOn && counts.live === 0 && (
           <div className="mb-[14px] flex items-start gap-2 rounded-[8px] border border-amber-200 bg-amber-50 px-4 py-3 text-[12.5px] font-medium text-amber-900">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             No banner is live right now, so the Home page shows the website&apos;s built-in banner. Switch a banner on, or
