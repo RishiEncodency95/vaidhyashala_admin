@@ -7,6 +7,7 @@ import {
   humanizeKey,
 } from "./sectionFieldHelpers";
 import type { CmsRecord } from "@/lib/cmsJson";
+import HomeBannersSectionLink from "@/components/home-banners/HomeBannersSectionLink";
 
 export function SectionFieldsEditor({
   section,
@@ -15,6 +16,9 @@ export function SectionFieldsEditor({
   section: CmsRecord;
   onFieldChange: (key: string, value: unknown) => void;
 }) {
+  // Home page hero: its banners have their own page (Content Management → Home Banners)
+  if (section.key === "home2-hero") return <HomeBannersSectionLink />;
+
   if (section.key === "footer" || section.name === "Footer & Social Links") {
     return (
       <div className="flex flex-col gap-4">

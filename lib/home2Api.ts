@@ -50,6 +50,33 @@ export interface AppointmentRequest {
   createdAt: string;
 }
 
+/** One slide of the Home page hero (Content Management → Home Banners) */
+export interface HomeBanner {
+  _id: string;
+  eyebrow: string;
+  titleLine1: string;
+  titleLine2: string;
+  titleHighlight: string;
+  subtitle: string;
+  primaryButtonLabel: string;
+  /** Empty or "#consultation" opens the consultation form */
+  primaryButtonLink: string;
+  secondaryButtonLabel: string;
+  secondaryButtonLink: string;
+  image: string;
+  /** Picture for phones; the main image is used when empty */
+  mobileImage: string;
+  imageAlt: string;
+  isActive: boolean;
+  /** ISO date-time; null = no limit */
+  startAt: string | null;
+  endAt: string | null;
+  order: number;
+  updatedAt?: string;
+}
+
+export type HomeBannerInput = Partial<Omit<HomeBanner, "_id" | "order" | "updatedAt">>;
+
 const BASE = "/cms/home2";
 
 export const home2Api = {
@@ -58,6 +85,14 @@ export const home2Api = {
   updateSection: (section: Home2SectionKey, data: Home2Section) => api.put<Home2Section>(`${BASE}/sections/${section}`, data),
   updateSeo: (data: Partial<Home1Seo>) => api.put<Home1Seo>(`${BASE}/seo`, data),
   updatePublish: (data: Partial<Home1Publish>) => api.put<Home1Publish>(`${BASE}/publish`, data),
+
+  listBanners: () => api.get<HomeBanner[]>(`${BASE}/banners`),
+  getBanner: (id: string) => api.get<HomeBanner>(`${BASE}/banners/${id}`),
+  createBanner: (data: HomeBannerInput) => api.post<HomeBanner>(`${BASE}/banners`, data),
+  updateBanner: (id: string, data: HomeBannerInput) => api.put<HomeBanner>(`${BASE}/banners/${id}`, data),
+  deleteBanner: (id: string) => api.delete<{ deleted: boolean }>(`${BASE}/banners/${id}`),
+  /** All banner ids in their new order */
+  reorderBanners: (ids: string[]) => api.put<HomeBanner[]>(`${BASE}/banners/reorder`, { ids }),
 
   listAppointments: (query: { status?: AppointmentStatus | ""; source?: AppointmentSource | ""; q?: string; page?: number; limit?: number } = {}) => {
     const params = new URLSearchParams();

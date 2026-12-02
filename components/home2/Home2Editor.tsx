@@ -18,7 +18,8 @@ const SECTIONS: Array<{
   blank?: CmsRecord;
   required?: Array<[field: string, message: string]>;
 }> = [
-  { key: "hero", name: "Hero" },
+  // Only the on/off switch: the banners themselves are in Content Management → Home Banners
+  { key: "hero", name: "Hero Banners" },
   {
     key: "highlights",
     name: "Highlights Strip",
@@ -85,7 +86,8 @@ const home2CmsPage = cmsPages.find((p) => p.configKey === "home2Page") ?? cmsPag
 function toDrafts(sections: Home2Sections): CmsRecord[] {
   return SECTIONS.map(({ key, name }) => {
     const { isActive, ...fields } = (sections[key] ?? {}) as CmsRecord;
-    return { key: `${DRAFT_PREFIX}${key}`, name, enabled: isActive !== false, ...fields };
+    // The hero's slides and timing have their own page (Home Banners), so only its switch is here
+    return { key: `${DRAFT_PREFIX}${key}`, name, enabled: isActive !== false, ...(key === "hero" ? {} : fields) };
   });
 }
 

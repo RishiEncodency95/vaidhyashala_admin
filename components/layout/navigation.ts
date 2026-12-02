@@ -17,6 +17,7 @@ import {
   Gauge,
   Handshake,
   History,
+  Images,
   Inbox,
   LayoutDashboard,
   LayoutGrid,
@@ -95,6 +96,7 @@ export const NAV_SECTIONS: NavSection[] = [
     title: "Content Management",
     items: [
       { label: "Pages & CMS", href: "/pages", icon: FileText },
+      { label: "Home Banners", href: "/home-banners", icon: Images, badge: "NEW" },
       { label: "Services Management", href: "/services", icon: BriefcaseBusiness },
       { label: "Products", href: "/products", icon: ShoppingBag },
       { label: "Blog & Insights", href: "/blogs", icon: BookOpenText },
