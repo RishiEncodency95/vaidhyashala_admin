@@ -84,8 +84,25 @@ export function formatDateTime(iso?: string | null): string {
   return d.toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
 }
 
-export const bannerTitle = (b: Pick<HomeBanner, "titleLine1" | "titleLine2" | "titleHighlight">) =>
-  [b.titleLine1, b.titleLine2, b.titleHighlight].filter(Boolean).join(" ") || "Untitled banner";
+/** The words on a banner. All optional: a banner without any shows only its picture. */
+export const BANNER_TEXT_FIELDS = [
+  "eyebrow",
+  "titleLine1",
+  "titleLine2",
+  "titleHighlight",
+  "subtitle",
+  "primaryButtonLabel",
+  "secondaryButtonLabel",
+] as const;
+
+export const bannerHasText = (b: Partial<Record<(typeof BANNER_TEXT_FIELDS)[number], string>>) =>
+  BANNER_TEXT_FIELDS.some((field) => (b[field] ?? "").trim() !== "");
+
+/** Name for lists: the title, else the image description, else what kind of banner it is */
+export const bannerTitle = (b: Partial<Record<(typeof BANNER_TEXT_FIELDS)[number] | "imageAlt", string>>) =>
+  [b.titleLine1, b.titleLine2, b.titleHighlight].filter(Boolean).join(" ") ||
+  b.imageAlt?.trim() ||
+  (bannerHasText(b) ? "Untitled banner" : "Image-only banner");
 
 /** An empty primary link, or "#consultation", opens the website's consultation form */
 export const opensConsultation = (link: string) => {

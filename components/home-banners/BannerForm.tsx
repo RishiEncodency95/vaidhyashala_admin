@@ -15,6 +15,7 @@ import {
   BANNER_FIELD_NAMES,
   BANNER_LIMITS,
   STATUS_STYLE,
+  bannerHasText,
   bannerStatus,
   formatDateTime,
   isoToLocalInput,
@@ -44,17 +45,17 @@ interface FormValues {
   endAt: string;
 }
 
-// A new banner starts with the website's usual buttons
+// A new banner starts empty: only what the admin adds shows on the website
 const BLANK: FormValues = {
   eyebrow: "",
   titleLine1: "",
   titleLine2: "",
   titleHighlight: "",
   subtitle: "",
-  primaryButtonLabel: "Book a Consultation",
+  primaryButtonLabel: "",
   primaryButtonLink: "",
-  secondaryButtonLabel: "Explore Therapies",
-  secondaryButtonLink: "/treatments",
+  secondaryButtonLabel: "",
+  secondaryButtonLink: "",
   image: "",
   mobileImage: "",
   imageAlt: "",
@@ -222,6 +223,7 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
   const endIso = localInputToIso(values.endAt);
   const status = now === null ? null : bannerStatus({ isActive: values.isActive, startAt: startIso, endAt: endIso }, now);
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const hasText = bannerHasText(values);
   const overLimitFields = (Object.entries(BANNER_LIMITS) as Array<[keyof typeof BANNER_LIMITS, number]>)
     .filter(([field, max]) => values[field].trim().length > max)
     .map(([field]) => BANNER_FIELD_NAMES[field]);
@@ -233,15 +235,8 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
         return `${BANNER_FIELD_NAMES[field]} is ${length} characters. Keep it within ${max} so the banner design stays the same.`;
       }
     }
-    if (!values.titleLine1.trim() && !values.titleLine2.trim() && !values.titleHighlight.trim()) {
-      return "Please enter the banner title (at least one title line).";
-    }
-    if (values.primaryButtonLink.trim() && !values.primaryButtonLabel.trim()) {
-      return "The first button has a link but no text. Add the button text, or clear the link.";
-    }
-    if (values.secondaryButtonLink.trim() && !values.secondaryButtonLabel.trim()) {
-      return "The second button has a link but no text. Add the button text, or clear the link.";
-    }
+    // The banner image is the only required field
+    if (!values.image.trim()) return "Please upload the banner image. Everything else is optional.";
     if (values.startAt && !startIso) return "The start date is not valid.";
     if (values.endAt && !endIso) return "The end date is not valid.";
     if (startIso && endIso && new Date(endIso) <= new Date(startIso)) return "The end date must be after the start date.";
@@ -368,7 +363,10 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
           {/* FORM */}
           <div className="min-w-0 space-y-4">
-            <Section title="Text" hint="The words on the banner, top to bottom.">
+            <Section
+              title="Text"
+              hint="All optional: only the banner image is required. Leave the text and buttons empty to show only the picture (for example a finished banner design)."
+            >
               {overLimitFields.length > 0 && (
                 <div className="rounded-[6px] border border-red-200 bg-red-50 px-3 py-2.5 text-[11.5px] font-medium text-red-800">
                   This banner was saved before the character limits, so some text is too long for the design:{" "}
@@ -380,7 +378,7 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
                   <OverLimit value={values.eyebrow} max={BANNER_LIMITS.eyebrow} />
               </Field>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                <Field label="Title line 1" required>
+                <Field label="Title line 1">
                   <TextInput value={values.titleLine1} onChange={set("titleLine1")} placeholder="e.g. Your care." maxLength={BANNER_LIMITS.titleLine1} strict />
                   <OverLimit value={values.titleLine1} max={BANNER_LIMITS.titleLine1} />
                 </Field>
@@ -409,7 +407,7 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
               </Field>
             </Section>
 
-            <Section title="Buttons" hint="Leave a button's text empty to hide that button.">
+            <Section title="Buttons" hint="Optional. Leave a button's text empty to hide that button.">
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <Field label="First button text (dark)">
                   <TextInput value={values.primaryButtonLabel} onChange={set("primaryButtonLabel")} placeholder="e.g. Book a Consultation" maxLength={BANNER_LIMITS.primaryButtonLabel} strict />
@@ -444,17 +442,30 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
 
             <Section
               title="Images"
-              hint="Uploads are stored in Cloudinary. The text sits on the left side of the banner, so keep that side of the picture calm and put the subject on the right."
+              hint={
+                hasText
+                  ? "Uploads are stored in Cloudinary. The text sits on the left side of the banner, so keep that side of the picture calm and put the subject on the right."
+                  : "Uploads are stored in Cloudinary. This banner has no text, so the picture is shown on its own, centred. The banner keeps the same height on every screen, so wide screens cut a little off the top and bottom and narrower ones cut the sides: keep any text or logo in your design inside the middle 1000 × 500 px."
+              }
             >
               <Field
                 label="Desktop image"
-                help="Best size: 1920 × 840 px (wide), WebP or JPG, under about 400 KB. Empty = the website's default banner picture."
+                required
+                help={
+                  hasText
+                    ? "Required. Best size: 1920 × 840 px (wide), WebP or JPG, under about 400 KB."
+                    : "Required. Best size: 1920 × 640 px (wide), WebP or JPG, under about 400 KB."
+                }
               >
                 <ImageUploadField value={values.image} onChange={set("image")} />
               </Field>
               <Field
                 label="Mobile image (optional)"
-                help="Shown on phones (screens under 768 px). Best size: 800 × 1000 px (portrait). Empty = phones show the desktop image."
+                help={
+                  hasText
+                    ? "Shown on phones (screens under 768 px). Best size: 800 × 1000 px (portrait). Empty = phones show the desktop image."
+                    : "Recommended for a banner without text: phones show only the middle of the desktop picture. Best size: 800 × 1000 px (portrait)."
+                }
               >
                 <ImageUploadField value={values.mobileImage} onChange={set("mobileImage")} />
               </Field>

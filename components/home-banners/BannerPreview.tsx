@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Poppins } from "next/font/google";
 import { ArrowRight, Monitor, Smartphone } from "lucide-react";
 import ProductImage from "@/components/products/ProductImage";
-import { DEFAULT_BANNER_IMAGE } from "./bannerUtils";
+import { DEFAULT_BANNER_IMAGE, bannerHasText } from "./bannerUtils";
 
 export interface BannerPreviewValues {
   eyebrow: string;
@@ -32,6 +32,10 @@ export default function BannerPreview({ values }: { values: BannerPreviewValues 
   const [view, setView] = useState<"desktop" | "mobile">("desktop");
   const image = values.image || DEFAULT_BANNER_IMAGE;
   const lines = [values.titleLine1, values.titleLine2].filter(Boolean);
+  // Without any text the website shows the picture on its own, centred and without the fade
+  const hasText = bannerHasText(values);
+  const imageClass = `absolute inset-0 h-full w-full object-cover ${hasText ? "object-right" : "object-center"}`;
+  const hasTitle = lines.length > 0 || Boolean(values.titleHighlight);
 
   const tab = (key: "desktop" | "mobile", label: string, Icon: typeof Monitor) => (
     <button
@@ -57,64 +61,64 @@ export default function BannerPreview({ values }: { values: BannerPreviewValues 
 
       {view === "desktop" ? (
         <div className={`${poppins.className} @container relative aspect-[1400/580] w-full overflow-hidden rounded-[6px] border border-[#e6dfd1] bg-[#FAF7F2]`}>
-          <ProductImage src={image} alt={values.imageAlt} className="absolute inset-0 h-full w-full object-cover object-right" />
-          <div className="relative flex h-full flex-col justify-center px-[2.3cqw]">
-            <div className="max-w-[48cqw]">
-              {values.eyebrow && (
-                <p className="text-[0.96cqw] font-bold uppercase tracking-[0.14cqw] text-[#A58351]">{values.eyebrow}</p>
-              )}
-              <p className={`mt-[0.7cqw] text-[4.85cqw] font-medium leading-[1.06] tracking-[-0.02em] ${GREEN}`}>
-                {lines.map((l, i) => (
-                  <span key={i} className="block">
-                    {l}
-                  </span>
-                ))}
-                {values.titleHighlight && <span className="block italic">{values.titleHighlight}</span>}
-                {!lines.length && !values.titleHighlight && <span className="block text-[#b8ad9a]">Banner title</span>}
-              </p>
-              {values.subtitle && (
-                <p className="mt-[1.15cqw] max-w-[37cqw] text-[1.29cqw] font-medium leading-[1.6] text-[#4A5950]">{values.subtitle}</p>
-              )}
-              {(values.primaryButtonLabel || values.secondaryButtonLabel) && (
-                <div className="mt-[2.3cqw] flex items-center gap-[1.15cqw]">
-                  {values.primaryButtonLabel && (
-                    <span className="inline-flex items-center gap-[0.85cqw] rounded-[0.43cqw] bg-[#0A3527] px-[2.3cqw] py-[1.15cqw] text-[1.15cqw] font-semibold text-white">
-                      {values.primaryButtonLabel}
-                      <ArrowRight className="h-[1.4cqw] w-[1.4cqw]" />
-                    </span>
-                  )}
-                  {values.secondaryButtonLabel && (
-                    <span className="inline-flex items-center rounded-[0.43cqw] border border-[#D0C9BD] bg-[#FAF7F2]/80 px-[2.3cqw] py-[1.15cqw] text-[1.15cqw] font-semibold text-[#0E382B]">
-                      {values.secondaryButtonLabel}
-                    </span>
-                  )}
-                </div>
-              )}
+          <ProductImage src={image} alt={values.imageAlt} className={imageClass} />
+          {hasText && (
+            <div className="relative flex h-full flex-col justify-center px-[2.3cqw]">
+              <div className="max-w-[48cqw]">
+                {values.eyebrow && (
+                  <p className="text-[0.96cqw] font-bold uppercase tracking-[0.14cqw] text-[#A58351]">{values.eyebrow}</p>
+                )}
+                {hasTitle && (
+                  <p className={`mt-[0.7cqw] text-[4.85cqw] font-medium leading-[1.06] tracking-[-0.02em] ${GREEN}`}>
+                    {lines.map((l, i) => (
+                      <span key={i} className="block">
+                        {l}
+                      </span>
+                    ))}
+                    {values.titleHighlight && <span className="block italic">{values.titleHighlight}</span>}
+                  </p>
+                )}
+                {values.subtitle && (
+                  <p className="mt-[1.15cqw] max-w-[37cqw] text-[1.29cqw] font-medium leading-[1.6] text-[#4A5950]">{values.subtitle}</p>
+                )}
+                {(values.primaryButtonLabel || values.secondaryButtonLabel) && (
+                  <div className="mt-[2.3cqw] flex items-center gap-[1.15cqw]">
+                    {values.primaryButtonLabel && (
+                      <span className="inline-flex items-center gap-[0.85cqw] rounded-[0.43cqw] bg-[#0A3527] px-[2.3cqw] py-[1.15cqw] text-[1.15cqw] font-semibold text-white">
+                        {values.primaryButtonLabel}
+                        <ArrowRight className="h-[1.4cqw] w-[1.4cqw]" />
+                      </span>
+                    )}
+                    {values.secondaryButtonLabel && (
+                      <span className="inline-flex items-center rounded-[0.43cqw] border border-[#D0C9BD] bg-[#FAF7F2]/80 px-[2.3cqw] py-[1.15cqw] text-[1.15cqw] font-semibold text-[#0E382B]">
+                        {values.secondaryButtonLabel}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       ) : (
         <div className="flex justify-center">
           <div className={`${poppins.className} relative min-h-[440px] w-[360px] overflow-hidden rounded-[14px] border-[6px] border-[#1f2937] bg-[#FAF7F2]`}>
-            <ProductImage
-              src={values.mobileImage || image}
-              alt={values.imageAlt}
-              className="absolute inset-0 h-full w-full object-cover object-right"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/90 to-transparent" />
+            <ProductImage src={values.mobileImage || image} alt={values.imageAlt} className={imageClass} />
+            {hasText && <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/90 to-transparent" />}
             <div className="relative flex min-h-[428px] flex-col justify-center px-4 py-10">
               {values.eyebrow && (
                 <p className="text-[12.5px] font-bold uppercase tracking-[2px] text-[#A58351]">{values.eyebrow}</p>
               )}
-              <p className={`mt-2.5 text-[40px] font-medium leading-[1.06] tracking-[-0.02em] ${GREEN}`}>
-                {lines.map((l, i) => (
-                  <span key={i} className="block">
-                    {l}
-                  </span>
-                ))}
-                {values.titleHighlight && <span className="block italic">{values.titleHighlight}</span>}
-                {!lines.length && !values.titleHighlight && <span className="block text-[#b8ad9a]">Banner title</span>}
-              </p>
+              {hasTitle && (
+                <p className={`mt-2.5 text-[40px] font-medium leading-[1.06] tracking-[-0.02em] ${GREEN}`}>
+                  {lines.map((l, i) => (
+                    <span key={i} className="block">
+                      {l}
+                    </span>
+                  ))}
+                  {values.titleHighlight && <span className="block italic">{values.titleHighlight}</span>}
+                </p>
+              )}
               {values.subtitle && <p className="mt-3.5 text-[16px] font-medium leading-[1.6] text-[#4A5950]">{values.subtitle}</p>}
               {(values.primaryButtonLabel || values.secondaryButtonLabel) && (
                 <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -137,7 +141,8 @@ export default function BannerPreview({ values }: { values: BannerPreviewValues 
       )}
 
       <p className="mt-2 text-[10.5px] font-medium text-[#8a93a3]">
-        {values.image ? "" : "No image yet: the website's default banner picture is shown. "}
+        {!hasText && values.image ? "No text: the picture is shown on its own. " : ""}
+        {values.image ? "" : "No image yet (required): upload the banner image. "}
         {view === "mobile" && !values.mobileImage ? "No mobile image: phones show the desktop image. " : ""}
         Shown in the website&apos;s font (Poppins).
       </p>
