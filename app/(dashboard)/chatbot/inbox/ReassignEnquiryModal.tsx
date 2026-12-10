@@ -12,7 +12,7 @@ import { ArrowRight, ChevronDown, Info, UserRound, Users, X } from "lucide-react
  */
 
 /** Same teams as the Chatbot Manager's Forms & Routing */
-export const INBOX_TEAMS = ["Sales Team", "Registration Team", "Buyer Team", "HR Team", "Team Lead", "Admin"] as const;
+export const INBOX_TEAMS = ["Clinic Care Team", "Vaidya Team", "Products Team", "HR Team", "Team Lead", "Admin"] as const;
 const TEAMS = INBOX_TEAMS;
 
 /** A staff member records can be assigned to, with how many open records they hold */
@@ -27,12 +27,14 @@ export type EnquiryRef = { id: number; name: string; topic: string; detail: stri
 
 /** Usual team for each inbox topic, when the record has no team yet */
 const TOPIC_TEAM: Record<string, (typeof TEAMS)[number]> = {
-  "Stall Booking": "Sales Team",
-  "Callback Request": "Sales Team",
-  Sponsorship: "Sales Team",
-  Partnership: "Sales Team",
-  Registration: "Registration Team",
-  "Buyer–Seller Meet": "Buyer Team",
+  "Immediate Help": "Clinic Care Team",
+  "Callback Request": "Clinic Care Team",
+  "Fee Enquiry": "Clinic Care Team",
+  "Consultation & Appointments": "Clinic Care Team",
+  "Fees & Prices": "Clinic Care Team",
+  "General Information": "Clinic Care Team",
+  "Panchakarma & Therapies": "Vaidya Team",
+  "Products & Orders": "Products Team",
 };
 const teamOf = (e: EnquiryRef | null): (typeof TEAMS)[number] =>
   (TEAMS as readonly string[]).includes(e?.team ?? "") ? (e!.team as (typeof TEAMS)[number]) : (TOPIC_TEAM[e?.topic ?? ""] ?? "Admin");
@@ -46,7 +48,7 @@ type Props = {
   onConfirm: (result: Reassignment) => void;
 };
 
-const fieldBox = "relative flex h-[30px] items-center rounded-[7px] border border-[#cbd5e1] bg-white px-[12px] transition focus-within:border-[#15633a] focus-within:ring-2 focus-within:ring-[#15633a]/15";
+const fieldBox = "relative flex h-[30px] items-center rounded-[7px] border border-[#cbd5e1] bg-white px-[12px] transition focus-within:border-[#0b2a6b] focus-within:ring-2 focus-within:ring-[#0b2a6b]/15";
 const hiddenSelect = "absolute inset-0 h-full w-full cursor-pointer opacity-0";
 const label = "mb-[3px] block text-[13.5px] font-semibold text-[#0f172a]";
 
@@ -94,7 +96,7 @@ export default function ReassignEnquiryModal({ enquiry, owners, onClose, onConfi
           {/* Header */}
           <div className="flex items-start justify-between">
             <div>
-              <h2 id="reassign-title" className="text-[18.5px] font-bold leading-tight text-[#0f2a1c]">
+              <h2 id="reassign-title" className="text-[18.5px] font-bold leading-tight text-[#0b1b3f]">
                 {unassigned ? "Assign Enquiry" : "Reassign Enquiry"}
               </h2>
               <p className="text-[13px] text-[#475569]">Admin / Team Lead only</p>
@@ -200,7 +202,7 @@ export default function ReassignEnquiryModal({ enquiry, owners, onClose, onConfi
             onChange={(e) => setNote(e.target.value)}
             rows={2}
             maxLength={300}
-            className="h-[40px] w-full resize-y rounded-[7px] border border-[#cbd5e1] bg-white px-[12px] py-[5px] text-[13.5px] text-[#0f172a] outline-none transition focus:border-[#15633a] focus:ring-2 focus:ring-[#15633a]/15"
+            className="h-[40px] w-full resize-y rounded-[7px] border border-[#cbd5e1] bg-white px-[12px] py-[5px] text-[13.5px] text-[#0f172a] outline-none transition focus:border-[#0b2a6b] focus:ring-2 focus:ring-[#0b2a6b]/15"
           />
 
           {/* Notify */}

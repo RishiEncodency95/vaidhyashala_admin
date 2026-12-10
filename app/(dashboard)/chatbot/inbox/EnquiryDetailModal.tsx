@@ -171,7 +171,7 @@ export default function EnquiryDetailModal({ enquiry, activity, initialMode = "r
           {/* Header */}
           <div className="flex items-start justify-between">
             <div>
-              <h2 id="detail-title" className="text-[18.5px] font-bold leading-tight text-[#0f2a1c]">
+              <h2 id="detail-title" className="text-[18.5px] font-bold leading-tight text-[#0b1b3f]">
                 {enquiry.review ? `Review ${enquiry.type}` : `${enquiry.type} Details`}
               </h2>
               <p className="text-[13px] text-[#475569]">{enquiry.review ? "Needs attention — reply to the visitor or take action." : "Chat history, contact details and status."}</p>
@@ -267,7 +267,7 @@ export default function EnquiryDetailModal({ enquiry, activity, initialMode = "r
                 <div key={i} className={`flex max-w-[80%] flex-col ${m.from === "agent" ? "self-end items-end" : "self-start items-start"}`}>
                   <span className="mb-[2px] flex items-center gap-[4px] text-[11.5px] text-[#64748b]">
                     {m.from === "bot" && <Bot className="h-[12px] w-[12px]" />}
-                    {m.from === "visitor" ? enquiry.name : m.from === "bot" ? "Organic Mitra" : m.by || "You"} • {m.time}
+                    {m.from === "visitor" ? enquiry.name : m.from === "bot" ? "Vidya" : m.by || "You"} • {m.time}
                   </span>
                   <span
                     className={`whitespace-pre-wrap rounded-[10px] px-[11px] py-[5px] text-[13.5px] leading-snug ${
@@ -315,7 +315,7 @@ export default function EnquiryDetailModal({ enquiry, activity, initialMode = "r
               rows={2}
               maxLength={500}
               placeholder={mode === "reply" ? `Reply to ${enquiry.name}… (Enter to send, Shift+Enter for a new line)` : "Note for your team — the visitor won't see this"}
-              className={`h-[44px] w-full resize-none rounded-[7px] border px-[12px] ${mode === "note" ? "border-[#f5e3bf] bg-[#fffdf7]" : "border-[#cbd5e1] bg-white"} py-[5px] text-[13.5px] leading-snug text-[#0f172a] outline-none transition focus:border-[#15633a] focus:ring-2 focus:ring-[#15633a]/15`}
+              className={`h-[44px] w-full resize-none rounded-[7px] border px-[12px] ${mode === "note" ? "border-[#f5e3bf] bg-[#fffdf7]" : "border-[#cbd5e1] bg-white"} py-[5px] text-[13.5px] leading-snug text-[#0f172a] outline-none transition focus:border-[#0b2a6b] focus:ring-2 focus:ring-[#0b2a6b]/15`}
             />
             <button
               type="button"

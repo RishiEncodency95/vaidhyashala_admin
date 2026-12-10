@@ -42,7 +42,7 @@ import { DESIGN_WIDTH, useFitWidth } from "@/components/chatbot/useFitWidth";
 import { chatbotApi, type ChatSummary, type ChatWorkflow, type WorkflowUpdate } from "@/lib/chatbotApi";
 import { staffApi } from "@/lib/staffApi";
 import { useAppSelector } from "@/store/hooks";
-import { visitorLabel } from "@/components/chatbot/chatbotUtils";
+import { questionTopic, visitorLabel } from "@/components/chatbot/chatbotUtils";
 import DateRangeCalendar, { isoDate } from "./DateRangeCalendar";
 import EnquiryDetailModal, { type Activity, type ComposeMode } from "./EnquiryDetailModal";
 import NewEnquiryModal, { type NewEnquiry } from "./NewEnquiryModal";
@@ -137,14 +137,8 @@ const initialsOf = (name: string) =>
 /** Topic of a chat from its quotation / callback request, else from the first question */
 const chatTopic = (c: ChatSummary) => {
   const request = c.requests?.[c.requests.length - 1];
-  if (request) return request.type === "sales-callback" ? "Callback Request" : "Stall Booking";
-  const q = (c.firstQuestion?.content || "").toLowerCase();
-  if (/sponsor/.test(q)) return "Sponsorship";
-  if (/partner/.test(q)) return "Partnership";
-  if (/stall|booth|space|exhibit|स्टॉल/.test(q)) return "Stall Booking";
-  if (/regist/.test(q)) return "Registration";
-  if (/buyer|seller/.test(q)) return "Buyer–Seller Meet";
-  return q ? "General Enquiry" : "Chatbot Visit";
+  if (request) return request.type === "sales-callback" ? "Callback Request" : "Fee Enquiry";
+  return questionTopic(c.firstQuestion?.content) || "Chatbot Visit";
 };
 
 const CHANNELS: Channel[] = ["Website chat", "WhatsApp", "Phone call", "Email", "Walk-in"];
@@ -215,7 +209,7 @@ const chatsToRows = (chats: ChatSummary[]): { rows: Row[]; activity: Record<numb
     const chatDetail = request
       ? request.type === "sales-callback"
         ? `Callback request${request.preferredTime ? `, ${request.preferredTime}` : ""}`
-        : `${request.stallSize ? `${request.stallSize} ` : ""}quotation request${request.company ? ` (${request.company})` : ""}`
+        : `Quotation request${request.company ? ` (${request.company})` : ""}`
       : c.firstQuestion?.content || (c.feedback ? `Rated the chat ${c.feedback === "yes" ? "helpful" : "not helpful"}` : "Browsed the chatbot menu");
     return {
       id: i + 1,
@@ -386,7 +380,7 @@ const SUMMARY: { key: Exclude<Quick, "attention">; title: string; note: string; 
     note: "New enquiries received",
     icon: Users,
     iconClass: "border-[#cfe9d6] text-[#15803d]",
-    valueClass: "text-[#14532d]",
+    valueClass: "text-[#081c4e]",
     cardClass: "border-[#cfe9d6] bg-gradient-to-br from-[#f3fbf5] via-[#f7fcf8] to-[#e3f5e8]",
     ring: "ring-[#15803d]",
   },
@@ -425,8 +419,8 @@ const SUMMARY: { key: Exclude<Quick, "attention">; title: string; note: string; 
 const MENU_ITEM = "block w-full px-[12px] py-[7px] text-left text-[#0f172a] outline-none hover:bg-[#f1f7ee] focus-visible:bg-[#f1f7ee]";
 
 const selectClass = (active: boolean) =>
-  `h-[36px] cursor-pointer appearance-none rounded-[8px] border bg-white pl-[16px] pr-[40px] text-[13.1px] outline-none transition focus:border-[#15633a] ${
-    active ? "border-[#15633a] font-medium text-[#15633a]" : "border-[#dfe3e8] text-[#0f172a]"
+  `h-[36px] cursor-pointer appearance-none rounded-[8px] border bg-white pl-[16px] pr-[40px] text-[13.1px] outline-none transition focus:border-[#0b2a6b] ${
+    active ? "border-[#0b2a6b] font-medium text-[#0b2a6b]" : "border-[#dfe3e8] text-[#0f172a]"
   }`;
 
 // ─── Toast ───────────────────────────────────────────────────────────────────
@@ -443,7 +437,7 @@ function ToastBar({ toast, onDone }: { toast: Toast | null; onDone: () => void }
 
   if (!toast || typeof document === "undefined") return null;
   return createPortal(
-    <div role="status" className="fixed bottom-[24px] left-1/2 z-[300] flex -translate-x-1/2 items-center gap-[12px] rounded-[10px] bg-[#0f2a1c] py-[10px] pl-[14px] pr-[10px] text-[13.5px] text-white shadow-lg">
+    <div role="status" className="fixed bottom-[24px] left-1/2 z-[300] flex -translate-x-1/2 items-center gap-[12px] rounded-[10px] bg-[#0b1b3f] py-[10px] pl-[14px] pr-[10px] text-[13.5px] text-white shadow-lg">
       <CircleCheck className="h-[18px] w-[18px] shrink-0 text-[#4ade80]" />
       <span>{toast.text}</span>
       {toast.undo && (
@@ -494,7 +488,7 @@ function ConfirmDialog({ confirm, onClose }: { confirm: Confirm | null; onClose:
     <div className="fixed inset-0 z-[250] flex items-center justify-center p-4 font-sans">
       <div aria-hidden="true" onClick={onClose} className="absolute inset-0 bg-[#0b1f14]/55 backdrop-blur-[2px]" />
       <div role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" className="relative w-[400px] max-w-full rounded-[14px] bg-white p-[16px] text-[#0f172a] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)]">
-        <h2 id="confirm-title" className="text-[16.5px] font-bold text-[#0f2a1c]">
+        <h2 id="confirm-title" className="text-[16.5px] font-bold text-[#0b1b3f]">
           {confirm.title}
         </h2>
         <p className="mt-[5px] text-[13.5px] text-[#475569]">{confirm.body}</p>
@@ -918,7 +912,7 @@ export default function ChatbotInboxPage() {
         type="button"
         onClick={() => toggleSort(k)}
         aria-label={`Sort by ${label}`}
-        className={`inline-flex items-center gap-[5px] text-left transition hover:text-[#15633a] ${active ? "font-semibold text-[#15633a]" : ""}`}
+        className={`inline-flex items-center gap-[5px] text-left transition hover:text-[#0b2a6b] ${active ? "font-semibold text-[#0b2a6b]" : ""}`}
       >
         {label}
         <Icon className={`h-[14px] w-[14px] ${active ? "" : "opacity-40"}`} />
@@ -940,7 +934,7 @@ export default function ChatbotInboxPage() {
       <div className="flex items-center justify-between gap-x-3 pb-[14px]">
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-[12px]">
-            <p className="min-w-0 truncate text-[17.5px] font-medium text-[#334155]">Organic Mitra — conversations, enquiries &amp; team follow-ups</p>
+            <p className="min-w-0 truncate text-[17.5px] font-medium text-[#334155]">Vidya — conversations, enquiries &amp; team follow-ups</p>
             <span
               title="Records are live website chats and hand-added enquiries. Assignment, status, follow-ups and notes are saved."
               className="inline-flex shrink-0 items-center gap-[6px] whitespace-nowrap rounded-[6px] border border-[#cfe9d6] bg-[#eefaf1] px-[11px] py-[4px] text-[13.4px] font-medium text-[#15803d]"
@@ -960,7 +954,7 @@ export default function ChatbotInboxPage() {
                 aria-pressed={range === r}
                 aria-expanded={r === "Custom" ? customOpen : undefined}
                 className={`inline-flex items-center gap-[5px] whitespace-nowrap rounded-[6px] px-[10px] py-[6px] text-[12.4px] font-medium transition ${
-                  range === r ? "bg-[#15633a] font-semibold text-white shadow-sm" : "text-[#334155] hover:bg-white"
+                  range === r ? "bg-[#0b2a6b] font-semibold text-white shadow-sm" : "text-[#334155] hover:bg-white"
                 }`}
               >
                 {r === "Custom" && <CalendarDays className="h-[14px] w-[14px]" />}
@@ -993,14 +987,14 @@ export default function ChatbotInboxPage() {
             type="button"
             onClick={() => exportCsv(rows, "inbox-and-leads.csv")}
             disabled={rows.length === 0}
-            className="inline-flex h-[36px] items-center gap-[7px] rounded-[8px] border border-[#d6dae0] bg-white px-[12px] text-[13.4px] font-medium text-[#0f172a] transition hover:border-[#15633a] hover:text-[#15633a] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-[36px] items-center gap-[7px] rounded-[8px] border border-[#d6dae0] bg-white px-[12px] text-[13.4px] font-medium text-[#0f172a] transition hover:border-[#0b2a6b] hover:text-[#0b2a6b] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <SquareArrowOutUpRight className="h-[16px] w-[16px]" /> Export
           </button>
           <button
             type="button"
             onClick={() => setNewEnquiryKey(Date.now())}
-            className="inline-flex h-[36px] items-center gap-[7px] rounded-[8px] bg-[#15633a] px-[14px] text-[13.4px] font-medium text-white shadow-sm transition hover:bg-[#124f2f]"
+            className="inline-flex h-[36px] items-center gap-[7px] rounded-[8px] bg-[#0b2a6b] px-[14px] text-[13.4px] font-medium text-white shadow-sm transition hover:bg-[#124f2f]"
           >
             <Plus className="h-[17px] w-[17px]" /> New Enquiry
           </button>
@@ -1042,7 +1036,7 @@ export default function ChatbotInboxPage() {
       {/* ── Conversations table ── */}
       <div className="mt-[12px] rounded-[12px] border border-[#e3e8e4] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
         <div className="flex items-end justify-between gap-x-4 border-b border-[#eef0f2] px-[16px] pt-[8px]">
-          <p className="pb-[10px] text-[16.6px] font-bold tracking-[-0.01em] text-[#0f2a1c]">All Conversations &amp; Enquiries</p>
+          <p className="pb-[10px] text-[16.6px] font-bold tracking-[-0.01em] text-[#0b1b3f]">All Conversations &amp; Enquiries</p>
           <div className="flex items-end gap-[14px]">
             {TABS.map((t) => (
               <button
@@ -1053,7 +1047,7 @@ export default function ChatbotInboxPage() {
                   setPage(1);
                 }}
                 className={`border-b-[3px] px-[14px] pb-[9px] text-[13.1px] transition ${
-                  tab === t.key ? "border-[#15633a] font-semibold text-[#15633a]" : "border-transparent text-[#334155] hover:text-[#15633a]"
+                  tab === t.key ? "border-[#0b2a6b] font-semibold text-[#0b2a6b]" : "border-transparent text-[#334155] hover:text-[#0b2a6b]"
                 }`}
               >
                 {t.label} ({loading ? "…" : loadError ? "—" : tabCount(t.key)})
@@ -1074,7 +1068,7 @@ export default function ChatbotInboxPage() {
                   setPage(1);
                 }}
                 placeholder="Search name, mobile, email or message..."
-                className="h-[36px] w-full rounded-[8px] border border-[#dfe3e8] bg-white pl-[40px] pr-[34px] text-[13.1px] text-[#0f172a] outline-none transition placeholder:text-[#64748b] focus:border-[#15633a] focus:ring-2 focus:ring-[#15633a]/15"
+                className="h-[36px] w-full rounded-[8px] border border-[#dfe3e8] bg-white pl-[40px] pr-[34px] text-[13.1px] text-[#0f172a] outline-none transition placeholder:text-[#64748b] focus:border-[#0b2a6b] focus:ring-2 focus:ring-[#0b2a6b]/15"
               />
               {search && (
                 <button type="button" onClick={() => setSearch("")} aria-label="Clear search" className="absolute right-[8px] top-1/2 grid h-[22px] w-[22px] -translate-y-1/2 place-items-center rounded-full text-[#64748b] hover:bg-slate-100">
@@ -1110,12 +1104,12 @@ export default function ChatbotInboxPage() {
                 type="button"
                 onClick={() => setMoreOpen((o) => !o)}
                 aria-expanded={moreOpen}
-                className={`inline-flex h-[36px] items-center gap-[8px] rounded-[8px] border bg-white px-[16px] text-[13.1px] transition hover:border-[#15633a] ${
-                  moreCount ? "border-[#15633a] font-medium text-[#15633a]" : "border-[#dfe3e8] text-[#0f172a]"
+                className={`inline-flex h-[36px] items-center gap-[8px] rounded-[8px] border bg-white px-[16px] text-[13.1px] transition hover:border-[#0b2a6b] ${
+                  moreCount ? "border-[#0b2a6b] font-medium text-[#0b2a6b]" : "border-[#dfe3e8] text-[#0f172a]"
                 }`}
               >
                 <Filter className="h-[17px] w-[17px]" /> More Filters
-                {moreCount > 0 && <span className="grid h-[19px] min-w-[19px] place-items-center rounded-full bg-[#15633a] px-[5px] text-[11.2px] font-semibold text-white">{moreCount}</span>}
+                {moreCount > 0 && <span className="grid h-[19px] min-w-[19px] place-items-center rounded-full bg-[#0b2a6b] px-[5px] text-[11.2px] font-semibold text-white">{moreCount}</span>}
               </button>
               {moreOpen && (
                 <>
@@ -1158,7 +1152,7 @@ export default function ChatbotInboxPage() {
                           setMore((p) => ({ ...p, unreadOnly: !p.unreadOnly }));
                           setPage(1);
                         }}
-                        className="h-[17px] w-[17px] cursor-pointer accent-[#15633a]"
+                        className="h-[17px] w-[17px] cursor-pointer accent-[#0b2a6b]"
                       />
                       Unread only
                     </label>
@@ -1166,7 +1160,7 @@ export default function ChatbotInboxPage() {
                       <button type="button" onClick={() => setMore(NO_MORE)} disabled={moreCount === 0} className="text-[12.6px] font-medium text-[#475569] hover:text-[#0f172a] disabled:opacity-40">
                         Reset
                       </button>
-                      <button type="button" onClick={() => setMoreOpen(false)} className="h-[32px] rounded-[7px] bg-[#15633a] px-[14px] text-[12.6px] font-semibold text-white hover:bg-[#124f2f]">
+                      <button type="button" onClick={() => setMoreOpen(false)} className="h-[32px] rounded-[7px] bg-[#0b2a6b] px-[14px] text-[12.6px] font-semibold text-white hover:bg-[#124f2f]">
                         Done
                       </button>
                     </div>
@@ -1180,7 +1174,7 @@ export default function ChatbotInboxPage() {
           {chips.length > 0 && (
             <div className="mt-[8px] flex flex-wrap items-center gap-[8px]">
               {chips.map((c) => (
-                <span key={c.key} className="inline-flex h-[26px] items-center gap-[6px] rounded-full border border-[#cfe9d6] bg-[#eefaf1] pl-[10px] pr-[4px] text-[12.4px] font-medium text-[#15633a]">
+                <span key={c.key} className="inline-flex h-[26px] items-center gap-[6px] rounded-full border border-[#cfe9d6] bg-[#eefaf1] pl-[10px] pr-[4px] text-[12.4px] font-medium text-[#0b2a6b]">
                   {c.label}
                   <button
                     type="button"
@@ -1204,9 +1198,9 @@ export default function ChatbotInboxPage() {
           {/* Bulk actions */}
           {selectedRows.length > 0 && (
             <div className="mt-[10px] flex h-[42px] items-center gap-[12px] rounded-[8px] border border-[#cfe9d6] bg-[#eefaf1] px-[12px] text-[13.1px]">
-              <span className="font-semibold text-[#15633a]">{selectedRows.length} selected</span>
+              <span className="font-semibold text-[#0b2a6b]">{selectedRows.length} selected</span>
               {!allMatchingSelected && pageAllSelected && rows.length > pageRows.length && (
-                <button type="button" onClick={() => setSelected((prev) => new Set([...prev, ...rows.map((r) => r.id)]))} className="font-medium text-[#15633a] underline underline-offset-2 hover:text-[#124f2f]">
+                <button type="button" onClick={() => setSelected((prev) => new Set([...prev, ...rows.map((r) => r.id)]))} className="font-medium text-[#0b2a6b] underline underline-offset-2 hover:text-[#124f2f]">
                   Select all {rows.length} matching
                 </button>
               )}
@@ -1284,7 +1278,7 @@ export default function ChatbotInboxPage() {
               <button
                 type="button"
                 onClick={() => exportCsv(selectedRows, "inbox-selected.csv")}
-                className="inline-flex h-[30px] items-center gap-[6px] rounded-[6px] border border-[#dfe3e8] bg-white px-[10px] text-[12.6px] font-medium text-[#0f172a] hover:border-[#15633a]"
+                className="inline-flex h-[30px] items-center gap-[6px] rounded-[6px] border border-[#dfe3e8] bg-white px-[10px] text-[12.6px] font-medium text-[#0f172a] hover:border-[#0b2a6b]"
               >
                 <SquareArrowOutUpRight className="h-[14px] w-[14px]" /> Export
               </button>
@@ -1307,7 +1301,7 @@ export default function ChatbotInboxPage() {
                   onChange={togglePage}
                   disabled={loading || loadError || pageRows.length === 0}
                   aria-label="Select all on this page"
-                  className="h-[19px] w-[19px] cursor-pointer rounded-[4px] accent-[#15633a]"
+                  className="h-[19px] w-[19px] cursor-pointer rounded-[4px] accent-[#0b2a6b]"
                 />
                 {sortHeader("name", "Visitor")}
                 <span>Type / Topic</span>
@@ -1342,7 +1336,7 @@ export default function ChatbotInboxPage() {
                   <button
                     type="button"
                     onClick={showLoading}
-                    className="mt-[12px] inline-flex h-[32px] items-center gap-[7px] rounded-[7px] bg-[#15633a] px-[14px] text-[12.6px] font-semibold text-white hover:bg-[#124f2f]"
+                    className="mt-[12px] inline-flex h-[32px] items-center gap-[7px] rounded-[7px] bg-[#0b2a6b] px-[14px] text-[12.6px] font-semibold text-white hover:bg-[#124f2f]"
                   >
                     <RefreshCw className="h-[14px] w-[14px]" /> Retry
                   </button>
@@ -1364,13 +1358,13 @@ export default function ChatbotInboxPage() {
                           clearAll();
                           setTab("all");
                         }}
-                        className="h-[32px] rounded-[7px] border border-[#dfe3e8] bg-white px-[14px] text-[12.6px] font-medium hover:border-[#15633a]"
+                        className="h-[32px] rounded-[7px] border border-[#dfe3e8] bg-white px-[14px] text-[12.6px] font-medium hover:border-[#0b2a6b]"
                       >
                         Clear filters
                       </button>
                     )}
                     {range !== "All Time" && (
-                      <button type="button" onClick={() => changeRange("All Time")} className="h-[32px] rounded-[7px] bg-[#15633a] px-[14px] text-[12.6px] font-semibold text-white hover:bg-[#124f2f]">
+                      <button type="button" onClick={() => changeRange("All Time")} className="h-[32px] rounded-[7px] bg-[#0b2a6b] px-[14px] text-[12.6px] font-semibold text-white hover:bg-[#124f2f]">
                         Show all time
                       </button>
                     )}
@@ -1405,7 +1399,7 @@ export default function ChatbotInboxPage() {
                         onClick={(e) => e.stopPropagation()}
                         onChange={() => toggle(r.id)}
                         aria-label={`Select ${r.name}`}
-                        className="h-[19px] w-[19px] cursor-pointer rounded-[4px] accent-[#15633a]"
+                        className="h-[19px] w-[19px] cursor-pointer rounded-[4px] accent-[#0b2a6b]"
                       />
                       <span className="flex min-w-0 items-center gap-[12px]">
                         <span className="relative shrink-0">
@@ -1509,7 +1503,7 @@ export default function ChatbotInboxPage() {
                                       role="menuitemradio"
                                       aria-checked={p === r.priority}
                                       aria-label={`Priority ${p}`}
-                                      className={`rounded-[5px] px-[6px] py-[1px] text-[11.6px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-[#15633a] ${p === r.priority ? `${PRIORITY_CLASS[p]} ring-1 ring-current` : "text-[#475569] hover:bg-slate-100"}`}
+                                      className={`rounded-[5px] px-[6px] py-[1px] text-[11.6px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-[#0b2a6b] ${p === r.priority ? `${PRIORITY_CLASS[p]} ring-1 ring-current` : "text-[#475569] hover:bg-slate-100"}`}
                                     >
                                       {p}
                                     </button>
@@ -1565,7 +1559,7 @@ export default function ChatbotInboxPage() {
                     setPage(1);
                   }}
                   aria-label="Rows per page"
-                  className="h-[28px] cursor-pointer appearance-none rounded-[6px] border border-[#dfe3e8] bg-white pl-[10px] pr-[30px] text-[12.6px] font-medium text-[#0f172a] outline-none focus:border-[#15633a]"
+                  className="h-[28px] cursor-pointer appearance-none rounded-[6px] border border-[#dfe3e8] bg-white pl-[10px] pr-[30px] text-[12.6px] font-medium text-[#0f172a] outline-none focus:border-[#0b2a6b]"
                 >
                   {[10, 25, 50].map((n) => (
                     <option key={n} value={n}>
@@ -1581,7 +1575,7 @@ export default function ChatbotInboxPage() {
                   onClick={() => setPage(Math.max(1, current - 1))}
                   disabled={current === 1}
                   aria-label="Previous page"
-                  className="grid h-[27px] w-[27px] place-items-center rounded-[6px] border border-[#dfe3e8] bg-white text-[#334155] hover:border-[#15633a] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#dfe3e8]"
+                  className="grid h-[27px] w-[27px] place-items-center rounded-[6px] border border-[#dfe3e8] bg-white text-[#334155] hover:border-[#0b2a6b] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#dfe3e8]"
                 >
                   <ChevronLeft className="h-[15px] w-[15px]" />
                 </button>
@@ -1597,7 +1591,7 @@ export default function ChatbotInboxPage() {
                     onClick={() => setPage(n)}
                     aria-current={current === n ? "page" : undefined}
                     className={`grid h-[27px] w-[27px] place-items-center rounded-[6px] border text-[13.1px] font-medium transition ${
-                      current === n ? "border-[#15633a] bg-[#15633a] text-white" : "border-[#dfe3e8] bg-white text-[#334155] hover:border-[#15633a]"
+                      current === n ? "border-[#0b2a6b] bg-[#0b2a6b] text-white" : "border-[#dfe3e8] bg-white text-[#334155] hover:border-[#0b2a6b]"
                     }`}
                   >
                     {n}
@@ -1609,7 +1603,7 @@ export default function ChatbotInboxPage() {
                   onClick={() => setPage(Math.min(pageCount, current + 1))}
                   disabled={current === pageCount}
                   aria-label="Next page"
-                  className="grid h-[27px] w-[27px] place-items-center rounded-[6px] border border-[#dfe3e8] bg-white text-[#334155] hover:border-[#15633a] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#dfe3e8]"
+                  className="grid h-[27px] w-[27px] place-items-center rounded-[6px] border border-[#dfe3e8] bg-white text-[#334155] hover:border-[#0b2a6b] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#dfe3e8]"
                 >
                   <ChevronRight className="h-[15px] w-[15px]" />
                 </button>

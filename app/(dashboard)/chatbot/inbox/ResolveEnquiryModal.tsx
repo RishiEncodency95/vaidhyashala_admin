@@ -59,10 +59,10 @@ type Props = {
 };
 
 const label = "mb-[3px] block text-[13.5px] font-semibold text-[#0f172a]";
-const fieldBox = "relative flex h-[30px] items-center rounded-[7px] border border-[#cbd5e1] bg-white px-[12px] transition focus-within:border-[#15633a] focus-within:ring-2 focus-within:ring-[#15633a]/15";
+const fieldBox = "relative flex h-[30px] items-center rounded-[7px] border border-[#cbd5e1] bg-white px-[12px] transition focus-within:border-[#0b2a6b] focus-within:ring-2 focus-within:ring-[#0b2a6b]/15";
 const hiddenSelect = "absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed";
 const textarea =
-  "w-full resize-y rounded-[7px] border border-[#cbd5e1] bg-white px-[12px] py-[5px] text-[13.5px] leading-snug text-[#0f172a] outline-none transition focus:border-[#15633a] focus:ring-2 focus:ring-[#15633a]/15 disabled:bg-slate-50 disabled:text-slate-400";
+  "w-full resize-y rounded-[7px] border border-[#cbd5e1] bg-white px-[12px] py-[5px] text-[13.5px] leading-snug text-[#0f172a] outline-none transition focus:border-[#0b2a6b] focus:ring-2 focus:ring-[#0b2a6b]/15 disabled:bg-slate-50 disabled:text-slate-400";
 
 function FieldSelect<T extends string>({ value, options, onChange, ariaLabel, disabled = false }: { value: T; options: readonly T[]; onChange: (v: T) => void; ariaLabel: string; disabled?: boolean }) {
   return (
@@ -90,7 +90,7 @@ export default function ResolveEnquiryModal({ enquiry, onClose, onResolve }: Pro
   const [sendUpdate, setSendUpdate] = useState(true);
   // Starts on a channel the visitor can actually be reached on
   const [channel, setChannel] = useState<(typeof CHANNELS)[number]>(enquiry?.mobile ? "WhatsApp" : enquiry?.email ? "Email" : "Website chat");
-  const [message, setMessage] = useState(`Your ${preset.issue} has been resolved. Please contact us here if you need further help.\n\nNamo Gange Namaste!`);
+  const [message, setMessage] = useState(`Your ${preset.issue} has been resolved. Please contact us here if you need further help.\n\nNamaste!`);
   const [requestFeedback, setRequestFeedback] = useState(false);
   const [error, setError] = useState("");
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -136,7 +136,7 @@ export default function ResolveEnquiryModal({ enquiry, onClose, onResolve }: Pro
           {/* Header */}
           <div className="flex items-start justify-between">
             <div>
-              <h2 id="resolve-title" className="text-[18.5px] font-bold leading-tight text-[#0f2a1c]">
+              <h2 id="resolve-title" className="text-[18.5px] font-bold leading-tight text-[#0b1b3f]">
                 Close / Resolve
               </h2>
               <p className="text-[13px] text-[#475569]">Record the outcome and update the visitor.</p>

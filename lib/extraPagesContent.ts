@@ -743,7 +743,7 @@ export const defaultRequestHelpSections: ExtraSectionContent[] = [
     description: "We are here to support you with compassion, dignity and care in your time of need.",
     image: "https://res.cloudinary.com/dr8mld4i0/image/upload/v1788165000/moksha-sewa/assets/about-optimized/existimage.png",
     phoneLabel: "Helpline Number",
-    phoneNumber: "+91 9220147229",
+    phoneNumber: "+91 9654900525",
     buttonLabel: "Call Helpline Now",
     buttonHref: "tel:+919220147229",
   },
@@ -1205,7 +1205,7 @@ export const defaultPanditSections: ExtraSectionContent[] = [
       { title: "Pre-Ritual Consultation", image: "https://res.cloudinary.com/dr8mld4i0/image/upload/v1788165285/moksha-sewa/assets/panditservices/ritual-1.png" },
       { title: "Antim Sanskar Vidhi", image: "https://res.cloudinary.com/dr8mld4i0/image/upload/v1788165286/moksha-sewa/assets/panditservices/ritual-2.png" },
       { title: "Mukhagni Guidance", image: "https://res.cloudinary.com/dr8mld4i0/image/upload/v1788165288/moksha-sewa/assets/panditservices/ritual-3.png" },
-      { title: "Asthi Visarjan", image: "https://res.cloudinary.com/dr8mld4i0/image/upload/v1788165289/moksha-sewa/assets/panditservices/ritual-4.png" },
+      { title: "Panchakarma", image: "https://res.cloudinary.com/dr8mld4i0/image/upload/v1788165289/moksha-sewa/assets/panditservices/ritual-4.png" },
       { title: "Pind Daan", image: "https://res.cloudinary.com/dr8mld4i0/image/upload/v1788165290/moksha-sewa/assets/panditservices/ritual-5.png" },
       { title: "Tehrvi & Shanti Paath", image: "https://res.cloudinary.com/dr8mld4i0/image/upload/v1788165291/moksha-sewa/assets/panditservices/ritual-6.png" }
     ],

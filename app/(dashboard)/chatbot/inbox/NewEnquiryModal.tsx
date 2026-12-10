@@ -19,7 +19,7 @@ const TYPES = [
   { key: "complaint", label: "Complaint" },
 ] as const;
 
-const TOPICS = ["Stall Booking", "Registration", "Buyer–Seller Meet", "Sponsorship", "Response Delay", "Website Experience", "Other"] as const;
+const TOPICS = ["Immediate Help", "Consultation & Appointments", "Panchakarma & Therapies", "Products & Orders", "Fees & Prices", "General Information", "Callback Request", "Response Delay", "Website Experience", "Other"] as const;
 const PRIORITIES = ["High", "Medium", "Low"] as const;
 const SOURCES = ["Phone call", "Walk-in", "Email", "WhatsApp", "Website chat"] as const;
 
@@ -47,10 +47,10 @@ type Props = {
 };
 
 const label = "mb-[3px] block text-[13.5px] font-semibold text-[#0f172a]";
-const fieldBox = "relative flex h-[30px] items-center rounded-[7px] border border-[#cbd5e1] bg-white px-[12px] transition focus-within:border-[#15633a] focus-within:ring-2 focus-within:ring-[#15633a]/15";
+const fieldBox = "relative flex h-[30px] items-center rounded-[7px] border border-[#cbd5e1] bg-white px-[12px] transition focus-within:border-[#0b2a6b] focus-within:ring-2 focus-within:ring-[#0b2a6b]/15";
 const hiddenSelect = "absolute inset-0 h-full w-full cursor-pointer opacity-0";
 const input =
-  "h-[30px] w-full rounded-[7px] border border-[#cbd5e1] bg-white px-[12px] text-[13.5px] text-[#0f172a] outline-none transition placeholder:text-[#94a3b8] focus:border-[#15633a] focus:ring-2 focus:ring-[#15633a]/15";
+  "h-[30px] w-full rounded-[7px] border border-[#cbd5e1] bg-white px-[12px] text-[13.5px] text-[#0f172a] outline-none transition placeholder:text-[#94a3b8] focus:border-[#0b2a6b] focus:ring-2 focus:ring-[#0b2a6b]/15";
 const required = <span className="text-[#dc2626]">*</span>;
 
 function FieldSelect<T extends string>({ value, options, onChange, ariaLabel, display }: { value: T; options: readonly T[]; onChange: (v: T) => void; ariaLabel: string; display?: (v: T) => string }) {
@@ -75,7 +75,7 @@ export default function NewEnquiryModal({ open, owners, onClose, onCreate }: Pro
   const [mobile, setMobile] = useState("");
   const [email, setEmail] = useState("");
   const [category, setCategory] = useState<NewEnquiry["category"]>("enquiry");
-  const [topic, setTopic] = useState<(typeof TOPICS)[number]>("Stall Booking");
+  const [topic, setTopic] = useState<(typeof TOPICS)[number]>("Immediate Help");
   const [detail, setDetail] = useState("");
   const [priority, setPriority] = useState<NewEnquiry["priority"]>("Medium");
   const [assignedTo, setAssignedTo] = useState("Unassigned");
@@ -137,7 +137,7 @@ export default function NewEnquiryModal({ open, owners, onClose, onCreate }: Pro
           {/* Header */}
           <div className="flex items-start justify-between">
             <div>
-              <h2 id="new-enquiry-title" className="text-[18.5px] font-bold leading-tight text-[#0f2a1c]">
+              <h2 id="new-enquiry-title" className="text-[18.5px] font-bold leading-tight text-[#0b1b3f]">
                 New Enquiry
               </h2>
               <p className="text-[13px] text-[#475569]">Log an enquiry received outside the chatbot.</p>
@@ -219,7 +219,7 @@ export default function NewEnquiryModal({ open, owners, onClose, onCreate }: Pro
             rows={2}
             maxLength={300}
             placeholder="What does the visitor need?"
-            className="h-[44px] w-full resize-y rounded-[7px] border border-[#cbd5e1] bg-white px-[12px] py-[5px] text-[13.5px] leading-snug text-[#0f172a] outline-none transition placeholder:text-[#94a3b8] focus:border-[#15633a] focus:ring-2 focus:ring-[#15633a]/15"
+            className="h-[44px] w-full resize-y rounded-[7px] border border-[#cbd5e1] bg-white px-[12px] py-[5px] text-[13.5px] leading-snug text-[#0f172a] outline-none transition placeholder:text-[#94a3b8] focus:border-[#0b2a6b] focus:ring-2 focus:ring-[#0b2a6b]/15"
           />
 
           {/* Handling */}

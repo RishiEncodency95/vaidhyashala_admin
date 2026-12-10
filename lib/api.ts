@@ -716,15 +716,18 @@ async function requestBlob(path: string): Promise<Blob> {
 }
 
 export const api = {
-  get: <T>(path: string): Promise<T> => {
-    const cached = getCache.get(path);
-    if (cached && cached.expiresAt > Date.now()) return Promise.resolve(cached.value as T);
-    if (cached) getCache.delete(path);
+  // forceFresh: skip the short GET cache (screens that poll for new data, e.g. Chat Conversations)
+  get: <T>(path: string, options?: { forceFresh?: boolean; timeoutMs?: number }): Promise<T> => {
+    if (!options?.forceFresh) {
+      const cached = getCache.get(path);
+      if (cached && cached.expiresAt > Date.now()) return Promise.resolve(cached.value as T);
+      if (cached) getCache.delete(path);
+    }
 
     const pending = getInFlight.get(path);
-    if (pending) return pending as Promise<T>;
+    if (pending && !options?.forceFresh) return pending as Promise<T>;
 
-    const next = request<T>(path)
+    const next = request<T>(path, options?.timeoutMs ? { timeoutMs: options.timeoutMs } : undefined)
       .then((value) => {
         getCache.set(path, { value, expiresAt: Date.now() + GET_CACHE_TTL_MS });
         return value;

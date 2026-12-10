@@ -99,12 +99,12 @@ export default function DateRangeCalendar({ initial, max, onApply, onCancel }: P
               aria-label={label(d)}
               className={`h-[32px] text-[12.6px] transition ${
                 isEdge
-                  ? "rounded-[6px] bg-[#15633a] font-semibold text-white"
+                  ? "rounded-[6px] bg-[#0b2a6b] font-semibold text-white"
                   : inRange
-                    ? "bg-[#e3f5e8] text-[#14532d]"
+                    ? "bg-[#e3f5e8] text-[#081c4e]"
                     : disabled
                       ? "cursor-not-allowed text-[#cbd5e1]"
-                      : `rounded-[6px] text-[#0f172a] hover:bg-[#eefaf1] ${d === max ? "font-semibold text-[#15633a] underline underline-offset-[3px]" : ""}`
+                      : `rounded-[6px] text-[#0f172a] hover:bg-[#eefaf1] ${d === max ? "font-semibold text-[#0b2a6b] underline underline-offset-[3px]" : ""}`
               }`}
             >
               {Number(d.slice(8))}
@@ -125,7 +125,7 @@ export default function DateRangeCalendar({ initial, max, onApply, onCancel }: P
           type="button"
           disabled={!from || !to}
           onClick={() => onApply({ from, to })}
-          className="h-[32px] rounded-[7px] bg-[#15633a] px-[14px] text-[12.6px] font-semibold text-white hover:bg-[#124f2f] disabled:cursor-not-allowed disabled:opacity-50"
+          className="h-[32px] rounded-[7px] bg-[#0b2a6b] px-[14px] text-[12.6px] font-semibold text-white hover:bg-[#124f2f] disabled:cursor-not-allowed disabled:opacity-50"
         >
           Apply
         </button>
