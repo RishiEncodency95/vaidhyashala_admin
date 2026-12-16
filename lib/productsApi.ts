@@ -44,6 +44,14 @@ export interface Product {
   shelfLife?: string;
   batchExpiry?: string;
   countryOfOrigin?: string;
+  /** One per line: badges under the product name (first three) and the Benefits tab */
+  benefits?: string;
+  /** Out of 5; 0 hides the rating row */
+  rating?: number;
+  reviewCount?: number;
+  happyCustomers?: string;
+  /** Picture beside the About text */
+  aboutImage?: string;
   isActive: boolean;
   order: number;
 }

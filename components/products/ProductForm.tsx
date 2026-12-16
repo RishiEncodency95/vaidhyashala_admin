@@ -44,6 +44,11 @@ interface FormValues {
   shelfLife: string;
   batchExpiry: string;
   countryOfOrigin: string;
+  benefits: string;
+  rating: string;
+  reviewCount: string;
+  happyCustomers: string;
+  aboutImage: string;
   isActive: boolean;
   order: string;
 }
@@ -78,6 +83,11 @@ const BLANK: FormValues = {
   shelfLife: "",
   batchExpiry: "",
   countryOfOrigin: "India",
+  benefits: "",
+  rating: "",
+  reviewCount: "",
+  happyCustomers: "",
+  aboutImage: "",
   isActive: true,
   order: "",
 };
@@ -112,6 +122,11 @@ const fromProduct = (p: Product): FormValues => ({
   shelfLife: p.shelfLife ?? "",
   batchExpiry: p.batchExpiry ?? "",
   countryOfOrigin: p.countryOfOrigin ?? "India",
+  benefits: p.benefits ?? "",
+  rating: p.rating ? String(p.rating) : "",
+  reviewCount: p.reviewCount ? String(p.reviewCount) : "",
+  happyCustomers: p.happyCustomers ?? "",
+  aboutImage: p.aboutImage ?? "",
   isActive: p.isActive !== false,
   order: p.order ? String(p.order) : "",
 });
@@ -249,6 +264,10 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
     if (values.mrp && !/^\d+(\.\d{1,2})?$/.test(values.mrp.trim())) return "MRP must be a number, e.g. 600.";
     if (Number(values.mrp) && Number(values.price) > Number(values.mrp)) return "Selling price cannot be higher than the MRP.";
     if (values.order && !/^\d+$/.test(values.order.trim())) return "Display order must be a whole number.";
+    if (values.rating.trim() && !(/^\d(\.\d)?$/.test(values.rating.trim()) && Number(values.rating) <= 5)) {
+      return "Rating must be a number from 0 to 5, e.g. 4.8.";
+    }
+    if (values.reviewCount.trim() && !/^\d+$/.test(values.reviewCount.trim())) return "Number of reviews must be a whole number.";
     return null;
   };
 
@@ -301,6 +320,15 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
       shelfLife: t(values.shelfLife),
       batchExpiry: t(values.batchExpiry),
       countryOfOrigin: t(values.countryOfOrigin) || "India",
+      benefits: values.benefits
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .join("\n"),
+      rating: Number(values.rating) || 0,
+      reviewCount: Number(values.reviewCount) || 0,
+      happyCustomers: t(values.happyCustomers),
+      aboutImage: t(values.aboutImage),
       isActive: values.isActive,
       ...(values.order.trim() ? { order: Number(values.order.trim()) } : {}),
     };
@@ -621,6 +649,38 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
                   </div>
                 </div>
               </div>
+            </Section>
+
+            <Section
+              title="Benefits, rating & About picture"
+              hint="Optional. Left empty, the website works these out from the product's text (benefits) or leaves them out (rating, picture)."
+            >
+              <Field
+                label="Benefits"
+                help="One per line. The first three are the badges under the product name (keep those short, about 18 characters); all of them show in the Benefits tab."
+              >
+                <Textarea
+                  value={values.benefits}
+                  onChange={set("benefits")}
+                  placeholder={"e.g.\nHealthy Digestion\nBowel Regularity\nNatural Detox"}
+                  rows={4}
+                  maxLength={1500}
+                />
+              </Field>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <Field label="Rating (out of 5)" help="Real reviews only. Empty or 0 hides the rating row.">
+                  <TextInput value={values.rating} onChange={set("rating")} placeholder="e.g. 4.8" maxLength={4} />
+                </Field>
+                <Field label="Number of reviews">
+                  <TextInput value={values.reviewCount} onChange={set("reviewCount")} placeholder="e.g. 120" maxLength={9} />
+                </Field>
+                <Field label="Happy customers" help="Shown next to the rating.">
+                  <TextInput value={values.happyCustomers} onChange={set("happyCustomers")} placeholder="e.g. 10,000+" maxLength={60} />
+                </Field>
+              </div>
+              <Field label="About picture" help="Optional. A small picture beside the text of the About tab.">
+                <ImageUploadField value={values.aboutImage} onChange={set("aboutImage")} />
+              </Field>
             </Section>
 
             <Section title="Visibility">

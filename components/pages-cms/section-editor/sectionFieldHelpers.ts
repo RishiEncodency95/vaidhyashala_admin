@@ -64,6 +64,16 @@ export function humanizeKey(key: string) {
   if (key === "mapEmbedUrl") return "Map Embed URL (Google Maps 'Embed a map' link)";
   if (key === "main") return "Highlight Title";
   if (key === "sub") return "Highlight Subtitle";
+  // Products → Product Page (every product's page)
+  if (key === "featureBullets") return "Points under the Buy buttons (one per line: Bold part | second line)";
+  if (key === "deliveryMessage") return "Delivery Message after Check ({pin} = the PIN code entered)";
+  if (key === "whyChooseBullets") return "Why Choose Points (one per line)";
+  if (key === "trustBullets") return "Trust Points (one per line)";
+  if (key === "noReviewsText") return "Reviews Tab: text when there are no reviews";
+  if (key === "reviewsDescription") return "Reviews Tab: text before the email";
+  if (key === "guideHeading") return "Usage Guide Heading";
+  if (key === "guideImage") return "Usage Guide Picture (left)";
+  if (key === "exploreHighlight") return "Explore Title (green part)";
   return key
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/([a-zA-Z])([0-9])/g, "$1 $2")
