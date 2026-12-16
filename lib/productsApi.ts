@@ -49,6 +49,13 @@ export interface Product {
 }
 
 export type ProductInput = Partial<Omit<Product, "_id" | "category">> & { title: string; category: string };
+
+/** One of the website's built-in products not in the list yet: the website shows it as it is until it is saved here */
+export type WebsiteDefaultProduct = Omit<Product, "_id" | "category" | "isActive"> & {
+  /** Slug of its built-in category */
+  category: string;
+  categoryName: string;
+};
 export type ProductCategoryInput = { name: string; slug?: string; order?: number; isActive?: boolean };
 
 const BASE = "/cms/products";
@@ -63,6 +70,10 @@ export const productsApi = {
   getProduct: (id: string) => api.get<Product>(`${BASE}/${id}`),
   /** Adds the website's built-in products and categories that are not in the database yet */
   importDefaults: () => api.post<{ categoriesCreated: number; productsCreated: number }>(`${BASE}/import-defaults`),
+  /** The website's built-in products not in the list (shown on the website as they are) */
+  listWebsiteDefaults: () => api.get<WebsiteDefaultProduct[]>(`${BASE}/website-defaults`),
+  /** Saves one of them into the list with these values; `category` may be its built-in category's slug */
+  saveWebsiteDefault: (slug: string, data: ProductInput) => api.post<Product>(`${BASE}/website-defaults/${encodeURIComponent(slug)}`, data),
   createProduct: (data: ProductInput) => api.post<Product>(BASE, data),
   updateProduct: (id: string, data: Partial<ProductInput>) => api.put<Product>(`${BASE}/${id}`, data),
   deleteProduct: (id: string) => api.delete<{ deleted: boolean }>(`${BASE}/${id}`),

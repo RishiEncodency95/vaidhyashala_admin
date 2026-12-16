@@ -151,9 +151,14 @@ function Field({ label, required, help, children }: { label: string; required?: 
   );
 }
 
-export default function ProductForm({ productId }: { productId?: string }) {
+/** Category option value for a built-in category that is not in the list yet (added when the product is saved) */
+const builtinCategoryValue = (slug: string) => `builtin:${slug}`;
+
+export default function ProductForm({ productId, websiteSlug }: { productId?: string; websiteSlug?: string }) {
   const router = useRouter();
-  const isEdit = Boolean(productId);
+  const isEdit = Boolean(productId || websiteSlug);
+  /** Editing one of the website's built-in products: shown on the website as it is until it is saved here */
+  const [builtinCategory, setBuiltinCategory] = useState<{ slug: string; name: string } | null>(null);
   const [values, setValues] = useState<FormValues>(BLANK);
   const [categories, setCategories] = useState<ProductCategory[]>([]);
   const [loading, setLoading] = useState(true);
@@ -163,11 +168,29 @@ export default function ProductForm({ productId }: { productId?: string }) {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([productsApi.listCategories(), productId ? productsApi.getProduct(productId) : Promise.resolve(null)])
-      .then(([cats, product]) => {
+    Promise.all([
+      productsApi.listCategories(),
+      productId ? productsApi.getProduct(productId) : Promise.resolve(null),
+      websiteSlug ? productsApi.listWebsiteDefaults() : Promise.resolve(null),
+    ])
+      .then(([cats, product, defaults]) => {
         if (cancelled) return;
         setCategories(cats);
-        if (product) {
+        if (websiteSlug) {
+          const original = defaults?.find((d) => d.slug === websiteSlug);
+          if (!original) {
+            setLoadError("This website product is already saved in the list (or no longer exists). Please open it from Products.");
+            return;
+          }
+          // Its category: the one in the list with the same slug or name, else the built-in one (added on save)
+          const inList = cats.find(
+            (c) => c.slug === original.category || c.name.trim().toLowerCase() === original.categoryName.trim().toLowerCase(),
+          );
+          if (!inList) setBuiltinCategory({ slug: original.category, name: original.categoryName });
+          const loaded = fromProduct({ ...original, _id: "", isActive: true, category: null });
+          setValues({ ...loaded, category: inList ? inList._id : builtinCategoryValue(original.category) });
+          setSlug(original.slug);
+        } else if (product) {
           setValues(fromProduct(product));
           setSlug(product.slug);
         } else {
@@ -179,7 +202,7 @@ export default function ProductForm({ productId }: { productId?: string }) {
     return () => {
       cancelled = true;
     };
-  }, [productId]);
+  }, [productId, websiteSlug]);
 
   const set = <K extends keyof FormValues>(key: K) => (value: FormValues[K]) => setValues((v) => ({ ...v, [key]: value }));
 
@@ -187,10 +210,13 @@ export default function ProductForm({ productId }: { productId?: string }) {
     () => [
       ...(values.category ? [] : [{ label: "Select a category…", value: "" }]),
       ...categories.map((c) => ({ label: c.isActive ? c.name : `${c.name} (hidden on website)`, value: c._id })),
+      ...(builtinCategory ? [{ label: `${builtinCategory.name} (added when you save)`, value: builtinCategoryValue(builtinCategory.slug) }] : []),
     ],
-    [categories, values.category],
+    [categories, values.category, builtinCategory],
   );
-  const categoryName = categories.find((c) => c._id === values.category)?.name ?? "";
+  const categoryName =
+    categories.find((c) => c._id === values.category)?.name ??
+    (builtinCategory && values.category === builtinCategoryValue(builtinCategory.slug) ? builtinCategory.name : "");
   const selectedCategoryHidden = categories.find((c) => c._id === values.category)?.isActive === false;
 
   const addCategory = async () => {
@@ -280,7 +306,11 @@ export default function ProductForm({ productId }: { productId?: string }) {
     };
     setSaving(true);
     try {
-      if (productId) await productsApi.updateProduct(productId, payload);
+      if (websiteSlug) {
+        // A built-in category not in the list yet goes as its slug; the backend adds it
+        const category = values.category.startsWith("builtin:") ? values.category.slice("builtin:".length) : values.category;
+        await productsApi.saveWebsiteDefault(websiteSlug, { ...payload, category });
+      } else if (productId) await productsApi.updateProduct(productId, payload);
       else await productsApi.createProduct(payload);
       Toast.fire({ icon: "success", iconColor: "#34d399", title: isEdit ? "Product updated" : "Product added" });
       router.push("/products");
@@ -322,6 +352,12 @@ export default function ProductForm({ productId }: { productId?: string }) {
             <h1 className="mt-0.5 truncate text-[22px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]">
               {isEdit ? `Edit: ${values.title || "Product"}` : "Add Product"}
             </h1>
+            {websiteSlug && (
+              <p className="mt-0.5 text-[11.5px] font-semibold text-amber-800">
+                Website default: the website shows it as it is now. Saving adds it to the Products list with your changes, and then it
+                can be ordered online.
+              </p>
+            )}
           </div>
           <div className="flex items-center gap-2">
             {isEdit && values.isActive && (

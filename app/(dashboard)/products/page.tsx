@@ -7,7 +7,7 @@ import { Download, ExternalLink, Loader2, Pencil, Plus, Search, Tags, Trash2 } f
 import Swal from "sweetalert2";
 import { ApiRequestError } from "@/lib/api";
 import { PUBLIC_SITE_URL } from "@/lib/cmsPages";
-import { productsApi, type Product, type ProductCategory } from "@/lib/productsApi";
+import { productsApi, type Product, type ProductCategory, type WebsiteDefaultProduct } from "@/lib/productsApi";
 import { Toggle } from "@/components/pages-cms/fields";
 import ProductImage from "@/components/products/ProductImage";
 import ProductCategoriesModal from "@/components/products/ProductCategoriesModal";
@@ -37,6 +37,8 @@ const TABS = [
 export default function ProductsPage() {
   const router = useRouter();
   const [products, setProducts] = useState<Product[]>([]);
+  /** The website's built-in products not in this list: the website shows them as they are until one is saved here */
+  const [websiteDefaults, setWebsiteDefaults] = useState<WebsiteDefaultProduct[]>([]);
   const [categories, setCategories] = useState<ProductCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -49,9 +51,15 @@ export default function ProductsPage() {
 
   const load = useCallback(async () => {
     try {
-      const [prods, cats] = await Promise.all([productsApi.listProducts(), productsApi.listCategories()]);
+      const [prods, cats, defaults] = await Promise.all([
+        productsApi.listProducts(),
+        productsApi.listCategories(),
+        // The list still works if this one fails
+        productsApi.listWebsiteDefaults().catch(() => [] as WebsiteDefaultProduct[]),
+      ]);
       setProducts(prods.items);
       setCategories(cats);
+      setWebsiteDefaults(defaults);
       setLoadError("");
     } catch (err) {
       setLoadError(errorText(err, "Could not load the products."));
@@ -68,11 +76,11 @@ export default function ProductsPage() {
 
   const counts = useMemo(
     () => ({
-      all: products.length,
-      visible: products.filter((p) => p.isActive).length,
+      all: products.length + websiteDefaults.length,
+      visible: products.filter((p) => p.isActive).length + websiteDefaults.length,
       hidden: products.filter((p) => !p.isActive).length,
     }),
-    [products],
+    [products, websiteDefaults],
   );
 
   const rows = useMemo(() => {
@@ -87,6 +95,23 @@ export default function ProductsPage() {
         .some((s) => String(s).toLowerCase().includes(q));
     });
   }, [products, tab, categoryFilter, search]);
+
+  /** Built-in rows under the same filters (always on the website, so never under "Hidden") */
+  const defaultRows = useMemo(() => {
+    if (tab === "hidden") return [];
+    const q = search.trim().toLowerCase();
+    const filterCategory = categories.find((c) => c._id === categoryFilter);
+    return websiteDefaults.filter((d) => {
+      if (filterCategory && filterCategory.slug !== d.category && filterCategory.name.toLowerCase() !== d.categoryName.toLowerCase()) {
+        return false;
+      }
+      if (!q) return true;
+      return [d.title, d.shortDescription, d.description, d.productType, d.categoryName]
+        .filter(Boolean)
+        .some((s) => String(s).toLowerCase().includes(q));
+    });
+  }, [websiteDefaults, tab, categoryFilter, categories, search]);
+  const totalCount = products.length + websiteDefaults.length;
 
   const toggleVisible = async (product: Product, isActive: boolean) => {
     setBusyId(product._id);
@@ -105,7 +130,7 @@ export default function ProductsPage() {
   const remove = async (product: Product) => {
     const result = await Swal.fire({
       title: `Delete "${product.title}"?`,
-      text: "It will be removed from the website. This cannot be undone — to keep it, hide it instead.",
+      text: "It will be removed from this list. This cannot be undone. If it is one of the website's own products, the website shows its original version again. To take a product off the website, hide it instead.",
       icon: "warning",
       showCancelButton: true,
       confirmButtonText: "Delete",
@@ -193,9 +218,10 @@ export default function ProductsPage() {
         {!loading && !loadError && products.length === 0 && (
           <div className="mb-[14px] flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-amber-200 bg-amber-50 px-4 py-3">
             <p className="max-w-[720px] text-[12.5px] font-medium leading-[1.5] text-amber-900">
-              No products have been added yet, so the website is showing its built-in products. Import them to edit them here.
+              No products have been saved yet, so the website is showing its built-in products (listed below). Click one to
+              edit it, or import them all.
               <br />
-              <span className="font-bold">Note:</span> once any product is added here, the website shows only the products in this list.
+              <span className="font-bold">Note:</span> a built-in product is saved here when you save it, and only then can it be ordered online.
             </p>
             <button
               type="button"
@@ -281,14 +307,15 @@ export default function ProductsPage() {
                       {loadError}
                     </td>
                   </tr>
-                ) : rows.length === 0 ? (
+                ) : rows.length === 0 && defaultRows.length === 0 ? (
                   <tr>
                     <td colSpan={8} className="py-12 text-center text-[12px] text-[#6c7587]">
-                      {products.length === 0 ? "No products yet." : "No products match your filters."}
+                      {totalCount === 0 ? "No products yet." : "No products match your filters."}
                     </td>
                   </tr>
                 ) : (
-                  rows.map((p) => {
+                  <>
+                  {rows.map((p) => {
                     const imageCount = [p.image, p.galleryImage1, p.galleryImage2, p.galleryImage3].filter(Boolean).length;
                     const categoryHidden = p.category?.isActive === false;
                     return (
@@ -360,15 +387,68 @@ export default function ProductsPage() {
                         </td>
                       </tr>
                     );
-                  })
+                  })}
+                  {/* The website's built-in products not saved here: shown on the website as they are */}
+                  {defaultRows.map((d) => {
+                    const imageCount = [d.image, d.galleryImage1, d.galleryImage2, d.galleryImage3].filter(Boolean).length;
+                    const editHref = `/products/website/${d.slug}`;
+                    return (
+                      <tr
+                        key={`website-${d.slug}`}
+                        onClick={() => router.push(editHref)}
+                        className="cursor-pointer bg-amber-50/40 transition hover:bg-amber-50"
+                      >
+                        <td className="px-[10px] py-[8px] text-center text-[12px] font-semibold text-[#6c7587]">—</td>
+                        <td className="px-[10px] py-[8px]">
+                          <div className="h-[48px] w-[64px] overflow-hidden rounded-[5px] border border-[#e6dfd1]">
+                            <ProductImage src={d.image} alt={d.imageAlt || d.title} className="h-full w-full object-cover" />
+                          </div>
+                        </td>
+                        <td className="max-w-[320px] px-[10px] py-[8px]">
+                          <p className="truncate text-[13px] font-bold text-[#18233b]">
+                            {d.title}
+                            <span className="ml-1.5 rounded-[4px] bg-amber-100 px-1.5 py-[1px] align-middle text-[10px] font-bold text-amber-800">
+                              Website default
+                            </span>
+                          </p>
+                          <p className="truncate text-[11.5px] font-medium text-[#6c7587]" title="Shown on the website as it is. Save it here to edit it and to sell it online.">
+                            Not saved here yet · save it to edit it and to sell it online
+                          </p>
+                        </td>
+                        <td className="whitespace-nowrap px-[10px] py-[8px] text-[12px] font-medium text-[#334155]">{d.categoryName}</td>
+                        <td className="whitespace-nowrap px-[10px] py-[8px] text-right text-[12px]">
+                          {d.price > 0 ? (
+                            <p className="font-bold text-[#18233b]">₹{d.price.toLocaleString("en-IN")}</p>
+                          ) : (
+                            <span className="font-medium text-amber-700">On request</span>
+                          )}
+                        </td>
+                        <td className="px-[10px] py-[8px] text-center text-[12px] font-semibold text-[#334155]">{imageCount} / 4</td>
+                        <td className="px-[10px] py-[8px] text-center text-[11.5px] font-bold text-emerald-700">Shown</td>
+                        <td className="whitespace-nowrap px-[10px] py-[8px]" onClick={(e) => e.stopPropagation()}>
+                          <div className="flex items-center justify-end gap-1.5">
+                            <Link
+                              href={editHref}
+                              title="Edit product"
+                              className="flex h-[26px] w-[26px] items-center justify-center rounded-[6px] border border-sky-300/50 bg-sky-500/10 text-sky-700 transition hover:bg-sky-500/20"
+                            >
+                              <Pencil className="h-3 w-3" />
+                            </Link>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                  </>
                 )}
               </tbody>
             </table>
           </div>
 
-          {rows.length > 0 && (
+          {rows.length + defaultRows.length > 0 && (
             <div className="border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[8px] text-[11.5px] font-semibold text-[#5f6a7c]">
-              Showing {rows.length} of {products.length} products · Click a row to edit it
+              Showing {rows.length + defaultRows.length} of {totalCount} products · Click a row to edit it
+              {websiteDefaults.length > 0 && ` · ${websiteDefaults.length} website default${websiteDefaults.length === 1 ? "" : "s"} not saved here yet`}
             </div>
           )}
         </div>
