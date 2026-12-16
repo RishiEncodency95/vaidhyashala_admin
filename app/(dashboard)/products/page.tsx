@@ -125,6 +125,18 @@ export default function ProductsPage() {
   };
 
   const importDefaults = async () => {
+    // With products already listed, say what the import does before adding anything
+    if (products.length > 0) {
+      const result = await Swal.fire({
+        title: "Import website products?",
+        text: "Adds the website's built-in products that are not in this list yet. Products already here are not changed.",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonText: "Import",
+        confirmButtonColor: "#166b40",
+      });
+      if (!result.isConfirmed) return;
+    }
     setImporting(true);
     try {
       const res = await productsApi.importDefaults();
@@ -159,6 +171,12 @@ export default function ProductsPage() {
             <button type="button" onClick={() => setCategoriesOpen(true)} className={headerButton}>
               <Tags className="h-3.5 w-3.5" /> Categories ({categories.length})
             </button>
+            {products.length > 0 && (
+              <button type="button" onClick={importDefaults} disabled={importing} className={`${headerButton} disabled:opacity-60`}>
+                {importing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
+                Import website products
+              </button>
+            )}
             <a href={`${PUBLIC_SITE_URL}/products#catalogue`} target="_blank" rel="noreferrer" className={headerButton}>
               <ExternalLink className="h-3.5 w-3.5" /> View on website
             </a>
@@ -175,7 +193,7 @@ export default function ProductsPage() {
         {!loading && !loadError && products.length === 0 && (
           <div className="mb-[14px] flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-amber-200 bg-amber-50 px-4 py-3">
             <p className="max-w-[720px] text-[12.5px] font-medium leading-[1.5] text-amber-900">
-              No products have been added yet, so the website is showing its 12 built-in products. Import them to edit them here.
+              No products have been added yet, so the website is showing its built-in products. Import them to edit them here.
               <br />
               <span className="font-bold">Note:</span> once any product is added here, the website shows only the products in this list.
             </p>
