@@ -134,7 +134,7 @@ const FILTER_META: Record<StatusFilter, { label: string; className: string }> = 
 function StatusBadge({ status, label }: { status: CheckupStatus; label?: string }) {
   const statusStyle = STATUS_STYLES[status];
   return (
-    <span className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-bold tracking-wide ${statusStyle.badge}`}>
+    <span className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-semibold tracking-wide ${statusStyle.badge}`}>
       <statusStyle.icon className="h-3 w-3" />
       {label ?? status.toUpperCase()}
     </span>
@@ -150,11 +150,10 @@ function LevelChip({ level }: { level?: CheckupLevel }) {
           ? "Same result for every route of the domain"
           : "Evaluated against this route's own crawl data"
       }
-      className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${
-        level === "site"
+      className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${level === "site"
           ? "border-indigo-200 bg-indigo-50 text-indigo-700"
           : "border-slate-300 bg-white text-slate-600"
-      }`}
+        }`}
     >
       <Layers className="h-2.5 w-2.5" />
       {level === "site" ? "Site-wide" : "Page"}
@@ -167,7 +166,7 @@ function SourceChip({ source }: { source?: CheckupSource }) {
   return (
     <span
       title={SOURCE_HINT[source]}
-      className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${SOURCE_STYLES[source]}`}
+      className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${SOURCE_STYLES[source]}`}
     >
       <Database className="h-2.5 w-2.5" />
       {sourceLabel(source)}
@@ -209,12 +208,12 @@ function ScoreRing({
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-5xl font-black tracking-tight text-slate-900">{value}</span>
-          <span className="text-xs font-bold text-slate-400">/ 100</span>
+          <span className="text-xs font-semibold text-slate-400">/ 100</span>
         </div>
       </div>
       <p className="text-xs font-medium text-slate-600">{sub}</p>
       {source && (
-        <span className={`mt-2 inline-flex rounded border px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide ${SOURCE_STYLES[source]}`}>
+        <span className={`mt-2 inline-flex rounded border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${SOURCE_STYLES[source]}`}>
           {source === "measured"
             ? "Measured score"
             : source === "crawl"
@@ -250,7 +249,7 @@ function TestCard({
   return (
     <div className={`rounded-lg border p-3.5 text-xs space-y-2.5 ${statusStyle.card}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <span className="flex items-center gap-1.5 font-bold text-slate-900">
+        <span className="flex items-center gap-1.5 font-semibold text-slate-900">
           <Icon className={`h-4 w-4 shrink-0 ${test.status === "passed" ? "text-emerald-600" : test.status === "failed" ? "text-red-600" : "text-amber-600"}`} />
           {test.name}
         </span>
@@ -258,7 +257,7 @@ function TestCard({
           <LevelChip level={test.level} />
           <SourceChip source={test.source} />
           {test.benchmark && (
-            <span className="rounded bg-white px-2 py-0.5 font-bold text-slate-600 border border-slate-200">
+            <span className="rounded bg-white px-2 py-0.5 font-semibold text-slate-600 border border-slate-200">
               {test.benchmark}
             </span>
           )}
@@ -293,7 +292,7 @@ function TestCard({
               {test.stats.map((stat) => (
                 <div key={stat.label} className={`rounded border p-2.5 ${STAT_TONES[stat.tone ?? "blue"]}`}>
                   <span className="block text-lg font-extrabold">{stat.value}</span>
-                  <span className="text-[10px] font-bold uppercase">{stat.label}</span>
+                  <span className="text-[10px] font-semibold uppercase">{stat.label}</span>
                 </div>
               ))}
             </div>
@@ -306,7 +305,7 @@ function TestCard({
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-500">
                     {table.headers.map((header) => (
-                      <th key={header} className="py-1 pr-3 font-bold">{header}</th>
+                      <th key={header} className="py-1 pr-3 font-semibold">{header}</th>
                     ))}
                   </tr>
                 </thead>
@@ -338,15 +337,15 @@ function TestCard({
                       const base = baseUrl?.startsWith('http') ? baseUrl : defaultBase;
                       try {
                         srcUrl = new URL(item, base).toString();
-                      } catch(e) {}
+                      } catch (e) { }
                     }
                     let sectionHint = 'Unknown Section';
                     try {
                       sectionHint = decodeURIComponent(item).split('/').pop()?.split('.')[0] || 'Unknown Section';
-                    } catch(e) {}
+                    } catch (e) { }
                     return (
                       <li key={itemIndex} className="flex flex-col gap-1.5 break-all font-mono text-[10px] text-slate-700 rounded border border-slate-100 bg-slate-50/50 p-2">
-                        <span className="font-bold text-blue-600">Section: {sectionHint}</span>
+                        <span className="font-semibold text-blue-600">Section: {sectionHint}</span>
                         <span>{item}</span>
                         <div className="h-20 w-32 shrink-0 overflow-hidden rounded border border-slate-200 bg-white flex items-center justify-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -405,7 +404,7 @@ function GroupCard({
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
-          <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
             <Icon className="h-4.5 w-4.5 text-blue-600" />
             {group.name}
             {group.score != null && <span className="text-slate-500">(Score: {group.score})</span>}
@@ -425,7 +424,7 @@ function GroupCard({
       {group.headline && (
         <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
           <span className="text-3xl font-black text-slate-900">{group.headline.value}</span>
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-600">{group.headline.label}</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">{group.headline.label}</span>
         </div>
       )}
 
@@ -534,7 +533,7 @@ export default function SeoCheckupFullReport({
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-600">
                 SEO SITE CHECKUP AUDIT REPORT
               </span>
               <span className="rounded border border-slate-300 bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
@@ -616,7 +615,7 @@ export default function SeoCheckupFullReport({
               color="#16a34a"
               source={report.scoreSource}
               label={
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+                <span className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
                   Your General SEO Checkup Score
                 </span>
               }
@@ -630,7 +629,7 @@ export default function SeoCheckupFullReport({
               color="#2563eb"
               source={report.aiSource}
               label={
-                <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+                <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-700">
                   <Sparkles className="h-4 w-4 text-blue-600" /> AI Visibility Score
                 </span>
               }
@@ -640,21 +639,21 @@ export default function SeoCheckupFullReport({
 
           <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-gradient-to-b from-slate-50/80 to-white p-5 shadow-xs md:col-span-4">
             <div>
-              <h3 className="mb-1.5 text-sm font-bold text-slate-900">SEO Health Snapshot</h3>
+              <h3 className="mb-1.5 text-sm font-semibold text-slate-900">SEO Health Snapshot</h3>
               <p className="mb-3 text-xs leading-relaxed text-slate-600">{report.summary}</p>
             </div>
             <div className="grid grid-cols-3 gap-2 border-t border-slate-200 pt-3 text-center">
               <div className="rounded-lg border border-red-200 bg-red-50/80 p-2">
                 <span className="block text-xl font-black text-red-600">{report.failedCount}</span>
-                <span className="text-[10px] font-bold uppercase text-red-700">Failed</span>
+                <span className="text-[10px] font-semibold uppercase text-red-700">Failed</span>
               </div>
               <div className="rounded-lg border border-amber-200 bg-amber-50/80 p-2">
                 <span className="block text-xl font-black text-amber-600">{report.warningCount}</span>
-                <span className="text-[10px] font-bold uppercase text-amber-700">Warnings</span>
+                <span className="text-[10px] font-semibold uppercase text-amber-700">Warnings</span>
               </div>
               <div className="rounded-lg border border-emerald-200 bg-emerald-50/80 p-2">
                 <span className="block text-xl font-black text-emerald-600">{report.passedCount}</span>
-                <span className="text-[10px] font-bold uppercase text-emerald-700">Passed</span>
+                <span className="text-[10px] font-semibold uppercase text-emerald-700">Passed</span>
               </div>
             </div>
           </div>
@@ -675,7 +674,7 @@ export default function SeoCheckupFullReport({
           {/* Clean Light-Themed Structured Table */}
           <div className="overflow-x-auto rounded-lg border border-slate-200">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-200">
+              <thead className="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-600 border-b border-slate-200">
                 <tr>
                   <th className="px-3.5 py-3">Priority</th>
                   <th className="px-3.5 py-3">Status</th>
@@ -697,35 +696,35 @@ export default function SeoCheckupFullReport({
         {/* Meta + provenance */}
         <div className="flex flex-col gap-6 w-full">
           <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-xs w-full">
-            <h3 className="flex items-center gap-2 border-b border-slate-100 pb-3 text-sm font-bold text-slate-900">
+            <h3 className="flex items-center gap-2 border-b border-slate-100 pb-3 text-sm font-semibold text-slate-900">
               <Search className="h-4 w-4 text-blue-600" />
               Meta tags under audit
             </h3>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
               <div className="rounded border border-slate-200 bg-slate-50 p-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Title tag</span>
-                  <span className="font-mono text-[10px] font-bold text-slate-600">{report.titleLen} chars</span>
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Title tag</span>
+                  <span className="font-mono text-[10px] font-semibold text-slate-600">{report.titleLen} chars</span>
                 </div>
                 <p className="mt-1 break-words font-mono text-[11px] text-slate-800">{report.pageTitle}</p>
               </div>
               <div className="rounded border border-slate-200 bg-slate-50 p-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Meta description</span>
-                  <span className="font-mono text-[10px] font-bold text-slate-600">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Meta description</span>
+                  <span className="font-mono text-[10px] font-semibold text-slate-600">
                     {report.descLen != null ? `${report.descLen} chars` : "not captured"}
                   </span>
                 </div>
                 <p className="mt-1 break-words font-mono text-[11px] text-slate-800">
                   {report.pageDesc ??
-                      `No <meta name="description"> is served on this route (captured ${ROUTE_META_CAPTURED_AT}), so the test falls back to your crawler's issue flag.`}
+                    `No <meta name="description"> is served on this route (captured ${ROUTE_META_CAPTURED_AT}), so the test falls back to your crawler's issue flag.`}
                 </p>
               </div>
             </div>
           </div>
 
           <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-xs w-full">
-            <h3 className="flex items-center justify-between border-b border-slate-100 pb-3 text-sm font-bold text-slate-900">
+            <h3 className="flex items-center justify-between border-b border-slate-100 pb-3 text-sm font-semibold text-slate-900">
               <span className="flex items-center gap-2">
                 <Database className="h-4 w-4 text-blue-600" />
                 Inputs used for this audit
@@ -742,23 +741,21 @@ export default function SeoCheckupFullReport({
                     className={`flex flex-col gap-1 rounded-md border px-2.5 py-1.5 min-w-0 h-fit self-start ${input.status ? INPUT_TONES[input.status] : "border-slate-200 bg-slate-50"}`}
                   >
                     <div className="flex items-start justify-between gap-1">
-                      <span className="text-[11px] font-bold text-slate-700 leading-tight">{input.label}</span>
+                      <span className="text-[11px] font-semibold text-slate-700 leading-tight">{input.label}</span>
                       {StatusIcon && input.status && (
                         <StatusIcon
-                          className={`h-3.5 w-3.5 shrink-0 ${
-                            input.status === "passed"
+                          className={`h-3.5 w-3.5 shrink-0 ${input.status === "passed"
                               ? "text-emerald-600"
                               : input.status === "warning"
                                 ? "text-amber-600"
                                 : "text-red-600"
-                          }`}
+                            }`}
                         />
                       )}
                     </div>
                     <span
-                      className={`font-mono text-xs font-bold leading-tight ${
-                        input.status ? INPUT_VALUE_TONES[input.status] : "text-slate-900"
-                      }`}
+                      className={`font-mono text-xs font-semibold leading-tight ${input.status ? INPUT_VALUE_TONES[input.status] : "text-slate-900"
+                        }`}
                     >
                       {input.value}
                     </span>
@@ -778,7 +775,7 @@ export default function SeoCheckupFullReport({
 
         {/* Category score summary */}
         <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-          <h3 className="flex items-center justify-between border-b border-slate-100 pb-3 text-sm font-bold text-slate-900">
+          <h3 className="flex items-center justify-between border-b border-slate-100 pb-3 text-sm font-semibold text-slate-900">
             <span>Score by Category</span>
             <span className="text-xs font-normal text-slate-500">Audit Group Summary</span>
           </h3>
@@ -786,34 +783,34 @@ export default function SeoCheckupFullReport({
             {report.categories.map((category) => {
               const targetGroup = report.groups.find((group) => group.name === category.name);
               return (
-              <button
-                key={category.name}
-                type="button"
-                onClick={() => jumpToGroup(targetGroup?.id ?? null)}
-                title={`Open the ${category.name} checks below`}
-                className="cursor-pointer rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1.5 text-left transition hover:border-blue-300 hover:bg-blue-50/40"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="block truncate font-bold text-slate-900">
-                    {category.name}
-                    {category.score != null ? ` (${category.score})` : ""}
-                  </span>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                </div>
-                <div className="flex flex-wrap gap-1.5 text-[11px] font-semibold">
-                  <span className="text-red-600">{category.failed} Failed</span>
-                  <span className="text-amber-600">{category.warnings} Warn</span>
-                  <span className="text-emerald-600">{category.passed} Pass</span>
-                </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
-                  <div
-                    className="h-1.5 rounded-full bg-blue-600"
-                    style={{
-                      width: `${category.score ?? Math.round((category.passed / Math.max(1, category.passed + category.failed + category.warnings)) * 100)}%`,
-                    }}
-                  />
-                </div>
-              </button>
+                <button
+                  key={category.name}
+                  type="button"
+                  onClick={() => jumpToGroup(targetGroup?.id ?? null)}
+                  title={`Open the ${category.name} checks below`}
+                  className="cursor-pointer rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1.5 text-left transition hover:border-blue-300 hover:bg-blue-50/40"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="block truncate font-semibold text-slate-900">
+                      {category.name}
+                      {category.score != null ? ` (${category.score})` : ""}
+                    </span>
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                    <span className="text-red-600">{category.failed} Failed</span>
+                    <span className="text-amber-600">{category.warnings} Warn</span>
+                    <span className="text-emerald-600">{category.passed} Pass</span>
+                  </div>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                    <div
+                      className="h-1.5 rounded-full bg-blue-600"
+                      style={{
+                        width: `${category.score ?? Math.round((category.passed / Math.max(1, category.passed + category.failed + category.warnings)) * 100)}%`,
+                      }}
+                    />
+                  </div>
+                </button>
               );
             })}
           </div>
@@ -827,7 +824,7 @@ export default function SeoCheckupFullReport({
         {/* Toolbar */}
         <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-5 py-3 shadow-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               <SlidersHorizontal className="h-3.5 w-3.5" /> Filter
             </span>
             {(Object.keys(FILTER_META) as StatusFilter[]).map((key) => (
@@ -835,9 +832,8 @@ export default function SeoCheckupFullReport({
                 key={key}
                 type="button"
                 onClick={() => setFilter(key)}
-                className={`cursor-pointer rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
-                  filter === key ? "ring-2 ring-blue-400 " : ""
-                }${FILTER_META[key].className}`}
+                className={`cursor-pointer rounded-md border px-3 py-1.5 text-xs font-semibold transition ${filter === key ? "ring-2 ring-blue-400 " : ""
+                  }${FILTER_META[key].className}`}
               >
                 {FILTER_META[key].label}
                 <span className="ml-1.5 font-mono opacity-70">{filterCounts[key]}</span>
@@ -867,7 +863,7 @@ export default function SeoCheckupFullReport({
           <button
             type="button"
             onClick={() => jumpTo("report-issues")}
-            className="cursor-pointer whitespace-nowrap rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-bold text-red-700 transition hover:bg-red-100"
+            className="cursor-pointer whitespace-nowrap rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-700 transition hover:bg-red-100"
           >
             Issues
           </button>
@@ -939,24 +935,22 @@ function PriorityIssueRow({
       <tr className={`transition-colors border-b border-slate-100 ${rowTone}`}>
         <td className="px-3.5 py-2.5">
           <span
-            className={`inline-block rounded px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-white ${
-              issue.priority === "HIGH"
+            className={`inline-block rounded px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-white ${issue.priority === "HIGH"
                 ? "bg-rose-600"
                 : issue.priority === "MEDIUM"
                   ? "bg-amber-500"
                   : "bg-slate-500"
-            }`}
+              }`}
           >
             {issue.priority}
           </span>
         </td>
         <td className="px-3.5 py-2.5">
           <span
-            className={`inline-block rounded border px-2 py-0.5 text-[9px] font-extrabold tracking-wider ${
-              issue.status === "failed"
+            className={`inline-block rounded border px-2 py-0.5 text-[9px] font-extrabold tracking-wider ${issue.status === "failed"
                 ? "border-rose-300 bg-rose-50 text-rose-700"
                 : "border-amber-300 bg-amber-50 text-amber-700"
-            }`}
+              }`}
           >
             {issue.status === "failed" ? "FAIL" : "WARNING"}
           </span>
@@ -965,9 +959,9 @@ function PriorityIssueRow({
           {issue.group ?? "General"}
         </td>
         <td className="px-3.5 py-2.5">
-          <p className="font-bold text-slate-900 leading-tight">{issue.title}</p>
+          <p className="font-semibold text-slate-900 leading-tight">{issue.title}</p>
         </td>
-        <td className="px-3.5 py-2.5 font-mono text-[11px] font-bold text-slate-600">
+        <td className="px-3.5 py-2.5 font-mono text-[11px] font-semibold text-slate-600">
           {issue.route ?? "/"}
         </td>
         <td className="px-3.5 py-2.5 text-right whitespace-nowrap flex items-center justify-end gap-2">
@@ -978,14 +972,14 @@ function PriorityIssueRow({
           >
             {isOpen ? "Hide Details" : "Details"}
           </button>
-          
+
           <button
             type="button"
             onClick={() => {
               const route = issue.route || "/";
               const page = findCmsPageByRouteKey(cmsPages, route);
-              const routeKey = page 
-                ? getCmsPageRouteKey(page) 
+              const routeKey = page
+                ? getCmsPageRouteKey(page)
                 : (route === "/" ? "home" : route.replace(/^\//, ""));
               const editUrl = `/pages/${routeKey}/edit`;
               router.push(editUrl);
@@ -1011,7 +1005,7 @@ function PriorityIssueRow({
 
               {issue.evidence && issue.evidence.length > 0 && (
                 <div className="rounded border border-slate-200 bg-white p-2.5">
-                  <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                     {issue.evidence.length} Affected Asset{issue.evidence.length === 1 ? "" : "s"}
                   </p>
                   <ul className="max-h-52 space-y-1.5 overflow-y-auto pr-1">
@@ -1024,15 +1018,15 @@ function PriorityIssueRow({
                           const base = baseUrl?.startsWith('http') ? baseUrl : defaultBase;
                           try {
                             srcUrl = new URL(item, base).toString();
-                          } catch(e) {}
+                          } catch (e) { }
                         }
                         let sectionHint = 'Unknown Section';
                         try {
                           sectionHint = decodeURIComponent(item).split('/').pop()?.split('.')[0] || 'Unknown Section';
-                        } catch(e) {}
+                        } catch (e) { }
                         return (
                           <li key={i} className="flex flex-col gap-1.5 break-all font-mono text-[10px] text-slate-700 rounded border border-slate-100 bg-slate-50/50 p-2">
-                            <span className="font-bold text-blue-600">Section: {sectionHint}</span>
+                            <span className="font-semibold text-blue-600">Section: {sectionHint}</span>
                             <span>{item}</span>
                             <div className="h-20 w-32 shrink-0 overflow-hidden rounded border border-slate-200 bg-white flex items-center justify-center">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1053,7 +1047,7 @@ function PriorityIssueRow({
 
               {issue.fix && (
                 <div className="rounded border border-blue-200 bg-blue-50 p-2.5">
-                  <strong className="block text-[10px] font-bold uppercase tracking-wider text-blue-700">How to Fix</strong>
+                  <strong className="block text-[10px] font-semibold uppercase tracking-wider text-blue-700">How to Fix</strong>
                   <p className="mt-0.5 font-mono text-[11px] text-slate-800">{issue.fix}</p>
                 </div>
               )}

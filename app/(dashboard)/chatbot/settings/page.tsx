@@ -107,7 +107,7 @@ const complete = (s: Partial<ChatbotSiteSettings>): ChatbotSiteSettings => {
 };
 const field =
   "h-[34px] w-full rounded-[6px] border border-[#e8e5df] bg-white px-[10px] text-[9px] font-medium text-[#1e293b] outline-none transition placeholder:text-[#94a3b8] focus:border-[#134698]/40 focus:ring-2 focus:ring-[#134698]/10 disabled:bg-[#f8fafc] disabled:text-[#94a3b8]";
-const label = "mb-[5px] block text-[8.5px] font-bold text-[#0A2B5E]";
+const label = "mb-[5px] block text-[8.5px] font-semibold text-[#0A2B5E]";
 
 // 0 = unlimited
 const CALL_LENGTHS = [5, 10, 15, 20, 30, 45, 60, 0];
@@ -178,7 +178,7 @@ function ChatWindowPreview({ background, name, nameHi, avatar }: { background: C
             <Image src={avatar || DEFAULT_AVATAR} alt="" width={60} height={60} unoptimized={!!avatar} className="h-full w-full object-cover" />
           </span>
           <span className="min-w-0">
-            <span className="block truncate text-[11px] font-bold leading-tight">{name || "Vidya"}</span>
+            <span className="block truncate text-[11px] font-semibold leading-tight">{name || "Vidya"}</span>
             <span className="block truncate text-[7.5px] font-semibold text-[#fcd98a]">On call · listening</span>
           </span>
         </div>
@@ -311,9 +311,8 @@ export default function ChatbotSettingsPage() {
 
         {message && (
           <div
-            className={`mb-[10px] rounded-[7px] border px-[12px] py-[8px] text-[9px] font-medium ${
-              message.tone === "ok" ? "border-[#a5d6a7] bg-[#e8f5e9] text-[#23714a]" : "border-red-200 bg-red-50 text-red-700"
-            }`}
+            className={`mb-[10px] rounded-[7px] border px-[12px] py-[8px] text-[9px] font-medium ${message.tone === "ok" ? "border-[#a5d6a7] bg-[#e8f5e9] text-[#23714a]" : "border-red-200 bg-red-50 text-red-700"
+              }`}
           >
             {message.text}
           </div>
@@ -431,7 +430,7 @@ export default function ChatbotSettingsPage() {
                         className={`flex flex-col items-center gap-[6px] rounded-[10px] border-2 p-[8px] transition ${chosen ? "border-[#fd6e15] bg-[#fff8f1]" : "border-[#e8e5df] bg-[#fafafa] hover:border-[#134698]/40"}`}
                       >
                         <ChatWindowPreview background={value} name={form.name.trim() || saved.name} nameHi={form.nameHi.trim() || saved.nameHi} avatar={form.avatar} />
-                        <span className={`flex items-center gap-[4px] text-[8.5px] font-bold ${chosen ? "text-[#e85a05]" : "text-[#334155]"}`}>
+                        <span className={`flex items-center gap-[4px] text-[8.5px] font-semibold ${chosen ? "text-[#e85a05]" : "text-[#334155]"}`}>
                           {chosen && <Check className="h-[11px] w-[11px]" />} {text}
                           {value === "default" ? " (default)" : ""}
                         </span>
@@ -611,7 +610,7 @@ export default function ChatbotSettingsPage() {
                         This month: {rupees(saved.budgetStatus.spentInr)} spent
                         {saved.budgetStatus.monthlyInr > 0 && ` of ${rupees(saved.budgetStatus.ordinaryInr)} (ordinary budget)`}
                       </span>
-                      <span className={`rounded-full px-[8px] py-[2px] text-[7.5px] font-bold ${LEVELS[saved.budgetStatus.level]?.tone || LEVELS.ok.tone}`}>
+                      <span className={`rounded-full px-[8px] py-[2px] text-[7.5px] font-semibold ${LEVELS[saved.budgetStatus.level]?.tone || LEVELS.ok.tone}`}>
                         {LEVELS[saved.budgetStatus.level]?.text || saved.budgetStatus.level}
                       </span>
                     </div>

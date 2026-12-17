@@ -94,7 +94,7 @@ export default function AgentTestChat({
     <aside className="fixed bottom-0 right-0 top-[64px] z-40 flex w-full max-w-[400px] flex-col border-l border-[#e2e8f0] bg-white shadow-[-12px_0_30px_-12px_rgba(10,30,74,0.25)]">
       <div className="flex items-center justify-between gap-[8px] border-b border-[#e8e5df] bg-[#0A2B5E] px-[12px] py-[9px] text-white">
         <div className="min-w-0">
-          <p className="truncate text-[11px] font-bold">Test Chat · {form.name || "New agent"}</p>
+          <p className="truncate text-[11px] font-semibold">Test Chat · {form.name || "New agent"}</p>
           <p className="text-[8px] text-white/70">Type what a caller would say — it answers as on the phone</p>
         </div>
         <div className="flex items-center gap-[4px]">
@@ -159,7 +159,7 @@ export default function AgentTestChat({
                 {agent && (
                   <div className="mt-[4px] flex flex-wrap items-center gap-[4px]">
                     {onHear && (
-                      <button type="button" onClick={() => onHear(l.text)} className="inline-flex items-center gap-[3px] text-[7.5px] font-bold text-[#134698] hover:underline">
+                      <button type="button" onClick={() => onHear(l.text)} className="inline-flex items-center gap-[3px] text-[7.5px] font-semibold text-[#134698] hover:underline">
                         <Volume2 className="h-[10px] w-[10px]" /> Hear
                       </button>
                     )}

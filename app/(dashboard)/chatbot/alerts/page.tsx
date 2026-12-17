@@ -192,9 +192,9 @@ export default function OffTopicAlertsPage() {
     <div className="min-h-full w-full bg-white px-[18px] pb-[16px] pt-[14px] text-[#0f172a]">
       <div className="mb-[14px] flex flex-wrap items-start justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
         <div>
-          <h1 className="flex items-center gap-[8px] text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">
+          <h1 className="flex items-center gap-[8px] text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">
             <BellRing className="h-[18px] w-[18px] text-[#fd6e15]" /> Off-topic Alerts
-            <span className="rounded-full bg-[#7c3aed] px-[8px] py-[1px] text-[9px] font-bold uppercase tracking-wide text-white">Developers</span>
+            <span className="rounded-full bg-[#7c3aed] px-[8px] py-[1px] text-[9px] font-semibold uppercase tracking-wide text-white">Developers</span>
           </h1>
           <p className="mt-0.5 max-w-[780px] text-[9px] font-medium text-[#6c7587]">
             A WhatsApp alert when a visitor keeps the chat off-topic — coding, questions about the chatbot&apos;s own system (its AI, keys, code), general questions,
@@ -224,7 +224,7 @@ export default function OffTopicAlertsPage() {
           <div className="h-fit w-full max-w-[720px] rounded-[12px] border border-[#e2e8f0] p-[14px]">
             <div className="flex items-center justify-between gap-[10px]">
               <div>
-                <p className="text-[11.5px] font-bold text-[#0A2B5E]">WhatsApp alert</p>
+                <p className="text-[11.5px] font-semibold text-[#0A2B5E]">WhatsApp alert</p>
                 <p className="text-[9px] text-[#64748b]">{form.enabled ? "On — alerts go to the numbers below" : "Off — nothing is sent to anyone"}</p>
               </div>
               <button
@@ -239,7 +239,7 @@ export default function OffTopicAlertsPage() {
               </button>
             </div>
 
-            <label className="mt-[14px] block text-[9.5px] font-bold text-[#0A2B5E]">
+            <label className="mt-[14px] block text-[9.5px] font-semibold text-[#0A2B5E]">
               Alert after
               <span className="ml-[6px] font-normal text-[#94a3b8]">off-topic messages in one chat (the alert goes on the next one)</span>
             </label>
@@ -256,7 +256,7 @@ export default function OffTopicAlertsPage() {
               {form.after + 1 === 2 ? "nd" : form.after + 1 === 3 ? "rd" : "th"} off-topic message (default {data.defaults.after}).
             </p>
 
-            <p className="mt-[14px] text-[9.5px] font-bold text-[#0A2B5E]">WhatsApp numbers</p>
+            <p className="mt-[14px] text-[9.5px] font-semibold text-[#0A2B5E]">WhatsApp numbers</p>
             <div className="mt-[4px] flex gap-[6px]">
               <input
                 value={number}
@@ -332,7 +332,7 @@ export default function OffTopicAlertsPage() {
 
           {/* Chats that went off-topic */}
           <div className="min-w-0 rounded-[12px] border border-[#e2e8f0] p-[14px]">
-            <p className="text-[11.5px] font-bold text-[#0A2B5E]">Chats that went off-topic</p>
+            <p className="text-[11.5px] font-semibold text-[#0A2B5E]">Chats that went off-topic</p>
             <p className="mb-[10px] text-[9px] text-[#64748b]">Latest first. An alert goes once a chat passes the number set.</p>
             <div className="mb-[10px] flex flex-wrap items-center gap-[6px]" role="tablist" aria-label="Show chats">
               {(
@@ -351,9 +351,8 @@ export default function OffTopicAlertsPage() {
                     setShow(key);
                     setPage(1);
                   }}
-                  className={`inline-flex h-[26px] items-center gap-[5px] rounded-full border px-[11px] text-[8.5px] font-bold transition ${
-                    show === key ? "border-[#0A2B5E] bg-[#0A2B5E] text-white" : "border-[#e2e8f0] bg-white text-[#334155] hover:bg-[#f1f5f9]"
-                  }`}
+                  className={`inline-flex h-[26px] items-center gap-[5px] rounded-full border px-[11px] text-[8.5px] font-semibold transition ${show === key ? "border-[#0A2B5E] bg-[#0A2B5E] text-white" : "border-[#e2e8f0] bg-white text-[#334155] hover:bg-[#f1f5f9]"
+                    }`}
                 >
                   {key === "active" && <span className="h-[6px] w-[6px] rounded-full bg-[#22a447]" />}
                   {key === "blocked" && <Ban className="h-[10px] w-[10px]" />}
@@ -363,162 +362,162 @@ export default function OffTopicAlertsPage() {
             </div>
             {chats.length ? (
               <div className="overflow-hidden rounded-[8px] border border-[#e8e5df]">
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[980px] border-collapse text-left">
-                  <thead>
-                    <tr className="h-[32px] bg-[#0A2B5E]">
-                      {COLUMNS.map((h, i) => (
-                        <th key={h} className={`whitespace-nowrap px-[12px] py-[6px] text-[7.5px] font-bold uppercase tracking-wide text-white ${i === COLUMNS.length - 1 ? "text-right" : ""}`}>
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#f0f0ec]">
-                    {shown.map((c, i) => (
-                      <tr key={c.id} className="transition hover:bg-slate-50/80">
-                        <td className="px-[12px] py-[8px] text-[8px] font-semibold text-[#6c7587]">{(current - 1) * PER_PAGE + i + 1}</td>
-                        <td className="px-[12px] py-[8px]">
-                          <span className="flex min-w-[150px] items-center gap-[9px]">
-                            <span className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full text-[7.5px] font-bold text-white ${avatarOf(c.ip || c.id)}`}>
-                              {initials(c.name)}
-                            </span>
-                            <span className="min-w-0 truncate text-[8px] font-bold text-[#0A2B5E]">{c.name}</span>
-                          </span>
-                        </td>
-                        <td className="whitespace-nowrap px-[12px] py-[8px]">
-                          {c.ip ? (
-                            <span className="inline-flex max-w-[190px] items-center truncate rounded-[4px] border border-[#c9d6ec] bg-[#eef3fb] px-[6px] py-[1px] font-mono text-[7.5px] font-semibold text-[#0A2B5E]" title={c.ip}>
-                              {c.ip}
-                            </span>
-                          ) : (
-                            <span className="text-[8px] text-[#94a3b8]">—</span>
-                          )}
-                        </td>
-                        <td className="px-[12px] py-[8px]">
-                          <span className="flex min-w-[190px] flex-wrap items-center gap-[4px]">
-                            <span className="mr-[2px] text-[9px] font-bold text-[#0f172a]">{c.count}</span>
-                            {(Object.keys(KIND) as OffTopicKind[])
-                              .filter((k) => c.byKind[k])
-                              .map((k) => (
-                                <span key={k} className={`inline-flex min-h-[18px] items-center whitespace-nowrap rounded-[4px] px-[6px] text-[7px] font-bold ${KIND[k].tint}`}>
-                                  {KIND[k].label} {c.byKind[k]}
-                                </span>
-                              ))}
-                          </span>
-                        </td>
-                        <td className="whitespace-nowrap px-[12px] py-[8px]">
-                          <span className="block text-[7.5px] font-semibold text-[#334155]">{when(c.lastAt)}</span>
-                          <span className="block text-[7px] text-[#6c7587]">{ago(c.lastAt)}</span>
-                        </td>
-                        <td className="max-w-[210px] px-[12px] py-[8px]">
-                          {c.alertedAt ? (
-                            <>
-                              <span className="inline-flex h-[20px] items-center gap-[4px] rounded-[4px] border border-[#a5d6a7] bg-[#e8f5e9] px-[7px] text-[7px] font-bold text-[#23714a]">
-                                <Check className="h-[10px] w-[10px]" /> Sent {when(c.alertedAt)}
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[980px] border-collapse text-left">
+                    <thead>
+                      <tr className="h-[32px] bg-[#0A2B5E]">
+                        {COLUMNS.map((h, i) => (
+                          <th key={h} className={`whitespace-nowrap px-[12px] py-[6px] text-[7.5px] font-semibold uppercase tracking-wide text-white ${i === COLUMNS.length - 1 ? "text-right" : ""}`}>
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#f0f0ec]">
+                      {shown.map((c, i) => (
+                        <tr key={c.id} className="transition hover:bg-slate-50/80">
+                          <td className="px-[12px] py-[8px] text-[8px] font-semibold text-[#6c7587]">{(current - 1) * PER_PAGE + i + 1}</td>
+                          <td className="px-[12px] py-[8px]">
+                            <span className="flex min-w-[150px] items-center gap-[9px]">
+                              <span className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full text-[7.5px] font-semibold text-white ${avatarOf(c.ip || c.id)}`}>
+                                {initials(c.name)}
                               </span>
-                              {c.alertedTo.length ? (
-                                <span className="mt-[2px] block truncate text-[7px] text-[#6c7587]" title={c.alertedTo.map(pretty).join(", ")}>
-                                  to {c.alertedTo.map(pretty).join(", ")}
-                                </span>
-                              ) : (
-                                <span className="mt-[2px] block text-[7px] font-semibold text-[#c62828]">not delivered</span>
-                              )}
-                            </>
-                          ) : (
-                            <span className="text-[8px] text-[#94a3b8]">—</span>
-                          )}
-                        </td>
-                        {/* Status: active, or blocked (for 24 hours / for good) */}
-                        <td className="whitespace-nowrap px-[12px] py-[8px]">
-                          {!c.block ? (
-                            <span className="inline-flex h-[20px] items-center gap-[4px] rounded-[4px] border border-[#a5d6a7] bg-[#e8f5e9] px-[7px] text-[7px] font-bold text-[#23714a] shadow-xs">
-                              <span className="h-[6px] w-[6px] rounded-full bg-[#22a447]" /> Active
+                              <span className="min-w-0 truncate text-[8px] font-semibold text-[#0A2B5E]">{c.name}</span>
                             </span>
-                          ) : c.block.permanent ? (
-                            <span className="inline-flex h-[20px] items-center gap-[4px] rounded-[4px] border border-[#ef9a9a] bg-[#ffebee] px-[7px] text-[7px] font-bold text-[#c62828] shadow-xs">
-                              <Lock className="h-[10px] w-[10px]" /> Blocked permanently
-                            </span>
-                          ) : (
-                            <>
-                              <span className="inline-flex h-[20px] items-center gap-[4px] rounded-[4px] border border-[#fdc89c] bg-[#fff4ea] px-[7px] text-[7px] font-bold text-[#c2410c] shadow-xs">
-                                <Ban className="h-[10px] w-[10px]" /> Blocked till {when(c.block.until)}
+                          </td>
+                          <td className="whitespace-nowrap px-[12px] py-[8px]">
+                            {c.ip ? (
+                              <span className="inline-flex max-w-[190px] items-center truncate rounded-[4px] border border-[#c9d6ec] bg-[#eef3fb] px-[6px] py-[1px] font-mono text-[7.5px] font-semibold text-[#0A2B5E]" title={c.ip}>
+                                {c.ip}
                               </span>
-                              {!c.block.wholeIp && <span className="mt-[2px] block text-[7px] text-[#9a3412]">this browser only (abusive words)</span>}
-                            </>
-                          )}
-                        </td>
-                        <td className="px-[12px] py-[8px]">
-                          <div className="flex items-center justify-end gap-1.5">
-                            <Link
-                              href={`/chatbot/conversations?id=${c.id}`}
-                              title="Open chat"
-                              aria-label={`Open ${c.name}'s chat`}
-                              className={`${iconBtn} border-[#0A2B5E]/25 bg-[#0A2B5E]/10 text-[#0A2B5E] shadow-[0_2px_6px_rgba(10,43,94,0.12)] hover:bg-[#0A2B5E]/20`}
-                            >
-                              <Eye className="h-[12px] w-[12px]" />
-                            </Link>
-                            {blocking === c.ip ? (
-                              <span className={`${iconBtn} border-[#cbd5e1] bg-white text-[#64748b]`}>
-                                <Loader2 className="h-[12px] w-[12px] animate-spin" />
+                            ) : (
+                              <span className="text-[8px] text-[#94a3b8]">—</span>
+                            )}
+                          </td>
+                          <td className="px-[12px] py-[8px]">
+                            <span className="flex min-w-[190px] flex-wrap items-center gap-[4px]">
+                              <span className="mr-[2px] text-[9px] font-semibold text-[#0f172a]">{c.count}</span>
+                              {(Object.keys(KIND) as OffTopicKind[])
+                                .filter((k) => c.byKind[k])
+                                .map((k) => (
+                                  <span key={k} className={`inline-flex min-h-[18px] items-center whitespace-nowrap rounded-[4px] px-[6px] text-[7px] font-semibold ${KIND[k].tint}`}>
+                                    {KIND[k].label} {c.byKind[k]}
+                                  </span>
+                                ))}
+                            </span>
+                          </td>
+                          <td className="whitespace-nowrap px-[12px] py-[8px]">
+                            <span className="block text-[7.5px] font-semibold text-[#334155]">{when(c.lastAt)}</span>
+                            <span className="block text-[7px] text-[#6c7587]">{ago(c.lastAt)}</span>
+                          </td>
+                          <td className="max-w-[210px] px-[12px] py-[8px]">
+                            {c.alertedAt ? (
+                              <>
+                                <span className="inline-flex h-[20px] items-center gap-[4px] rounded-[4px] border border-[#a5d6a7] bg-[#e8f5e9] px-[7px] text-[7px] font-semibold text-[#23714a]">
+                                  <Check className="h-[10px] w-[10px]" /> Sent {when(c.alertedAt)}
+                                </span>
+                                {c.alertedTo.length ? (
+                                  <span className="mt-[2px] block truncate text-[7px] text-[#6c7587]" title={c.alertedTo.map(pretty).join(", ")}>
+                                    to {c.alertedTo.map(pretty).join(", ")}
+                                  </span>
+                                ) : (
+                                  <span className="mt-[2px] block text-[7px] font-semibold text-[#c62828]">not delivered</span>
+                                )}
+                              </>
+                            ) : (
+                              <span className="text-[8px] text-[#94a3b8]">—</span>
+                            )}
+                          </td>
+                          {/* Status: active, or blocked (for 24 hours / for good) */}
+                          <td className="whitespace-nowrap px-[12px] py-[8px]">
+                            {!c.block ? (
+                              <span className="inline-flex h-[20px] items-center gap-[4px] rounded-[4px] border border-[#a5d6a7] bg-[#e8f5e9] px-[7px] text-[7px] font-semibold text-[#23714a] shadow-xs">
+                                <span className="h-[6px] w-[6px] rounded-full bg-[#22a447]" /> Active
+                              </span>
+                            ) : c.block.permanent ? (
+                              <span className="inline-flex h-[20px] items-center gap-[4px] rounded-[4px] border border-[#ef9a9a] bg-[#ffebee] px-[7px] text-[7px] font-semibold text-[#c62828] shadow-xs">
+                                <Lock className="h-[10px] w-[10px]" /> Blocked permanently
                               </span>
                             ) : (
                               <>
-                                {!c.block && (
-                                  <button
-                                    type="button"
-                                    title="Block for 24 hours"
-                                    aria-label={`Block ${c.name} for 24 hours`}
-                                    onClick={() => void changeBlock(c, "day")}
-                                    disabled={Boolean(blocking) || !c.ip}
-                                    className={`${iconBtn} border-orange-400/30 bg-orange-500/10 text-orange-600 shadow-[0_2px_6px_rgba(249,115,22,0.12)] hover:bg-orange-500/20`}
-                                  >
-                                    <Ban className="h-[12px] w-[12px]" />
-                                  </button>
-                                )}
-                                {!c.block?.permanent && (
-                                  <button
-                                    type="button"
-                                    title="Block permanently"
-                                    aria-label={`Block ${c.name} permanently`}
-                                    onClick={() => void changeBlock(c, "forever")}
-                                    disabled={Boolean(blocking) || !c.ip}
-                                    className={`${iconBtn} border-red-400/30 bg-red-500/10 text-red-600 shadow-[0_2px_6px_rgba(220,38,38,0.12)] hover:bg-red-500/20`}
-                                  >
-                                    <Lock className="h-[12px] w-[12px]" />
-                                  </button>
-                                )}
-                                {c.block && (
-                                  <button
-                                    type="button"
-                                    title="Make active (unblock)"
-                                    aria-label={`Make ${c.name} active`}
-                                    onClick={() => void changeBlock(c, "active")}
-                                    disabled={Boolean(blocking)}
-                                    className={`${iconBtn} border-emerald-400/30 bg-emerald-500/10 text-emerald-600 shadow-[0_2px_6px_rgba(16,185,129,0.12)] hover:bg-emerald-500/20`}
-                                  >
-                                    <ShieldCheck className="h-[12px] w-[12px]" />
-                                  </button>
-                                )}
+                                <span className="inline-flex h-[20px] items-center gap-[4px] rounded-[4px] border border-[#fdc89c] bg-[#fff4ea] px-[7px] text-[7px] font-semibold text-[#c2410c] shadow-xs">
+                                  <Ban className="h-[10px] w-[10px]" /> Blocked till {when(c.block.until)}
+                                </span>
+                                {!c.block.wholeIp && <span className="mt-[2px] block text-[7px] text-[#9a3412]">this browser only (abusive words)</span>}
                               </>
                             )}
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              {/* Footer: the page shown, and the pages */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[8px] text-[8px]">
-                <span className="font-semibold text-[#5f6a7c]">
-                  Total: {chats.length} (Showing {(current - 1) * PER_PAGE + 1}–{Math.min(current * PER_PAGE, chats.length)} of {chats.length})
-                </span>
-                <div className="flex items-center gap-[6px]">
-                  <Pager page={current} pages={pages} onPage={setPage} />
-                  <span className="font-semibold text-[#5f6a7c]">{PER_PAGE} / page</span>
+                          </td>
+                          <td className="px-[12px] py-[8px]">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <Link
+                                href={`/chatbot/conversations?id=${c.id}`}
+                                title="Open chat"
+                                aria-label={`Open ${c.name}'s chat`}
+                                className={`${iconBtn} border-[#0A2B5E]/25 bg-[#0A2B5E]/10 text-[#0A2B5E] shadow-[0_2px_6px_rgba(10,43,94,0.12)] hover:bg-[#0A2B5E]/20`}
+                              >
+                                <Eye className="h-[12px] w-[12px]" />
+                              </Link>
+                              {blocking === c.ip ? (
+                                <span className={`${iconBtn} border-[#cbd5e1] bg-white text-[#64748b]`}>
+                                  <Loader2 className="h-[12px] w-[12px] animate-spin" />
+                                </span>
+                              ) : (
+                                <>
+                                  {!c.block && (
+                                    <button
+                                      type="button"
+                                      title="Block for 24 hours"
+                                      aria-label={`Block ${c.name} for 24 hours`}
+                                      onClick={() => void changeBlock(c, "day")}
+                                      disabled={Boolean(blocking) || !c.ip}
+                                      className={`${iconBtn} border-orange-400/30 bg-orange-500/10 text-orange-600 shadow-[0_2px_6px_rgba(249,115,22,0.12)] hover:bg-orange-500/20`}
+                                    >
+                                      <Ban className="h-[12px] w-[12px]" />
+                                    </button>
+                                  )}
+                                  {!c.block?.permanent && (
+                                    <button
+                                      type="button"
+                                      title="Block permanently"
+                                      aria-label={`Block ${c.name} permanently`}
+                                      onClick={() => void changeBlock(c, "forever")}
+                                      disabled={Boolean(blocking) || !c.ip}
+                                      className={`${iconBtn} border-red-400/30 bg-red-500/10 text-red-600 shadow-[0_2px_6px_rgba(220,38,38,0.12)] hover:bg-red-500/20`}
+                                    >
+                                      <Lock className="h-[12px] w-[12px]" />
+                                    </button>
+                                  )}
+                                  {c.block && (
+                                    <button
+                                      type="button"
+                                      title="Make active (unblock)"
+                                      aria-label={`Make ${c.name} active`}
+                                      onClick={() => void changeBlock(c, "active")}
+                                      disabled={Boolean(blocking)}
+                                      className={`${iconBtn} border-emerald-400/30 bg-emerald-500/10 text-emerald-600 shadow-[0_2px_6px_rgba(16,185,129,0.12)] hover:bg-emerald-500/20`}
+                                    >
+                                      <ShieldCheck className="h-[12px] w-[12px]" />
+                                    </button>
+                                  )}
+                                </>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-              </div>
+                {/* Footer: the page shown, and the pages */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[8px] text-[8px]">
+                  <span className="font-semibold text-[#5f6a7c]">
+                    Total: {chats.length} (Showing {(current - 1) * PER_PAGE + 1}–{Math.min(current * PER_PAGE, chats.length)} of {chats.length})
+                  </span>
+                  <div className="flex items-center gap-[6px]">
+                    <Pager page={current} pages={pages} onPage={setPage} />
+                    <span className="font-semibold text-[#5f6a7c]">{PER_PAGE} / page</span>
+                  </div>
+                </div>
               </div>
             ) : (
               <p className="rounded-[8px] bg-[#f8fafc] p-[12px] text-[9.5px] text-[#64748b]">

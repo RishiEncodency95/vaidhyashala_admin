@@ -263,7 +263,7 @@ const errText = (err: unknown, fallback: string): string =>
 function Field({ label, hint, required, children }: { label: string; hint?: string; required?: boolean; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-[5px] block text-xs font-medium text-[#665B53]">{label}{required && <span className="ml-0.5 font-bold text-red-600">*</span>}</span>
+      <span className="mb-[5px] block text-xs font-medium text-[#665B53]">{label}{required && <span className="ml-0.5 font-semibold text-red-600">*</span>}</span>
       {children}
       {hint && <span className="mt-1 block text-[11.5px] text-[#81766E]">{hint}</span>}
     </label>
@@ -317,7 +317,7 @@ function Countdown({ expiryDate, status }: { expiryDate: string; status: UIStatu
       {parts.map((part) => (
         <span key={part.unit} className={`flex h-[31px] flex-col items-center justify-center rounded-md border shadow-[0_1px_2px_rgba(15,23,42,.04)] ${tone.cell}`}>
           <b className="font-mono text-[10.5px] leading-none tabular-nums">{String(part.value).padStart(2, "0")}</b>
-          <small className={`mt-0.5 text-[6px] font-bold uppercase leading-none ${tone.unit}`}>{part.unit}</small>
+          <small className={`mt-0.5 text-[6px] font-semibold uppercase leading-none ${tone.unit}`}>{part.unit}</small>
         </span>
       ))}
     </span>
@@ -874,18 +874,18 @@ export default function SystemServicesPage() {
               </button>
             </div>
             {showAccess && <>
-            <Field label="Account" hint="Login email, username or account id">
-              <input className="w-full rounded-lg border border-[#D8D0C7] bg-white px-2.5 py-2 text-[13px] text-[#261B15] placeholder:text-[#81766E] focus:border-[#8B6A3E] focus:outline-none focus:ring-4 focus:ring-[#F5ECDD]" value={form.accountIdentifier}
-                onChange={(e) => setForm({ ...form, accountIdentifier: e.target.value })} />
-            </Field>
-            <Field label="Dashboard URL">
-              <input className="w-full rounded-lg border border-[#D8D0C7] bg-white px-2.5 py-2 text-[13px] text-[#261B15] placeholder:text-[#81766E] focus:border-[#8B6A3E] focus:outline-none focus:ring-4 focus:ring-[#F5ECDD]" value={form.loginUrl} placeholder="https://dashboard.provider.com"
-                onChange={(e) => setForm({ ...form, loginUrl: e.target.value })} />
-            </Field>
-            <Field label="Credential name">
-              <input className="w-full rounded-lg border border-[#D8D0C7] bg-white px-2.5 py-2 text-[13px] text-[#261B15] placeholder:text-[#81766E] focus:border-[#8B6A3E] focus:outline-none focus:ring-4 focus:ring-[#F5ECDD]" value={form.secretLabel} placeholder={CREDENTIAL_NAME[form.category]}
-                onChange={(e) => setForm({ ...form, secretLabel: e.target.value })} />
-            </Field>
+              <Field label="Account" hint="Login email, username or account id">
+                <input className="w-full rounded-lg border border-[#D8D0C7] bg-white px-2.5 py-2 text-[13px] text-[#261B15] placeholder:text-[#81766E] focus:border-[#8B6A3E] focus:outline-none focus:ring-4 focus:ring-[#F5ECDD]" value={form.accountIdentifier}
+                  onChange={(e) => setForm({ ...form, accountIdentifier: e.target.value })} />
+              </Field>
+              <Field label="Dashboard URL">
+                <input className="w-full rounded-lg border border-[#D8D0C7] bg-white px-2.5 py-2 text-[13px] text-[#261B15] placeholder:text-[#81766E] focus:border-[#8B6A3E] focus:outline-none focus:ring-4 focus:ring-[#F5ECDD]" value={form.loginUrl} placeholder="https://dashboard.provider.com"
+                  onChange={(e) => setForm({ ...form, loginUrl: e.target.value })} />
+              </Field>
+              <Field label="Credential name">
+                <input className="w-full rounded-lg border border-[#D8D0C7] bg-white px-2.5 py-2 text-[13px] text-[#261B15] placeholder:text-[#81766E] focus:border-[#8B6A3E] focus:outline-none focus:ring-4 focus:ring-[#F5ECDD]" value={form.secretLabel} placeholder={CREDENTIAL_NAME[form.category]}
+                  onChange={(e) => setForm({ ...form, secretLabel: e.target.value })} />
+              </Field>
             </>}
           </div>
 
@@ -1083,21 +1083,21 @@ export default function SystemServicesPage() {
               <div className="flex items-start gap-3 rounded-xl border border-[#EAE5DE] bg-[#FCFBF9] p-3.5">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#F5ECDD] text-[#684A29]"><DetailIcon size={20} /></span>
                 <div className="min-w-0">
-                  <p className="m-0 text-sm font-bold text-[#261B15]">{CAT_LABEL[viewing.category]}</p>
+                  <p className="m-0 text-sm font-semibold text-[#261B15]">{CAT_LABEL[viewing.category]}</p>
                   <p className="mb-0 mt-1 text-[12px] leading-5 text-[#665B53]">{CATEGORY_HELP[viewing.category]}</p>
                   {viewing.loginUrl && <a className="mt-1.5 inline-flex items-center gap-1 text-[12px] font-semibold text-[#684A29] hover:underline" href={viewing.loginUrl} target="_blank" rel="noreferrer">Open Provider Dashboard <ExternalLink size={12} /></a>}
                 </div>
               </div>
 
               <section>
-                <p className="mb-2 text-[11px] font-bold uppercase tracking-[.08em] text-[#81766E]">Service Overview</p>
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[.08em] text-[#81766E]">Service Overview</p>
                 <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-[#EAE5DE] max-[620px]:grid-cols-1">
                   {overviewRows.map((row) => <div key={row.label} className="border-b border-r border-[#EEE9E3] px-3 py-2.5 last:border-b-0"><p className="m-0 text-[10px] font-semibold uppercase tracking-wide text-[#81766E]">{row.label}</p><p className="mb-0 mt-1 break-words text-[12.5px] font-semibold text-[#261B15]">{row.value}</p></div>)}
                 </div>
               </section>
 
               <section>
-                <p className="mb-2 text-[11px] font-bold uppercase tracking-[.08em] text-[#81766E]">{CAT_LABEL[viewing.category]} Technical Details</p>
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[.08em] text-[#81766E]">{CAT_LABEL[viewing.category]} Technical Details</p>
                 {technicalRows.length ? (
                   <div className="grid grid-cols-2 gap-2 max-[620px]:grid-cols-1">
                     {technicalRows.map((row) => <div key={row.label} className="rounded-lg border border-[#EAE5DE] bg-white px-3 py-2.5"><p className="m-0 text-[10px] font-semibold text-[#81766E]">{row.label}</p><p className="mb-0 mt-1 break-all text-[12.5px] font-semibold text-[#261B15]">{row.value}</p></div>)}
@@ -1105,7 +1105,7 @@ export default function SystemServicesPage() {
                 ) : <p className="m-0 rounded-lg border border-dashed border-[#D8D0C7] bg-[#FCFBF9] px-3 py-4 text-center text-[12px] text-[#81766E]">No technical details added yet. Edit this service to complete them.</p>}
               </section>
 
-              {viewing.notes && <section><p className="mb-2 text-[11px] font-bold uppercase tracking-[.08em] text-[#81766E]">Notes</p><p className="m-0 whitespace-pre-wrap rounded-lg bg-[#FAF8F5] p-3 text-[12.5px] leading-5 text-[#4A4039]">{viewing.notes}</p></section>}
+              {viewing.notes && <section><p className="mb-2 text-[11px] font-semibold uppercase tracking-[.08em] text-[#81766E]">Notes</p><p className="m-0 whitespace-pre-wrap rounded-lg bg-[#FAF8F5] p-3 text-[12.5px] leading-5 text-[#4A4039]">{viewing.notes}</p></section>}
             </div>
           );
         })()}

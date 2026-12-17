@@ -84,10 +84,10 @@ export default function ChatbotUsagePage() {
   const since = t?.trackedSince ? new Date(t.trackedSince).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "17 Nov 2026";
   const parts = t
     ? [
-        { label: "AI replies & notes (OpenAI)", inr: t.cost.llmInr, note: `${(t.tokens.in / 1000).toFixed(1)}k tokens in · ${(t.tokens.out / 1000).toFixed(1)}k out`, color: "bg-[#0A2B5E]" },
-        { label: "Speech-to-text (Deepgram / Sarvam)", inr: t.cost.sttInr, note: `${t.sttMinutes} min heard`, color: "bg-[#fd6e15]" },
-        { label: "Her voice (ElevenLabs / Sarvam)", inr: t.cost.ttsInr, note: `${t.ttsChars.toLocaleString("en-IN")} characters spoken`, color: "bg-[#23714a]" },
-      ]
+      { label: "AI replies & notes (OpenAI)", inr: t.cost.llmInr, note: `${(t.tokens.in / 1000).toFixed(1)}k tokens in · ${(t.tokens.out / 1000).toFixed(1)}k out`, color: "bg-[#0A2B5E]" },
+      { label: "Speech-to-text (Deepgram / Sarvam)", inr: t.cost.sttInr, note: `${t.sttMinutes} min heard`, color: "bg-[#fd6e15]" },
+      { label: "Her voice (ElevenLabs / Sarvam)", inr: t.cost.ttsInr, note: `${t.ttsChars.toLocaleString("en-IN")} characters spoken`, color: "bg-[#23714a]" },
+    ]
     : [];
   const partMax = Math.max(0.01, ...parts.map((p) => p.inr));
 
@@ -103,9 +103,8 @@ export default function ChatbotUsagePage() {
                 setRange(r.key);
                 setPage(1);
               }}
-              className={`whitespace-nowrap rounded-[5px] px-[9px] py-[4px] text-[8.5px] font-semibold transition ${
-                range === r.key ? "bg-[#0A2B5E] text-white shadow-[0_3px_8px_rgba(10,43,94,0.25)]" : "text-[#334155] hover:bg-white"
-              }`}
+              className={`whitespace-nowrap rounded-[5px] px-[9px] py-[4px] text-[8.5px] font-semibold transition ${range === r.key ? "bg-[#0A2B5E] text-white shadow-[0_3px_8px_rgba(10,43,94,0.25)]" : "text-[#334155] hover:bg-white"
+                }`}
             >
               {r.label}
             </button>
@@ -159,7 +158,7 @@ export default function ChatbotUsagePage() {
             <p className={mutedText}>
               Vidya&apos;s Module 31: the team is emailed at 50% and 75%; general questions pause at 90%; past the ordinary budget only genuine needs
               get AI replies.{" "}
-              <Link href="/chatbot/settings" className="font-bold text-[#e85a05] hover:underline">
+              <Link href="/chatbot/settings" className="font-semibold text-[#e85a05] hover:underline">
                 Change the budget
               </Link>
               {budget.alerts.length > 0 && ` · Alerts this month: ${budget.alerts.map((a) => (/^\d+$/.test(a.threshold) ? `${a.threshold}%` : a.threshold)).join(", ")}`}
@@ -187,7 +186,7 @@ export default function ChatbotUsagePage() {
           <p className={`pt-[2px] ${mutedText}`}>
             Estimated at the providers&apos; list prices, kept from {since} on (older chats show &ldquo;—&rdquo;).
             {t && t.cost.unattachedInr > 0 ? ` ${rupees(t.cost.unattachedInr)} of it isn't tied to one chat (replies read out, voice messages).` : ""} Phone calls with the AI Calling agents are in{" "}
-            <Link href="/calling/overview" className="font-bold text-[#e85a05] hover:underline">
+            <Link href="/calling/overview" className="font-semibold text-[#e85a05] hover:underline">
               AI Calling
             </Link>
             .

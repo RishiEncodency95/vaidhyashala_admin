@@ -347,7 +347,7 @@ export default function ContactUsPage() {
         ================================================= */}
         <div className="mb-[14px] flex flex-wrap items-start justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
           <div>
-            <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]">
+            <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]">
               Contact Us Messages
             </h1>
             <p className="mt-0.5 text-[9px] font-medium text-[#6c7587]">
@@ -358,7 +358,7 @@ export default function ContactUsPage() {
           {/* DATE FILTER */}
           <div className="flex flex-wrap items-center gap-[6px]">
             <CalendarDays className="h-[13px] w-[13px] text-[#6c7587]" />
-            <label className="flex items-center gap-1 text-[8.5px] font-bold uppercase tracking-wide text-[#6c7587]">
+            <label className="flex items-center gap-1 text-[8.5px] font-semibold uppercase tracking-wide text-[#6c7587]">
               From
               <input
                 type="date"
@@ -371,7 +371,7 @@ export default function ContactUsPage() {
                 className="h-[26px] rounded-[5px] border border-[#e5e6e2] bg-white px-[6px] text-[9.5px] font-medium normal-case text-[#414b5e] outline-none focus:border-[#8fa98e]"
               />
             </label>
-            <label className="flex items-center gap-1 text-[8.5px] font-bold uppercase tracking-wide text-[#6c7587]">
+            <label className="flex items-center gap-1 text-[8.5px] font-semibold uppercase tracking-wide text-[#6c7587]">
               To
               <input
                 type="date"
@@ -392,7 +392,7 @@ export default function ContactUsPage() {
                   setDateTo("");
                   setPage(1);
                 }}
-                className="inline-flex h-[26px] items-center gap-1 rounded-[5px] border border-[#e5e6e2] bg-white px-[8px] text-[9px] font-bold text-[#6c7587] transition hover:bg-slate-50 hover:text-[#18233b]"
+                className="inline-flex h-[26px] items-center gap-1 rounded-[5px] border border-[#e5e6e2] bg-white px-[8px] text-[9px] font-semibold text-[#6c7587] transition hover:bg-slate-50 hover:text-[#18233b]"
               >
                 <X className="h-[10px] w-[10px]" />
                 Clear
@@ -459,9 +459,8 @@ export default function ContactUsPage() {
                 key={t.key}
                 type="button"
                 onClick={() => changeTab(t.key)}
-                className={`relative pb-[9px] text-[10px] font-bold transition-colors ${
-                  tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"
-                }`}
+                className={`relative pb-[9px] text-[10px] font-semibold transition-colors ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"
+                  }`}
               >
                 {t.label} ({counts[t.key === "all" ? "all" : t.key]})
                 {tab === t.key && <span className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#166b40]" />}
@@ -491,15 +490,15 @@ export default function ContactUsPage() {
             <table className="w-full min-w-[980px] border-collapse text-left">
               <thead>
                 <tr className="h-[32px] border-b border-[#e8e5df] bg-[#233D4D]">
-                  <th className="w-[36px] px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">S.No</th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">Name</th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">Email</th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">WhatsApp No.</th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">Alternate No.</th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">Subject</th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">Status</th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">Received</th>
-                  <th className="px-[12px] py-[6px] text-right text-[8.5px] font-bold text-white uppercase tracking-wider">Actions</th>
+                  <th className="w-[36px] px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">S.No</th>
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">Name</th>
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">Email</th>
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">WhatsApp No.</th>
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">Alternate No.</th>
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">Subject</th>
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">Status</th>
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">Received</th>
+                  <th className="px-[12px] py-[6px] text-right text-[8.5px] font-semibold text-white uppercase tracking-wider">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#f0f0ec]">
@@ -529,13 +528,13 @@ export default function ContactUsPage() {
                         <button
                           type="button"
                           onClick={() => setViewing(enquiry)}
-                          className="text-[9px] font-bold text-[#4B1426] hover:underline"
+                          className="text-[9px] font-semibold text-[#4B1426] hover:underline"
                         >
                           {enquiry.name}
                         </button>
                       </td>
                       <td className="px-[12px] py-[8px] text-[9px] font-medium text-[#334155]">{enquiry.email || "—"}</td>
-                      <td className="px-[12px] py-[8px] text-[9px] font-bold text-[#166534]">{enquiry.phone}</td>
+                      <td className="px-[12px] py-[8px] text-[9px] font-semibold text-[#166534]">{enquiry.phone}</td>
                       <td className="px-[12px] py-[8px] text-[9px] font-medium text-[#334155]">{enquiry.alternatePhone || "—"}</td>
                       <td className="max-w-[160px] truncate px-[12px] py-[8px] text-[9px] font-medium text-[#334155]" title={enquiry.subject}>
                         {enquiry.subject || "—"}
@@ -546,14 +545,14 @@ export default function ContactUsPage() {
                           disabled={updatingId === enquiry._id}
                           onClick={(e) => e.stopPropagation()}
                           onChange={(e) => handleStatusChange(enquiry._id, e.target.value as ContactEnquiryStatus)}
-                          className={`h-[22px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-bold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition disabled:opacity-50 ${STATUS_STYLES[enquiry.status]}`}
+                          className={`h-[22px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-semibold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition disabled:opacity-50 ${STATUS_STYLES[enquiry.status]}`}
                           style={{
                             backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                           }}
                         >
-                          <option value="pending" className="bg-white font-bold text-[#b78103]">Pending</option>
-                          <option value="contacted" className="bg-white font-bold text-[#0369a1]">Contacted</option>
-                          <option value="resolved" className="bg-white font-bold text-[#23714a]">Resolved</option>
+                          <option value="pending" className="bg-white font-semibold text-[#b78103]">Pending</option>
+                          <option value="contacted" className="bg-white font-semibold text-[#0369a1]">Contacted</option>
+                          <option value="resolved" className="bg-white font-semibold text-[#23714a]">Resolved</option>
                         </select>
                       </td>
                       <td className="px-[12px] py-[8px] text-[8.5px] font-medium text-[#6c7587]">{formatDateTime(enquiry.createdAt)}</td>
@@ -614,11 +613,10 @@ export default function ContactUsPage() {
                     key={pageNum}
                     type="button"
                     onClick={() => setPage(pageNum)}
-                    className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-bold transition ${
-                      safePage === pageNum
+                    className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-semibold transition ${safePage === pageNum
                         ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs"
                         : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-                    }`}
+                      }`}
                   >
                     {pageNum}
                   </button>
@@ -683,14 +681,14 @@ export default function ContactUsPage() {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[13px] font-bold text-[#18233b]">{viewing.name}</p>
+                <p className="text-[13px] font-semibold text-[#18233b]">{viewing.name}</p>
                 <p className="text-[10px] font-medium text-[#6c7587]">{formatDateTime(viewing.createdAt)}</p>
               </div>
               <select
                 value={viewing.status}
                 disabled={updatingId === viewing._id}
                 onChange={(e) => handleStatusChange(viewing._id, e.target.value as ContactEnquiryStatus)}
-                className={`h-[26px] cursor-pointer appearance-none rounded-[4px] px-[10px] pr-[24px] text-[9px] font-bold outline-none bg-no-repeat bg-[right_7px_center] shadow-xs transition disabled:opacity-50 ${STATUS_STYLES[viewing.status]}`}
+                className={`h-[26px] cursor-pointer appearance-none rounded-[4px] px-[10px] pr-[24px] text-[9px] font-semibold outline-none bg-no-repeat bg-[right_7px_center] shadow-xs transition disabled:opacity-50 ${STATUS_STYLES[viewing.status]}`}
                 style={{
                   backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                 }}
@@ -710,7 +708,7 @@ export default function ContactUsPage() {
               ].map(({ label, value, icon: FieldIcon }) => (
                 <div key={label} className="rounded-[4px] border border-[#e4e7eb] bg-[#f8fafc] px-2.5 py-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="flex items-center gap-1 text-[8px] font-bold uppercase tracking-wide text-[#94a3b8]">
+                    <p className="flex items-center gap-1 text-[8px] font-semibold uppercase tracking-wide text-[#94a3b8]">
                       <FieldIcon className="h-2.5 w-2.5" />
                       {label}
                     </p>
@@ -729,7 +727,7 @@ export default function ContactUsPage() {
             </div>
 
             <div>
-              <p className="mb-1 text-[8px] font-bold uppercase tracking-wide text-[#94a3b8]">Message</p>
+              <p className="mb-1 text-[8px] font-semibold uppercase tracking-wide text-[#94a3b8]">Message</p>
               <div className="rounded-[4px] border border-[#e4e7eb] bg-[#f8fafc] p-3 text-[11px] leading-relaxed text-[#334155] whitespace-pre-wrap">
                 {viewing.message}
               </div>

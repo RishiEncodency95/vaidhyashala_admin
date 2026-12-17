@@ -145,7 +145,7 @@ function InitialsBadge({
 
   return (
     <div
-      className="relative shrink-0 flex items-center justify-center rounded-full font-bold uppercase tracking-wider font-poppins border-[2px] border-white shadow-sm transition-transform"
+      className="relative shrink-0 flex items-center justify-center rounded-full font-semibold uppercase tracking-wider font-poppins border-[2px] border-white shadow-sm transition-transform"
       style={{
         width: size,
         height: size,
@@ -297,7 +297,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
             return parsed.user.name.trim();
           }
         }
-      } catch {}
+      } catch { }
       try {
         const rawUser = localStorage.getItem("admin_user");
         if (rawUser) {
@@ -306,7 +306,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
             return parsed.name.trim();
           }
         }
-      } catch {}
+      } catch { }
     }
     return "Vansh Chaudhary";
   };
@@ -604,19 +604,19 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
       updatedList = testimonials.map((t) =>
         t.id === editingId
           ? {
-              ...t,
-              name: formName.trim(),
-              role: formRole.trim() || "Exhibitor",
-              location: formLocation.trim(),
-              rating: formRating,
-              message: formMessage.trim(),
-              status: formStatus,
-              color: formColor,
-              logo: formLogo.trim(),
-              logoAlt: formLogo.trim() ? formLogoAlt.trim() : "",
-              author: adminName,
-              date: nowFormatted,
-            }
+            ...t,
+            name: formName.trim(),
+            role: formRole.trim() || "Exhibitor",
+            location: formLocation.trim(),
+            rating: formRating,
+            message: formMessage.trim(),
+            status: formStatus,
+            color: formColor,
+            logo: formLogo.trim(),
+            logoAlt: formLogo.trim() ? formLogoAlt.trim() : "",
+            author: adminName,
+            date: nowFormatted,
+          }
           : t
       );
       setTestimonials(updatedList);
@@ -705,9 +705,9 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
         value:
           testimonials.length > 0
             ? (
-                testimonials.reduce((acc, curr) => acc + (curr.rating || 5), 0) /
-                testimonials.length
-              ).toFixed(1)
+              testimonials.reduce((acc, curr) => acc + (curr.rating || 5), 0) /
+              testimonials.length
+            ).toFixed(1)
             : "0.0",
         suffix: "/ 5",
         icon: Star,
@@ -821,7 +821,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
         <div className="mb-[18px] flex shrink-0 items-center justify-between border-b-[2px] border-[#293681] pb-[8px]">
           <div>
             <h1
-              className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
+              className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
               style={{ color: "#23471d" }}
             >
               {config.heading}
@@ -891,9 +891,8 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
               >
                 <div className="flex items-start gap-1.5">
                   <div
-                    className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${
-                      toneClass[item.tone as keyof typeof toneClass]
-                    }`}
+                    className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${toneClass[item.tone as keyof typeof toneClass]
+                      }`}
                   >
                     <Icon className="h-4 w-4" />
                   </div>
@@ -921,7 +920,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                       </span>
 
                       {item.suffix && (
-                        <span className="mb-0.5 text-[9.5px] font-bold">
+                        <span className="mb-0.5 text-[9.5px] font-semibold">
                           {item.suffix}
                         </span>
                       )}
@@ -1014,11 +1013,10 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                 <button
                   type="button"
                   onClick={() => setViewMode("table")}
-                  className={`flex h-[32px] w-[32px] items-center justify-center rounded-[4px] transition cursor-pointer ${
-                    viewMode === "table"
+                  className={`flex h-[32px] w-[32px] items-center justify-center rounded-[4px] transition cursor-pointer ${viewMode === "table"
                       ? "bg-[#233D4D] text-white shadow-xs"
                       : "text-[#59657a] hover:bg-slate-100"
-                  }`}
+                    }`}
                   title="Table View"
                 >
                   <List className="h-[15px] w-[15px]" />
@@ -1026,11 +1024,10 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                 <button
                   type="button"
                   onClick={() => setViewMode("grid")}
-                  className={`flex h-[32px] w-[32px] items-center justify-center rounded-[4px] transition cursor-pointer ${
-                    viewMode === "grid"
+                  className={`flex h-[32px] w-[32px] items-center justify-center rounded-[4px] transition cursor-pointer ${viewMode === "grid"
                       ? "bg-[#233D4D] text-white shadow-xs"
                       : "text-[#59657a] hover:bg-slate-100"
-                  }`}
+                    }`}
                   title="Grid View"
                 >
                   <Grid className="h-[15px] w-[15px]" />
@@ -1062,25 +1059,25 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                             onChange={handleToggleSelectAll}
                           />
                         </th>
-                        <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Order
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Testimonials Name
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Location
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Rating
                         </th>
-                        <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Updated By
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Status
                         </th>
-                        <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Actions
                         </th>
                       </tr>
@@ -1101,9 +1098,8 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                             <tr
                               key={item.id}
                               onClick={() => setSelectedId(item.id)}
-                              className={`transition hover:bg-slate-50/80 cursor-pointer ${
-                                isCurrent ? "bg-[#f4faf6]" : ""
-                              }`}
+                              className={`transition hover:bg-slate-50/80 cursor-pointer ${isCurrent ? "bg-[#f4faf6]" : ""
+                                }`}
                             >
                               <td className="px-[12px] py-[8px] text-center">
                                 <input
@@ -1133,7 +1129,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                                   />
                                   <div className="min-w-0 flex-1">
                                     <p
-                                      className="text-[10.5px] font-bold truncate"
+                                      className="text-[10.5px] font-semibold truncate"
                                       style={{ color: item.color || "#19274a" }}
                                     >
                                       {item.name}
@@ -1147,7 +1143,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
 
                               {/* LOCATION COLUMN (Replaces Category) */}
                               <td className="px-[12px] py-[8px] whitespace-nowrap">
-                                <div className="flex items-center gap-1 text-[9px] font-bold text-[#0f766e]">
+                                <div className="flex items-center gap-1 text-[9px] font-semibold text-[#0f766e]">
                                   <MapPin className="h-3 w-3 text-[#d26019] shrink-0" />
                                   <span>{item.location || "Haridwar"}</span>
                                 </div>
@@ -1156,7 +1152,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                               <td className="px-[12px] py-[8px] whitespace-nowrap">
                                 <div className="flex items-center gap-[6px]">
                                   <RatingStars value={item.rating} size={11} />
-                                  <span className="text-[8.5px] font-bold text-[#b45309]">
+                                  <span className="text-[8.5px] font-semibold text-[#b45309]">
                                     {item.rating.toFixed(1)}
                                   </span>
                                 </div>
@@ -1165,7 +1161,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                               {/* UPDATED BY COLUMN */}
                               <td className="px-[12px] py-[8px] whitespace-nowrap">
                                 <div className="flex flex-col items-start leading-tight">
-                                  <span className="text-[9px] font-bold text-[#dc2626] whitespace-nowrap">
+                                  <span className="text-[9px] font-semibold text-[#dc2626] whitespace-nowrap">
                                     {item.author || getAdminDisplayName()}
                                   </span>
                                   <span className="text-[8px] font-medium text-[#64748b] mt-0.5 whitespace-nowrap">
@@ -1183,24 +1179,23 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                                   onChange={(e) => {
                                     handleStatusChange(item.id, e.target.value as TestimonialStatus);
                                   }}
-                                  className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-bold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${
-                                    item.status === "Published"
+                                  className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-semibold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${item.status === "Published"
                                       ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                                       : item.status === "Pending Review"
-                                      ? "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
-                                      : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                                  }`}
+                                        ? "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
+                                        : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
+                                    }`}
                                   style={{
                                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                                   }}
                                 >
-                                  <option value="Published" className="bg-white text-[#23714a] font-bold">
+                                  <option value="Published" className="bg-white text-[#23714a] font-semibold">
                                     Published
                                   </option>
-                                  <option value="Pending Review" className="bg-white text-[#b78103] font-bold">
+                                  <option value="Pending Review" className="bg-white text-[#b78103] font-semibold">
                                     Pending Review
                                   </option>
-                                  <option value="Hidden" className="bg-white text-[#c62828] font-bold">
+                                  <option value="Hidden" className="bg-white text-[#c62828] font-semibold">
                                     Hidden
                                   </option>
                                 </select>
@@ -1261,7 +1256,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[6px] text-[8px]">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-[#2563eb]">
-                      Total Testimonials: <strong className="font-bold text-[#1d4ed8]">{filteredRows.length}</strong>
+                      Total Testimonials: <strong className="font-semibold text-[#1d4ed8]">{filteredRows.length}</strong>
                     </span>
                     <span className="text-[7.5px] text-[#8a92a0]">
                       (Showing {(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filteredRows.length)} of {filteredRows.length})
@@ -1284,11 +1279,10 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                         key={pageNum}
                         type="button"
                         onClick={() => setCurrentPage(pageNum)}
-                        className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-bold transition cursor-pointer ${
-                          currentPage === pageNum
+                        className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-semibold transition cursor-pointer ${currentPage === pageNum
                             ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs"
                             : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-                        }`}
+                          }`}
                       >
                         {pageNum}
                       </button>
@@ -1328,11 +1322,10 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                     <div
                       key={item.id}
                       onClick={() => setSelectedId(item.id)}
-                      className={`group relative flex flex-col rounded-[12px] border bg-white p-3.5 shadow-sm transition-all cursor-pointer ${
-                        isCurrent
+                      className={`group relative flex flex-col rounded-[12px] border bg-white p-3.5 shadow-sm transition-all cursor-pointer ${isCurrent
                           ? "border-[#1b5e20] ring-2 ring-[#1b5e20]/25 shadow-md"
                           : "border-[#e4e7eb] hover:border-slate-300"
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center gap-2.5">
                         <InitialsBadge
@@ -1344,7 +1337,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                         />
                         <div className="min-w-0 flex-1">
                           <p
-                            className="text-[11px] font-bold truncate"
+                            className="text-[11px] font-semibold truncate"
                             style={{ color: item.color || "#19274a" }}
                           >
                             {item.name}
@@ -1352,19 +1345,18 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                           <span className="text-[8.5px] font-semibold text-[#4B1426] truncate block">
                             {item.role}
                           </span>
-                          <span className="flex items-center gap-1 text-[8px] font-bold text-[#d26019] mt-0.5">
+                          <span className="flex items-center gap-1 text-[8px] font-semibold text-[#d26019] mt-0.5">
                             <MapPin className="h-2.5 w-2.5" />
                             {item.location}
                           </span>
                         </div>
                         <span
-                          className={`shrink-0 rounded-[3px] px-1.5 py-0.5 text-[7.5px] font-bold ${
-                            item.status === "Published"
+                          className={`shrink-0 rounded-[3px] px-1.5 py-0.5 text-[7.5px] font-semibold ${item.status === "Published"
                               ? "bg-[#e8f5e9] text-[#23714a]"
                               : item.status === "Pending Review"
-                              ? "bg-[#fff8e1] text-[#b78103]"
-                              : "bg-[#ffebee] text-[#c62828]"
-                          }`}
+                                ? "bg-[#fff8e1] text-[#b78103]"
+                                : "bg-[#ffebee] text-[#c62828]"
+                            }`}
                         >
                           {item.status}
                         </span>
@@ -1377,7 +1369,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                       <div className="mt-2.5 flex items-center justify-between border-t border-slate-100 pt-2 text-[8px]">
                         <div className="flex items-center gap-1">
                           <RatingStars value={item.rating} size={10} />
-                          <span className="font-bold text-[#b45309]">{item.rating.toFixed(1)}</span>
+                          <span className="font-semibold text-[#b45309]">{item.rating.toFixed(1)}</span>
                         </div>
                         <span className="font-semibold text-[#dc2626]">{item.date}</span>
                       </div>
@@ -1400,7 +1392,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
               }}
             >
               <div className="flex items-center justify-between">
-                <h2 className="text-[12px] font-bold text-[#19274a]">
+                <h2 className="text-[12px] font-semibold text-[#19274a]">
                   Testimonial Details
                 </h2>
                 <ChevronDown className="h-[14px] w-[14px] rotate-180 text-[#59657a]" />
@@ -1418,7 +1410,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                       textSize={18}
                     />
                     <p
-                      className="mt-2.5 text-[12px] font-bold text-center"
+                      className="mt-2.5 text-[12px] font-semibold text-center"
                       style={{ color: selected.color || "#19274a" }}
                     >
                       {selected.name}
@@ -1427,14 +1419,14 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                       {selected.role}
                     </p>
 
-                    <div className="mt-1 flex items-center gap-1 text-[9px] font-bold text-[#d26019]">
+                    <div className="mt-1 flex items-center gap-1 text-[9px] font-semibold text-[#d26019]">
                       <MapPin className="h-3 w-3" />
                       <span>{selected.location}</span>
                     </div>
 
                     <div className="mt-1.5 flex items-center gap-1">
                       <RatingStars value={selected.rating} size={11} />
-                      <span className="text-[9px] font-bold text-[#b45309]">
+                      <span className="text-[9px] font-semibold text-[#b45309]">
                         {selected.rating.toFixed(1)}
                       </span>
                     </div>
@@ -1455,13 +1447,12 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                       Badge Theme
                     </span>
                     <span
-                      className={`shrink-0 rounded-[4px] px-[8px] py-[2px] text-[8.5px] font-bold ${
-                        selected.status === "Published"
+                      className={`shrink-0 rounded-[4px] px-[8px] py-[2px] text-[8.5px] font-semibold ${selected.status === "Published"
                           ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                           : selected.status === "Pending Review"
-                          ? "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
-                          : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                      }`}
+                            ? "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
+                            : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
+                        }`}
                     >
                       {selected.status}
                     </span>
@@ -1471,14 +1462,14 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                   <div className="mt-[12px] space-y-[7px] text-[9px]">
                     <p className="flex items-center justify-between">
                       <span className="font-semibold text-[#69758c]">Location:</span>
-                      <span className="font-bold flex items-center gap-1 text-[#0f766e]">
+                      <span className="font-semibold flex items-center gap-1 text-[#0f766e]">
                         <MapPin className="h-2.5 w-2.5 text-[#d26019]" />
                         {selected.location}
                       </span>
                     </p>
                     <p className="flex items-center justify-between">
                       <span className="font-semibold text-[#69758c]">Rating:</span>
-                      <span className="font-bold text-[#b45309]">
+                      <span className="font-semibold text-[#b45309]">
                         {selected.rating} / 5 Stars
                       </span>
                     </p>
@@ -1501,7 +1492,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                     <button
                       type="button"
                       onClick={() => handleOpenEditModal(selected)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-bold text-[#334155] shadow-xs transition hover:bg-slate-50 cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-semibold text-[#334155] shadow-xs transition hover:bg-slate-50 cursor-pointer"
                     >
                       <Pencil className="h-3 w-3 text-blue-600" />
                       Edit
@@ -1514,7 +1505,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                           selected.status === "Published" ? "Hidden" : "Published";
                         handleStatusChange(selected.id, nextStatus);
                       }}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-bold text-[#334155] shadow-xs transition hover:bg-slate-50 cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-semibold text-[#334155] shadow-xs transition hover:bg-slate-50 cursor-pointer"
                     >
                       <RefreshCw className="h-3 w-3 text-emerald-600" />
                       {selected.status === "Published" ? "Hide" : "Publish"}
@@ -1523,7 +1514,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                     <button
                       type="button"
                       onClick={() => handleDelete(selected)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-rose-200 bg-rose-50 py-1.5 text-[8.5px] font-bold text-rose-700 shadow-xs transition hover:bg-rose-100 cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-rose-200 bg-rose-50 py-1.5 text-[8.5px] font-semibold text-rose-700 shadow-xs transition hover:bg-rose-100 cursor-pointer"
                     >
                       <Trash2 className="h-3 w-3 text-rose-600" />
                       Delete
@@ -1535,7 +1526,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-400 mb-2.5">
                     <MessageCircleMore className="h-5 w-5" />
                   </div>
-                  <p className="text-[11px] font-bold text-[#19274a]">No Testimonial Selected</p>
+                  <p className="text-[11px] font-semibold text-[#19274a]">No Testimonial Selected</p>
                   <p className="text-[8.5px] text-[#69758c] mt-1 max-w-[210px] leading-relaxed">
                     Select a testimonial from the table to view its full details and manage its status.
                   </p>
@@ -1624,13 +1615,12 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                 <select
                   value={formStatus}
                   onChange={(e) => setFormStatus(e.target.value as TestimonialStatus)}
-                  className={`h-[38px] w-full cursor-pointer appearance-none rounded-[4px] px-[12px] pr-[28px] text-[11px] font-bold outline-none bg-no-repeat bg-[right_10px_center] shadow-xs transition ${
-                    formStatus === "Published"
+                  className={`h-[38px] w-full cursor-pointer appearance-none rounded-[4px] px-[12px] pr-[28px] text-[11px] font-semibold outline-none bg-no-repeat bg-[right_10px_center] shadow-xs transition ${formStatus === "Published"
                       ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                       : formStatus === "Pending Review"
-                      ? "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
-                      : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                  }`}
+                        ? "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
+                        : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
+                    }`}
                   style={{
                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                   }}
@@ -1649,7 +1639,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                 <div>
                   <div className="mb-2 flex items-center justify-between">
                     <Label>Initials Badge & Color</Label>
-                    <span className="text-[8.5px] font-bold text-slate-500 uppercase tracking-wider">
+                    <span className="text-[8.5px] font-semibold text-slate-500 uppercase tracking-wider">
                       {formLogo ? "Logo Active" : `Badge: ${getInitials(formName) || "BO"}`}
                     </span>
                   </div>
@@ -1678,11 +1668,10 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                             key={preset.value}
                             type="button"
                             onClick={() => setFormColor(preset.value)}
-                            className={`h-5 w-5 rounded-full border-2 transition-transform hover:scale-110 cursor-pointer shadow-xs ${
-                              formColor.toLowerCase() === preset.value.toLowerCase()
+                            className={`h-5 w-5 rounded-full border-2 transition-transform hover:scale-110 cursor-pointer shadow-xs ${formColor.toLowerCase() === preset.value.toLowerCase()
                                 ? "border-slate-800 ring-2 ring-slate-400 scale-110"
                                 : "border-white"
-                            }`}
+                              }`}
                             style={{ backgroundColor: preset.value }}
                             title={preset.label}
                           />
@@ -1714,7 +1703,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                           setFormLogo("");
                           setFormLogoAlt("");
                         }}
-                        className="text-[8.5px] font-bold text-red-600 hover:underline cursor-pointer"
+                        className="text-[8.5px] font-semibold text-red-600 hover:underline cursor-pointer"
                       >
                         ✕ Remove (Use Initials)
                       </button>
@@ -1795,7 +1784,7 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
                     </button>
                   ))}
                 </div>
-                <span className="text-[12px] font-bold text-[#b45309]">
+                <span className="text-[12px] font-semibold text-[#b45309]">
                   {formRating}.0 / 5.0 Stars
                 </span>
               </div>
@@ -1845,13 +1834,13 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
         >
           <div className="space-y-4">
             <div className="rounded-[6px] border border-[#e2e8f0] bg-[#f8fafc] p-3.5 space-y-3">
-              <h3 className="text-[12px] font-bold text-[#0f172a]">
+              <h3 className="text-[12px] font-semibold text-[#0f172a]">
                 Live Carousel Display Rules
               </h3>
 
               <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-2.5">
                 <div>
-                  <p className="text-[11px] font-bold text-[#1e293b]">Auto-Publish New Testimonials</p>
+                  <p className="text-[11px] font-semibold text-[#1e293b]">Auto-Publish New Testimonials</p>
                   <p className="text-[9px] text-[#64748b]">Automatically make newly created testimonials visible on the website</p>
                 </div>
                 <input
@@ -1864,13 +1853,13 @@ export default function TestimonialsManager({ config }: { config: TestimonialsMa
 
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-[11px] font-bold text-[#1e293b]">Min Rating For Carousel</p>
+                  <p className="text-[11px] font-semibold text-[#1e293b]">Min Rating For Carousel</p>
                   <p className="text-[9px] text-[#64748b]">Only show testimonials with this rating or higher</p>
                 </div>
                 <select
                   value={minRatingToDisplay}
                   onChange={(e) => setMinRatingToDisplay(e.target.value)}
-                  className="h-[30px] rounded-[4px] border border-[#cbd5e1] bg-white px-2 text-[10px] font-bold text-[#1e293b] outline-none cursor-pointer"
+                  className="h-[30px] rounded-[4px] border border-[#cbd5e1] bg-white px-2 text-[10px] font-semibold text-[#1e293b] outline-none cursor-pointer"
                 >
                   <option value="5.0">5.0 Stars only</option>
                   <option value="4.0">4.0 Stars & above</option>

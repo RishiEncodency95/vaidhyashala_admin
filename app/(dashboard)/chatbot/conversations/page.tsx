@@ -74,14 +74,14 @@ function CaseNotes({ memory }: { memory: ChatMemory }) {
       >
         <ClipboardList className="h-[10px] w-[10px]" />
         Case notes
-        {urgent && <span className="rounded-full bg-red-500 px-[4px] text-[7.5px] font-bold text-white">Urgent</span>}
+        {urgent && <span className="rounded-full bg-red-500 px-[4px] text-[7.5px] font-semibold text-white">Urgent</span>}
         <ChevronDown className={`h-[10px] w-[10px] transition ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
         <>
           <button type="button" aria-label="Close case notes" className="fixed inset-0 z-30 cursor-default" onClick={() => setOpen(false)} />
           <div className="absolute left-0 top-[calc(100%+6px)] z-40 w-[330px] max-w-[80vw] rounded-[10px] border border-[#ecd3a6] bg-[#fffaf1] p-[10px] text-left shadow-[0_12px_30px_-10px_rgba(90,14,25,0.45)]">
-            <p className="flex items-center gap-[5px] text-[10px] font-bold text-[#6b1420]">
+            <p className="flex items-center gap-[5px] text-[10px] font-semibold text-[#6b1420]">
               <ClipboardList className="h-[11px] w-[11px] text-[#a86b16]" />
               Case notes
               {memory.updatedAt && <span className="font-normal text-[#9c8a74]">· updated {timeAgo(memory.updatedAt)}</span>}
@@ -593,7 +593,7 @@ function Conversations() {
               <MessagesSquare className="h-[19px] w-[19px]" />
             </div>
             <div>
-              <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#6b1420]">Chat Conversations</h1>
+              <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#6b1420]">Chat Conversations</h1>
               <p className="mt-0.5 text-[9px] font-medium text-[#8d7a66]">
                 Every Vidya chat, live with the visitor · <span className="font-semibold text-[#a86b16]">{rangeLabel(range)}</span> · {total}{" "}
                 {total === 1 ? "chat" : "chats"}
@@ -608,9 +608,8 @@ function Conversations() {
               aria-pressed={soundOn}
               aria-label={soundOn ? "Chime on: tap to mute" : "Chime off: tap to turn on"}
               title={soundOn ? "A chime plays when a visitor writes (tap to mute)" : "Chime off (tap to turn on)"}
-              className={`grid h-[28px] w-[28px] place-items-center rounded-[6px] border transition ${
-                soundOn ? "border-[#d9a441]/70 bg-[#fff4df] text-[#a86b16]" : "border-[#ecd3a6] text-[#8d7a66] hover:text-[#6b1420]"
-              }`}
+              className={`grid h-[28px] w-[28px] place-items-center rounded-[6px] border transition ${soundOn ? "border-[#d9a441]/70 bg-[#fff4df] text-[#a86b16]" : "border-[#ecd3a6] text-[#8d7a66] hover:text-[#6b1420]"
+                }`}
             >
               {soundOn ? <Bell className="h-[13px] w-[13px]" /> : <BellOff className="h-[13px] w-[13px]" />}
             </button>
@@ -635,11 +634,11 @@ function Conversations() {
           <aside className={`w-full shrink-0 flex-col border-r border-[#ecd3a6] bg-[#fffaf1] md:flex md:w-[350px] ${selectedId ? "hidden" : "flex"}`}>
             <div className="px-[16px] pb-[10px] pt-[16px]">
               <div className="mb-[12px] flex items-center justify-between">
-                <h2 className="flex items-center gap-[7px] text-[17px] font-bold tracking-[-0.01em] text-[#6b1420]">
+                <h2 className="flex items-center gap-[7px] text-[17px] font-semibold tracking-[-0.01em] text-[#6b1420]">
                   Chats <span className="text-[15px] font-normal text-[#c99a4a]">ॐ</span>
                 </h2>
                 <span
-                  className="grid h-[26px] min-w-[26px] place-items-center rounded-full px-[8px] text-[10px] font-bold text-white shadow-[0_4px_10px_-3px_rgba(90,14,25,0.5)]"
+                  className="grid h-[26px] min-w-[26px] place-items-center rounded-full px-[8px] text-[10px] font-semibold text-white shadow-[0_4px_10px_-3px_rgba(90,14,25,0.5)]"
                   style={{ background: MAROON }}
                 >
                   {total}
@@ -672,18 +671,16 @@ function Conversations() {
                       type="button"
                       onClick={() => setFilter(key)}
                       aria-pressed={on}
-                      className={`flex h-[27px] items-center gap-[5px] rounded-full border px-[11px] text-[9px] font-semibold transition ${
-                        on
+                      className={`flex h-[27px] items-center gap-[5px] rounded-full border px-[11px] text-[9px] font-semibold transition ${on
                           ? "border-[#76192a] bg-[#76192a] text-white shadow-[0_4px_10px_-4px_rgba(90,14,25,0.6)]"
                           : "border-[#ecd3a6] bg-white text-[#6b4a35] hover:border-[#8f2433]/40"
-                      }`}
+                        }`}
                     >
                       {label}
                       {counts[key] > 0 && (
                         <span
-                          className={`grid h-[14px] min-w-[14px] place-items-center rounded-full px-[3px] text-[7.5px] font-bold ${
-                            on ? "bg-white text-[#76192a]" : key === "live" ? "bg-[#22c55e] text-white" : "bg-[#d9a441] text-white"
-                          }`}
+                          className={`grid h-[14px] min-w-[14px] place-items-center rounded-full px-[3px] text-[7.5px] font-semibold ${on ? "bg-white text-[#76192a]" : key === "live" ? "bg-[#22c55e] text-white" : "bg-[#d9a441] text-white"
+                            }`}
                         >
                           {counts[key]}
                         </span>
@@ -699,7 +696,7 @@ function Conversations() {
               {recent.length > 0 && filter === "all" && !debounced && (
                 <div className="mb-[14px] rounded-[12px] border border-[#ecd3a6]/70 bg-gradient-to-br from-[#fbecd2] to-[#fffaf1] px-[10px] pb-[8px] pt-[10px]">
                   <div className="mb-[8px] flex items-center justify-between">
-                    <p className="text-[11px] font-bold text-[#6b1420]">Recent Chats</p>
+                    <p className="text-[11px] font-semibold text-[#6b1420]">Recent Chats</p>
                     {recent.some(isOnline) && (
                       <span className="flex items-center gap-[5px] text-[8.5px] font-semibold text-[#15803d]">
                         <span className="h-[6px] w-[6px] animate-pulse rounded-full bg-[#22c55e]" />
@@ -717,14 +714,14 @@ function Conversations() {
                         className="flex w-[52px] shrink-0 flex-col items-center gap-[4px] rounded-[10px] py-[4px] transition hover:bg-white/70"
                       >
                         <Avatar chat={c} size={40} online={isOnline(c)} ring={c._id === selectedId} color={RECENT_COLORS[i % RECENT_COLORS.length]} />
-                        <span className={`w-full truncate text-center text-[8.5px] ${c._id === selectedId ? "font-bold text-[#6b1420]" : "font-medium text-[#6b4a35]"}`}>{shortOf(c)}</span>
+                        <span className={`w-full truncate text-center text-[8.5px] ${c._id === selectedId ? "font-semibold text-[#6b1420]" : "font-medium text-[#6b4a35]"}`}>{shortOf(c)}</span>
                       </button>
                     ))}
                   </div>
                 </div>
               )}
 
-              <p className="mb-[8px] text-[9px] font-bold uppercase tracking-[0.1em] text-[#a86b16]">
+              <p className="mb-[8px] text-[9px] font-semibold uppercase tracking-[0.1em] text-[#a86b16]">
                 {filter === "live" ? "Live chats" : filter === "leads" ? "Leads" : "All chats"}
               </p>
 
@@ -751,7 +748,7 @@ function Conversations() {
                 <button
                   type="button"
                   onClick={() => setPage((p) => p + 1)}
-                  className="mt-[10px] w-full rounded-[10px] bg-white py-[10px] text-[9.5px] font-bold text-[#8f2433] shadow-[0_1px_3px_rgba(90,14,25,0.1)] hover:bg-[#fbecd2]"
+                  className="mt-[10px] w-full rounded-[10px] bg-white py-[10px] text-[9.5px] font-semibold text-[#8f2433] shadow-[0_1px_3px_rgba(90,14,25,0.1)] hover:bg-[#fbecd2]"
                 >
                   Load more ({total - chats.length} more)
                 </button>
@@ -767,7 +764,7 @@ function Conversations() {
                 <div className="relative grid h-[84px] w-[84px] place-items-center overflow-hidden rounded-full bg-[#fff3df] shadow-[0_10px_24px_-10px_rgba(90,14,25,0.5)] ring-[3px] ring-[#e8b85a]">
                   <Image src={SARTHI_AVATAR} alt="" width={84} height={84} className="h-full w-full object-cover" />
                 </div>
-                <p className="relative text-[14px] font-bold text-[#6b1420]">Select a conversation</p>
+                <p className="relative text-[14px] font-semibold text-[#6b1420]">Select a conversation</p>
                 <p className="relative max-w-[330px] rounded-[12px] border border-[#ecd3a6] bg-[#fffaf1]/95 px-[12px] py-[7px] text-[9.5px] text-[#6b4a35]">
                   Choose a chat on the left to read it. You can take any chat over from Vidya and talk to the visitor yourself.
                 </p>
@@ -779,7 +776,7 @@ function Conversations() {
             ) : !detail ? (
               <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
                 <p className="text-[11px] font-semibold text-[#8d7a66]">Conversation not found</p>
-                <button type="button" onClick={() => select(null)} className="text-[9px] font-bold text-[#8f2433] hover:underline">
+                <button type="button" onClick={() => select(null)} className="text-[9px] font-semibold text-[#8f2433] hover:underline">
                   Back to list
                 </button>
               </div>
@@ -800,7 +797,7 @@ function Conversations() {
                       <Avatar chat={detail} size={38} online={visitorOnline} />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[12.5px] font-bold leading-tight text-white">{titleOf(detail)}</p>
+                      <p className="truncate text-[12.5px] font-semibold leading-tight text-white">{titleOf(detail)}</p>
                       <div className="mt-[2px] flex flex-wrap items-center gap-[6px] text-[9px]">
                         {visitorOnline ? (
                           <span className="font-semibold text-[#86efac]">Online</span>
@@ -948,7 +945,7 @@ function Conversations() {
                           type="button"
                           onClick={handBack}
                           disabled={!!busy}
-                          className="flex h-[25px] items-center gap-[5px] rounded-[7px] border border-[#15803d]/50 bg-white px-[11px] text-[9.5px] font-bold text-[#15803d] transition hover:bg-[#15803d] hover:text-white disabled:opacity-50"
+                          className="flex h-[25px] items-center gap-[5px] rounded-[7px] border border-[#15803d]/50 bg-white px-[11px] text-[9.5px] font-semibold text-[#15803d] transition hover:bg-[#15803d] hover:text-white disabled:opacity-50"
                         >
                           {busy === "release" ? <Loader2 className="h-[11px] w-[11px] animate-spin" /> : <Bot className="h-[11px] w-[11px]" />}
                           Hand back to Vidya
@@ -966,7 +963,7 @@ function Conversations() {
                           type="button"
                           onClick={takeOver}
                           disabled={!!busy}
-                          className="flex h-[25px] items-center gap-[5px] rounded-[7px] px-[11px] text-[9.5px] font-bold text-white shadow-[0_4px_10px_rgba(107,20,32,0.35)] transition hover:brightness-110 disabled:opacity-50"
+                          className="flex h-[25px] items-center gap-[5px] rounded-[7px] px-[11px] text-[9.5px] font-semibold text-white shadow-[0_4px_10px_rgba(107,20,32,0.35)] transition hover:brightness-110 disabled:opacity-50"
                           style={{ background: MAROON }}
                         >
                           {busy === "takeover" ? <Loader2 className="h-[11px] w-[11px] animate-spin" /> : <Headset className="h-[11px] w-[11px]" />}
@@ -996,7 +993,7 @@ function Conversations() {
                           <div className="flex items-center gap-[12px] py-[12px]">
                             <span className="h-px flex-1 bg-[#e1c48f]/70" />
                             <span
-                              className="rounded-full px-[13px] py-[4px] text-[9.5px] font-bold text-white shadow-[0_4px_10px_-4px_rgba(90,14,25,0.6)] ring-1 ring-[#e8b85a]/60"
+                              className="rounded-full px-[13px] py-[4px] text-[9.5px] font-semibold text-white shadow-[0_4px_10px_-4px_rgba(90,14,25,0.6)] ring-1 ring-[#e8b85a]/60"
                               style={{ background: MAROON }}
                             >
                               {dayTitle(d.first)}
@@ -1020,7 +1017,7 @@ function Conversations() {
                     <>
                       <button type="button" aria-label="Close emojis" className="fixed inset-0 z-20 cursor-default" onClick={() => setEmojiOpen(false)} />
                       <div className="absolute bottom-[calc(100%-4px)] left-[18px] z-30 w-[300px] rounded-[12px] border border-[#ecd3a6] bg-[#fffaf1] p-[8px] shadow-[0_12px_30px_-10px_rgba(90,14,25,0.35)]">
-                        <p className="mb-[6px] px-[4px] text-[8.5px] font-bold uppercase tracking-[0.08em] text-[#a86b16]">Emojis</p>
+                        <p className="mb-[6px] px-[4px] text-[8.5px] font-semibold uppercase tracking-[0.08em] text-[#a86b16]">Emojis</p>
                         <div className="grid max-h-[180px] grid-cols-8 gap-[2px] overflow-y-auto">
                           {EMOJIS.map((emoji) => (
                             <button
@@ -1158,7 +1155,7 @@ function Avatar({ chat, size, online, ring, color }: { chat: Chat; size: number;
   return (
     <span className="relative block shrink-0" style={{ width: size, height: size }}>
       <span
-        className={`grid h-full w-full place-items-center rounded-full font-bold text-white shadow-[0_2px_6px_-2px_rgba(90,14,25,0.4)] ${ring ? "ring-[3px] ring-[#d9a441] ring-offset-2" : ""}`}
+        className={`grid h-full w-full place-items-center rounded-full font-semibold text-white shadow-[0_2px_6px_-2px_rgba(90,14,25,0.4)] ${ring ? "ring-[3px] ring-[#d9a441] ring-offset-2" : ""}`}
         style={{ background: color || avatarColor(chat.lead?.phone || chat.visitor?.ip || chat._id), fontSize: Math.round(size * 0.34) }}
       >
         {name ? firstLast(name) : <UserRound style={{ width: size * 0.5, height: size * 0.5 }} />}
@@ -1176,14 +1173,13 @@ function ChatCard({ chat: c, active, online, onSelect }: { chat: ChatSummary; ac
       type="button"
       onClick={onSelect}
       style={{ boxShadow: RING_SHADOW }}
-      className={`flex w-full items-center gap-[9px] rounded-[12px] border-2 px-[10px] py-[8px] text-left transition ${
-        active ? "border-[#8f2433] bg-[#fff4df]" : "border-transparent bg-white hover:border-[#d9a441]/50"
-      }`}
+      className={`flex w-full items-center gap-[9px] rounded-[12px] border-2 px-[10px] py-[8px] text-left transition ${active ? "border-[#8f2433] bg-[#fff4df]" : "border-transparent bg-white hover:border-[#d9a441]/50"
+        }`}
     >
       <Avatar chat={c} size={36} online={online} />
       <span className="min-w-0 flex-1">
         <span className="flex items-center justify-between gap-2">
-          <span className="truncate text-[10.5px] font-bold text-[#6b1420]">{titleOf(c)}</span>
+          <span className="truncate text-[10.5px] font-semibold text-[#6b1420]">{titleOf(c)}</span>
           <span className={`shrink-0 text-[8px] ${online ? "font-semibold text-[#16a34a]" : "text-[#a8957f]"}`}>{timeAgo(c.updatedAt)}</span>
         </span>
         <span className="mt-[2px] flex items-center justify-between gap-2">
@@ -1195,10 +1191,10 @@ function ChatCard({ chat: c, active, online, onSelect }: { chat: ChatSummary; ac
             </span>
           </span>
           {isLive(c) ? (
-            <span className="shrink-0 rounded-full bg-[#22c55e] px-[7px] py-[2px] text-[7.5px] font-bold uppercase tracking-wide text-white">Live</span>
+            <span className="shrink-0 rounded-full bg-[#22c55e] px-[7px] py-[2px] text-[7.5px] font-semibold uppercase tracking-wide text-white">Live</span>
           ) : (
             c.questionCount > 0 && (
-              <span className="grid h-[16px] min-w-[16px] shrink-0 place-items-center rounded-full bg-[#d9a441] px-[4px] text-[7.5px] font-bold text-white">{c.questionCount}</span>
+              <span className="grid h-[16px] min-w-[16px] shrink-0 place-items-center rounded-full bg-[#d9a441] px-[4px] text-[7.5px] font-semibold text-white">{c.questionCount}</span>
             )
           )}
         </span>
@@ -1231,7 +1227,7 @@ function MessageBlock({ block, chat, translated }: { block: Extract<Block, { kin
       {avatar}
       <div className={`flex min-w-0 max-w-[70%] flex-col gap-[5px] ${visitor ? "items-start" : "items-end"}`}>
         <p className={`flex items-center gap-[6px] text-[9.5px] ${visitor ? "" : "flex-row-reverse"}`}>
-          <span className="font-bold text-[#6b1420]">{who}</span>
+          <span className="font-semibold text-[#6b1420]">{who}</span>
           <span className="h-[3px] w-[3px] rounded-full bg-[#d9c3a0]" />
           <span className="text-[#8d7a66]">{formatTime(first.createdAt)}</span>
           {team && <CheckCheck className="h-[12px] w-[12px] text-[#a86b16]" />}
@@ -1240,15 +1236,14 @@ function MessageBlock({ block, chat, translated }: { block: Extract<Block, { kin
           <div
             key={`${m.createdAt}-${i}`}
             title={formatTime(m.createdAt)}
-            className={`break-words rounded-[16px] px-[14px] py-[10px] text-[11px] leading-[1.6] ${
-              visitor
+            className={`break-words rounded-[16px] px-[14px] py-[10px] text-[11px] leading-[1.6] ${visitor
                 ? `${m.flagged ? "border border-red-200 bg-red-50" : "border border-[#ecd3a6] bg-[#fffaf1]/95"} font-medium text-[#4a2a1a] shadow-[0_8px_18px_-12px_rgba(110,40,20,0.45)] ${i === block.items.length - 1 ? "rounded-bl-[5px]" : ""}`
                 : team
                   ? `bg-[linear-gradient(135deg,#e0a948,#a86b16)] text-white shadow-[0_8px_18px_-10px_rgba(168,107,22,0.7)] ${i === block.items.length - 1 ? "rounded-br-[5px]" : ""}`
                   : `bg-[linear-gradient(135deg,#8f2433,#6b1420)] text-white shadow-[0_8px_18px_-10px_rgba(107,20,32,0.7)] ${i === block.items.length - 1 ? "rounded-br-[5px]" : ""}`
-            }`}
+              }`}
           >
-            {m.flagged && <span className="mb-[3px] block text-[8px] font-bold uppercase tracking-wide text-red-600">Abusive · not shown to the visitor</span>}
+            {m.flagged && <span className="mb-[3px] block text-[8px] font-semibold uppercase tracking-wide text-red-600">Abusive · not shown to the visitor</span>}
             {m.files?.length ? <Attachments files={m.files} light={!visitor} /> : null}
             {!m.content ? null : visitor || team ? (
               <p className={`whitespace-pre-wrap ${m.files?.length ? "mt-[6px]" : ""}`}>{translated?.get(m) || m.content}</p>
@@ -1310,7 +1305,7 @@ function FileBadge({ name }: { name: string }) {
   return (
     <span className={`relative grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[8px] ${look.bg}`}>
       {look.icon}
-      <span className="absolute bottom-[3px] text-[6.5px] font-bold uppercase">{ext.slice(0, 4)}</span>
+      <span className="absolute bottom-[3px] text-[6.5px] font-semibold uppercase">{ext.slice(0, 4)}</span>
     </span>
   );
 }
@@ -1353,7 +1348,7 @@ function Banner({ tone, icon, title, text, action }: { tone: Tone; icon: React.R
     <div className={`flex flex-wrap items-center gap-[10px] rounded-[10px] border px-[12px] py-[6px] ${TONES[tone].banner}`}>
       <span className={`grid h-[24px] w-[24px] shrink-0 place-items-center rounded-full bg-white shadow-sm ${TONES[tone].icon} [&>svg]:h-[13px] [&>svg]:w-[13px]`}>{icon}</span>
       <div className="min-w-0 flex-1">
-        <p className="text-[10px] font-bold leading-tight text-[#6b1420]">{title}</p>
+        <p className="text-[10px] font-semibold leading-tight text-[#6b1420]">{title}</p>
         <p className="text-[8.5px] leading-snug text-[#6b4a35]">{text}</p>
       </div>
       {action}

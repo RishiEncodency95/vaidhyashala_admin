@@ -119,40 +119,40 @@ const performanceRows = (t?: ChatStats["totals"]) => {
   const answered = t ? Math.max(0, t.questions - t.unanswered) : 0;
   const rated = t ? t.feedbackYes + t.feedbackNo : 0;
   return [
-  {
-    label: "Answered questions",
-    value: t ? `${answered} / ${t.questions}` : "—",
-    icon: Check,
-    iconClass: "bg-[#0A2B5E] text-white",
-    extra: <span className="text-[8.5px] font-semibold text-[#68758d]">{t ? percent(answered, t.questions) : "—"}</span>,
-  },
-  {
-    label: "Unanswered questions",
-    value: t ? String(t.unanswered) : "—",
-    icon: ExclamationIcon,
-    iconClass: "bg-[#dc2626] text-white",
-    extra: (
-      <Link
-        href="/chatbot/conversations"
-        className="inline-flex items-center gap-1 rounded-[4px] border border-[#ef9a9a] bg-[#ffebee] px-[8px] py-[2px] text-[7.5px] font-bold text-[#c62828] shadow-xs transition hover:bg-[#ffdde2]"
-      >
-        Review <ArrowRight className="h-[11px] w-[11px]" />
-      </Link>
-    ),
-  },
-  {
-    label: "Helpful ratings",
-    value: (
-      <>
-        {t ? percent(t.feedbackYes, rated) : "—"}{" "}
-        <span className="ml-1 text-[7.5px] font-medium text-[#68758d]">({t ? `${t.feedbackYes} / ${rated}` : "—"})</span>
-      </>
-    ),
-    icon: ThumbsUp,
-    iconClass: "bg-[#eaf2fd] text-[#134698]",
-  },
-  { label: "Returning visitors", value: t ? String(t.returningVisitors) : "—", icon: Users, iconClass: "bg-[#fff4ea] text-[#e85a05]" },
-  { label: "Team handovers", value: t ? String(t.handovers) : "—", icon: UserRound, iconClass: "bg-[#eef3fb] text-[#0A2B5E]" },
+    {
+      label: "Answered questions",
+      value: t ? `${answered} / ${t.questions}` : "—",
+      icon: Check,
+      iconClass: "bg-[#0A2B5E] text-white",
+      extra: <span className="text-[8.5px] font-semibold text-[#68758d]">{t ? percent(answered, t.questions) : "—"}</span>,
+    },
+    {
+      label: "Unanswered questions",
+      value: t ? String(t.unanswered) : "—",
+      icon: ExclamationIcon,
+      iconClass: "bg-[#dc2626] text-white",
+      extra: (
+        <Link
+          href="/chatbot/conversations"
+          className="inline-flex items-center gap-1 rounded-[4px] border border-[#ef9a9a] bg-[#ffebee] px-[8px] py-[2px] text-[7.5px] font-semibold text-[#c62828] shadow-xs transition hover:bg-[#ffdde2]"
+        >
+          Review <ArrowRight className="h-[11px] w-[11px]" />
+        </Link>
+      ),
+    },
+    {
+      label: "Helpful ratings",
+      value: (
+        <>
+          {t ? percent(t.feedbackYes, rated) : "—"}{" "}
+          <span className="ml-1 text-[7.5px] font-medium text-[#68758d]">({t ? `${t.feedbackYes} / ${rated}` : "—"})</span>
+        </>
+      ),
+      icon: ThumbsUp,
+      iconClass: "bg-[#eaf2fd] text-[#134698]",
+    },
+    { label: "Returning visitors", value: t ? String(t.returningVisitors) : "—", icon: Users, iconClass: "bg-[#fff4ea] text-[#e85a05]" },
+    { label: "Team handovers", value: t ? String(t.handovers) : "—", icon: UserRound, iconClass: "bg-[#eef3fb] text-[#0A2B5E]" },
   ];
 };
 
@@ -231,10 +231,10 @@ const toConversation = (c: ChatSummary, returning: boolean): Conversation => {
             ? { label: `${c.workflow.status} • ${c.workflow.assignedTo}`, className: "bg-[#e3f2fd] text-[#1565c0] border-[#90caf9]" }
             : { label: c.workflow.team ? `${c.workflow.team} • unassigned` : "Unassigned", className: "bg-[#fef3c7] text-[#b45309] border-[#fde68a]" }
       : unanswered
-      ? { label: "Needs review", className: "bg-[#ffebee] text-[#c62828] border-[#ef9a9a]" }
-      : c.phoneVerifiedAt
-        ? { label: "Verified lead", className: "bg-[#e8f5e9] text-[#23714a] border-[#a5d6a7]" }
-        : { label: "No action needed", className: "bg-[#e3f2fd] text-[#1565c0] border-[#90caf9]" },
+        ? { label: "Needs review", className: "bg-[#ffebee] text-[#c62828] border-[#ef9a9a]" }
+        : c.phoneVerifiedAt
+          ? { label: "Verified lead", className: "bg-[#e8f5e9] text-[#23714a] border-[#a5d6a7]" }
+          : { label: "No action needed", className: "bg-[#e3f2fd] text-[#1565c0] border-[#90caf9]" },
     lastActivity: timeAgo(c.updatedAt),
     action: unanswered ? "Review" : "View",
   };
@@ -261,11 +261,11 @@ const PanelHeader = ({ icon: Icon, iconBg, title, sub, link }: {
       <span className={`grid h-[22px] w-[22px] shrink-0 place-items-center rounded-[4px] text-white ${iconBg}`}>
         <Icon className="h-[12px] w-[12px]" />
       </span>
-      <h2 className="shrink-0 text-[10px] font-bold uppercase tracking-wide text-[#0A2B5E]">{title}</h2>
+      <h2 className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-[#0A2B5E]">{title}</h2>
       {sub && <span className={`min-w-0 truncate ${mutedText}`}>· {sub}</span>}
     </div>
     {link && (
-      <Link href={link.href} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[8.5px] font-bold text-[#e85a05] hover:underline">
+      <Link href={link.href} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[8.5px] font-semibold text-[#e85a05] hover:underline">
         {link.label} <ArrowRight className="h-[11px] w-[11px]" />
       </Link>
     )}
@@ -376,12 +376,12 @@ export default function ChatbotOverviewPage() {
       <div className="mb-[14px] flex shrink-0 flex-wrap items-center justify-between gap-3 border-b-[2px] border-[#293681] pb-[8px]">
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-[10px]">
-            <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]" style={{ color: "#0A2B5E" }}>
+            <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]" style={{ color: "#0A2B5E" }}>
               Chatbot Overview
             </h1>
             <span
               title="Live chatbot data, including the team follow-up from Inbox & Leads."
-              className="inline-flex shrink-0 items-center gap-[5px] whitespace-nowrap rounded-[4px] border border-[#c9d6ec] bg-[#eef3fb] px-[8px] py-[2px] text-[7.5px] font-bold text-[#0A2B5E] shadow-xs"
+              className="inline-flex shrink-0 items-center gap-[5px] whitespace-nowrap rounded-[4px] border border-[#c9d6ec] bg-[#eef3fb] px-[8px] py-[2px] text-[7.5px] font-semibold text-[#0A2B5E] shadow-xs"
             >
               <span className="h-[6px] w-[6px] rounded-full bg-[#fd6e15]" /> Live data <Info className="h-[11px] w-[11px]" />
             </span>
@@ -396,9 +396,8 @@ export default function ChatbotOverviewPage() {
                 key={r}
                 type="button"
                 onClick={() => setRange(r)}
-                className={`whitespace-nowrap rounded-[5px] px-[9px] py-[4px] text-[8.5px] font-semibold transition ${
-                  range === r ? "bg-[#0A2B5E] text-white shadow-[0_3px_8px_rgba(10,43,94,0.25)]" : "text-[#334155] hover:bg-white"
-                }`}
+                className={`whitespace-nowrap rounded-[5px] px-[9px] py-[4px] text-[8.5px] font-semibold transition ${range === r ? "bg-[#0A2B5E] text-white shadow-[0_3px_8px_rgba(10,43,94,0.25)]" : "text-[#334155] hover:bg-white"
+                  }`}
               >
                 {r}
               </button>
@@ -448,7 +447,7 @@ export default function ChatbotOverviewPage() {
                       <AnimatedCounter value={value} />
                     </span>
                     {isWhatsApp && (
-                      <span className="mb-0.5 flex items-center gap-[3px] text-[9.5px] font-bold text-[#134698]">
+                      <span className="mb-0.5 flex items-center gap-[3px] text-[9.5px] font-semibold text-[#134698]">
                         <Check className="h-[11px] w-[11px]" strokeWidth={3} /> Verified
                       </span>
                     )}
@@ -566,9 +565,9 @@ export default function ChatbotOverviewPage() {
                 href="/chatbot/conversations"
                 className="grid min-h-[40px] grid-cols-[24px_minmax(0,1fr)_auto_14px] items-center gap-[10px] py-[6px] transition hover:bg-slate-50/80"
               >
-                <span className="grid h-[24px] w-[24px] place-items-center rounded-[6px] bg-[#eef3fb] text-[8.5px] font-bold text-[#0A2B5E] ring-1 ring-[#c9d6ec]/60">{i + 1}</span>
+                <span className="grid h-[24px] w-[24px] place-items-center rounded-[6px] bg-[#eef3fb] text-[8.5px] font-semibold text-[#0A2B5E] ring-1 ring-[#c9d6ec]/60">{i + 1}</span>
                 <span className={`truncate ${rowText}`}>{item.q}</span>
-                <span className="rounded-[4px] border border-[#fdc89c] bg-[#fff4ea] px-[8px] py-[2px] text-[7.5px] font-bold text-[#e85a05] shadow-xs">{item.count}</span>
+                <span className="rounded-[4px] border border-[#fdc89c] bg-[#fff4ea] px-[8px] py-[2px] text-[7.5px] font-semibold text-[#e85a05] shadow-xs">{item.count}</span>
                 <ChevronRight className="h-[12px] w-[12px] text-[#8c98a9]" />
               </Link>
             ))}
@@ -590,7 +589,7 @@ export default function ChatbotOverviewPage() {
                     <Icon className={`h-[13px] w-[13px] ${f.iconClass}`} />
                   </span>
                   <span className={rowText}>{f.label}</span>
-                  <span className={`grid h-[18px] min-w-[22px] place-items-center rounded-[4px] border px-[6px] text-[7.5px] font-bold shadow-xs ${f.countClass}`}>
+                  <span className={`grid h-[18px] min-w-[22px] place-items-center rounded-[4px] border px-[6px] text-[7.5px] font-semibold shadow-xs ${f.countClass}`}>
                     {f.count ?? "–"}
                   </span>
                   <ChevronRight className="h-[12px] w-[12px] text-[#8c98a9]" />
@@ -617,7 +616,7 @@ export default function ChatbotOverviewPage() {
                 {["Visitor", "Type", "Topic", "Bot Outcome", "Team Status", "Last Activity", "Action"].map((h, i, all) => (
                   <th
                     key={h}
-                    className={`whitespace-nowrap px-[12px] py-[6px] text-[8.5px] font-bold uppercase tracking-wider text-white ${i === all.length - 1 ? "text-right" : ""}`}
+                    className={`whitespace-nowrap px-[12px] py-[6px] text-[8.5px] font-semibold uppercase tracking-wider text-white ${i === all.length - 1 ? "text-right" : ""}`}
                   >
                     {h}
                   </th>
@@ -638,7 +637,7 @@ export default function ChatbotOverviewPage() {
                   <tr key={c.id || c.name} className="transition hover:bg-slate-50/80">
                     <td className="px-[12px] py-[8px]">
                       <span className="flex min-w-0 items-center gap-[10px]">
-                        <span className={`grid h-[28px] w-[28px] shrink-0 place-items-center rounded-full text-[7.5px] font-bold text-white ${c.avatar}`}>{c.initials}</span>
+                        <span className={`grid h-[28px] w-[28px] shrink-0 place-items-center rounded-full text-[7.5px] font-semibold text-white ${c.avatar}`}>{c.initials}</span>
                         <span className="min-w-0 leading-tight">
                           <span className={`block truncate ${rowText}`}>{c.name}</span>
                           <span className={`block truncate ${mutedText}`}>{c.returning ? "Returning Visitor" : "New Visitor"}</span>
@@ -647,9 +646,8 @@ export default function ChatbotOverviewPage() {
                     </td>
                     <td className="whitespace-nowrap px-[12px] py-[8px]">
                       <span
-                        className={`inline-flex rounded-[4px] border px-[8px] py-[2px] text-[7.5px] font-bold shadow-xs ${
-                          c.returning ? "border-[#fdc89c] bg-[#fff4ea] text-[#e85a05]" : "border-[#c9d6ec] bg-[#eef3fb] text-[#0A2B5E]"
-                        }`}
+                        className={`inline-flex rounded-[4px] border px-[8px] py-[2px] text-[7.5px] font-semibold shadow-xs ${c.returning ? "border-[#fdc89c] bg-[#fff4ea] text-[#e85a05]" : "border-[#c9d6ec] bg-[#eef3fb] text-[#0A2B5E]"
+                          }`}
                       >
                         {c.returning ? "Returning" : "New"}
                       </span>
@@ -661,7 +659,7 @@ export default function ChatbotOverviewPage() {
                       </span>
                     </td>
                     <td className="px-[12px] py-[8px]">
-                      <span className={`inline-flex rounded-[4px] border px-[8px] py-[2px] text-[7.5px] font-bold shadow-xs ${c.status.className}`}>
+                      <span className={`inline-flex rounded-[4px] border px-[8px] py-[2px] text-[7.5px] font-semibold shadow-xs ${c.status.className}`}>
                         {c.status.label}
                       </span>
                     </td>
@@ -669,11 +667,10 @@ export default function ChatbotOverviewPage() {
                     <td className="px-[12px] py-[8px] text-right">
                       <Link
                         href={c.id ? `/chatbot/conversations?id=${c.id}` : "/chatbot/conversations"}
-                        className={`inline-flex h-[25px] min-w-[52px] items-center justify-center rounded-[6px] border px-[10px] text-[8.5px] font-semibold shadow-[0_2px_6px_rgba(15,23,42,0.06)] transition ${
-                          c.action === "Review"
+                        className={`inline-flex h-[25px] min-w-[52px] items-center justify-center rounded-[6px] border px-[10px] text-[8.5px] font-semibold shadow-[0_2px_6px_rgba(15,23,42,0.06)] transition ${c.action === "Review"
                             ? "border-red-400/30 bg-red-500/10 text-red-600 hover:bg-red-500/15"
                             : "border-[#134698]/30 bg-[#134698]/10 text-[#134698] hover:bg-[#134698]/15"
-                        }`}
+                          }`}
                       >
                         {c.action}
                       </Link>
@@ -689,7 +686,7 @@ export default function ChatbotOverviewPage() {
       {/* ── Status bar ── */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 pb-[8px] pt-[10px]">
         <div className="flex flex-wrap items-center gap-[12px]">
-          <span className="flex items-center gap-[7px] text-[8.5px] font-bold text-[#0A2B5E]">
+          <span className="flex items-center gap-[7px] text-[8.5px] font-semibold text-[#0A2B5E]">
             <span className="h-[8px] w-[8px] rounded-full bg-[#22a447]" /> Vidya Active
           </span>
           <span className="h-[14px] w-px bg-[#cbd5e1]" />
@@ -697,7 +694,7 @@ export default function ChatbotOverviewPage() {
             Last content update: <span className="font-semibold text-[#19274a]">{stats?.contentUpdatedAt ? longDate(stats.contentUpdatedAt) : "Not published yet"}</span>
           </span>
           <span className="h-[14px] w-px bg-[#cbd5e1]" />
-          <a href={PUBLIC_SITE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-[4px] text-[8.5px] font-bold text-[#e85a05] hover:underline">
+          <a href={PUBLIC_SITE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-[4px] text-[8.5px] font-semibold text-[#e85a05] hover:underline">
             Preview Chatbot <ArrowUpRight className="h-[11px] w-[11px]" />
           </a>
         </div>

@@ -136,7 +136,7 @@ export default function ResolveEnquiryModal({ enquiry, onClose, onResolve }: Pro
           {/* Header */}
           <div className="flex items-start justify-between">
             <div>
-              <h2 id="resolve-title" className="text-[18.5px] font-bold leading-tight text-[#0b1b3f]">
+              <h2 id="resolve-title" className="text-[18.5px] font-semibold leading-tight text-[#0b1b3f]">
                 Close / Resolve
               </h2>
               <p className="text-[13px] text-[#475569]">Record the outcome and update the visitor.</p>
@@ -148,7 +148,7 @@ export default function ResolveEnquiryModal({ enquiry, onClose, onResolve }: Pro
 
           {/* Enquiry */}
           <div className="mt-[7px] rounded-[9px] border border-[#d9ecdf] bg-[#eef7f0] px-[14px] py-[5px]">
-            <p className="flex items-center gap-[12px] text-[14.5px] font-bold text-[#0f172a]">
+            <p className="flex items-center gap-[12px] text-[14.5px] font-semibold text-[#0f172a]">
               #OM-{1047 + enquiry.id} • {enquiry.name}
             </p>
             <p className="text-[13.5px] text-[#334155]">

@@ -56,7 +56,7 @@ export default function TranslateBar({
       {shownIn && (
         <p className="mb-[6px] flex flex-wrap items-center gap-[8px] text-[9.5px] font-semibold text-[#6b1420]">
           <Languages className="h-[12px] w-[12px]" /> Shown in {shownIn} (translated by AI, only for you)
-          <button type="button" onClick={onOriginal} className="rounded-full bg-[#6b1420] px-[10px] py-[2px] text-[9px] font-bold text-white hover:brightness-110">
+          <button type="button" onClick={onOriginal} className="rounded-full bg-[#6b1420] px-[10px] py-[2px] text-[9px] font-semibold text-white hover:brightness-110">
             Show original
           </button>
         </p>
@@ -70,9 +70,8 @@ export default function TranslateBar({
                 type="button"
                 disabled={Boolean(translating)}
                 onClick={() => onTranslate(language)}
-                className={`inline-flex items-center gap-[4px] rounded-full border px-[10px] py-[3px] text-[9.5px] font-semibold transition disabled:opacity-60 ${
-                  shownIn === language ? "border-[#6b1420] bg-[#6b1420] text-white" : "border-[#e1c48f] bg-white text-[#6b1420] hover:bg-[#fdf0dc]"
-                }`}
+                className={`inline-flex items-center gap-[4px] rounded-full border px-[10px] py-[3px] text-[9.5px] font-semibold transition disabled:opacity-60 ${shownIn === language ? "border-[#6b1420] bg-[#6b1420] text-white" : "border-[#e1c48f] bg-white text-[#6b1420] hover:bg-[#fdf0dc]"
+                  }`}
               >
                 {translating === language && <Loader2 className="h-[10px] w-[10px] animate-spin" />}
                 {language}

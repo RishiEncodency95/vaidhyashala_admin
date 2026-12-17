@@ -73,7 +73,7 @@ function AdminKeyBox({ extra, name, onSaved }: { extra: NonNullable<ServiceView[
   };
   return (
     <div className="mt-[10px] rounded-[8px] border border-dashed border-[#cbd5e1] bg-[#f8fafc] px-[10px] py-[8px]">
-      <p className="text-[9px] font-bold text-[#0A2B5E]">
+      <p className="text-[9px] font-semibold text-[#0A2B5E]">
         Credits: {name}&apos;s Admin key{" "}
         {extra.masked ? <span className="font-mono font-semibold text-[#0f172a]">••••{extra.masked.slice(-4)}</span> : <span className="font-semibold text-[#b45309]">not added</span>}
       </p>
@@ -162,7 +162,7 @@ function ServiceCard({ s, onSaved, voice }: { s: ServiceView; onSaved: () => voi
           <Icon className="h-[17px] w-[17px]" />
         </span>
         <div className="min-w-0">
-          <p className="text-[12px] font-bold text-[#0A2B5E]">{s.name}</p>
+          <p className="text-[12px] font-semibold text-[#0A2B5E]">{s.name}</p>
           <p className="text-[9px] leading-[1.45] text-[#64748b]">{s.use}</p>
         </div>
       </div>
@@ -177,11 +177,11 @@ function ServiceCard({ s, onSaved, voice }: { s: ServiceView; onSaved: () => voi
         ) : (
           <span className="text-[#b91c1c]">none</span>
         )}
-        {s.key.source === "admin" && <span className="rounded-full bg-[#ede9fe] px-[7px] py-[1px] text-[8px] font-bold text-[#6d28d9]">saved here</span>}
-        {s.key.source === "env" && <span className="rounded-full bg-[#f1f5f9] px-[7px] py-[1px] text-[8px] font-bold text-[#475569]">from the .env</span>}
+        {s.key.source === "admin" && <span className="rounded-full bg-[#ede9fe] px-[7px] py-[1px] text-[8px] font-semibold text-[#6d28d9]">saved here</span>}
+        {s.key.source === "env" && <span className="rounded-full bg-[#f1f5f9] px-[7px] py-[1px] text-[8px] font-semibold text-[#475569]">from the .env</span>}
         {/* (Cartesia: the account speaking from the Cartesia Keys list; the key saved here speaks when none there has credits) */}
         {s.key.source === "list" && (
-          <Link href="/chatbot/cartesia-keys" className="rounded-full bg-[#e8f5e9] px-[7px] py-[1px] text-[8px] font-bold text-[#23714a] hover:underline">
+          <Link href="/chatbot/cartesia-keys" className="rounded-full bg-[#e8f5e9] px-[7px] py-[1px] text-[8px] font-semibold text-[#23714a] hover:underline">
             from Cartesia Keys{s.key.account ? ` · ${s.key.account}` : ""}
           </Link>
         )}
@@ -269,7 +269,7 @@ function ServiceCard({ s, onSaved, voice }: { s: ServiceView; onSaved: () => voi
           {s.extraKey && <AdminKeyBox extra={s.extraKey} name={s.name} onSaved={onSaved} />}
         </div>
       ) : s.id === "plivo" ? (
-        <Link href="/calling/telephony" className="mt-auto pt-[10px] text-[9.5px] font-bold text-[#e85a05] hover:underline">
+        <Link href="/calling/telephony" className="mt-auto pt-[10px] text-[9.5px] font-semibold text-[#e85a05] hover:underline">
           Change Plivo&apos;s keys in Telephony →
         </Link>
       ) : (
@@ -294,24 +294,23 @@ export default function ServiceKeysPage() {
   const switchFor = (id: string): VoiceSwitch | undefined =>
     (id === "elevenlabs" || id === "cartesia") && voice
       ? {
-          speaking: voice.provider === id,
-          voiceName: id === "cartesia" ? voice.cartesiaVoiceName || "" : voice.elevenVoiceName || "",
-          onChange: async (on) => {
-            try {
-              const r = await chatbotApi.setVoiceProvider(on ? (id as ChatbotVoice["provider"]) : "sarvam");
-              setVoice(r.voice);
-              toast(
-                on
-                  ? `Vidya speaks with ${
-                      id === "cartesia" ? `Cartesia${r.voice.cartesiaVoiceName ? ` (${r.voice.cartesiaVoiceName})` : ""}` : "ElevenLabs"
-                    } now`
-                  : "Vidya speaks with Sarvam now"
-              );
-            } catch (e) {
-              toast((e as Error).message || "Couldn't change the voice", "error");
-            }
-          },
-        }
+        speaking: voice.provider === id,
+        voiceName: id === "cartesia" ? voice.cartesiaVoiceName || "" : voice.elevenVoiceName || "",
+        onChange: async (on) => {
+          try {
+            const r = await chatbotApi.setVoiceProvider(on ? (id as ChatbotVoice["provider"]) : "sarvam");
+            setVoice(r.voice);
+            toast(
+              on
+                ? `Vidya speaks with ${id === "cartesia" ? `Cartesia${r.voice.cartesiaVoiceName ? ` (${r.voice.cartesiaVoiceName})` : ""}` : "ElevenLabs"
+                } now`
+                : "Vidya speaks with Sarvam now"
+            );
+          } catch (e) {
+            toast((e as Error).message || "Couldn't change the voice", "error");
+          }
+        },
+      }
       : undefined;
 
   // (the state only in the answer's callbacks: never set right inside the effect)
@@ -337,7 +336,7 @@ export default function ServiceKeysPage() {
     <div className="min-h-full w-full bg-white px-[18px] pb-[16px] pt-[14px] text-[#0f172a]">
       <div className="mb-[14px] flex flex-wrap items-start justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
         <div>
-          <h1 className="flex items-center gap-[8px] text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">
+          <h1 className="flex items-center gap-[8px] text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">
             <KeyRound className="h-[18px] w-[18px] text-[#fd6e15]" /> Service Keys &amp; Credits
           </h1>
           <p className="mt-0.5 max-w-[760px] text-[9px] font-medium text-[#6c7587]">
@@ -360,21 +359,21 @@ export default function ServiceKeysPage() {
           {/* Spent this month (the app's own record), with the total */}
           {data.spend && (
             <div className="rounded-[10px] border border-[#e2e8f0] bg-[#f8fafc] p-[10px]">
-              <p className="mb-[6px] text-[9px] font-bold uppercase tracking-wide text-[#475569]">Spent this month (recorded by the app)</p>
+              <p className="mb-[6px] text-[9px] font-semibold uppercase tracking-wide text-[#475569]">Spent this month (recorded by the app)</p>
               <div className="flex flex-wrap gap-[6px] text-[9.5px]">
-                <span className="rounded-full bg-white px-[10px] py-[3px] font-bold text-[#0f172a] ring-1 ring-[#e2e8f0]">OpenAI ₹ {data.spend.openai.toFixed(2)}</span>
-                <span className="rounded-full bg-white px-[10px] py-[3px] font-bold text-[#1d4ed8] ring-1 ring-[#e2e8f0]">Listening (Deepgram + Sarvam) ₹ {data.spend.listening.toFixed(2)}</span>
-                <span className="rounded-full bg-white px-[10px] py-[3px] font-bold text-[#c2410c] ring-1 ring-[#e2e8f0]">Her voice ₹ {data.spend.voice.toFixed(2)}</span>
-                <span className="rounded-full bg-[#0A2B5E] px-[10px] py-[3px] font-bold text-white">Total ₹ {data.spend.total.toFixed(2)}</span>
+                <span className="rounded-full bg-white px-[10px] py-[3px] font-semibold text-[#0f172a] ring-1 ring-[#e2e8f0]">OpenAI ₹ {data.spend.openai.toFixed(2)}</span>
+                <span className="rounded-full bg-white px-[10px] py-[3px] font-semibold text-[#1d4ed8] ring-1 ring-[#e2e8f0]">Listening (Deepgram + Sarvam) ₹ {data.spend.listening.toFixed(2)}</span>
+                <span className="rounded-full bg-white px-[10px] py-[3px] font-semibold text-[#c2410c] ring-1 ring-[#e2e8f0]">Her voice ₹ {data.spend.voice.toFixed(2)}</span>
+                <span className="rounded-full bg-[#0A2B5E] px-[10px] py-[3px] font-semibold text-white">Total ₹ {data.spend.total.toFixed(2)}</span>
               </div>
             </div>
           )}
           {/* What is left with each provider (as each one tells it) */}
           <div className="rounded-[10px] border border-[#e2e8f0] bg-[#f8fafc] p-[10px]">
-            <p className="mb-[6px] text-[9px] font-bold uppercase tracking-wide text-[#475569]">Credits left (from each provider)</p>
+            <p className="mb-[6px] text-[9px] font-semibold uppercase tracking-wide text-[#475569]">Credits left (from each provider)</p>
             <div className="flex flex-wrap gap-[6px] text-[9.5px]">
               {data.services.map((s) => (
-                <span key={s.id} className={`inline-flex items-center gap-[4px] rounded-full border px-[10px] py-[3px] font-bold ${STATE[s.credits.state] || STATE.unknown}`}>
+                <span key={s.id} className={`inline-flex items-center gap-[4px] rounded-full border px-[10px] py-[3px] font-semibold ${STATE[s.credits.state] || STATE.unknown}`}>
                   {s.name}
                   {s.key.masked && <span className="font-mono font-semibold opacity-70">(…{s.key.masked.slice(-4)})</span>}:{" "}
                   {hasAmount(s.credits.short) ? (

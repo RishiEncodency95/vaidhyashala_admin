@@ -179,7 +179,7 @@ export function TelephonyFormModal({
           <Toggle checked={active} onChange={setActive} label="Active" sub="Off: no calls go through it." />
         </div>
         {spec?.docs && (
-          <a href={spec.docs} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[8.5px] font-bold text-[#134698] hover:underline">
+          <a href={spec.docs} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[8.5px] font-semibold text-[#134698] hover:underline">
             {spec.label} documentation <ExternalLink className="h-[11px] w-[11px]" />
           </a>
         )}

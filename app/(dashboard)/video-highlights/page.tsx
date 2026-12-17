@@ -96,7 +96,7 @@ const extractYouTubeId = (url: string): string | null => {
     const parts = parsed.pathname.split("/").filter(Boolean);
     const last = parts[parts.length - 1];
     if (last && last.length === 11) return last;
-  } catch {}
+  } catch { }
   return null;
 };
 
@@ -191,7 +191,7 @@ export default function VideoHighlightsManagementPage() {
             return parsed.admin.name.trim();
           }
         }
-      } catch {}
+      } catch { }
     }
     return "Vansh Chaudhary";
   };
@@ -382,7 +382,7 @@ export default function VideoHighlightsManagementPage() {
           return;
         }
       }
-    } catch {}
+    } catch { }
 
     const localUrl = URL.createObjectURL(file);
     setFormVideoUrl(localUrl);
@@ -611,7 +611,7 @@ export default function VideoHighlightsManagementPage() {
       <div className="min-h-full w-full">
         <div className="mb-[18px] flex shrink-0 items-center justify-between border-b-[2px] border-[#293681] pb-[8px]">
           <div>
-            <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]" style={{ color: "#23471d" }}>
+            <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]" style={{ color: "#23471d" }}>
               Video Highlights
             </h1>
             <p className="mt-0.5 text-[9px] font-medium text-[#6c7587]">
@@ -740,7 +740,7 @@ export default function VideoHighlightsManagementPage() {
                   <button
                     type="button"
                     onClick={() => { setQuery(""); setStatusFilter("All Status"); setPlatformFilter("All Platforms"); setCurrentPage(1); }}
-                    className="flex h-[25px] items-center gap-1 rounded-[4px] border border-[#d8dce2] bg-white px-2 text-[8px] font-bold text-rose-600 hover:bg-rose-50 cursor-pointer"
+                    className="flex h-[25px] items-center gap-1 rounded-[4px] border border-[#d8dce2] bg-white px-2 text-[8px] font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer"
                   >
                     <RotateCcw className="h-2.5 w-2.5" />
                     Clear
@@ -762,12 +762,12 @@ export default function VideoHighlightsManagementPage() {
                           onChange={(e) => handleSelectAll(e.target.checked)}
                         />
                       </th>
-                      <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">Order</th>
-                      <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">Video</th>
-                      <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">Platform</th>
-                      <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-bold text-white uppercase tracking-wider">Updated By</th>
-                      <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">Status</th>
-                      <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-bold text-white uppercase tracking-wider">Actions</th>
+                      <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">Order</th>
+                      <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">Video</th>
+                      <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">Platform</th>
+                      <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-semibold text-white uppercase tracking-wider">Updated By</th>
+                      <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">Status</th>
+                      <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-semibold text-white uppercase tracking-wider">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#f0f0ec]">
@@ -829,20 +829,19 @@ export default function VideoHighlightsManagementPage() {
                                   </div>
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <p className="text-[10px] font-bold text-[#19274a] line-clamp-1 leading-snug">{item.title}</p>
+                                  <p className="text-[10px] font-semibold text-[#19274a] line-clamp-1 leading-snug">{item.title}</p>
                                 </div>
                               </div>
                             </td>
 
                             <td className="px-[12px] py-[8px] whitespace-nowrap">
                               <span
-                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[8px] font-bold uppercase ${
-                                  item.videoType === "youtube"
+                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[8px] font-semibold uppercase ${item.videoType === "youtube"
                                     ? "bg-rose-50 text-rose-700 border border-rose-200"
                                     : item.videoType === "instagram"
-                                    ? "bg-pink-50 text-pink-700 border border-pink-200"
-                                    : "bg-sky-50 text-sky-700 border border-sky-200"
-                                }`}
+                                      ? "bg-pink-50 text-pink-700 border border-pink-200"
+                                      : "bg-sky-50 text-sky-700 border border-sky-200"
+                                  }`}
                               >
                                 {item.videoType === "youtube" && <YoutubeIcon className="h-3 w-3 text-red-600" />}
                                 {item.videoType === "instagram" && <InstagramIcon className="h-3 w-3 text-pink-600" />}
@@ -853,7 +852,7 @@ export default function VideoHighlightsManagementPage() {
 
                             <td className="px-[12px] py-[8px] whitespace-nowrap">
                               <div className="flex flex-col items-start leading-tight">
-                                <span className="text-[9px] font-bold text-[#4B1426] whitespace-nowrap">{item.uploadedBy}</span>
+                                <span className="text-[9px] font-semibold text-[#4B1426] whitespace-nowrap">{item.uploadedBy}</span>
                                 <span className="text-[8px] font-medium text-[#64748b] mt-0.5 whitespace-nowrap">{item.date}{item.time ? `, ${item.time}` : ""}</span>
                               </div>
                             </td>
@@ -864,11 +863,10 @@ export default function VideoHighlightsManagementPage() {
                                 value={item.status}
                                 onClick={(e) => e.stopPropagation()}
                                 onChange={(e) => handleStatusChange(item, e.target.value as VideoStatus)}
-                                className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-bold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${
-                                  item.status === "Published"
+                                className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-semibold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${item.status === "Published"
                                     ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                                     : "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
-                                }`}
+                                  }`}
                                 style={{
                                   backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                                 }}
@@ -917,7 +915,7 @@ export default function VideoHighlightsManagementPage() {
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[6px] text-[8px]">
                 <div className="flex items-center gap-2">
                   <span className="font-semibold text-[#2563eb]">
-                    Total Videos: <strong className="font-bold text-[#1d4ed8]">{filteredRows.length}</strong>
+                    Total Videos: <strong className="font-semibold text-[#1d4ed8]">{filteredRows.length}</strong>
                   </span>
                   <span className="text-[7.5px] text-[#8a92a0]">
                     (Showing {filteredRows.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filteredRows.length)} of {filteredRows.length})
@@ -932,7 +930,7 @@ export default function VideoHighlightsManagementPage() {
                   >
                     <ChevronRight className="h-3 w-3 rotate-180" />
                   </button>
-                  <span className="px-1 font-bold text-[#19274a]">{currentPage} / {totalPages}</span>
+                  <span className="px-1 font-semibold text-[#19274a]">{currentPage} / {totalPages}</span>
                   <button
                     type="button"
                     disabled={currentPage >= totalPages}
@@ -958,7 +956,7 @@ export default function VideoHighlightsManagementPage() {
           <aside className="space-y-[12px]">
             <section className="bg-white px-[14px] py-[13px]" style={{ borderRadius: "0px", boxShadow: "rgba(0, 0, 0, 0.05) 0px 0px 0px 1px, rgb(209, 213, 219) 0px 0px 0px 1px inset" }}>
               <div className="flex items-center justify-between">
-                <h2 className="text-[12px] font-bold text-[#19274a]">Video Details</h2>
+                <h2 className="text-[12px] font-semibold text-[#19274a]">Video Details</h2>
                 <Video className="h-[14px] w-[14px] text-[#59657a]" />
               </div>
 
@@ -982,18 +980,18 @@ export default function VideoHighlightsManagementPage() {
                         <Play className="w-5 h-5 fill-[#1b5e20] text-[#1b5e20] ml-0.5" />
                       </div>
                     </div>
-                    <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[8px] text-white font-bold bg-black/50 backdrop-blur-xs px-2 py-1 rounded">
+                    <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[8px] text-white font-semibold bg-black/50 backdrop-blur-xs px-2 py-1 rounded">
                       <span className="truncate max-w-[170px]">{selected.videoType.toUpperCase()}</span>
                       <span className="flex items-center gap-0.5">Click to Play</span>
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="text-[11.5px] font-bold text-[#19274a] leading-snug">{selected.title}</h3>
+                    <h3 className="text-[11.5px] font-semibold text-[#19274a] leading-snug">{selected.title}</h3>
                   </div>
 
                   <div className="rounded-[6px] border border-slate-200 bg-slate-50 p-2 text-[8px]">
-                    <div className="flex items-center justify-between text-slate-500 font-bold mb-1">
+                    <div className="flex items-center justify-between text-slate-500 font-semibold mb-1">
                       <span>Video Target:</span>
                       <a href={selected.videoUrl} target="_blank" rel="noreferrer" className="text-[#006199] flex items-center gap-0.5 hover:underline">
                         Open Link <ExternalLink className="h-2.5 w-2.5" />
@@ -1003,25 +1001,25 @@ export default function VideoHighlightsManagementPage() {
                   </div>
 
                   <div className="space-y-1 text-[8.5px] text-[#69758c] pt-2 border-t border-slate-100">
-                    <p className="flex justify-between"><span className="font-semibold">Order:</span><span className="font-bold text-slate-800">#{selected.order}</span></p>
-                    <p className="flex justify-between"><span className="font-semibold">Added on:</span><span className="font-bold text-slate-800">{selected.date}{selected.time ? `, ${selected.time}` : ""}</span></p>
-                    <p className="flex justify-between"><span className="font-semibold">Added by:</span><span className="font-bold text-[#4B1426]">{selected.uploadedBy}</span></p>
-                    <p className="flex justify-between"><span className="font-semibold">Status:</span><span className="font-bold text-emerald-700">{selected.status}</span></p>
+                    <p className="flex justify-between"><span className="font-semibold">Order:</span><span className="font-semibold text-slate-800">#{selected.order}</span></p>
+                    <p className="flex justify-between"><span className="font-semibold">Added on:</span><span className="font-semibold text-slate-800">{selected.date}{selected.time ? `, ${selected.time}` : ""}</span></p>
+                    <p className="flex justify-between"><span className="font-semibold">Added by:</span><span className="font-semibold text-[#4B1426]">{selected.uploadedBy}</span></p>
+                    <p className="flex justify-between"><span className="font-semibold">Status:</span><span className="font-semibold text-emerald-700">{selected.status}</span></p>
                   </div>
 
                   <div className="flex items-center gap-1.5 pt-3 border-t border-slate-100">
-                    <button type="button" onClick={() => setPreviewVideoItem(selected)} className="flex-1 inline-flex items-center justify-center gap-1 rounded-[4px] border border-emerald-300 bg-emerald-50 py-1.5 text-[8.5px] font-bold text-emerald-800 hover:bg-emerald-100 cursor-pointer">
+                    <button type="button" onClick={() => setPreviewVideoItem(selected)} className="flex-1 inline-flex items-center justify-center gap-1 rounded-[4px] border border-emerald-300 bg-emerald-50 py-1.5 text-[8.5px] font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer">
                       <Play className="h-3 w-3 fill-emerald-800" />
                       Play
                     </button>
-                    <button type="button" onClick={() => handleOpenEditModal(selected)} className="flex-1 inline-flex items-center justify-center gap-1 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-bold text-[#334155] hover:bg-slate-50 cursor-pointer">
+                    <button type="button" onClick={() => handleOpenEditModal(selected)} className="flex-1 inline-flex items-center justify-center gap-1 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-semibold text-[#334155] hover:bg-slate-50 cursor-pointer">
                       <Pencil className="h-3 w-3 text-blue-600" />
                       Edit
                     </button>
                     <button
                       type="button"
                       onClick={() => handleStatusChange(selected, selected.status === "Published" ? "Draft" : "Published")}
-                      className="flex-1 inline-flex items-center justify-center gap-1 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-bold text-[#334155] hover:bg-slate-50 cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-1 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-semibold text-[#334155] hover:bg-slate-50 cursor-pointer"
                     >
                       {selected.status === "Published" ? "Unpublish" : "Publish"}
                     </button>
@@ -1033,7 +1031,7 @@ export default function VideoHighlightsManagementPage() {
               ) : (
                 <div className="mt-[12px] flex flex-col items-center justify-center py-12 text-center text-slate-400">
                   <Video className="h-8 w-8 mb-2 opacity-50" />
-                  <p className="text-[11px] font-bold text-slate-700">No Video Selected</p>
+                  <p className="text-[11px] font-semibold text-slate-700">No Video Selected</p>
                   <p className="text-[8.5px] text-slate-500 mt-1 max-w-[200px]">Select a video from the table or upload a new video to view details.</p>
                 </div>
               )}
@@ -1070,14 +1068,13 @@ export default function VideoHighlightsManagementPage() {
         >
           <div className="space-y-4 font-inter text-slate-800">
             <div>
-              <label className="block text-[9.5px] font-bold text-[#334155] uppercase tracking-wider mb-1.5">Video Platform / Source*</label>
+              <label className="block text-[9.5px] font-semibold text-[#334155] uppercase tracking-wider mb-1.5">Video Platform / Source*</label>
               <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => { setFormVideoType("youtube"); const ytThumb = getYouTubeThumbnail(formVideoUrl); if (ytThumb) setFormThumbnail(ytThumb); }}
-                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-[8px] border text-[9.5px] font-bold transition cursor-pointer ${
-                    formVideoType === "youtube" ? "border-red-500 bg-red-50 text-red-700 ring-2 ring-red-500/20 shadow-xs" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-                  }`}
+                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-[8px] border text-[9.5px] font-semibold transition cursor-pointer ${formVideoType === "youtube" ? "border-red-500 bg-red-50 text-red-700 ring-2 ring-red-500/20 shadow-xs" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    }`}
                 >
                   <YoutubeIcon className="h-4 w-4 text-red-600" />
                   YouTube
@@ -1090,9 +1087,8 @@ export default function VideoHighlightsManagementPage() {
                       setFormThumbnail(generateInstagramCover(formTitle, extractInstagramId(formVideoUrl)));
                     }
                   }}
-                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-[8px] border text-[9.5px] font-bold transition cursor-pointer ${
-                    formVideoType === "instagram" ? "border-pink-500 bg-pink-50 text-pink-700 ring-2 ring-pink-500/20 shadow-xs" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-                  }`}
+                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-[8px] border text-[9.5px] font-semibold transition cursor-pointer ${formVideoType === "instagram" ? "border-pink-500 bg-pink-50 text-pink-700 ring-2 ring-pink-500/20 shadow-xs" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    }`}
                 >
                   <InstagramIcon className="h-4 w-4 text-pink-600" />
                   Instagram
@@ -1100,9 +1096,8 @@ export default function VideoHighlightsManagementPage() {
                 <button
                   type="button"
                   onClick={() => setFormVideoType("upload")}
-                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-[8px] border text-[9.5px] font-bold transition cursor-pointer ${
-                    formVideoType === "upload" ? "border-blue-500 bg-blue-50 text-blue-700 ring-2 ring-blue-500/20 shadow-xs" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-                  }`}
+                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-[8px] border text-[9.5px] font-semibold transition cursor-pointer ${formVideoType === "upload" ? "border-blue-500 bg-blue-50 text-blue-700 ring-2 ring-blue-500/20 shadow-xs" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    }`}
                 >
                   <UploadCloud className="h-4 w-4 text-blue-600" />
                   Upload Video
@@ -1111,7 +1106,7 @@ export default function VideoHighlightsManagementPage() {
             </div>
 
             <div>
-              <label className="block text-[9.5px] font-bold text-[#334155] uppercase tracking-wider mb-1">
+              <label className="block text-[9.5px] font-semibold text-[#334155] uppercase tracking-wider mb-1">
                 {formVideoType === "youtube" ? "YouTube Video URL*" : formVideoType === "instagram" ? "Instagram Reel / Post URL*" : "Video File or Direct URL*"}
               </label>
               <div className="flex gap-2">
@@ -1132,8 +1127,8 @@ export default function VideoHighlightsManagementPage() {
                     formVideoType === "youtube"
                       ? "https://www.youtube.com/shorts/... or watch?v=... or youtu.be/..."
                       : formVideoType === "instagram"
-                      ? "https://www.instagram.com/reel/... or /p/..."
-                      : "Upload video file below or paste direct mp4 link..."
+                        ? "https://www.instagram.com/reel/... or /p/..."
+                        : "Upload video file below or paste direct mp4 link..."
                   }
                   className="h-[32px] flex-1 rounded-[6px] border border-slate-300 bg-white px-3 text-[10px] font-medium text-slate-800 placeholder-slate-400 outline-none focus:border-[#4B1426]"
                 />
@@ -1143,7 +1138,7 @@ export default function VideoHighlightsManagementPage() {
                     <button
                       type="button"
                       onClick={() => videoFileInputRef.current?.click()}
-                      className="h-[32px] px-3 rounded-[6px] bg-[#006199] text-white text-[9px] font-bold flex items-center gap-1 hover:bg-[#004e7a] transition cursor-pointer shrink-0"
+                      className="h-[32px] px-3 rounded-[6px] bg-[#006199] text-white text-[9px] font-semibold flex items-center gap-1 hover:bg-[#004e7a] transition cursor-pointer shrink-0"
                     >
                       <UploadCloud className="h-3.5 w-3.5" />
                       Browse File
@@ -1155,13 +1150,13 @@ export default function VideoHighlightsManagementPage() {
                 {formVideoType === "youtube"
                   ? "Auto-detects YouTube Shorts, Watch, Live, Embed URLs and automatically pulls HD thumbnail."
                   : formVideoType === "instagram"
-                  ? "Direct link to the reel or post on Instagram."
-                  : "Supports MP4, WebM, MOV formats up to 50MB."}
+                    ? "Direct link to the reel or post on Instagram."
+                    : "Supports MP4, WebM, MOV formats up to 50MB."}
               </p>
             </div>
 
             <div>
-              <label className="block text-[9.5px] font-bold text-[#334155] uppercase tracking-wider mb-1">Video Title*</label>
+              <label className="block text-[9.5px] font-semibold text-[#334155] uppercase tracking-wider mb-1">Video Title*</label>
               <input
                 type="text"
                 value={formTitle}
@@ -1178,7 +1173,7 @@ export default function VideoHighlightsManagementPage() {
             </div>
 
             <div>
-              <label className="block text-[9.5px] font-bold text-[#334155] uppercase tracking-wider mb-1">Order</label>
+              <label className="block text-[9.5px] font-semibold text-[#334155] uppercase tracking-wider mb-1">Order</label>
               <input
                 type="number"
                 min={1}
@@ -1191,7 +1186,7 @@ export default function VideoHighlightsManagementPage() {
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-[9.5px] font-bold text-[#334155] uppercase tracking-wider">Video Thumbnail Cover</label>
+                <label className="block text-[9.5px] font-semibold text-[#334155] uppercase tracking-wider">Video Thumbnail Cover</label>
                 <span className="text-[8px] text-slate-500">{formVideoType === "youtube" ? "(Auto-generated from YouTube)" : "(Upload photo or auto-cover)"}</span>
               </div>
               <div className="flex items-center gap-2">
@@ -1206,7 +1201,7 @@ export default function VideoHighlightsManagementPage() {
                 <button
                   type="button"
                   onClick={() => thumbnailFileInputRef.current?.click()}
-                  className="h-[32px] px-3 rounded-[6px] border border-slate-300 bg-slate-100 text-slate-700 text-[9px] font-bold flex items-center gap-1 hover:bg-slate-200 transition cursor-pointer shrink-0"
+                  className="h-[32px] px-3 rounded-[6px] border border-slate-300 bg-slate-100 text-slate-700 text-[9px] font-semibold flex items-center gap-1 hover:bg-slate-200 transition cursor-pointer shrink-0"
                 >
                   <UploadCloud className="h-3.5 w-3.5" />
                   Upload Image
@@ -1219,8 +1214,8 @@ export default function VideoHighlightsManagementPage() {
                   (formVideoType === "youtube" && extractYouTubeId(formVideoUrl)
                     ? getYouTubeThumbnail(formVideoUrl)
                     : formVideoType === "instagram"
-                    ? generateInstagramCover(formTitle, extractInstagramId(formVideoUrl))
-                    : "");
+                      ? generateInstagramCover(formTitle, extractInstagramId(formVideoUrl))
+                      : "");
 
                 return (
                   <div className="mt-2.5 rounded-[8px] border border-slate-200 bg-slate-50/80 p-2.5 flex items-center gap-3">
@@ -1242,17 +1237,17 @@ export default function VideoHighlightsManagementPage() {
 
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[9px] font-bold text-slate-700">Preview:</span>
+                        <span className="text-[9px] font-semibold text-slate-700">Preview:</span>
                         {activeThumb && activeThumb.includes("img.youtube.com") ? (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-100 text-red-700 text-[7.5px] font-bold">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-100 text-red-700 text-[7.5px] font-semibold">
                             <YoutubeIcon className="h-2.5 w-2.5" /> YouTube HD Auto
                           </span>
                         ) : activeThumb && activeThumb.startsWith("data:image/svg+xml") ? (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-pink-100 text-pink-700 text-[7.5px] font-bold">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-pink-100 text-pink-700 text-[7.5px] font-semibold">
                             <InstagramIcon className="h-2.5 w-2.5" /> Instagram Cover
                           </span>
                         ) : activeThumb ? (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[7.5px] font-bold">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[7.5px] font-semibold">
                             <CheckCircle2 className="h-2.5 w-2.5" /> Custom Image Uploaded
                           </span>
                         ) : (
@@ -1263,8 +1258,8 @@ export default function VideoHighlightsManagementPage() {
                         {formVideoType === "youtube"
                           ? "Auto-extracted from YouTube. You can also override with a custom image above."
                           : formVideoType === "instagram"
-                          ? "Instagram cover is generated automatically, or upload a screenshot / custom cover photo."
-                          : "Custom image for the directly uploaded video file."}
+                            ? "Instagram cover is generated automatically, or upload a screenshot / custom cover photo."
+                            : "Custom image for the directly uploaded video file."}
                       </p>
                       {formThumbnail && (
                         <button
@@ -1274,7 +1269,7 @@ export default function VideoHighlightsManagementPage() {
                             else if (formVideoType === "instagram") setFormThumbnail(generateInstagramCover(formTitle, extractInstagramId(formVideoUrl)));
                             else setFormThumbnail("");
                           }}
-                          className="text-[8px] font-bold text-red-600 hover:underline cursor-pointer inline-flex items-center gap-1 pt-0.5"
+                          className="text-[8px] font-semibold text-red-600 hover:underline cursor-pointer inline-flex items-center gap-1 pt-0.5"
                         >
                           <RotateCcw className="h-2.5 w-2.5" />
                           Reset to Auto Thumbnail
@@ -1287,13 +1282,12 @@ export default function VideoHighlightsManagementPage() {
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold text-[#334155] mb-1">Status<span className="text-red-500 ml-0.5">*</span></label>
+              <label className="block text-[10px] font-semibold text-[#334155] mb-1">Status<span className="text-red-500 ml-0.5">*</span></label>
               <select
                 value={formStatus}
                 onChange={(e) => setFormStatus(e.target.value as VideoStatus)}
-                className={`h-[38px] w-full cursor-pointer appearance-none rounded-[4px] px-[12px] pr-[28px] text-[11px] font-bold outline-none bg-no-repeat bg-[right_10px_center] shadow-xs transition ${
-                  formStatus === "Published" ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]" : "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
-                }`}
+                className={`h-[38px] w-full cursor-pointer appearance-none rounded-[4px] px-[12px] pr-[28px] text-[11px] font-semibold outline-none bg-no-repeat bg-[right_10px_center] shadow-xs transition ${formStatus === "Published" ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]" : "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
+                  }`}
                 style={{
                   backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                 }}
@@ -1309,15 +1303,14 @@ export default function VideoHighlightsManagementPage() {
         {previewVideoItem && (
           <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/85 backdrop-blur-xs p-4 font-inter" onClick={() => setPreviewVideoItem(null)}>
             <div
-              className={`relative w-full rounded-[14px] bg-black shadow-2xl overflow-hidden border border-slate-800 ${
-                previewVideoItem.videoType === "instagram" ? "max-w-[400px]" : "max-w-[740px]"
-              }`}
+              className={`relative w-full rounded-[14px] bg-black shadow-2xl overflow-hidden border border-slate-800 ${previewVideoItem.videoType === "instagram" ? "max-w-[400px]" : "max-w-[740px]"
+                }`}
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between border-b border-slate-800 bg-slate-950 px-4 py-2.5 text-white">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="px-1.5 py-0.5 rounded bg-red-600 text-[8px] font-black uppercase">{previewVideoItem.videoType}</span>
-                  <p className="text-[11px] font-bold truncate text-slate-200">{previewVideoItem.title}</p>
+                  <p className="text-[11px] font-semibold truncate text-slate-200">{previewVideoItem.title}</p>
                 </div>
                 <button type="button" onClick={() => setPreviewVideoItem(null)} className="text-slate-400 hover:text-white cursor-pointer">
                   <X className="h-4 w-4" />
@@ -1325,9 +1318,8 @@ export default function VideoHighlightsManagementPage() {
               </div>
 
               <div
-                className={`relative w-full bg-black flex items-center justify-center ${
-                  previewVideoItem.videoType === "instagram" ? "h-[70vh] max-h-[600px]" : "aspect-video"
-                }`}
+                className={`relative w-full bg-black flex items-center justify-center ${previewVideoItem.videoType === "instagram" ? "h-[70vh] max-h-[600px]" : "aspect-video"
+                  }`}
               >
                 {previewVideoItem.videoType === "youtube" && extractYouTubeId(previewVideoItem.videoUrl) ? (
                   <iframe
@@ -1351,12 +1343,12 @@ export default function VideoHighlightsManagementPage() {
                 ) : (
                   <div className="p-8 text-center text-slate-300">
                     <Play className="h-10 w-10 mx-auto mb-2 text-[#4f8519]" />
-                    <p className="text-[12px] font-bold">{previewVideoItem.title}</p>
+                    <p className="text-[12px] font-semibold">{previewVideoItem.title}</p>
                     <a
                       href={previewVideoItem.videoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 mt-4 px-4 py-1.5 rounded-full bg-[#4B1426] text-white text-[9.5px] font-bold hover:bg-[#3a0f1d]"
+                      className="inline-flex items-center gap-1 mt-4 px-4 py-1.5 rounded-full bg-[#4B1426] text-white text-[9.5px] font-semibold hover:bg-[#3a0f1d]"
                     >
                       Open in External Tab <ExternalLink className="h-3 w-3" />
                     </a>

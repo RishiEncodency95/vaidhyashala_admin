@@ -21,7 +21,7 @@ function SectionCard({ title, icon, children }: { title: string; icon: React.Rea
         <div className="p-2 rounded-xl bg-gradient-to-br from-lime-500/20 to-emerald-600/10 text-lime-400 border border-lime-500/30">
           {icon}
         </div>
-        <h4 className="text-[15px] font-bold text-white tracking-wide">{title}</h4>
+        <h4 className="text-[15px] font-semibold text-white tracking-wide">{title}</h4>
       </div>
       {children}
     </div>
@@ -53,7 +53,7 @@ export default function AuditPerformanceSection({ performance }: { performance: 
         (performance?.audits ?? []).map((audit) => (
           <SectionCard key={audit.id} title={`Lighthouse Audit — ${audit.strategy}`} icon={<Zap className="w-5 h-5" />}>
             {audit.status === "error" ? (
-              <p className="text-[13px] text-red-400 font-bold">{audit.error}</p>
+              <p className="text-[13px] text-red-400 font-semibold">{audit.error}</p>
             ) : (
               <>
                 <div className="mb-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -68,14 +68,14 @@ export default function AuditPerformanceSection({ performance }: { performance: 
                       className="flex flex-col items-center justify-center gap-1.5 rounded-xl bg-slate-900/60 border border-slate-700/60 py-4 shadow-inner"
                     >
                       <ScorePill score={item.value} size="lg" />
-                      <span className="text-[11.5px] font-bold text-slate-300 mt-1">{item.label}</span>
+                      <span className="text-[11.5px] font-semibold text-slate-300 mt-1">{item.label}</span>
                     </div>
                   ))}
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div className="rounded-xl border border-slate-700/50 bg-slate-900/40 p-4">
-                    <h5 className="mb-1 text-[13.5px] font-bold text-white">Lab Metrics (Lighthouse)</h5>
+                    <h5 className="mb-1 text-[13.5px] font-semibold text-white">Lab Metrics (Lighthouse)</h5>
                     <p className="mb-2 text-[10.5px] text-slate-400">{performance?.labNote}</p>
                     <DarkRow label="LCP" value={formatMs(audit.lab.lcpMs)} />
                     <DarkRow label="CLS" value={audit.lab.clsScore?.toFixed(3) ?? "—"} />
@@ -95,7 +95,7 @@ export default function AuditPerformanceSection({ performance }: { performance: 
                   </div>
 
                   <div className="rounded-xl border border-slate-700/50 bg-slate-900/40 p-4">
-                    <h5 className="mb-1 text-[13.5px] font-bold text-white">Field Data (CrUX Real Users)</h5>
+                    <h5 className="mb-1 text-[13.5px] font-semibold text-white">Field Data (CrUX Real Users)</h5>
                     <p className="mb-2 text-[10.5px] text-slate-400">{performance?.fieldNote}</p>
                     {audit.field.available ? (
                       <>
@@ -121,14 +121,14 @@ export default function AuditPerformanceSection({ performance }: { performance: 
 
                 {audit.opportunities.length > 0 && (
                   <div className="mt-4 border-t border-slate-700/60 pt-3">
-                    <h5 className="mb-2 text-[13.5px] font-bold text-white">Performance Opportunities</h5>
+                    <h5 className="mb-2 text-[13.5px] font-semibold text-white">Performance Opportunities</h5>
                     {audit.opportunities.map((opportunity) => (
                       <div
                         key={opportunity.id}
                         className="flex justify-between border-b border-slate-800/60 py-2 text-[12px] last:border-0"
                       >
                         <span className="text-slate-200 font-medium">{opportunity.title}</span>
-                        <span className="tabular-nums font-bold text-orange-400">
+                        <span className="tabular-nums font-semibold text-orange-400">
                           {formatMs(opportunity.savingsMs)}
                         </span>
                       </div>

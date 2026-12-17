@@ -94,9 +94,8 @@ export function SeoSettingsPanel({
               Meta Title
             </label>
             <span
-              className={`text-[10px] font-bold ${
-                form.metaTitle.length > 55 ? "text-orange-500" : "text-gray-400"
-              }`}
+              className={`text-[10px] font-semibold ${form.metaTitle.length > 55 ? "text-orange-500" : "text-gray-400"
+                }`}
             >
               {form.metaTitle.length}/65
             </span>
@@ -138,9 +137,8 @@ export function SeoSettingsPanel({
               Meta Description
             </label>
             <span
-              className={`text-[10px] font-bold ${
-                form.metaDescription.length > 155 ? "text-red-500" : "text-gray-400"
-              }`}
+              className={`text-[10px] font-semibold ${form.metaDescription.length > 155 ? "text-red-500" : "text-gray-400"
+                }`}
             >
               {form.metaDescription.length}/155
             </span>
@@ -162,7 +160,7 @@ export function SeoSettingsPanel({
 
         {/* Open Graph Tags Editor */}
         <div className="md:col-span-2 space-y-2">
-          <label className="block text-xs font-bold text-gray-700">
+          <label className="block text-xs font-semibold text-gray-700">
             Open Graph Tags (HTML/Text) <span className="text-red-500">*</span>
           </label>
           <textarea
@@ -177,7 +175,7 @@ export function SeoSettingsPanel({
 
         {/* Schema Markup Editor */}
         <div className="md:col-span-2 space-y-2">
-          <label className="block text-xs font-bold text-gray-700">
+          <label className="block text-xs font-semibold text-gray-700">
             Schema Markup (JSON-LD) <span className="text-red-500">*</span>
           </label>
           <textarea
@@ -193,7 +191,7 @@ export function SeoSettingsPanel({
         {/* Canonical Tag Editor */}
         <div className="md:col-span-2 space-y-2">
           <div className="flex items-center justify-between">
-            <label className="block text-xs font-bold text-gray-700">
+            <label className="block text-xs font-semibold text-gray-700">
               Canonical Tag <span className="text-red-500">*</span>
             </label>
             <div className="flex items-center gap-2">
@@ -279,7 +277,7 @@ export function SeoSettingsPanel({
             ) : (
               <div className="py-2">
                 <Upload className="w-6 h-6 text-gray-300 mx-auto" />
-                <span className="text-[10px] text-gray-400 block mt-1 uppercase font-bold tracking-tighter">
+                <span className="text-[10px] text-gray-400 block mt-1 uppercase font-semibold tracking-tighter">
                   Upload OG Image
                 </span>
               </div>

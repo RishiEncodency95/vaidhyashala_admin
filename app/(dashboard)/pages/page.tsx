@@ -121,7 +121,7 @@ function LargeSeoRing({
     >
       <div className="grid h-[88px] w-[88px] place-items-center rounded-full bg-white">
         <div className="text-center">
-          <div className="text-[19px] font-bold leading-none tracking-[-0.025em] text-[#17223a]">
+          <div className="text-[19px] font-semibold leading-none tracking-[-0.025em] text-[#17223a]">
             {score}
             <span className="ml-[1px] text-[10px] font-semibold text-[#64748b]">
               /100
@@ -382,10 +382,10 @@ export default function PagesCmsPage() {
         setPages((prev) => prev.map(patch));
         setSelectedPage((prev) => (prev ? patch(prev) : prev));
       };
-      home1Api.getPage().then((home) => patchRow("landingPage", home)).catch(() => {});
-      home2Api.getPage().then((home) => patchRow("home2Page", home)).catch(() => {});
+      home1Api.getPage().then((home) => patchRow("landingPage", home)).catch(() => { });
+      home2Api.getPage().then((home) => patchRow("home2Page", home)).catch(() => { });
       for (const { pageKey, cmsConfigKey } of CONTENT_PAGES) {
-        pageContentApi.getPage(pageKey).then((p) => patchRow(cmsConfigKey, p)).catch(() => {});
+        pageContentApi.getPage(pageKey).then((p) => patchRow(cmsConfigKey, p)).catch(() => { });
       }
       const sections = Object.entries(raw).reduce((count, [key, value]) => {
         if (!key.toLowerCase().endsWith("page") || !value || typeof value !== "object") return count;
@@ -413,7 +413,7 @@ export default function PagesCmsPage() {
           tbt: ps.tbt != null ? `${Math.round(ps.tbt)}ms` : "No Data",
         });
       }
-    }).catch(() => {});
+    }).catch(() => { });
 
     return () => { active = false; };
   }, []);
@@ -443,7 +443,7 @@ export default function PagesCmsPage() {
       }
       const data = await res.json();
       const audits = data?.lighthouseResult?.audits || {};
-      
+
       setPageSpeedData({
         lcp: audits["largest-contentful-paint"]?.displayValue || "—",
         cls: audits["cumulative-layout-shift"]?.displayValue || "—",
@@ -656,7 +656,7 @@ export default function PagesCmsPage() {
 
         <div className="mb-[20px] flex shrink-0 items-start justify-between border-b-[2px] border-[#293681] pb-[8px]">
           <div>
-            <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#18233b]">
+            <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#18233b]">
               Pages &amp; CMS
             </h1>
 
@@ -740,9 +740,8 @@ export default function PagesCmsPage() {
                   >
                     <div className="flex items-start gap-1.5">
                       <div
-                        className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 ${
-                          toneClass[item.tone as keyof typeof toneClass]
-                        }`}
+                        className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 ${toneClass[item.tone as keyof typeof toneClass]
+                          }`}
                       >
                         <Icon className="h-4 w-4" />
                       </div>
@@ -754,9 +753,8 @@ export default function PagesCmsPage() {
 
                         <div className="mt-1.5 flex items-end gap-1">
                           <span
-                            className={`tracking-[-0.04em] ${
-                              item.title === "LAST UPDATED" ? "text-[11px] leading-[1.2]" : "text-[17px] leading-none"
-                            }`}
+                            className={`tracking-[-0.04em] ${item.title === "LAST UPDATED" ? "text-[11px] leading-[1.2]" : "text-[17px] leading-none"
+                              }`}
                             style={{ color: item.numColor }}
                           >
                             {item.value}
@@ -770,15 +768,14 @@ export default function PagesCmsPage() {
                         </div>
 
                         <p
-                          className={`mt-0.5 text-[7.5px] ${
-                            item.title === "DRAFT PAGES"
+                          className={`mt-0.5 text-[7.5px] ${item.title === "DRAFT PAGES"
                               ? "text-amber-600"
                               : item.title === "TOTAL SECTIONS"
-                              ? "text-blue-600"
-                              : item.title === "LAST UPDATED"
-                              ? "text-rose-600"
-                              : "text-emerald-700"
-                          }`}
+                                ? "text-blue-600"
+                                : item.title === "LAST UPDATED"
+                                  ? "text-rose-600"
+                                  : "text-emerald-700"
+                            }`}
                         >
                           {item.note}
                         </p>
@@ -869,27 +866,27 @@ export default function PagesCmsPage() {
               {/* TABLE HEADER */}
 
               <div className="grid h-[32px] shrink-0 grid-cols-[minmax(0,2.7fr)_minmax(0,1.8fr)_minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1.45fr)] items-center border-b border-[#e8e5df] bg-[#233D4D] px-[10px]">
-                <div className="min-w-0 overflow-hidden px-[4px] text-[8.5px] font-bold text-white">
+                <div className="min-w-0 overflow-hidden px-[4px] text-[8.5px] font-semibold text-white">
                   Page Title
                 </div>
 
-                <div className="min-w-0 overflow-hidden px-[4px] text-[8.5px] font-bold text-white">
+                <div className="min-w-0 overflow-hidden px-[4px] text-[8.5px] font-semibold text-white">
                   Url
                 </div>
 
-                <div className="min-w-0 overflow-hidden px-[4px] text-[8.5px] font-bold text-white">
+                <div className="min-w-0 overflow-hidden px-[4px] text-[8.5px] font-semibold text-white">
                   Author
                 </div>
 
-                <div className="min-w-0 overflow-hidden px-[4px] text-[8.5px] font-bold text-white">
+                <div className="min-w-0 overflow-hidden px-[4px] text-[8.5px] font-semibold text-white">
                   Status
                 </div>
 
-                <div className="min-w-0 overflow-hidden px-[4px] text-[8.5px] font-bold text-white">
+                <div className="min-w-0 overflow-hidden px-[4px] text-[8.5px] font-semibold text-white">
                   Seo Score
                 </div>
 
-                <div className="min-w-0 overflow-hidden px-[4px] text-[8.5px] font-bold text-white">
+                <div className="min-w-0 overflow-hidden px-[4px] text-[8.5px] font-semibold text-white">
                   Last Updated
                 </div>
               </div>
@@ -990,7 +987,7 @@ export default function PagesCmsPage() {
                         <SeoRing score={page.seoScore} />
 
                         <div className="min-w-0">
-                          <p className="text-[11px] font-bold leading-none text-[#2c374c]">
+                          <p className="text-[11px] font-semibold leading-none text-[#2c374c]">
                             {page.seoScore}
                           </p>
 
@@ -1147,13 +1144,13 @@ export default function PagesCmsPage() {
 
             <div className="h-[170px] shrink-0 border-b border-[#ebebe7] px-[13px] py-[8px]">
               <div className="flex items-center justify-between">
-                <p className="text-[8px] font-bold uppercase tracking-[0.02em] text-[#BE1A1A]">
+                <p className="text-[8px] font-semibold uppercase tracking-[0.02em] text-[#BE1A1A]">
                   SELECTED PAGE
                 </p>
 
                 <div className="flex items-center gap-[5px]">
                   <span
-                    className={`inline-flex items-center gap-[4px] rounded-full px-[7px] py-[3px] text-[7px] font-bold ${selectedPageIsActive
+                    className={`inline-flex items-center gap-[4px] rounded-full px-[7px] py-[3px] text-[7px] font-semibold ${selectedPageIsActive
                       ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100"
                       : "bg-rose-50 text-rose-700 ring-1 ring-rose-100"
                       }`}
@@ -1166,7 +1163,7 @@ export default function PagesCmsPage() {
                   </span>
 
                   <span
-                    className={`inline-flex items-center gap-[4px] rounded-full px-[7px] py-[3px] text-[7px] font-bold ${selectedPageIsPublished
+                    className={`inline-flex items-center gap-[4px] rounded-full px-[7px] py-[3px] text-[7px] font-semibold ${selectedPageIsPublished
                       ? "bg-blue-50 text-blue-700 ring-1 ring-blue-100"
                       : "bg-amber-50 text-amber-700 ring-1 ring-amber-100"
                       }`}
@@ -1212,7 +1209,7 @@ export default function PagesCmsPage() {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-[6px]">
-                    <h3 className="truncate text-[11.5px] font-bold text-[#293681]">
+                    <h3 className="truncate text-[11.5px] font-semibold text-[#293681]">
                       {selectedPage.title}
                     </h3>
 
@@ -1306,8 +1303,8 @@ export default function PagesCmsPage() {
                   key={key}
                   onClick={() => setActiveTab(key)}
                   className={`relative flex items-center justify-center gap-[4px] rounded-[6px] text-[10px] font-semibold transition-all ${activeTab === key
-                      ? "bg-white text-[#293681] shadow-[0_1px_4px_rgba(15,23,42,0.08)] ring-1 ring-[#e5e7eb]"
-                      : "text-[#747c89] hover:bg-white/70 hover:text-[#475467]"
+                    ? "bg-white text-[#293681] shadow-[0_1px_4px_rgba(15,23,42,0.08)] ring-1 ring-[#e5e7eb]"
+                    : "text-[#747c89] hover:bg-white/70 hover:text-[#475467]"
                     }`}
                 >
                   <TabIcon
@@ -1337,17 +1334,17 @@ export default function PagesCmsPage() {
                 >
                   <div className="flex items-center justify-between border-b border-[#eceeea] bg-[linear-gradient(135deg,#ffffff_0%,#f8fafc_100%)] px-[10px] py-[7px]">
                     <div>
-                      <p className="text-[10px] font-bold text-[#344054]">SEO Health Summary</p>
+                      <p className="text-[10px] font-semibold text-[#344054]">SEO Health Summary</p>
                       <p className="mt-[1px] text-[10px] font-medium text-[#8a93a2]">
                         Complete on-page SEO status for {selectedPage.title}
                       </p>
                     </div>
                     <span
-                      className={`rounded-full px-[7px] py-[3px] text-[10px] font-bold ${selectedPage.seoScore >= 90
-                          ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100"
-                          : selectedPage.seoScore >= 75
-                            ? "bg-blue-50 text-blue-700 ring-1 ring-blue-100"
-                            : "bg-amber-50 text-amber-700 ring-1 ring-amber-100"
+                      className={`rounded-full px-[7px] py-[3px] text-[10px] font-semibold ${selectedPage.seoScore >= 90
+                        ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100"
+                        : selectedPage.seoScore >= 75
+                          ? "bg-blue-50 text-blue-700 ring-1 ring-blue-100"
+                          : "bg-amber-50 text-amber-700 ring-1 ring-amber-100"
                         }`}
                     >
                       {selectedPage.rating}
@@ -1369,7 +1366,7 @@ export default function PagesCmsPage() {
                     </div>
 
                     <div className="px-[10px] py-[8px]">
-                      <p className="mb-[6px] text-[10px] font-bold uppercase tracking-[0.04em] text-[#98a2b3]">
+                      <p className="mb-[6px] text-[10px] font-semibold uppercase tracking-[0.04em] text-[#98a2b3]">
                         SEO Checklist
                       </p>
                       <div className="space-y-[5px]">
@@ -1396,7 +1393,7 @@ export default function PagesCmsPage() {
                               )}
                             </span>
                             <span className="truncate text-[10px] font-medium text-[#566177]">{label}</span>
-                            <span className={`text-[10px] font-bold ${isGood ? "text-emerald-700" : "text-amber-700"}`}>
+                            <span className={`text-[10px] font-semibold ${isGood ? "text-emerald-700" : "text-amber-700"}`}>
                               {isGood ? "Good" : "Review"}
                             </span>
                           </div>
@@ -1409,7 +1406,7 @@ export default function PagesCmsPage() {
                 <div className="mt-[9px] rounded-[9px] border border-[#e6e8e5] bg-white p-[10px]">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-[10px] font-bold text-[#344054]">Search Result Preview</p>
+                      <p className="text-[10px] font-semibold text-[#344054]">Search Result Preview</p>
                       <p className="mt-[1px] text-[10px] font-medium text-[#98a2b3]">Approximate search appearance</p>
                     </div>
                     <Search className="h-[12px] w-[12px] text-[#667085]" strokeWidth={1.7} />
@@ -1428,7 +1425,7 @@ export default function PagesCmsPage() {
                 <div className="mt-[9px] overflow-hidden rounded-[9px] border border-[#e6e8e5] bg-white">
                   <div className="flex items-center justify-between border-b border-[#eceeea] px-[10px] py-[7px]">
                     <div>
-                      <p className="text-[10px] font-bold text-[#344054]">Metadata &amp; Indexing</p>
+                      <p className="text-[10px] font-semibold text-[#344054]">Metadata &amp; Indexing</p>
                       <p className="mt-[1px] text-[10px] font-medium text-[#98a2b3]">All SEO fields currently available in CMS</p>
                     </div>
                     <button
@@ -1479,7 +1476,7 @@ export default function PagesCmsPage() {
                         <span className="break-words text-[10px] font-medium text-[#344054]" title={item.value}>
                           {item.value}
                         </span>
-                        <span className="text-[10px] font-bold text-[#667085]">{item.meta}</span>
+                        <span className="text-[10px] font-semibold text-[#667085]">{item.meta}</span>
                       </div>
                     ))}
 
@@ -1507,7 +1504,7 @@ export default function PagesCmsPage() {
                       ].map(([label, value, styleClass]) => (
                         <div key={label} className="rounded-[6px] border border-[#edf0ec] bg-[#fbfcfa] px-[7px] py-[6px]">
                           <p className="text-[10px] font-semibold text-[#98a2b3]">{label}</p>
-                          <span className={`mt-[4px] inline-flex rounded-full px-[6px] py-[2px] text-[10px] font-bold ${styleClass}`}>
+                          <span className={`mt-[4px] inline-flex rounded-full px-[6px] py-[2px] text-[10px] font-semibold ${styleClass}`}>
                             {value}
                           </span>
                         </div>
@@ -1517,7 +1514,7 @@ export default function PagesCmsPage() {
                 </div>
 
                 <div className="mt-[9px] rounded-[9px] border border-[#e6e8e5] bg-white p-[10px]">
-                  <p className="text-[10px] font-bold text-[#344054]">SEO Content Signals</p>
+                  <p className="text-[10px] font-semibold text-[#344054]">SEO Content Signals</p>
                   <div className="mt-[7px] grid grid-cols-2 gap-[6px]">
                     {[
                       ["Page Status", selectedPageIsPublished ? "Published" : "Draft"],
@@ -1529,14 +1526,14 @@ export default function PagesCmsPage() {
                     ].map(([label, value]) => (
                       <div key={label} className="rounded-[6px] border border-[#edf0ec] bg-[#fbfcfa] px-[8px] py-[6px]">
                         <p className="text-[10px] font-semibold text-[#98a2b3]">{label}</p>
-                        <p className="mt-[2px] text-[10px] font-bold text-[#344054]">{value}</p>
+                        <p className="mt-[2px] text-[10px] font-semibold text-[#344054]">{value}</p>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 <details className="mt-[9px] overflow-hidden rounded-[9px] border border-[#e6e8e5] bg-white">
-                  <summary className="cursor-pointer px-[10px] py-[8px] text-[10px] font-bold text-[#344054]">
+                  <summary className="cursor-pointer px-[10px] py-[8px] text-[10px] font-semibold text-[#344054]">
                     Complete SEO Data
                   </summary>
                   <div className="border-t border-[#eceeea] bg-[#fbfcfa] p-[9px]">
@@ -1569,12 +1566,12 @@ export default function PagesCmsPage() {
               <div className="min-h-0 flex-1 overflow-y-auto bg-[#fcfcfb] p-[11px]">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-[10px] font-bold text-[#26324a]">Content Architecture</h3>
+                    <h3 className="text-[10px] font-semibold text-[#26324a]">Content Architecture</h3>
                     <p className="mt-[1px] text-[10px] font-medium text-[#8a93a2]">
                       Everything stored in CMS for {selectedPage.title}
                     </p>
                   </div>
-                  <span className="rounded-full bg-[#eef2ff] px-[8px] py-[4px] text-[10px] font-bold text-[#293681] ring-1 ring-[#e0e7ff]">
+                  <span className="rounded-full bg-[#eef2ff] px-[8px] py-[4px] text-[10px] font-semibold text-[#293681] ring-1 ring-[#e0e7ff]">
                     {contentStats.sections} Sections
                   </span>
                 </div>
@@ -1602,7 +1599,7 @@ export default function PagesCmsPage() {
                         <div className="min-w-0 flex-1">
                           <div className="flex items-end justify-between gap-[4px]">
                             <p className="truncate text-[10px] font-semibold text-[#667085]">{item.label}</p>
-                            <p className="text-[17px] font-bold leading-none text-[#182238]">{item.value}</p>
+                            <p className="text-[17px] font-semibold leading-none text-[#182238]">{item.value}</p>
                           </div>
                           <p className="mt-[3px] text-[10px] font-medium text-[#98a2b3]">{item.helper}</p>
                         </div>
@@ -1614,7 +1611,7 @@ export default function PagesCmsPage() {
                 <div className="mt-[9px] rounded-[9px] border border-[#e6e8e5] bg-white p-[9px]">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-[10px] font-bold text-[#344054]">Content Readiness</p>
+                      <p className="text-[10px] font-semibold text-[#344054]">Content Readiness</p>
                       <p className="mt-[1px] text-[10px] font-medium text-[#98a2b3]">Important content signals</p>
                     </div>
                   </div>
@@ -1629,7 +1626,7 @@ export default function PagesCmsPage() {
                     ].map(([label, value, good]) => (
                       <div key={String(label)} className="flex items-center justify-between rounded-[6px] border border-[#edf0ec] bg-[#fbfcfa] px-[8px] py-[6px]">
                         <span className="text-[10px] font-semibold text-[#667085]">{String(label)}</span>
-                        <span className={`text-[10px] font-bold ${good ? "text-emerald-700" : "text-amber-700"}`}>{String(value)}</span>
+                        <span className={`text-[10px] font-semibold ${good ? "text-emerald-700" : "text-amber-700"}`}>{String(value)}</span>
                       </div>
                     ))}
                   </div>
@@ -1640,7 +1637,7 @@ export default function PagesCmsPage() {
                     <div className="flex items-center gap-[6px]">
                       <Layers className="h-[12px] w-[12px] text-[#293681]" />
                       <div>
-                        <p className="text-[10px] font-bold text-[#344054]">Complete Section Inventory</p>
+                        <p className="text-[10px] font-semibold text-[#344054]">Complete Section Inventory</p>
                         <p className="mt-[1px] text-[10px] font-medium text-[#98a2b3]">Open any section to see every saved field</p>
                       </div>
                     </div>
@@ -1659,18 +1656,18 @@ export default function PagesCmsPage() {
                           <details key={String(section._id ?? section.key ?? `${sectionLabel}-${index}`)} className="group bg-white open:bg-[#fcfcfb]">
                             <summary className="flex cursor-pointer list-none items-center justify-between gap-[8px] px-[10px] py-[8px]">
                               <div className="flex min-w-0 items-center gap-[7px]">
-                                <span className="grid h-[20px] w-[20px] shrink-0 place-items-center rounded-full bg-[#eef2ff] text-[10px] font-bold text-[#293681]">
+                                <span className="grid h-[20px] w-[20px] shrink-0 place-items-center rounded-full bg-[#eef2ff] text-[10px] font-semibold text-[#293681]">
                                   {index + 1}
                                 </span>
                                 <div className="min-w-0">
-                                  <p className="truncate text-[10px] font-bold text-[#344054]">{String(sectionLabel)}</p>
+                                  <p className="truncate text-[10px] font-semibold text-[#344054]">{String(sectionLabel)}</p>
                                   <p className="mt-[1px] text-[10px] font-medium text-[#98a2b3]">
                                     {entries.length} fields · {(section.items ?? []).length} items · {(section.slides ?? []).length} slides
                                   </p>
                                 </div>
                               </div>
                               <div className="flex items-center gap-[6px]">
-                                <span className={`rounded-full px-[6px] py-[2px] text-[10px] font-bold ${isEnabled ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
+                                <span className={`rounded-full px-[6px] py-[2px] text-[10px] font-semibold ${isEnabled ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
                                   {isEnabled ? "Visible" : "Hidden"}
                                 </span>
                                 <ChevronDown className="h-[11px] w-[11px] text-[#98a2b3] transition group-open:rotate-180" />
@@ -1706,7 +1703,7 @@ export default function PagesCmsPage() {
                                             <button
                                               type="button"
                                               onClick={() => window.open(String(value), "_blank", "noopener,noreferrer")}
-                                              className="mt-[3px] inline-flex items-center gap-[4px] text-[10px] font-bold text-blue-600 hover:underline"
+                                              className="mt-[3px] inline-flex items-center gap-[4px] text-[10px] font-semibold text-blue-600 hover:underline"
                                             >
                                               Open asset <ExternalLink className="h-[8px] w-[8px]" />
                                             </button>
@@ -1751,7 +1748,7 @@ export default function PagesCmsPage() {
                 </div>
 
                 <details className="mt-[9px] overflow-hidden rounded-[9px] border border-[#e6e8e5] bg-white">
-                  <summary className="cursor-pointer px-[10px] py-[8px] text-[10px] font-bold text-[#344054]">
+                  <summary className="cursor-pointer px-[10px] py-[8px] text-[10px] font-semibold text-[#344054]">
                     Complete Page CMS Data
                   </summary>
                   <div className="border-t border-[#eceeea] bg-[#fbfcfa] p-[9px]">
@@ -1771,23 +1768,23 @@ export default function PagesCmsPage() {
               <div className="min-h-0 flex-1 overflow-y-auto bg-[#fcfcfb] p-[11px]">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-[10px] font-bold text-[#26324a]">Page Performance</h3>
+                    <h3 className="text-[10px] font-semibold text-[#26324a]">Page Performance</h3>
                     <p className="mt-[1px] text-[10px] font-medium text-[#8a93a2]">
                       Available signals and measurement readiness
                     </p>
                   </div>
-                  
+
                   <div className="flex items-center gap-2">
                     {(pageSpeedData || dashboardPageSpeed)?.score != null && (
-                      <span className="rounded-full bg-emerald-50 px-[8px] py-[4px] text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-100">
+                      <span className="rounded-full bg-emerald-50 px-[8px] py-[4px] text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-100">
                         Score: {(pageSpeedData || dashboardPageSpeed)?.score}/100
                       </span>
                     )}
-                    
+
                     <button
                       onClick={runPageSpeedTest}
                       disabled={isFetchingPageSpeed}
-                      className="flex items-center gap-[4px] rounded-full bg-blue-50 px-[8px] py-[4px] text-[10px] font-bold text-blue-700 ring-1 ring-blue-100 transition hover:bg-blue-100 disabled:opacity-50"
+                      className="flex items-center gap-[4px] rounded-full bg-blue-50 px-[8px] py-[4px] text-[10px] font-semibold text-blue-700 ring-1 ring-blue-100 transition hover:bg-blue-100 disabled:opacity-50"
                     >
                       {isFetchingPageSpeed ? <Loader2 className="h-[10px] w-[10px] animate-spin" /> : <Play className="h-[10px] w-[10px]" />}
                       {isFetchingPageSpeed ? "Running Test..." : "Run Test"}
@@ -1821,10 +1818,10 @@ export default function PagesCmsPage() {
                         }}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-bold text-[#667085]">{label}</span>
+                          <span className="text-[10px] font-semibold text-[#667085]">{label}</span>
                           <CircleGauge className="h-[11px] w-[11px] text-[#98a2b3]" />
                         </div>
-                        <p className="mt-[5px] text-[18px] font-bold leading-none text-[#182238]">{value}</p>
+                        <p className="mt-[5px] text-[18px] font-semibold leading-none text-[#182238]">{value}</p>
                         <p className={`mt-[4px] text-[10px] font-semibold ${statusColor}`}>{status}</p>
                       </div>
                     ));
@@ -1836,7 +1833,7 @@ export default function PagesCmsPage() {
                     <div className="flex items-start gap-[7px]">
                       <CircleGauge className="mt-[1px] h-[13px] w-[13px] shrink-0 text-blue-700" />
                       <div>
-                        <p className="text-[10px] font-bold text-blue-900">Performance data availability</p>
+                        <p className="text-[10px] font-semibold text-blue-900">Performance data availability</p>
                         <p className="mt-[3px] text-[10px] font-medium leading-[1.45] text-blue-800">
                           Click <strong>Run Test</strong> to fetch live performance data from Google PageSpeed Insights. Note that this runs a Lighthouse audit against the public URL.
                         </p>
@@ -1846,7 +1843,7 @@ export default function PagesCmsPage() {
                 )}
 
                 <div className="mt-[9px] rounded-[9px] border border-[#e6e8e5] bg-white p-[9px]">
-                  <p className="text-[10px] font-bold text-[#344054]">Current CMS Performance Signals</p>
+                  <p className="text-[10px] font-semibold text-[#344054]">Current CMS Performance Signals</p>
                   <p className="mt-[1px] text-[10px] font-medium text-[#98a2b3]">Real values available without inventing Core Web Vitals</p>
                   <div className="mt-[7px] grid grid-cols-2 gap-[6px]">
                     {[
@@ -1862,7 +1859,7 @@ export default function PagesCmsPage() {
                       <div key={String(label)} className="rounded-[6px] border border-[#edf0ec] bg-[#fbfcfa] px-[8px] py-[6px]">
                         <p className="text-[10px] font-semibold text-[#98a2b3]">{String(label)}</p>
                         <div className="mt-[2px] flex items-center justify-between gap-[5px]">
-                          <p className="text-[10px] font-bold text-[#344054]">{String(value)}</p>
+                          <p className="text-[10px] font-semibold text-[#344054]">{String(value)}</p>
                           <span className={`h-[6px] w-[6px] rounded-full ${good ? "bg-emerald-500" : "bg-amber-500"}`} />
                         </div>
                       </div>
@@ -1872,7 +1869,7 @@ export default function PagesCmsPage() {
 
                 <div className="mt-[9px] overflow-hidden rounded-[9px] border border-[#e6e8e5] bg-white">
                   <div className="border-b border-[#eceeea] px-[10px] py-[7px]">
-                    <p className="text-[10px] font-bold text-[#344054]">What Can Be Tracked Here</p>
+                    <p className="text-[10px] font-semibold text-[#344054]">What Can Be Tracked Here</p>
                     <p className="mt-[1px] text-[10px] font-medium text-[#98a2b3]">Recommended integrations for complete page performance</p>
                   </div>
                   <div className="divide-y divide-[#f0f1ee] px-[10px]">
@@ -1886,7 +1883,7 @@ export default function PagesCmsPage() {
                       <div key={name} className="grid grid-cols-[116px_1fr_auto] items-center gap-[7px] py-[7px]">
                         <span className="text-[10px] font-semibold text-[#667085]">{name}</span>
                         <span className="text-[10px] font-medium leading-[1.4] text-[#475467]">{description}</span>
-                        <span className="rounded-full bg-slate-100 px-[6px] py-[2px] text-[10px] font-bold text-slate-600">Required</span>
+                        <span className="rounded-full bg-slate-100 px-[6px] py-[2px] text-[10px] font-semibold text-slate-600">Required</span>
                       </div>
                     ))}
                   </div>
@@ -1896,7 +1893,7 @@ export default function PagesCmsPage() {
                   <div className="flex items-start gap-[7px]">
                     <CircleGauge className="mt-[1px] h-[13px] w-[13px] shrink-0 text-blue-700" />
                     <div>
-                      <p className="text-[10px] font-bold text-blue-900">Performance data availability</p>
+                      <p className="text-[10px] font-semibold text-blue-900">Performance data availability</p>
                       <p className="mt-[3px] text-[10px] font-medium leading-[1.45] text-blue-800">
                         The current page record does not contain measured Core Web Vitals. Therefore this tab shows all CMS-side readiness signals and clearly marks measurement fields as not connected instead of displaying fake numbers.
                       </p>
@@ -1907,7 +1904,7 @@ export default function PagesCmsPage() {
                 <button
                   type="button"
                   onClick={() => window.open(selectedPagePublicUrl, "_blank", "noopener,noreferrer")}
-                  className="mt-[9px] flex h-[30px] w-full items-center justify-center gap-[6px] rounded-[6px] border border-[#dbeafe] bg-white text-[10px] font-bold text-blue-700 transition hover:bg-blue-50"
+                  className="mt-[9px] flex h-[30px] w-full items-center justify-center gap-[6px] rounded-[6px] border border-[#dbeafe] bg-white text-[10px] font-semibold text-blue-700 transition hover:bg-blue-50"
                 >
                   Open Live Page <ExternalLink className="h-[10px] w-[10px]" />
                 </button>
@@ -1922,13 +1919,13 @@ export default function PagesCmsPage() {
               <div className="min-h-0 flex-1 overflow-y-auto bg-[#fcfcfb] p-[11px]">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-[10px] font-bold text-[#26324a]">Page History &amp; Audit</h3>
+                    <h3 className="text-[10px] font-semibold text-[#26324a]">Page History &amp; Audit</h3>
                     <p className="mt-[1px] text-[10px] font-medium text-[#8a93a2]">All history information currently available</p>
                   </div>
                   <span
-                    className={`rounded-full px-[8px] py-[4px] text-[10px] font-bold ${selectedPageIsPublished
-                        ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100"
-                        : "bg-amber-50 text-amber-700 ring-1 ring-amber-100"
+                    className={`rounded-full px-[8px] py-[4px] text-[10px] font-semibold ${selectedPageIsPublished
+                      ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100"
+                      : "bg-amber-50 text-amber-700 ring-1 ring-amber-100"
                       }`}
                   >
                     {selectedPageIsPublished ? "Published" : "Draft"}
@@ -1946,21 +1943,21 @@ export default function PagesCmsPage() {
                   ].map(([label, value]) => (
                     <div key={label} className="rounded-[7px] border border-[#e7e9e6] bg-white px-[8px] py-[7px]">
                       <p className="text-[10px] font-semibold text-[#98a2b3]">{label}</p>
-                      <p className="mt-[2px] break-words text-[10px] font-bold text-[#344054]">{value}</p>
+                      <p className="mt-[2px] break-words text-[10px] font-semibold text-[#344054]">{value}</p>
                     </div>
                   ))}
                 </div>
 
                 <div className="mt-[9px] overflow-hidden rounded-[9px] border border-[#e6e8e5] bg-white">
                   <div className="border-b border-[#eceeea] px-[10px] py-[7px]">
-                    <p className="text-[10px] font-bold text-[#344054]">Activity Timeline</p>
+                    <p className="text-[10px] font-semibold text-[#344054]">Activity Timeline</p>
                     <p className="mt-[1px] text-[10px] font-medium text-[#98a2b3]">Latest real state recorded by the current backend</p>
                   </div>
                   <div className="p-[10px]">
                     <div className="relative pl-[22px]">
                       <span className="absolute left-[4px] top-[4px] h-[8px] w-[8px] rounded-full bg-[#293681] ring-[3px] ring-[#eef2ff]" />
                       <span className="absolute bottom-[-24px] left-[7px] top-[14px] w-px bg-[#e4e7ec]" />
-                      <p className="text-[10px] font-bold text-[#344054]">Page updated</p>
+                      <p className="text-[10px] font-semibold text-[#344054]">Page updated</p>
                       <p className="mt-[2px] text-[10px] font-medium text-[#667085]">{selectedPage.updated}</p>
                       <p className="mt-[2px] text-[10px] font-semibold text-[#BE1A1A]">by {loggedInAdminName}</p>
                     </div>
@@ -1968,12 +1965,12 @@ export default function PagesCmsPage() {
                     <div className="relative mt-[19px] pl-[22px]">
                       <span
                         className={`absolute left-[4px] top-[4px] h-[8px] w-[8px] rounded-full ring-[3px] ${selectedPageIsPublished
-                            ? "bg-emerald-500 ring-emerald-50"
-                            : "bg-amber-500 ring-amber-50"
+                          ? "bg-emerald-500 ring-emerald-50"
+                          : "bg-amber-500 ring-amber-50"
                           }`}
                       />
                       <span className="absolute bottom-[-24px] left-[7px] top-[14px] w-px bg-[#e4e7ec]" />
-                      <p className="text-[10px] font-bold text-[#344054]">Current publishing state</p>
+                      <p className="text-[10px] font-semibold text-[#344054]">Current publishing state</p>
                       <p className={`mt-[2px] text-[10px] font-semibold ${selectedPageIsPublished ? "text-emerald-700" : "text-amber-700"}`}>
                         {selectedPageIsPublished ? "Published and available on live site" : "Not published · stored as draft"}
                       </p>
@@ -1981,7 +1978,7 @@ export default function PagesCmsPage() {
 
                     <div className="relative mt-[19px] pl-[22px]">
                       <span className={`absolute left-[4px] top-[4px] h-[8px] w-[8px] rounded-full ring-[3px] ${selectedPageIsActive ? "bg-blue-500 ring-blue-50" : "bg-rose-500 ring-rose-50"}`} />
-                      <p className="text-[10px] font-bold text-[#344054]">Current live state</p>
+                      <p className="text-[10px] font-semibold text-[#344054]">Current live state</p>
                       <p className={`mt-[2px] text-[10px] font-semibold ${selectedPageIsActive ? "text-blue-700" : "text-rose-700"}`}>
                         {selectedPageIsActive ? "Active" : "Inactive"}
                       </p>
@@ -1991,7 +1988,7 @@ export default function PagesCmsPage() {
 
                 <div className="mt-[9px] overflow-hidden rounded-[9px] border border-[#e6e8e5] bg-white">
                   <div className="border-b border-[#eceeea] px-[10px] py-[7px]">
-                    <p className="text-[10px] font-bold text-[#344054]">Current Page Snapshot</p>
+                    <p className="text-[10px] font-semibold text-[#344054]">Current Page Snapshot</p>
                   </div>
                   <div className="divide-y divide-[#f0f1ee] px-[10px]">
                     {[
@@ -2029,7 +2026,7 @@ export default function PagesCmsPage() {
                   <div className="flex items-start gap-[7px]">
                     <Clock className="mt-[1px] h-[12px] w-[12px] shrink-0 text-amber-700" />
                     <div>
-                      <p className="text-[10px] font-bold text-amber-900">Revision history availability</p>
+                      <p className="text-[10px] font-semibold text-amber-900">Revision history availability</p>
                       <p className="mt-[3px] text-[10px] font-medium leading-[1.45] text-amber-800">
                         The current backend stores the latest page state and latest update metadata, but it does not provide a full revision-by-revision change log. When version history is added, this area can show each edit, publish/unpublish event, changed fields, editor, timestamp and restore action.
                       </p>
@@ -2038,7 +2035,7 @@ export default function PagesCmsPage() {
                 </div>
 
                 <details className="mt-[9px] overflow-hidden rounded-[9px] border border-[#e6e8e5] bg-white">
-                  <summary className="cursor-pointer px-[10px] py-[8px] text-[10px] font-bold text-[#344054]">Complete Current Page Record</summary>
+                  <summary className="cursor-pointer px-[10px] py-[8px] text-[10px] font-semibold text-[#344054]">Complete Current Page Record</summary>
                   <div className="border-t border-[#eceeea] bg-[#fbfcfa] p-[9px]">
                     <pre className="max-h-[250px] overflow-auto whitespace-pre-wrap break-words text-[10px] leading-[1.45] text-[#475467]">
                       {JSON.stringify(selectedPage, null, 2)}

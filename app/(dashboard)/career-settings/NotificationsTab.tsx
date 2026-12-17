@@ -32,7 +32,7 @@ export default function NotificationsTab() {
       {/* Top Section: Banner & Quick Tips */}
       <div className="flex items-stretch gap-[8px] mb-[6px]" style={{ height: '132.1px' }}>
         {/* Banner Card */}
-        <div 
+        <div
           className="flex-1 bg-white rounded-[6px] border border-[#E1E6EC] overflow-hidden relative bg-no-repeat"
           style={{
             backgroundImage: "url('/notification.png')",
@@ -47,19 +47,19 @@ export default function NotificationsTab() {
               </div>
             </div>
             <div className="flex-1 min-w-0 pr-[20px]">
-              <h2 className="text-[13px] font-bold text-[#172762] mb-[1px]">Notification Settings</h2>
+              <h2 className="text-[13px] font-semibold text-[#172762] mb-[1px]">Notification Settings</h2>
               <p className="text-[8px] font-semibold text-[#506083] whitespace-nowrap overflow-hidden text-ellipsis">Configure automatic notifications for candidates, HR team and admin.</p>
             </div>
           </div>
         </div>
-        
+
         {/* Quick Tips sidebar */}
         <div className="w-[320px] bg-[#F8FAFC] border border-[#E1E6EC] rounded-[6px] py-[6px] px-[8px] flex-shrink-0">
           <div className="flex items-center gap-[4px] mb-[4px]">
             <div className="w-[14px] h-[14px] rounded-full bg-[#2563EB] flex items-center justify-center text-white">
               <Lightbulb size={8} />
             </div>
-            <h3 className="text-[9px] font-bold text-[#2563EB]">Quick Tips</h3>
+            <h3 className="text-[9px] font-semibold text-[#2563EB]">Quick Tips</h3>
           </div>
           <ul className="text-[7.5px] font-semibold text-[#506083] space-y-[1px] list-disc list-inside">
             <li>Keep messages clear and concise</li>
@@ -79,19 +79,19 @@ export default function NotificationsTab() {
               <Settings size={16} />
             </div>
             <div>
-              <h3 className="text-[10px] font-bold text-[#172762]">Notification Triggers</h3>
+              <h3 className="text-[10px] font-semibold text-[#172762]">Notification Triggers</h3>
               <p className="text-[8px] font-semibold text-[#506083] mt-[1px]">Select events and channels for automatic notifications.</p>
             </div>
           </div>
 
           {/* Table Header */}
           <div className="grid grid-cols-[1fr_auto_auto_auto_90px_130px_30px] gap-[8px] items-end mb-[4px] px-[4px] pb-[4px] border-b border-[#E1E6EC]">
-            <div className="text-[9px] font-bold text-[#172762] pb-[2px]">Event / Trigger</div>
-            <div className="text-[9px] font-bold text-[#172762] text-center w-[30px] pb-[2px]">Email</div>
-            <div className="text-[9px] font-bold text-[#172762] text-center w-[30px] pb-[2px]">SMS</div>
-            <div className="text-[9px] font-bold text-[#172762] text-center w-[60px] pb-[2px]">WhatsApp</div>
-            <div className="text-[9px] font-bold text-[#172762] text-center pb-[2px]">Notify</div>
-            <div className="text-[9px] font-bold text-[#172762] pb-[2px]">Template</div>
+            <div className="text-[9px] font-semibold text-[#172762] pb-[2px]">Event / Trigger</div>
+            <div className="text-[9px] font-semibold text-[#172762] text-center w-[30px] pb-[2px]">Email</div>
+            <div className="text-[9px] font-semibold text-[#172762] text-center w-[30px] pb-[2px]">SMS</div>
+            <div className="text-[9px] font-semibold text-[#172762] text-center w-[60px] pb-[2px]">WhatsApp</div>
+            <div className="text-[9px] font-semibold text-[#172762] text-center pb-[2px]">Notify</div>
+            <div className="text-[9px] font-semibold text-[#172762] pb-[2px]">Template</div>
             <div></div>
           </div>
 
@@ -118,14 +118,14 @@ export default function NotificationsTab() {
                 <div className="w-[30px] flex justify-center"><Toggle checked={row.email} disabled={row.email === false && i === 3} /></div>
                 <div className="w-[30px] flex justify-center"><Toggle checked={row.sms} disabled={row.sms === false} /></div>
                 <div className="w-[60px] flex justify-center"><Toggle checked={row.whatsapp} disabled={row.whatsapp === false} /></div>
-                
+
                 <div className="relative">
                   <select className="w-full border border-[#E1E6EC] rounded-[4px] px-[6px] py-[2px] text-[8.5px] font-semibold text-[#172762] appearance-none outline-none bg-white">
                     <option>{row.notify}</option>
                   </select>
                   <ChevronDown size={10} className="absolute right-[4px] top-1/2 -translate-y-1/2 text-[#506083]" />
                 </div>
-                
+
                 <div className="relative">
                   <select className="w-full border border-[#E1E6EC] rounded-[4px] px-[6px] py-[2px] text-[8.5px] font-semibold text-[#172762] appearance-none outline-none bg-white truncate pr-[16px]">
                     <option>{row.template}</option>
@@ -150,7 +150,7 @@ export default function NotificationsTab() {
               <EyeIcon />
             </div>
             <div>
-              <h3 className="text-[10px] font-bold text-[#172762]">Message Preview</h3>
+              <h3 className="text-[10px] font-semibold text-[#172762]">Message Preview</h3>
             </div>
           </div>
 
@@ -159,9 +159,8 @@ export default function NotificationsTab() {
               <button
                 key={tab}
                 onClick={() => setPreviewTab(tab)}
-                className={`flex-1 text-center pb-[4px] text-[9px] font-bold transition-colors relative ${
-                  previewTab === tab ? 'text-[#172762]' : 'text-[#506083] hover:text-[#172762]'
-                }`}
+                className={`flex-1 text-center pb-[4px] text-[9px] font-semibold transition-colors relative ${previewTab === tab ? 'text-[#172762]' : 'text-[#506083] hover:text-[#172762]'
+                  }`}
               >
                 {tab}
                 {previewTab === tab && (
@@ -172,10 +171,10 @@ export default function NotificationsTab() {
           </div>
 
           <div className="bg-white border border-[#E1E6EC] rounded-[6px] p-[8px] shadow-sm flex-1 overflow-y-auto">
-            <div className="text-[8.5px] font-bold text-[#172762] mb-[6px] pb-[6px] border-b border-[#E1E6EC]">
+            <div className="text-[8.5px] font-semibold text-[#172762] mb-[6px] pb-[6px] border-b border-[#E1E6EC]">
               Subject: Congratulations! You are eligible for the position at Vaidhyashala
             </div>
-            
+
             <div className="mb-[8px] rounded-[4px] overflow-hidden h-[45px]">
               <img src="/notific2.png" alt="Banner" className="w-full h-full object-cover object-center" />
             </div>
@@ -184,7 +183,7 @@ export default function NotificationsTab() {
               <p>Dear {"{{candidate_name}}"},</p>
               <p>Congratulations! Based on your information, you appear to be eligible for the position of &quot;{"{{job_title}}"}&quot; at Vaidhyashala.</p>
               <p>Please complete and submit the application form to proceed further.</p>
-              <button className="bg-[#148943] text-white px-[12px] py-[6px] rounded-[4px] text-[9px] font-bold mt-[4px]">
+              <button className="bg-[#148943] text-white px-[12px] py-[6px] rounded-[4px] text-[9px] font-semibold mt-[4px]">
                 Continue Application →
               </button>
               <div className="pt-[6px]">
@@ -205,7 +204,7 @@ export default function NotificationsTab() {
               <Users size={12} />
             </div>
             <div>
-              <h3 className="text-[10px] font-bold text-[#172762]">Notification Recipients (Internal)</h3>
+              <h3 className="text-[10px] font-semibold text-[#172762]">Notification Recipients (Internal)</h3>
               <p className="text-[7.5px] font-semibold text-[#506083] mt-[1px]">Configure who will receive notifications.</p>
             </div>
           </div>
@@ -246,7 +245,7 @@ export default function NotificationsTab() {
               <Clock size={12} />
             </div>
             <div>
-              <h3 className="text-[10px] font-bold text-[#172762]">Notification Schedule</h3>
+              <h3 className="text-[10px] font-semibold text-[#172762]">Notification Schedule</h3>
               <p className="text-[7.5px] font-semibold text-[#506083] mt-[1px]">Control timing and frequency of notifications.</p>
             </div>
           </div>
@@ -290,7 +289,7 @@ export default function NotificationsTab() {
                 <Send size={12} className="ml-[-2px] mt-[1px] -rotate-45" />
               </div>
               <div>
-                <h3 className="text-[10px] font-bold text-[#172762]">Test Notification</h3>
+                <h3 className="text-[10px] font-semibold text-[#172762]">Test Notification</h3>
                 <p className="text-[7.5px] font-semibold text-[#506083] mt-[1px]">Send a test message to verify the settings.</p>
               </div>
             </div>
@@ -328,9 +327,9 @@ export default function NotificationsTab() {
               </div>
             </div>
           </div>
-          
+
           <div className="mt-[6px] flex justify-end">
-            <button className="flex items-center gap-[4px] bg-white border border-[#D5E6FA] text-[#2563EB] px-[12px] py-[4px] rounded-[4px] text-[9px] font-bold hover:bg-[#EEF4FF] transition-colors shadow-sm w-[130px] justify-center">
+            <button className="flex items-center gap-[4px] bg-white border border-[#D5E6FA] text-[#2563EB] px-[12px] py-[4px] rounded-[4px] text-[9px] font-semibold hover:bg-[#EEF4FF] transition-colors shadow-sm w-[130px] justify-center">
               <Send size={10} className="-mt-[1px] -rotate-45" /> Send Test Message
             </button>
           </div>

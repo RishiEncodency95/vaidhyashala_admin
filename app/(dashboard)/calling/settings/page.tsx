@@ -283,10 +283,10 @@ export default function CallingSettingsPage() {
       setStatus((s) =>
         s
           ? {
-              ...s,
-              recording: r.settings.recordCalls,
-              transfer: Boolean(r.settings.transferNumber),
-            }
+            ...s,
+            recording: r.settings.recordCalls,
+            transfer: Boolean(r.settings.transferNumber),
+          }
           : s,
       );
       toast("success", "Calling settings saved");
@@ -337,13 +337,13 @@ export default function CallingSettingsPage() {
 
   const urls = status?.urls
     ? [
-        { label: "Answer URL (POST)", value: status.urls.answer },
-        { label: "Hangup URL (POST)", value: status.urls.hangup },
-        {
-          label: "Recording callback (set by the backend on each call)",
-          value: status.urls.recording,
-        },
-      ]
+      { label: "Answer URL (POST)", value: status.urls.answer },
+      { label: "Hangup URL (POST)", value: status.urls.hangup },
+      {
+        label: "Recording callback (set by the backend on each call)",
+        value: status.urls.recording,
+      },
+    ]
     : [];
 
   return (
@@ -373,7 +373,7 @@ export default function CallingSettingsPage() {
               href={s.href}
               className="group flex gap-[8px] rounded-[7px] border border-[#e8e5df] bg-[#fafafa] p-[9px] transition hover:border-[#fd6e15]"
             >
-              <span className="grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full bg-[#0A2B5E] text-[9px] font-bold text-white">
+              <span className="grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full bg-[#0A2B5E] text-[9px] font-semibold text-white">
                 {i + 1}
               </span>
               <span className="min-w-0">
@@ -431,7 +431,7 @@ export default function CallingSettingsPage() {
                     Calls are handed to the people in{" "}
                     <Link
                       href="/calling/team"
-                      className="font-bold text-[#e85a05] hover:underline"
+                      className="font-semibold text-[#e85a05] hover:underline"
                     >
                       Transfer Team
                     </Link>{" "}
@@ -463,7 +463,7 @@ export default function CallingSettingsPage() {
                 sub="She introduces the case when the senior picks up, then listens; she answers when someone says “Vidya” and notes what the senior asks. Not picked up: she takes a call back herself. Off: she leaves once the senior's phone rings. If the 3-way call can't be set up, the plain transfer is used."
               />
               <div className="rounded-[7px] border border-[#fdc89c] bg-[#fff8f1] p-[10px]">
-                <p className="text-[11.2px] font-bold text-[#9a3412]">
+                <p className="text-[11.2px] font-semibold text-[#9a3412]">
                   When the senior is busy or doesn&apos;t pick up
                 </p>
                 <div className="mt-[6px] grid gap-[8px] sm:grid-cols-2">
@@ -585,7 +585,7 @@ export default function CallingSettingsPage() {
                           key={band.title}
                           className={`rounded-[6px] border px-[8px] py-[6px] ${band.tone} ${here ? `ring-2 ${band.ring}` : "opacity-70"}`}
                         >
-                          <p className="text-[11.2px] font-bold leading-tight">
+                          <p className="text-[11.2px] font-semibold leading-tight">
                             {band.title}
                           </p>
                           <p className="mt-[2px] text-[10.4px] leading-snug">
@@ -921,7 +921,7 @@ export default function CallingSettingsPage() {
               Numbers added in{" "}
               <Link
                 href="/calling/telephony"
-                className="font-bold text-[#e85a05] hover:underline"
+                className="font-semibold text-[#e85a05] hover:underline"
               >
                 Telephony
               </Link>{" "}
@@ -949,7 +949,7 @@ export default function CallingSettingsPage() {
                 Who answers and calls, what they say, their voice:{" "}
                 <Link
                   href="/calling/agents"
-                  className="font-bold text-[#e85a05] hover:underline"
+                  className="font-semibold text-[#e85a05] hover:underline"
                 >
                   Voice Agents
                 </Link>
@@ -958,7 +958,7 @@ export default function CallingSettingsPage() {
                 Files the agents look things up in:{" "}
                 <Link
                   href="/calling/knowledge"
-                  className="font-bold text-[#e85a05] hover:underline"
+                  className="font-semibold text-[#e85a05] hover:underline"
                 >
                   Knowledge Base
                 </Link>
@@ -967,7 +967,7 @@ export default function CallingSettingsPage() {
                 What Vidya knows (website, notes, files):{" "}
                 <Link
                   href="/chatbot/training"
-                  className="font-bold text-[#e85a05] hover:underline"
+                  className="font-semibold text-[#e85a05] hover:underline"
                 >
                   AI Training
                 </Link>
@@ -977,7 +977,7 @@ export default function CallingSettingsPage() {
                 call limits:{" "}
                 <Link
                   href="/chatbot/settings"
-                  className="font-bold text-[#e85a05] hover:underline"
+                  className="font-semibold text-[#e85a05] hover:underline"
                 >
                   Chatbot Settings
                 </Link>
@@ -986,14 +986,14 @@ export default function CallingSettingsPage() {
                 What callers said, and their call backs:{" "}
                 <Link
                   href="/chatbot/conversations"
-                  className="font-bold text-[#e85a05] hover:underline"
+                  className="font-semibold text-[#e85a05] hover:underline"
                 >
                   Chat Conversations
                 </Link>{" "}
                 ·{" "}
                 <Link
                   href="/calling/leads"
-                  className="font-bold text-[#e85a05] hover:underline"
+                  className="font-semibold text-[#e85a05] hover:underline"
                 >
                   Phone Leads &amp; Callbacks
                 </Link>

@@ -115,9 +115,8 @@ export default function CallingOverviewPage() {
               key={r.key}
               type="button"
               onClick={() => setRange(r.key)}
-              className={`whitespace-nowrap rounded-[5px] px-[9px] py-[4px] text-[8.5px] font-semibold transition ${
-                range === r.key ? "bg-[#0A2B5E] text-white shadow-[0_3px_8px_rgba(10,43,94,0.25)]" : "text-[#334155] hover:bg-white"
-              }`}
+              className={`whitespace-nowrap rounded-[5px] px-[9px] py-[4px] text-[8.5px] font-semibold transition ${range === r.key ? "bg-[#0A2B5E] text-white shadow-[0_3px_8px_rgba(10,43,94,0.25)]" : "text-[#334155] hover:bg-white"
+                }`}
             >
               {r.label}
             </button>
@@ -223,7 +222,7 @@ export default function CallingOverviewPage() {
             ))}
             <p className={`pt-[4px] ${mutedText}`}>
               Agents use the same knowledge (AI Training) as the website chatbot, plus their own files (Knowledge Base) and voice (Voice Agents). Every call&apos;s conversation is saved in{" "}
-              <Link href="/chatbot/conversations" className="font-bold text-[#e85a05] hover:underline">
+              <Link href="/chatbot/conversations" className="font-semibold text-[#e85a05] hover:underline">
                 Chat Conversations
               </Link>
               .
@@ -249,7 +248,7 @@ export default function CallingOverviewPage() {
             ))}
             <p className={`pt-[4px] ${mutedText}`}>
               The wording, the team&apos;s number(s) and on / off are in{" "}
-              <Link href="/message-templates" className="font-bold text-[#e85a05] hover:underline">
+              <Link href="/message-templates" className="font-semibold text-[#e85a05] hover:underline">
                 Message Templates → WhatsApp → AI Calling
               </Link>
               .

@@ -24,7 +24,7 @@ function SectionCard({ title, icon, children, note }: { title: string; icon: Rea
           {icon}
         </div>
         <div>
-          <h4 className="text-[15px] font-bold text-white tracking-wide">{title}</h4>
+          <h4 className="text-[15px] font-semibold text-white tracking-wide">{title}</h4>
           {note && <p className="text-[11px] text-slate-400 mt-0.5">{note}</p>}
         </div>
       </div>
@@ -56,7 +56,7 @@ export default function AuditMetadataSection({ page }: { page: SeoPageDetail["pa
             label="Title"
             value={
               <span className="flex items-center gap-2 flex-wrap">
-                <span className="font-bold text-white">{page.title ?? "Missing"}</span>
+                <span className="font-semibold text-white">{page.title ?? "Missing"}</span>
                 <StatusChip value={page.titleStatus} title={`${page.titleLength} characters`} />
               </span>
             }

@@ -119,7 +119,7 @@ const TABS: { key: "all" | AppointmentStatus; label: string }[] = [
   { key: "cancelled", label: "Cancelled" },
 ];
 
-const TH = "whitespace-nowrap px-[8px] py-[5px] text-[7.5px] font-bold text-white uppercase tracking-wide";
+const TH = "whitespace-nowrap px-[8px] py-[5px] text-[7.5px] font-semibold text-white uppercase tracking-wide";
 
 export interface AppointmentRequestsViewProps {
   title: string;
@@ -309,9 +309,8 @@ export default function AppointmentRequestsView({ title, subtitle, noun, sources
       disabled={updatingId === row._id}
       onClick={(e) => e.stopPropagation()}
       onChange={(e) => handleStatusChange(row._id, e.target.value as AppointmentStatus)}
-      className={`cursor-pointer appearance-none rounded-[4px] font-bold outline-none bg-no-repeat shadow-xs transition disabled:opacity-50 ${
-        big ? "h-[26px] px-[10px] pr-[24px] text-[9px] bg-[right_7px_center]" : "h-[18px] px-[6px] pr-[18px] text-[7px] bg-[right_5px_center]"
-      } ${STATUS_STYLES[row.status]}`}
+      className={`cursor-pointer appearance-none rounded-[4px] font-semibold outline-none bg-no-repeat shadow-xs transition disabled:opacity-50 ${big ? "h-[26px] px-[10px] pr-[24px] text-[9px] bg-[right_7px_center]" : "h-[18px] px-[6px] pr-[18px] text-[7px] bg-[right_5px_center]"
+        } ${STATUS_STYLES[row.status]}`}
       style={{ backgroundImage: SELECT_ARROW(big ? 9 : 8) }}
     >
       {STATUS_ORDER.map((s) => (
@@ -330,7 +329,7 @@ export default function AppointmentRequestsView({ title, subtitle, noun, sources
         {/* HEADER */}
         <div className="mb-[14px] flex flex-wrap items-start justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
           <div>
-            <h1 className="flex items-center gap-1.5 text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]">
+            <h1 className="flex items-center gap-1.5 text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]">
               <HeaderIcon className="h-[17px] w-[17px]" />
               {title}
             </h1>
@@ -387,7 +386,7 @@ export default function AppointmentRequestsView({ title, subtitle, noun, sources
                 key={t.key}
                 type="button"
                 onClick={() => changeTab(t.key)}
-                className={`relative pb-[9px] text-[10px] font-bold transition-colors ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
+                className={`relative pb-[9px] text-[10px] font-semibold transition-colors ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
               >
                 {t.label} ({counts[t.key]})
                 {tab === t.key && <span className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#166b40]" />}
@@ -452,12 +451,12 @@ export default function AppointmentRequestsView({ title, subtitle, noun, sources
                     <tr key={row._id} className="transition hover:bg-slate-50/80">
                       <td className="whitespace-nowrap px-[8px] py-[5px] text-[8px] font-semibold text-[#6c7587]">{startIndex + rowIndex + 1}</td>
                       <td className="whitespace-nowrap px-[8px] py-[5px]">
-                        <button type="button" onClick={() => openRow(row)} className="text-[8px] font-bold text-[#4B1426] hover:underline">
+                        <button type="button" onClick={() => openRow(row)} className="text-[8px] font-semibold text-[#4B1426] hover:underline">
                           {row.name || "—"}
                         </button>
                       </td>
                       {showEmailAndTime && <td className="whitespace-nowrap px-[8px] py-[5px] text-[8px] font-medium text-[#334155]">{row.email || "—"}</td>}
-                      <td className="whitespace-nowrap px-[8px] py-[5px] text-[8px] font-bold text-[#166534]">{row.phone || "—"}</td>
+                      <td className="whitespace-nowrap px-[8px] py-[5px] text-[8px] font-semibold text-[#166534]">{row.phone || "—"}</td>
                       <td className="max-w-[150px] truncate px-[8px] py-[5px] text-[8px] font-medium text-[#334155]" title={row.serviceLabel}>
                         {row.serviceLabel || "—"}
                       </td>
@@ -525,9 +524,8 @@ export default function AppointmentRequestsView({ title, subtitle, noun, sources
                     key={pageNum}
                     type="button"
                     onClick={() => setPage(pageNum)}
-                    className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-bold transition ${
-                      safePage === pageNum ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs" : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-                    }`}
+                    className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-semibold transition ${safePage === pageNum ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs" : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
+                      }`}
                   >
                     {pageNum}
                   </button>
@@ -584,7 +582,7 @@ export default function AppointmentRequestsView({ title, subtitle, noun, sources
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[13px] font-bold text-[#18233b]">{viewing.name || "—"}</p>
+                <p className="text-[13px] font-semibold text-[#18233b]">{viewing.name || "—"}</p>
                 <p className="text-[10px] font-medium text-[#6c7587]">{formatDateTime(viewing.createdAt)}</p>
               </div>
               {statusSelect(viewing, true)}
@@ -603,7 +601,7 @@ export default function AppointmentRequestsView({ title, subtitle, noun, sources
               ].map(({ label, value, icon: FieldIcon, copy }) => (
                 <div key={label} className="rounded-[4px] border border-[#e4e7eb] bg-[#f8fafc] px-2.5 py-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="flex items-center gap-1 text-[8px] font-bold uppercase tracking-wide text-[#94a3b8]">
+                    <p className="flex items-center gap-1 text-[8px] font-semibold uppercase tracking-wide text-[#94a3b8]">
                       <FieldIcon className="h-2.5 w-2.5" />
                       {label}
                     </p>
@@ -622,13 +620,13 @@ export default function AppointmentRequestsView({ title, subtitle, noun, sources
 
             {viewing.message && (
               <div>
-                <p className="mb-1 text-[8px] font-bold uppercase tracking-wide text-[#94a3b8]">Message</p>
+                <p className="mb-1 text-[8px] font-semibold uppercase tracking-wide text-[#94a3b8]">Message</p>
                 <div className="rounded-[4px] border border-[#e4e7eb] bg-[#f8fafc] p-3 text-[11px] leading-relaxed text-[#334155] whitespace-pre-wrap">{viewing.message}</div>
               </div>
             )}
 
             <div>
-              <p className="mb-1 text-[8px] font-bold uppercase tracking-wide text-[#94a3b8]">Internal Note</p>
+              <p className="mb-1 text-[8px] font-semibold uppercase tracking-wide text-[#94a3b8]">Internal Note</p>
               <textarea
                 rows={3}
                 maxLength={1000}

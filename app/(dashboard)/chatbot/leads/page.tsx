@@ -30,7 +30,7 @@ const NUMBER_TONE = {
   verified: "border-[#a5d6a7] bg-[#e8f5e9] text-[#15803d]",
   unverified: "border-[#fde68a] bg-[#fef9c3] text-[#a16207]",
 };
-const numberPill = "inline-flex items-center whitespace-nowrap rounded-[4px] border px-[6px] py-[1px] text-[8.5px] font-bold tabular-nums";
+const numberPill = "inline-flex items-center whitespace-nowrap rounded-[4px] border px-[6px] py-[1px] text-[8.5px] font-semibold tabular-nums";
 
 /** "14 Nov 2026" and "12:00 pm" (India time): a date on top and its time underneath */
 const dayOf = (value?: string) =>
@@ -233,7 +233,7 @@ export default function ChatbotLeadsPage() {
                       <td className="px-[12px] py-[8px]">
                         <span className="flex min-w-0 items-center gap-[10px]">
                           <span
-                            className="grid h-[28px] w-[28px] shrink-0 place-items-center rounded-full text-[7.5px] font-bold text-white"
+                            className="grid h-[28px] w-[28px] shrink-0 place-items-center rounded-full text-[7.5px] font-semibold text-white"
                             style={{ background: avatarColor(r.lead?.phone || r._id) }}
                           >
                             {initials(r.lead?.name)}
@@ -255,7 +255,7 @@ export default function ChatbotLeadsPage() {
                         <p className="truncate" title={callAbout(r).reason || r.firstQuestion?.content || ""}>
                           {callAbout(r).reason || r.firstQuestion?.content || <span className="italic text-[#94a3b8]">No question yet</span>}
                         </p>
-                        <button type="button" onClick={() => setViewing(r)} className="mt-[2px] inline-flex items-center gap-[3px] text-[7.5px] font-bold text-[#134698] hover:underline">
+                        <button type="button" onClick={() => setViewing(r)} className="mt-[2px] inline-flex items-center gap-[3px] text-[7.5px] font-semibold text-[#134698] hover:underline">
                           <FileText className="h-[10px] w-[10px]" /> View details
                         </button>
                       </td>
@@ -324,7 +324,7 @@ export default function ChatbotLeadsPage() {
                 <button type="button" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} aria-label="Previous page" className={`${iconBtn} disabled:opacity-40`}>
                   <ChevronLeft className="h-[12px] w-[12px]" />
                 </button>
-                <span className="grid h-[26px] min-w-[26px] place-items-center rounded-[6px] bg-[#0A2B5E] px-[8px] text-[8.5px] font-bold text-white">
+                <span className="grid h-[26px] min-w-[26px] place-items-center rounded-[6px] bg-[#0A2B5E] px-[8px] text-[8.5px] font-semibold text-white">
                   {page} / {totalPages}
                 </span>
                 <button type="button" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page === totalPages} aria-label="Next page" className={`${iconBtn} disabled:opacity-40`}>
@@ -382,7 +382,7 @@ function LeadDetails({ lead, onClose }: { lead: ChatSummary; onClose: () => void
       >
         <div className="flex items-center justify-between border-b border-[#e8e5df] bg-[#fafafa] px-[14px] py-[10px]">
           <div className="min-w-0">
-            <p className="truncate text-[11px] font-bold text-[#0A2B5E]">{lead.lead?.name || "Website visitor"}</p>
+            <p className="truncate text-[11px] font-semibold text-[#0A2B5E]">{lead.lead?.name || "Website visitor"}</p>
             <p className={mutedText}>Call about &amp; conversation summary</p>
           </div>
           <button type="button" onClick={onClose} aria-label="Close" className={iconBtn}>
@@ -392,11 +392,11 @@ function LeadDetails({ lead, onClose }: { lead: ChatSummary; onClose: () => void
 
         <div className="space-y-[12px] p-[14px]">
           <div>
-            <p className="mb-[3px] text-[7.5px] font-bold uppercase tracking-wider text-[#e85a05]">Call about</p>
+            <p className="mb-[3px] text-[7.5px] font-semibold uppercase tracking-wider text-[#e85a05]">Call about</p>
             <p className={`${rowText} leading-[1.5]`}>{about.reason || lead.firstQuestion?.content || "—"}</p>
           </div>
           <div>
-            <p className="mb-[3px] text-[7.5px] font-bold uppercase tracking-wider text-[#e85a05]">Conversation summary</p>
+            <p className="mb-[3px] text-[7.5px] font-semibold uppercase tracking-wider text-[#e85a05]">Conversation summary</p>
             <p className="text-[8.5px] font-medium leading-[1.6] text-[#334155]">{about.summary || "No summary yet."}</p>
           </div>
           <dl className="grid grid-cols-[110px_1fr] gap-x-[10px] gap-y-[6px] rounded-[7px] border border-[#e8e5df] bg-[#fafafa] p-[10px]">

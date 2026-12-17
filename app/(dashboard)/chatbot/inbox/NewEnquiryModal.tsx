@@ -137,7 +137,7 @@ export default function NewEnquiryModal({ open, owners, onClose, onCreate }: Pro
           {/* Header */}
           <div className="flex items-start justify-between">
             <div>
-              <h2 id="new-enquiry-title" className="text-[18.5px] font-bold leading-tight text-[#0b1b3f]">
+              <h2 id="new-enquiry-title" className="text-[18.5px] font-semibold leading-tight text-[#0b1b3f]">
                 New Enquiry
               </h2>
               <p className="text-[13px] text-[#475569]">Log an enquiry received outside the chatbot.</p>

@@ -48,7 +48,7 @@ export function SeoScoreCircle() {
           <span
             className="
               text-[29px]
-              font-bold
+              font-semibold
               tracking-[-0.04em]
               text-[#17304a]
             "

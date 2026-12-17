@@ -150,7 +150,7 @@ function Heading({ level, label }: { level: CallLevel; label?: string }) {
   const { color, title, icon: Icon } = LEVEL[level];
   return (
     <p
-      className="mb-[6px] flex items-center justify-center gap-[5px] text-[9px] font-bold uppercase tracking-[0.16em]"
+      className="mb-[6px] flex items-center justify-center gap-[5px] text-[9px] font-semibold uppercase tracking-[0.16em]"
       style={{ color }}
     >
       <Icon
@@ -184,7 +184,7 @@ function Node({
       className={`flex w-[66px] flex-col items-center ${draggable ? "cursor-grab active:cursor-grabbing" : ""} ${m.onDuty ? "" : "opacity-55"}`}
     >
       <div
-        className="relative grid h-[36px] w-[36px] place-items-center rounded-[10px] border text-[11px] font-bold"
+        className="relative grid h-[36px] w-[36px] place-items-center rounded-[10px] border text-[11px] font-semibold"
         style={{
           color,
           borderColor: `${color}99`,
@@ -202,9 +202,8 @@ function Node({
           aria-label={
             m.onDuty ? "On duty (click: off duty)" : "Off duty (click: on duty)"
           }
-          className={`absolute -right-[5px] -top-[5px] h-[11px] w-[11px] rounded-full ring-2 ring-[#07080c] transition hover:scale-125 ${
-            m.onDuty ? "bg-[#22c55e] shadow-[0_0_6px_#22c55e]" : "bg-[#ef4444]"
-          }`}
+          className={`absolute -right-[5px] -top-[5px] h-[11px] w-[11px] rounded-full ring-2 ring-[#07080c] transition hover:scale-125 ${m.onDuty ? "bg-[#22c55e] shadow-[0_0_6px_#22c55e]" : "bg-[#ef4444]"
+            }`}
         />
       </div>
       <p className="mt-[4px] w-full truncate text-center text-[9px] font-semibold text-white">
@@ -308,11 +307,11 @@ export default function TeamStructurePage() {
     setData((d) =>
       d
         ? {
-            ...d,
-            members: d.members.map((x) =>
-              x._id === id ? { ...x, ...change } : x,
-            ),
-          }
+          ...d,
+          members: d.members.map((x) =>
+            x._id === id ? { ...x, ...change } : x,
+          ),
+        }
         : d,
     );
 
@@ -399,13 +398,13 @@ export default function TeamStructurePage() {
       })),
       ...(members.some((m) => !m.teamId && isTier(m.level))
         ? [
-            {
-              key: "none",
-              team: null as CallTeamView | null,
-              hod: undefined as CallTeamMemberView | undefined,
-              tiers: tiersOf(null),
-            },
-          ]
+          {
+            key: "none",
+            team: null as CallTeamView | null,
+            hod: undefined as CallTeamMemberView | undefined,
+            tiers: tiersOf(null),
+          },
+        ]
         : []),
     ];
     const management = [
@@ -514,7 +513,7 @@ export default function TeamStructurePage() {
               No one yet. Add teams and people in{" "}
               <Link
                 href="/calling/team"
-                className="font-bold text-[#fb923c] hover:underline"
+                className="font-semibold text-[#fb923c] hover:underline"
               >
                 Transfer Team
               </Link>
@@ -530,7 +529,7 @@ export default function TeamStructurePage() {
               <p className="mt-[4px] text-center text-[15px] font-extrabold uppercase leading-tight tracking-[0.08em] text-white">
                 Vaidhyashala
               </p>
-              <p className="text-center text-[10px] font-bold uppercase tracking-[0.22em] text-white/70">
+              <p className="text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70">
                 Call Team Architecture
               </p>
               <span className="mt-[8px] flex items-center gap-[5px] rounded-full border border-white/20 bg-white/5 px-[10px] py-[3px] text-[8.5px] font-semibold text-white/80">
@@ -579,7 +578,7 @@ export default function TeamStructurePage() {
                       key: b.key,
                       node: (
                         <div className="flex flex-col items-center">
-                          <p className="mb-[6px] rounded-full border border-[#fb923c]/40 bg-[#fb923c]/10 px-[10px] py-[2px] text-[8.5px] font-bold uppercase tracking-[0.12em] text-[#fdba74]">
+                          <p className="mb-[6px] rounded-full border border-[#fb923c]/40 bg-[#fb923c]/10 px-[10px] py-[2px] text-[8.5px] font-semibold uppercase tracking-[0.12em] text-[#fdba74]">
                             {b.team?.name || "Not in a team"}
                           </p>
                           {b.hod && (

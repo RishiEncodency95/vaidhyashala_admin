@@ -78,7 +78,7 @@ function Panel({
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
       <div className="border-b border-slate-100 pb-2.5">
-        <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+        <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
         {note && <p className="mt-0.5 text-xs text-slate-500">{note}</p>}
       </div>
       {children}
@@ -213,7 +213,7 @@ export default function SeoDashboardPage() {
       {/* 1. Header Section */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 bg-white p-4 lg:p-5 rounded-xl shadow-xs">
         <div>
-          <div className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-blue-600">
+          <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-blue-600">
             <Activity className="h-4 w-4 text-blue-600" /> Bharat Organic SEO Intelligence
           </div>
           <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">
@@ -300,9 +300,9 @@ export default function SeoDashboardPage() {
             key={item}
             type="button"
             onClick={() => setTab(item)}
-            className={`whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-bold transition-all cursor-pointer ${tab === item
-                ? "bg-blue-600 text-white shadow-xs"
-                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            className={`whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${tab === item
+              ? "bg-blue-600 text-white shadow-xs"
+              : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               }`}
           >
             {item}
@@ -316,7 +316,7 @@ export default function SeoDashboardPage() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
             {/* General SEO Checkup Score Ring */}
             <div className="md:col-span-4 flex flex-col items-center text-center justify-between border-r border-slate-100 pr-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 General SEO Checkup Score
               </span>
               <div className="relative my-3 flex items-center justify-center">
@@ -338,7 +338,7 @@ export default function SeoDashboardPage() {
                   <span className="text-3xl font-extrabold text-slate-900 tracking-tight">
                     {siteReport.seoScore}
                   </span>
-                  <span className="text-[11px] font-bold text-slate-400">/ 100</span>
+                  <span className="text-[11px] font-semibold text-slate-400">/ 100</span>
                 </div>
               </div>
               <p className="text-xs text-slate-600 font-medium">
@@ -348,7 +348,7 @@ export default function SeoDashboardPage() {
 
             {/* AI Visibility Score Ring */}
             <div className="md:col-span-4 flex flex-col items-center text-center justify-between border-r border-slate-100 pr-4">
-              <div className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-blue-600">
+              <div className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-blue-600">
                 <Sparkles className="h-4 w-4" /> AI Visibility Score
               </div>
               <div className="relative my-3 flex items-center justify-center">
@@ -370,7 +370,7 @@ export default function SeoDashboardPage() {
                   <span className="text-3xl font-extrabold text-blue-900 tracking-tight">
                     {siteReport.aiScore}
                   </span>
-                  <span className="text-[11px] font-bold text-blue-400">/ 100</span>
+                  <span className="text-[11px] font-semibold text-blue-400">/ 100</span>
                 </div>
               </div>
               <p className="text-xs text-slate-600 font-medium">
@@ -381,24 +381,24 @@ export default function SeoDashboardPage() {
             {/* Overall Telemetry & Issues Summary */}
             <div className="md:col-span-4 flex flex-col justify-between">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 mb-1">Crawl Summary</h3>
+                <h3 className="text-sm font-semibold text-slate-900 mb-1">Crawl Summary</h3>
                 <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                  Your site scored <strong className="text-slate-900">{siteReport.seoScore}/100</strong>. We found <strong className="text-red-600 font-bold">{siteReport.failedCount} Failed issues</strong> and <strong className="text-amber-600 font-bold">{siteReport.warningCount} Warnings</strong> across {totals.total} crawled routes.
+                  Your site scored <strong className="text-slate-900">{siteReport.seoScore}/100</strong>. We found <strong className="text-red-600 font-semibold">{siteReport.failedCount} Failed issues</strong> and <strong className="text-amber-600 font-semibold">{siteReport.warningCount} Warnings</strong> across {totals.total} crawled routes.
                 </p>
               </div>
 
               <div className="grid grid-cols-3 gap-2 text-center pt-2 border-t border-slate-100">
                 <div className="bg-red-50 border border-red-200 rounded-lg p-2">
                   <span className="block text-lg font-extrabold text-red-600">{siteReport.failedCount}</span>
-                  <span className="text-[10px] font-bold uppercase text-red-700">Failed</span>
+                  <span className="text-[10px] font-semibold uppercase text-red-700">Failed</span>
                 </div>
                 <div className="bg-amber-50 border border-amber-200 rounded-lg p-2">
                   <span className="block text-lg font-extrabold text-amber-600">{siteReport.warningCount}</span>
-                  <span className="text-[10px] font-bold uppercase text-amber-700">Warnings</span>
+                  <span className="text-[10px] font-semibold uppercase text-amber-700">Warnings</span>
                 </div>
                 <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-2">
                   <span className="block text-lg font-extrabold text-emerald-600">{siteReport.passedCount}</span>
-                  <span className="text-[10px] font-bold uppercase text-emerald-700">Passed</span>
+                  <span className="text-[10px] font-semibold uppercase text-emerald-700">Passed</span>
                 </div>
               </div>
             </div>
@@ -406,7 +406,7 @@ export default function SeoDashboardPage() {
 
           {/* 4. Score Breakdown by Categories */}
           <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-4">
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-slate-900 border-b border-slate-100 pb-3 flex items-center justify-between">
               <span>Category Audit Score Breakdown</span>
               <span className="text-xs text-slate-500 font-normal">Calculated from Real Audit Data</span>
             </h3>
@@ -415,17 +415,17 @@ export default function SeoDashboardPage() {
               {siteReport.categories.map((cat) => (
                 <div key={cat.name} className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs text-slate-900">{cat.name}</span>
+                    <span className="font-semibold text-xs text-slate-900">{cat.name}</span>
                     {cat.score != null && (
-                      <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">
                         {cat.score}/100
                       </span>
                     )}
                   </div>
                   <div className="flex items-center gap-2 text-[11px] font-medium text-slate-600">
-                    <span className="text-red-600 font-bold">{cat.failed} Failed</span> ·
-                    <span className="text-amber-600 font-bold">{cat.warnings} Warnings</span> ·
-                    <span className="text-emerald-600 font-bold">{cat.passed} Passed</span>
+                    <span className="text-red-600 font-semibold">{cat.failed} Failed</span> ·
+                    <span className="text-amber-600 font-semibold">{cat.warnings} Warnings</span> ·
+                    <span className="text-emerald-600 font-semibold">{cat.passed} Passed</span>
                   </div>
                   <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
                     <div
@@ -441,7 +441,7 @@ export default function SeoDashboardPage() {
           {/* 5. Domain Business Context */}
           <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
                 <Building2 className="h-4.5 w-4.5 text-blue-600" />
                 Domain Business Context
               </h3>
@@ -456,7 +456,7 @@ export default function SeoDashboardPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-                <span className="font-bold text-slate-900 block flex items-center gap-1">
+                <span className="font-semibold text-slate-900 block flex items-center gap-1">
                   <Info className="h-3.5 w-3.5 text-blue-600" /> What is this domain about
                 </span>
                 {isEditingContext ? (
@@ -472,7 +472,7 @@ export default function SeoDashboardPage() {
               </div>
 
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-                <span className="font-bold text-slate-900 block flex items-center gap-1">
+                <span className="font-semibold text-slate-900 block flex items-center gap-1">
                   <Target className="h-3.5 w-3.5 text-blue-600" /> Industry Niche
                 </span>
                 {isEditingContext ? (
@@ -488,7 +488,7 @@ export default function SeoDashboardPage() {
               </div>
 
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-                <span className="font-bold text-slate-900 block flex items-center gap-1">
+                <span className="font-semibold text-slate-900 block flex items-center gap-1">
                   <Users className="h-3.5 w-3.5 text-blue-600" /> Target Audience
                 </span>
                 {isEditingContext ? (
@@ -508,11 +508,11 @@ export default function SeoDashboardPage() {
           {/* 6. AI Visibility Section */}
           <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
                 <Bot className="h-4.5 w-4.5 text-purple-600" />
                 LLM Visibility Checker
               </h3>
-              <span className="text-xs bg-purple-100 text-purple-800 border border-purple-200 px-3 py-1 rounded-full font-bold">
+              <span className="text-xs bg-purple-100 text-purple-800 border border-purple-200 px-3 py-1 rounded-full font-semibold">
                 AI Presence Score: {siteReport.aiScore} / 100
               </span>
             </div>
@@ -525,10 +525,10 @@ export default function SeoDashboardPage() {
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50 text-slate-600">
-                    <th className="p-2.5 font-bold">Group</th>
-                    <th className="p-2.5 font-bold">AI Visibility Check</th>
-                    <th className="p-2.5 font-bold">Status</th>
-                    <th className="p-2.5 font-bold">What it measures</th>
+                    <th className="p-2.5 font-semibold">Group</th>
+                    <th className="p-2.5 font-semibold">AI Visibility Check</th>
+                    <th className="p-2.5 font-semibold">Status</th>
+                    <th className="p-2.5 font-semibold">What it measures</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
@@ -537,11 +537,11 @@ export default function SeoDashboardPage() {
                       <td className="p-2.5 font-semibold text-slate-900">{check.group}</td>
                       <td className="p-2.5 font-semibold text-slate-900">{check.name}</td>
                       <td
-                        className={`p-2.5 font-bold ${check.status === "passed"
-                            ? "text-emerald-600"
-                            : check.status === "warning"
-                              ? "text-amber-600"
-                              : "text-red-600"
+                        className={`p-2.5 font-semibold ${check.status === "passed"
+                          ? "text-emerald-600"
+                          : check.status === "warning"
+                            ? "text-amber-600"
+                            : "text-red-600"
                           }`}
                       >
                         {check.status === "passed"
@@ -562,7 +562,7 @@ export default function SeoDashboardPage() {
 
           {/* 7. Content Strengths & Weaknesses */}
           <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-4">
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-slate-900 border-b border-slate-100 pb-3 flex items-center justify-between">
               <span>Content Strengths & Weaknesses</span>
               <span className="text-xs text-slate-500 font-normal">Quality & Trust Telemetry</span>
             </h3>
@@ -600,7 +600,7 @@ export default function SeoDashboardPage() {
               ].map((card) => (
                 <div key={card.label} className={`p-3 border rounded-lg ${card.box}`}>
                   <span className={`block text-xl font-extrabold ${card.text}`}>{card.value}</span>
-                  <span className={`text-[10px] font-bold uppercase ${card.sub}`}>{card.label}</span>
+                  <span className={`text-[10px] font-semibold uppercase ${card.sub}`}>{card.label}</span>
                 </div>
               ))}
             </div>
@@ -693,7 +693,7 @@ export default function SeoDashboardPage() {
             (brokenLinks ?? []).map((link) => (
               <div key={link.target} className="border-b border-slate-100 py-2.5 last:border-0 text-xs">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded bg-red-50 px-2 py-0.5 text-[10px] font-bold text-red-700">
+                  <span className="rounded bg-red-50 px-2 py-0.5 text-[10px] font-semibold text-red-700">
                     {link.httpStatus ?? link.statusClass}
                   </span>
                   <span className="font-mono text-slate-900">{link.targetUrl}</span>
@@ -711,20 +711,20 @@ export default function SeoDashboardPage() {
             <p>Direct Search Console API Integration active for Vaidhyashala.</p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                <span className="block text-lg font-bold text-slate-900">{totals.clicks.toLocaleString("en-US")}</span>
-                <span className="text-[10px] text-slate-500 uppercase font-bold">Total Clicks</span>
+                <span className="block text-lg font-semibold text-slate-900">{totals.clicks.toLocaleString("en-US")}</span>
+                <span className="text-[10px] text-slate-500 uppercase font-semibold">Total Clicks</span>
               </div>
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                <span className="block text-lg font-bold text-slate-900">{totals.impressions.toLocaleString("en-US")}</span>
-                <span className="text-[10px] text-slate-500 uppercase font-bold">Total Impressions</span>
+                <span className="block text-lg font-semibold text-slate-900">{totals.impressions.toLocaleString("en-US")}</span>
+                <span className="text-[10px] text-slate-500 uppercase font-semibold">Total Impressions</span>
               </div>
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                <span className="block text-lg font-bold text-blue-600">{totals.ctr}%</span>
-                <span className="text-[10px] text-slate-500 uppercase font-bold">Average CTR</span>
+                <span className="block text-lg font-semibold text-blue-600">{totals.ctr}%</span>
+                <span className="text-[10px] text-slate-500 uppercase font-semibold">Average CTR</span>
               </div>
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                <span className="block text-lg font-bold text-emerald-600">{totals.position}</span>
-                <span className="text-[10px] text-slate-500 uppercase font-bold">Average Rank Position</span>
+                <span className="block text-lg font-semibold text-emerald-600">{totals.position}</span>
+                <span className="text-[10px] text-slate-500 uppercase font-semibold">Average Rank Position</span>
               </div>
             </div>
           </div>
@@ -769,17 +769,17 @@ export default function SeoDashboardPage() {
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-slate-600">
-                  <th className="p-2 font-bold">Domain</th>
-                  <th className="p-2 font-bold">SEO Score</th>
-                  <th className="p-2 font-bold">AI Visibility</th>
-                  <th className="p-2 font-bold">Page Count</th>
+                  <th className="p-2 font-semibold">Domain</th>
+                  <th className="p-2 font-semibold">SEO Score</th>
+                  <th className="p-2 font-semibold">AI Visibility</th>
+                  <th className="p-2 font-semibold">Page Count</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 <tr>
-                  <td className="p-2 font-bold text-blue-600">bharatorganicexpo.com (Primary)</td>
-                  <td className="p-2 font-bold text-emerald-600">{siteReport.seoScore} / 100</td>
-                  <td className="p-2 font-bold text-blue-600">{siteReport.aiScore} / 100</td>
+                  <td className="p-2 font-semibold text-blue-600">bharatorganicexpo.com (Primary)</td>
+                  <td className="p-2 font-semibold text-emerald-600">{siteReport.seoScore} / 100</td>
+                  <td className="p-2 font-semibold text-blue-600">{siteReport.aiScore} / 100</td>
                   <td className="p-2 font-mono">{totals.total} Pages</td>
                 </tr>
               </tbody>

@@ -105,7 +105,7 @@ export default function SkeletonBentoView({ items, allItems, selectedId, onSelec
                 <button
                   type="button"
                   onClick={confirmSwap}
-                  className="inline-flex h-[26px] items-center gap-1.5 rounded-[4px] bg-[#075b33] px-3 text-[9px] font-bold text-white shadow-xs transition hover:bg-[#064a2a] active:scale-95"
+                  className="inline-flex h-[26px] items-center gap-1.5 rounded-[4px] bg-[#075b33] px-3 text-[9px] font-semibold text-white shadow-xs transition hover:bg-[#064a2a] active:scale-95"
                 >
                   <ArrowLeftRight className="h-3 w-3" />
                   Swap positions
@@ -120,7 +120,7 @@ export default function SkeletonBentoView({ items, allItems, selectedId, onSelec
             <button
               type="button"
               onClick={clearSwap}
-              className="inline-flex h-[26px] items-center gap-1 rounded-[4px] border border-[#d8dce2] bg-white px-2.5 text-[9px] font-bold text-[#334155] shadow-xs transition hover:bg-slate-50"
+              className="inline-flex h-[26px] items-center gap-1 rounded-[4px] border border-[#d8dce2] bg-white px-2.5 text-[9px] font-semibold text-[#334155] shadow-xs transition hover:bg-slate-50"
             >
               <X className="h-3 w-3" />
               Cancel
@@ -192,17 +192,15 @@ export default function SkeletonBentoView({ items, allItems, selectedId, onSelec
                 setDraggedId(null);
                 setOverId(null);
               }}
-              className={`group relative cursor-grab overflow-hidden rounded-[10px] border-2 bg-[#eef2ee] shadow-sm transition-all active:cursor-grabbing ${
-                isDragging || isOtherCategory ? "opacity-40" : ""
-              } ${
-                isOver || isSwapTarget
+              className={`group relative cursor-grab overflow-hidden rounded-[10px] border-2 bg-[#eef2ee] shadow-sm transition-all active:cursor-grabbing ${isDragging || isOtherCategory ? "opacity-40" : ""
+                } ${isOver || isSwapTarget
                   ? "border-emerald-500 ring-2 ring-emerald-400/40"
                   : isSwapSource
-                  ? "border-amber-500 ring-2 ring-amber-400/50"
-                  : isSelected
-                  ? "border-[#075b33] ring-2 ring-[#075b33]/20"
-                  : "border-transparent hover:border-slate-300"
-              }`}
+                    ? "border-amber-500 ring-2 ring-amber-400/50"
+                    : isSelected
+                      ? "border-[#075b33] ring-2 ring-[#075b33]/20"
+                      : "border-transparent hover:border-slate-300"
+                }`}
               title="Click to select for swapping, or drag onto another photo to swap their positions"
             >
               <img
@@ -221,7 +219,7 @@ export default function SkeletonBentoView({ items, allItems, selectedId, onSelec
 
               <div className="pointer-events-none absolute bottom-[8px] left-[8px] right-[8px] flex items-end justify-between gap-1">
                 <span
-                  className="inline-flex max-w-full items-center gap-1 truncate rounded-full px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wide"
+                  className="inline-flex max-w-full items-center gap-1 truncate rounded-full px-2 py-0.5 text-[8.5px] font-semibold uppercase tracking-wide"
                   style={{
                     background: "rgba(15,55,17,0.88)",
                     color: "#c8e6c9",
@@ -234,7 +232,7 @@ export default function SkeletonBentoView({ items, allItems, selectedId, onSelec
               </div>
 
               <span
-                className="pointer-events-none absolute top-[6px] right-[6px] rounded-[4px] px-1.5 py-0.5 text-[7px] font-bold text-white"
+                className="pointer-events-none absolute top-[6px] right-[6px] rounded-[4px] px-1.5 py-0.5 text-[7px] font-semibold text-white"
                 style={{ background: "rgba(0,0,0,0.55)" }}
               >
                 {item.year}
@@ -245,7 +243,7 @@ export default function SkeletonBentoView({ items, allItems, selectedId, onSelec
               </div>
 
               {isSwapSource && (
-                <span className="pointer-events-none absolute top-[6px] left-[30px] rounded-[4px] bg-amber-500 px-1.5 py-0.5 text-[7px] font-bold uppercase text-white">
+                <span className="pointer-events-none absolute top-[6px] left-[30px] rounded-[4px] bg-amber-500 px-1.5 py-0.5 text-[7px] font-semibold uppercase text-white">
                   Selected
                 </span>
               )}
@@ -258,7 +256,7 @@ export default function SkeletonBentoView({ items, allItems, selectedId, onSelec
                       e.stopPropagation();
                       confirmSwap();
                     }}
-                    className="inline-flex items-center gap-1 rounded-[4px] bg-[#075b33] px-2.5 py-1 text-[8.5px] font-bold text-white shadow-md transition hover:bg-[#064a2a] active:scale-95"
+                    className="inline-flex items-center gap-1 rounded-[4px] bg-[#075b33] px-2.5 py-1 text-[8.5px] font-semibold text-white shadow-md transition hover:bg-[#064a2a] active:scale-95"
                   >
                     <ArrowLeftRight className="h-3 w-3" />
                     Swap here

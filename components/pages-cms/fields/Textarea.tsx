@@ -38,9 +38,9 @@ export function Textarea({
       />
       {!noLimit && (
         <span
-          className={`absolute right-2 bottom-2.5 pointer-events-none px-1.5 py-0.5 text-[8.5px] font-mono font-bold rounded ${isAtLimit
-              ? "bg-[#fee2e2] text-[#dc2626] border border-[#fca5a5]"
-              : "bg-[#f1f5f9] text-[#64748b]"
+          className={`absolute right-2 bottom-2.5 pointer-events-none px-1.5 py-0.5 text-[8.5px] font-mono font-semibold rounded ${isAtLimit
+            ? "bg-[#fee2e2] text-[#dc2626] border border-[#fca5a5]"
+            : "bg-[#f1f5f9] text-[#64748b]"
             }`}
         >
           {currentLength}/{strict ? maxLength : maxAllowed}

@@ -66,9 +66,8 @@ const RecordingButton = ({ callId }: { callId: string }) => {
           setLoading(false);
         }
       }}
-      className={`flex h-[24px] items-center gap-[4px] rounded-[5px] border px-[7px] text-[10.4px] font-semibold transition ${
-        error ? "border-red-300 bg-red-50 text-red-700" : "border-[#fdc89c] bg-[#fff4ea] text-[#e85a05] hover:bg-[#ffe8d5]"
-      }`}
+      className={`flex h-[24px] items-center gap-[4px] rounded-[5px] border px-[7px] text-[10.4px] font-semibold transition ${error ? "border-red-300 bg-red-50 text-red-700" : "border-[#fdc89c] bg-[#fff4ea] text-[#e85a05] hover:bg-[#ffe8d5]"
+        }`}
     >
       {loading ? <Loader2 className="h-[11px] w-[11px] animate-spin" /> : error ? <Pause className="h-[11px] w-[11px]" /> : <Play className="h-[11px] w-[11px]" />}
       {error ? "Retry" : "Play"}
@@ -105,21 +104,21 @@ export default function CallerModal({
 
   const cards: { icon: LucideIcon; label: string; value: string; sub: string; tone: string }[] = t
     ? [
-        { icon: Phone, label: "Total Calls", value: String(t.calls), sub: `${t.inbound} called us · ${t.outbound} we called · ${t.missed} not answered`, tone: "text-[#0A2B5E]" },
-        { icon: Clock3, label: "Talked", value: duration(t.seconds), sub: `≈ ${duration(t.averageSeconds)} per answered call`, tone: "text-[#134698]" },
-        { icon: IndianRupee, label: "Total Cost", value: rupees(t.cost.totalInr), sub: `≈ ${rupees(t.cost.perMinuteInr)} per minute talked`, tone: "text-[#e85a05]" },
-        { icon: Phone, label: "Phone Line (Plivo)", value: rupees(t.cost.plivoInr), sub: "Call charges of the line", tone: "text-[#0A2B5E]" },
-        {
-          icon: Cpu,
-          label: "Vidya's AI",
-          value: rupees(t.cost.aiInr),
-          sub: `Reply ${rupees(t.cost.aiParts.replyInr)} · Hearing ${rupees(t.cost.aiParts.hearingInr)} · Voice ${rupees(t.cost.aiParts.voiceInr)}`,
-          tone: "text-[#7c3aed]",
-        },
-        { icon: Mic, label: "Recordings", value: String(t.recordings), sub: t.recordings ? `${duration(t.recordedSeconds)} recorded` : "No recording", tone: "text-[#e85a05]" },
-        { icon: PhoneForwarded, label: "To The Team", value: String(t.transfers), sub: `${t.transfersAnswered} picked up by a senior`, tone: "text-[#be123c]" },
-        { icon: CalendarClock, label: "Last Call", value: fmt(t.lastAt).split(",")[0], sub: `${fmt(t.lastAt).split(", ")[1] || ""} · first ${fmt(t.firstAt)}`, tone: "text-[#0A2B5E]" },
-      ]
+      { icon: Phone, label: "Total Calls", value: String(t.calls), sub: `${t.inbound} called us · ${t.outbound} we called · ${t.missed} not answered`, tone: "text-[#0A2B5E]" },
+      { icon: Clock3, label: "Talked", value: duration(t.seconds), sub: `≈ ${duration(t.averageSeconds)} per answered call`, tone: "text-[#134698]" },
+      { icon: IndianRupee, label: "Total Cost", value: rupees(t.cost.totalInr), sub: `≈ ${rupees(t.cost.perMinuteInr)} per minute talked`, tone: "text-[#e85a05]" },
+      { icon: Phone, label: "Phone Line (Plivo)", value: rupees(t.cost.plivoInr), sub: "Call charges of the line", tone: "text-[#0A2B5E]" },
+      {
+        icon: Cpu,
+        label: "Vidya's AI",
+        value: rupees(t.cost.aiInr),
+        sub: `Reply ${rupees(t.cost.aiParts.replyInr)} · Hearing ${rupees(t.cost.aiParts.hearingInr)} · Voice ${rupees(t.cost.aiParts.voiceInr)}`,
+        tone: "text-[#7c3aed]",
+      },
+      { icon: Mic, label: "Recordings", value: String(t.recordings), sub: t.recordings ? `${duration(t.recordedSeconds)} recorded` : "No recording", tone: "text-[#e85a05]" },
+      { icon: PhoneForwarded, label: "To The Team", value: String(t.transfers), sub: `${t.transfersAnswered} picked up by a senior`, tone: "text-[#be123c]" },
+      { icon: CalendarClock, label: "Last Call", value: fmt(t.lastAt).split(",")[0], sub: `${fmt(t.lastAt).split(", ")[1] || ""} · first ${fmt(t.firstAt)}`, tone: "text-[#0A2B5E]" },
+    ]
     : [];
 
   return (
@@ -127,7 +126,7 @@ export default function CallerModal({
       <div className="flex max-h-[92vh] w-full max-w-[980px] flex-col overflow-hidden rounded-[12px] bg-white" style={{ boxShadow: RING_SHADOW }} onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className="flex items-center gap-[12px] border-b border-[#e8e5df] bg-[#fafafa] px-[18px] py-[12px]">
-          <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-[#0A2B5E] text-[13px] font-bold text-white">
+          <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-[#0A2B5E] text-[13px] font-semibold text-white">
             {(caller.name || "C")
               .split(/\s+/)
               .map((w) => w[0])
@@ -136,7 +135,7 @@ export default function CallerModal({
               .toUpperCase()}
           </span>
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-[16px] font-bold text-[#0A2B5E]">{name}</h2>
+            <h2 className="truncate text-[16px] font-semibold text-[#0A2B5E]">{name}</h2>
             <p className="mt-[1px] flex flex-wrap items-center gap-[8px] text-[11.2px] text-[#6c7587]">
               <span className="font-mono font-semibold text-[#0A2B5E]">{phoneOf(caller.customer)}</span>
               {caller.known ? (
@@ -164,10 +163,10 @@ export default function CallerModal({
               <div className="grid grid-cols-2 gap-[8px] md:grid-cols-4">
                 {cards.map((c) => (
                   <div key={c.label} className="min-w-0 rounded-[8px] border border-[#e4e7eb] bg-[#f8fafc] px-[10px] py-[8px]">
-                    <p className="flex items-center gap-[4px] text-[10.4px] font-bold uppercase tracking-wide text-[#94a3b8]">
+                    <p className="flex items-center gap-[4px] text-[10.4px] font-semibold uppercase tracking-wide text-[#94a3b8]">
                       <c.icon className="h-[11px] w-[11px]" /> {c.label}
                     </p>
-                    <p className={`mt-[3px] truncate text-[18px] font-bold leading-tight ${c.tone}`}>{c.value}</p>
+                    <p className={`mt-[3px] truncate text-[18px] font-semibold leading-tight ${c.tone}`}>{c.value}</p>
                     <p className="mt-[2px] truncate text-[10.4px] text-[#6c7587]" title={c.sub}>
                       {c.sub}
                     </p>
@@ -186,13 +185,13 @@ export default function CallerModal({
               )}
 
               {/* Every call */}
-              <p className="mt-[14px] text-[11.2px] font-bold uppercase tracking-wide text-[#0A2B5E]">Calls ({t.calls})</p>
+              <p className="mt-[14px] text-[11.2px] font-semibold uppercase tracking-wide text-[#0A2B5E]">Calls ({t.calls})</p>
               <div className="mt-[6px] overflow-x-auto rounded-[8px] border border-[#e8e5df]">
                 <table className="w-full min-w-[760px] border-collapse text-left">
                   <thead>
                     <tr className="bg-[#0A2B5E]">
                       {["Date & Time", "Direction", "Talked", "Status", "Team", "Cost", "Recording", ""].map((h) => (
-                        <th key={h} className="whitespace-nowrap px-[10px] py-[7px] text-[10.4px] font-bold uppercase tracking-wide text-white">
+                        <th key={h} className="whitespace-nowrap px-[10px] py-[7px] text-[10.4px] font-semibold uppercase tracking-wide text-white">
                           {h}
                         </th>
                       ))}
@@ -217,7 +216,7 @@ export default function CallerModal({
                         <td className="whitespace-nowrap px-[10px] py-[7px]">
                           <span
                             title={call.hangupCause || undefined}
-                            className={`inline-flex h-[20px] items-center rounded-[4px] border px-[7px] text-[10px] font-bold capitalize ${STATUS_TONE[call.status] || "border-[#cbd5e1] bg-[#f1f5f9] text-[#475569]"}`}
+                            className={`inline-flex h-[20px] items-center rounded-[4px] border px-[7px] text-[10px] font-semibold capitalize ${STATUS_TONE[call.status] || "border-[#cbd5e1] bg-[#f1f5f9] text-[#475569]"}`}
                           >
                             {call.status || "—"}
                           </span>

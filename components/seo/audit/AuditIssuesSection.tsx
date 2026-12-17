@@ -13,7 +13,7 @@ function SectionCard({ title, icon, children, note }: { title: string; icon: Rea
           {icon}
         </div>
         <div>
-          <h4 className="text-[15px] font-bold text-white tracking-wide">{title}</h4>
+          <h4 className="text-[15px] font-semibold text-white tracking-wide">{title}</h4>
           {note && <p className="text-[11px] text-slate-400 mt-0.5">{note}</p>}
         </div>
       </div>
@@ -43,7 +43,7 @@ export default function AuditIssuesSection({ issues }: { issues: SeoIssue[] }) {
         note="Every issue below was detected by the rules engine from crawled facts."
       >
         {(issues ?? []).length === 0 ? (
-          <p className="text-[13px] text-emerald-300 font-bold bg-emerald-950/40 p-4 rounded-xl border border-emerald-800/60 flex items-center gap-2">
+          <p className="text-[13px] text-emerald-300 font-semibold bg-emerald-950/40 p-4 rounded-xl border border-emerald-800/60 flex items-center gap-2">
             <span className="text-emerald-400 font-black">✓</span> No open SEO issues detected on this page!
           </p>
         ) : (
@@ -55,8 +55,8 @@ export default function AuditIssuesSection({ issues }: { issues: SeoIssue[] }) {
               >
                 <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
                   <SeverityBadge severity={issue.severity} />
-                  <span className="text-[13.5px] font-bold text-white">{issue.title}</span>
-                  <span className="rounded-md bg-slate-800 border border-slate-700/60 px-2 py-0.5 font-mono text-[10.5px] font-bold text-slate-300">
+                  <span className="text-[13.5px] font-semibold text-white">{issue.title}</span>
+                  <span className="rounded-md bg-slate-800 border border-slate-700/60 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-slate-300">
                     {issue.ruleId}
                   </span>
                 </div>

@@ -43,7 +43,7 @@ function CallerAvatar({ call, size }: { call: Pick<PhoneCallView, "name" | "cust
   const named = call.name && call.name !== "Visitor" ? call.name : "";
   return (
     <span
-      className="grid shrink-0 place-items-center rounded-full font-bold text-white shadow-[0_2px_6px_-2px_rgba(90,14,25,0.4)]"
+      className="grid shrink-0 place-items-center rounded-full font-semibold text-white shadow-[0_2px_6px_-2px_rgba(90,14,25,0.4)]"
       style={{ width: size, height: size, background: avatarColor(call.customer || call._id), fontSize: Math.round(size * 0.34) }}
     >
       {named ? initials(named) : <UserRound style={{ width: size * 0.5, height: size * 0.5 }} />}
@@ -59,16 +59,15 @@ function CallCard({ call: c, active, onSelect }: { call: PhoneCallView; active: 
       type="button"
       onClick={onSelect}
       style={{ boxShadow: RING_SHADOW }}
-      className={`flex w-full items-center gap-[9px] rounded-[12px] border-2 px-[10px] py-[8px] text-left transition ${
-        active ? "border-[#8f2433] bg-[#fff4df]" : "border-transparent bg-white hover:border-[#d9a441]/50"
-      }`}
+      className={`flex w-full items-center gap-[9px] rounded-[12px] border-2 px-[10px] py-[8px] text-left transition ${active ? "border-[#8f2433] bg-[#fff4df]" : "border-transparent bg-white hover:border-[#d9a441]/50"
+        }`}
     >
       <CallerAvatar call={c} size={36} />
       <span className="min-w-0 flex-1">
         <span className="flex items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-[4px]">
             {c.direction === "inbound" ? <PhoneIncoming className="h-[11px] w-[11px] shrink-0 text-[#15803d]" /> : <PhoneOutgoing className="h-[11px] w-[11px] shrink-0 text-[#1565c0]" />}
-            <span className="truncate text-[10.5px] font-bold text-[#6b1420]">{titleOf(c)}</span>
+            <span className="truncate text-[10.5px] font-semibold text-[#6b1420]">{titleOf(c)}</span>
           </span>
           <span className="shrink-0 text-[8px] text-[#a8957f]">{timeAgo(c.createdAt)}</span>
         </span>
@@ -76,7 +75,7 @@ function CallCard({ call: c, active, onSelect }: { call: PhoneCallView; active: 
           <span className={`truncate text-[9px] text-[#8d7a66] ${about ? "" : "italic"}`}>{about || (c.durationSec ? "Nothing noted from this call" : "Not answered")}</span>
           <span className="flex shrink-0 items-center gap-[4px]">
             {c.recording && <Mic className="h-[11px] w-[11px] text-[#a86b16]" aria-label="Recorded" />}
-            <span className="rounded-full bg-[#fbecd2] px-[6px] py-[1px] text-[7.5px] font-bold text-[#8f2433]">{duration(c.durationSec)}</span>
+            <span className="rounded-full bg-[#fbecd2] px-[6px] py-[1px] text-[7.5px] font-semibold text-[#8f2433]">{duration(c.durationSec)}</span>
           </span>
         </span>
       </span>
@@ -116,7 +115,7 @@ function LineBlock({ block, call, translated }: { block: Extract<Block, { kind: 
       )}
       <div className={`flex min-w-0 max-w-[70%] flex-col gap-[5px] ${caller ? "items-start" : "items-end"}`}>
         <p className={`flex items-center gap-[6px] text-[9.5px] ${caller ? "" : "flex-row-reverse"}`}>
-          <span className="font-bold text-[#6b1420]">{caller ? titleOf(call) : agentShort(call)}</span>
+          <span className="font-semibold text-[#6b1420]">{caller ? titleOf(call) : agentShort(call)}</span>
           <span className="h-[3px] w-[3px] rounded-full bg-[#d9c3a0]" />
           <span className="text-[#8d7a66]">{formatTime(block.items[0].at)}</span>
         </p>
@@ -124,11 +123,10 @@ function LineBlock({ block, call, translated }: { block: Extract<Block, { kind: 
           <div
             key={`${line.at}-${i}`}
             title={formatTime(line.at)}
-            className={`whitespace-pre-wrap break-words rounded-[16px] px-[14px] py-[10px] text-[11px] leading-[1.6] ${
-              caller
+            className={`whitespace-pre-wrap break-words rounded-[16px] px-[14px] py-[10px] text-[11px] leading-[1.6] ${caller
                 ? `border border-[#ecd3a6] bg-[#fffaf1]/95 font-medium text-[#4a2a1a] shadow-[0_8px_18px_-12px_rgba(110,40,20,0.45)] ${i === block.items.length - 1 ? "rounded-bl-[5px]" : ""}`
                 : `bg-[linear-gradient(135deg,#8f2433,#6b1420)] text-white shadow-[0_8px_18px_-10px_rgba(107,20,32,0.7)] ${i === block.items.length - 1 ? "rounded-br-[5px]" : ""}`
-            }`}
+              }`}
           >
             {translated?.get(line) || line.text}
           </div>
@@ -277,7 +275,7 @@ export default function CallConversationsPage() {
             <MessagesSquare className="h-[19px] w-[19px]" />
           </div>
           <div>
-            <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#6b1420]">Call Conversations</h1>
+            <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#6b1420]">Call Conversations</h1>
             <p className="mt-0.5 text-[9px] font-medium text-[#8d7a66]">
               What was said on every phone call, with its recording · <span className="font-semibold text-[#a86b16]">{rangeLabel(range)}</span> · {total}{" "}
               {total === 1 ? "call" : "calls"}
@@ -304,10 +302,10 @@ export default function CallConversationsPage() {
         <aside className={`w-full shrink-0 flex-col border-r border-[#ecd3a6] bg-[#fffaf1] md:flex md:w-[350px] ${selectedId ? "hidden" : "flex"}`}>
           <div className="px-[16px] pb-[10px] pt-[16px]">
             <div className="mb-[12px] flex items-center justify-between">
-              <h2 className="flex items-center gap-[7px] text-[17px] font-bold tracking-[-0.01em] text-[#6b1420]">
+              <h2 className="flex items-center gap-[7px] text-[17px] font-semibold tracking-[-0.01em] text-[#6b1420]">
                 Calls <span className="text-[15px] font-normal text-[#c99a4a]">ॐ</span>
               </h2>
-              <span className="grid h-[26px] min-w-[26px] place-items-center rounded-full px-[8px] text-[10px] font-bold text-white shadow-[0_4px_10px_-3px_rgba(90,14,25,0.5)]" style={{ background: MAROON }}>
+              <span className="grid h-[26px] min-w-[26px] place-items-center rounded-full px-[8px] text-[10px] font-semibold text-white shadow-[0_4px_10px_-3px_rgba(90,14,25,0.5)]" style={{ background: MAROON }}>
                 {total}
               </span>
             </div>
@@ -330,9 +328,8 @@ export default function CallConversationsPage() {
                     type="button"
                     onClick={() => resetList(() => setFilter(key))}
                     aria-pressed={on}
-                    className={`flex h-[27px] items-center gap-[5px] rounded-full border px-[11px] text-[9px] font-semibold transition ${
-                      on ? "border-[#76192a] bg-[#76192a] text-white shadow-[0_4px_10px_-4px_rgba(90,14,25,0.6)]" : "border-[#ecd3a6] bg-white text-[#6b4a35] hover:border-[#8f2433]/40"
-                    }`}
+                    className={`flex h-[27px] items-center gap-[5px] rounded-full border px-[11px] text-[9px] font-semibold transition ${on ? "border-[#76192a] bg-[#76192a] text-white shadow-[0_4px_10px_-4px_rgba(90,14,25,0.6)]" : "border-[#ecd3a6] bg-white text-[#6b4a35] hover:border-[#8f2433]/40"
+                      }`}
                   >
                     {label}
                   </button>
@@ -342,7 +339,7 @@ export default function CallConversationsPage() {
           </div>
 
           <div className="flex-1 overflow-y-auto px-[16px] pb-[14px]">
-            <p className="mb-[8px] text-[9px] font-bold uppercase tracking-[0.1em] text-[#a86b16]">{FILTERS.find(([k]) => k === filter)?.[1]} calls</p>
+            <p className="mb-[8px] text-[9px] font-semibold uppercase tracking-[0.1em] text-[#a86b16]">{FILTERS.find(([k]) => k === filter)?.[1]} calls</p>
             {!loading && shown.length === 0 ? (
               <div className="flex flex-col items-center justify-center gap-[8px] rounded-[12px] bg-white p-[24px] text-center ring-1 ring-[#ecd3a6]/60">
                 <Inbox className="h-[26px] w-[26px] text-[#d9c3a0]" />
@@ -365,7 +362,7 @@ export default function CallConversationsPage() {
               <button
                 type="button"
                 onClick={() => setPage((p) => p + 1)}
-                className="mt-[10px] w-full rounded-[10px] bg-white py-[10px] text-[9.5px] font-bold text-[#8f2433] shadow-[0_1px_3px_rgba(90,14,25,0.1)] hover:bg-[#fbecd2]"
+                className="mt-[10px] w-full rounded-[10px] bg-white py-[10px] text-[9.5px] font-semibold text-[#8f2433] shadow-[0_1px_3px_rgba(90,14,25,0.1)] hover:bg-[#fbecd2]"
               >
                 Load more ({total - calls.length} more)
               </button>
@@ -381,7 +378,7 @@ export default function CallConversationsPage() {
               <div className="relative grid h-[84px] w-[84px] place-items-center overflow-hidden rounded-full bg-[#fff3df] shadow-[0_10px_24px_-10px_rgba(90,14,25,0.5)] ring-[3px] ring-[#e8b85a]">
                 <Image src={SALU_AVATAR} alt="" width={84} height={84} className="h-full w-full object-cover" />
               </div>
-              <p className="relative text-[14px] font-bold text-[#6b1420]">Select a call</p>
+              <p className="relative text-[14px] font-semibold text-[#6b1420]">Select a call</p>
               <p className="relative max-w-[330px] rounded-[12px] border border-[#ecd3a6] bg-[#fffaf1]/95 px-[12px] py-[7px] text-[9.5px] text-[#6b4a35]">
                 Choose a call on the left to read what the caller and Vidya said, and play its recording.
               </p>
@@ -391,7 +388,7 @@ export default function CallConversationsPage() {
               {detailError ? (
                 <>
                   <p className="font-semibold">{detailError}</p>
-                  <button type="button" onClick={() => select(null)} className="text-[9px] font-bold text-[#8f2433] hover:underline">
+                  <button type="button" onClick={() => select(null)} className="text-[9px] font-semibold text-[#8f2433] hover:underline">
                     Back to list
                   </button>
                 </>
@@ -412,7 +409,7 @@ export default function CallConversationsPage() {
                     </button>
                     <CallerAvatar call={call} size={38} />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[13px] font-bold">{callerName(call) === "Unknown caller" ? phone(call.customer) || "Unknown caller" : callerName(call)}</p>
+                      <p className="truncate text-[13px] font-semibold">{callerName(call) === "Unknown caller" ? phone(call.customer) || "Unknown caller" : callerName(call)}</p>
                       <p className="flex flex-wrap items-center gap-x-[8px] gap-y-[2px] text-[9px] text-white/80">
                         <span>{phone(call.customer)}</span>
                         <span className="flex items-center gap-[3px]">
@@ -433,9 +430,8 @@ export default function CallConversationsPage() {
                       onClick={() => setShowTranslate((v) => !v)}
                       aria-pressed={showTranslate || Boolean(translated)}
                       title="Translate what was said"
-                      className={`flex shrink-0 items-center gap-[4px] rounded-[7px] px-[9px] py-[5px] text-[9px] font-semibold transition ${
-                        showTranslate || translated ? "bg-[#e8b85a] text-[#560d18]" : "bg-white/10 hover:bg-white/20"
-                      }`}
+                      className={`flex shrink-0 items-center gap-[4px] rounded-[7px] px-[9px] py-[5px] text-[9px] font-semibold transition ${showTranslate || translated ? "bg-[#e8b85a] text-[#560d18]" : "bg-white/10 hover:bg-white/20"
+                        }`}
                     >
                       <Languages className="h-[11px] w-[11px]" /> Translate
                     </button>
@@ -460,7 +456,7 @@ export default function CallConversationsPage() {
                 />
 
                 <div className="flex shrink-0 flex-wrap items-center gap-[10px] border-b border-[#ecd3a6] bg-[#fffaf1] px-[16px] py-[8px]">
-                  <span className="flex items-center gap-[5px] text-[10px] font-bold text-[#6b1420]">
+                  <span className="flex items-center gap-[5px] text-[10px] font-semibold text-[#6b1420]">
                     <Mic className="h-[13px] w-[13px] text-[#a86b16]" /> Recording
                   </span>
                   <RecordingPlayer key={call._id} call={call} />
@@ -474,7 +470,7 @@ export default function CallConversationsPage() {
                 <div className="flex-1 space-y-[14px] overflow-y-auto px-[16px] py-[14px]">
                   {summary && (
                     <div className="rounded-[12px] border border-[#ecd3a6] bg-white px-[12px] py-[8px] text-[10px] leading-[1.55] text-[#4a2a1a]">
-                      <span className="mb-[2px] block text-[8.5px] font-bold uppercase tracking-[0.08em] text-[#a86b16]">What the call was about</span>
+                      <span className="mb-[2px] block text-[8.5px] font-semibold uppercase tracking-[0.08em] text-[#a86b16]">What the call was about</span>
                       {summary}
                     </div>
                   )}
@@ -485,7 +481,7 @@ export default function CallConversationsPage() {
                       b.kind === "day" ? (
                         <div key={`day-${i}`} className="flex items-center gap-[10px]">
                           <span className="h-px flex-1 bg-[#ecd3a6]" />
-                          <span className="rounded-full bg-[#fbecd2] px-[10px] py-[2px] text-[8.5px] font-bold text-[#a86b16]">{b.label}</span>
+                          <span className="rounded-full bg-[#fbecd2] px-[10px] py-[2px] text-[8.5px] font-semibold text-[#a86b16]">{b.label}</span>
                           <span className="h-px flex-1 bg-[#ecd3a6]" />
                         </div>
                       ) : (
@@ -498,16 +494,15 @@ export default function CallConversationsPage() {
                 {/* The caller's other calls: move between them */}
                 {others.length > 1 && (
                   <div className="shrink-0 border-t border-[#ecd3a6] bg-[#fffaf1] px-[16px] py-[8px]">
-                    <p className="mb-[5px] text-[8.5px] font-bold uppercase tracking-[0.08em] text-[#a86b16]">All calls with this caller ({others.length})</p>
+                    <p className="mb-[5px] text-[8.5px] font-semibold uppercase tracking-[0.08em] text-[#a86b16]">All calls with this caller ({others.length})</p>
                     <div className="flex gap-[6px] overflow-x-auto pb-[2px]">
                       {others.map((o) => (
                         <button
                           key={o._id}
                           type="button"
                           onClick={() => o._id !== call._id && select(o._id)}
-                          className={`flex shrink-0 items-center gap-[4px] rounded-full border px-[9px] py-[3px] text-[8.5px] font-semibold transition ${
-                            o._id === call._id ? "border-[#76192a] bg-[#76192a] text-white" : "border-[#ecd3a6] bg-white text-[#6b4a35] hover:border-[#8f2433]/40"
-                          }`}
+                          className={`flex shrink-0 items-center gap-[4px] rounded-full border px-[9px] py-[3px] text-[8.5px] font-semibold transition ${o._id === call._id ? "border-[#76192a] bg-[#76192a] text-white" : "border-[#ecd3a6] bg-white text-[#6b4a35] hover:border-[#8f2433]/40"
+                            }`}
                         >
                           {o.direction === "inbound" ? <PhoneIncoming className="h-[10px] w-[10px]" /> : <PhoneOutgoing className="h-[10px] w-[10px]" />}
                           {dateTime(o.createdAt)} · {duration(o.durationSec)}

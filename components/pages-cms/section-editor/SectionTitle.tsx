@@ -30,7 +30,7 @@ export function SectionTitle({
       <h2
         className="
           text-[13px]
-          font-bold
+          font-semibold
           text-[#293681]
         "
       >

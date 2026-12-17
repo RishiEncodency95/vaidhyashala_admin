@@ -23,7 +23,7 @@ function SectionCard({ title, icon, children, note }: { title: string; icon: Rea
           {icon}
         </div>
         <div>
-          <h4 className="text-[15px] font-bold text-white tracking-wide">{title}</h4>
+          <h4 className="text-[15px] font-semibold text-white tracking-wide">{title}</h4>
           {note && <p className="text-[11.5px] text-slate-300 mt-0.5">{note}</p>}
         </div>
       </div>
@@ -44,7 +44,7 @@ export default function AuditSocialSection({ page }: { page: SeoPageDetail["page
           </span>
           <h3 className="text-[17px] font-extrabold tracking-wide text-white uppercase">Social SEO & Sharing Cards</h3>
         </div>
-        <span className="text-[11.5px] font-bold text-cyan-300 bg-cyan-950/80 border border-cyan-700/80 px-3.5 py-1 rounded-full">
+        <span className="text-[11.5px] font-semibold text-cyan-300 bg-cyan-950/80 border border-cyan-700/80 px-3.5 py-1 rounded-full">
           Open Graph & Twitter Cards
         </span>
       </div>
@@ -68,7 +68,7 @@ export default function AuditSocialSection({ page }: { page: SeoPageDetail["page
               <div className="flex aspect-[1.91/1] max-h-52 items-center justify-center overflow-hidden bg-slate-950">
                 <img src={page.ogImage} alt="Open Graph share preview" className="h-full w-full object-cover" />
               </div>
-              <div className="flex items-center justify-between gap-2 border-t border-slate-700 bg-slate-800 px-3.5 py-2.5 text-[11.5px] font-bold text-slate-200 group-hover:text-cyan-300">
+              <div className="flex items-center justify-between gap-2 border-t border-slate-700 bg-slate-800 px-3.5 py-2.5 text-[11.5px] font-semibold text-slate-200 group-hover:text-cyan-300">
                 <span>Open Graph image preview</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
               </div>
@@ -97,7 +97,7 @@ export default function AuditSocialSection({ page }: { page: SeoPageDetail["page
               <div className="flex aspect-[1.91/1] max-h-52 items-center justify-center overflow-hidden bg-slate-950">
                 <img src={page.twitterImage} alt="Twitter Card share preview" className="h-full w-full object-cover" />
               </div>
-              <div className="flex items-center justify-between gap-2 border-t border-slate-700 bg-slate-800 px-3.5 py-2.5 text-[11.5px] font-bold text-slate-200 group-hover:text-cyan-300">
+              <div className="flex items-center justify-between gap-2 border-t border-slate-700 bg-slate-800 px-3.5 py-2.5 text-[11.5px] font-semibold text-slate-200 group-hover:text-cyan-300">
                 <span>Twitter Card image preview</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
               </div>

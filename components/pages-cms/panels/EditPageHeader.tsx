@@ -56,7 +56,7 @@ export function EditPageHeader({
             className="
               mt-[2px]
               text-[19px]
-              font-bold
+              font-semibold
               leading-[1.15]
               tracking-[-0.018em]
               text-[#18233b]

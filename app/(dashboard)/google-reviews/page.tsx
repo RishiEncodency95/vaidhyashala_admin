@@ -22,7 +22,7 @@ const DEMO_FLAG = "gbp:demo";
 const demoListeners = new Set<() => void>();
 const readDemo = () => { try { return localStorage.getItem(DEMO_FLAG) === "1" } catch { return false } };
 const subscribeDemo = (cb: () => void) => { demoListeners.add(cb); return () => { demoListeners.delete(cb) } };
-const writeDemo = (on: boolean) => { try { if (on) localStorage.setItem(DEMO_FLAG, "1"); else localStorage.removeItem(DEMO_FLAG) } catch {} demoListeners.forEach((cb) => cb()) };
+const writeDemo = (on: boolean) => { try { if (on) localStorage.setItem(DEMO_FLAG, "1"); else localStorage.removeItem(DEMO_FLAG) } catch { } demoListeners.forEach((cb) => cb()) };
 
 export default function GoogleReviewsPage() {
   const [connection, setConnection] = useState<Connection | null>(null);
@@ -93,15 +93,15 @@ export default function GoogleReviewsPage() {
               <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-white shadow-lg ring-1 ring-slate-100 mb-8 transition-transform hover:scale-105">
                 <Image src="/google-g-logo.svg" alt="Google Business Profile" width={40} height={40} />
               </div>
-              <h2 className="text-3xl font-bold tracking-tight text-slate-900">Connect Google Business Profile</h2>
+              <h2 className="text-3xl font-semibold tracking-tight text-slate-900">Connect Google Business Profile</h2>
               <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-slate-500">
-                No reviews or metrics are shown until a real Google account is connected and synced. 
+                No reviews or metrics are shown until a real Google account is connected and synced.
                 Unlock insights and manage your reputation seamlessly.
               </p>
-              
+
               <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <button 
-                  onClick={connect} 
+                <button
+                  onClick={connect}
                   className="group relative flex w-full items-center justify-center gap-3 rounded-xl bg-[#00864a] px-8 py-3.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-[#007640] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#00864a] focus:ring-offset-2 sm:w-auto"
                 >
                   <div className="absolute inset-0 rounded-xl bg-white/10 opacity-0 transition-opacity group-hover:opacity-100"></div>
@@ -110,15 +110,15 @@ export default function GoogleReviewsPage() {
                   </div>
                   Connect Google
                 </button>
-                <button 
-                  onClick={() => toggleDemo(true)} 
+                <button
+                  onClick={() => toggleDemo(true)}
                   className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-8 py-3.5 text-sm font-semibold text-slate-700 shadow-sm transition-all hover:bg-slate-50 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-200 focus:ring-offset-2 sm:w-auto"
                 >
-                  <FlaskConical size={18} className="text-slate-400" /> 
+                  <FlaskConical size={18} className="text-slate-400" />
                   Preview with demo data
                 </button>
               </div>
-              
+
               <div className="mt-8 flex items-center justify-center gap-2 text-xs text-slate-400">
                 <span className="block h-px w-8 bg-slate-200"></span>
                 <p>Demo preview is sample data only</p>

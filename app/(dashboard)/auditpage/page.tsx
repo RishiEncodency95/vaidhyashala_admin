@@ -52,7 +52,7 @@ export default function SeoAuditedPagesPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#23471d] pb-4 bg-white p-4 rounded-xl shadow-xs">
         <div>
-          <div className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-600">
+          <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-emerald-600">
             <FileSearch className="h-4 w-4" /> Bharat Organic SEO Intelligence
           </div>
           <h1 className="text-xl font-extrabold text-[#23471d]">
@@ -66,7 +66,7 @@ export default function SeoAuditedPagesPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/seo"
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-700 hover:bg-slate-50 shadow-xs transition"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-xs transition"
           >
             <ArrowLeft className="h-4 w-4 text-emerald-600" /> Command Center
           </Link>
@@ -82,7 +82,7 @@ export default function SeoAuditedPagesPage() {
           <select
             value={selectedPageId}
             onChange={(e) => setSelectedPageId(e.target.value)}
-            className="h-10 w-full max-w-md rounded-lg border border-slate-300 bg-slate-50 px-3 text-xs font-bold text-slate-900 outline-none focus:border-emerald-600 focus:bg-white shadow-xs transition cursor-pointer"
+            className="h-10 w-full max-w-md rounded-lg border border-slate-300 bg-slate-50 px-3 text-xs font-semibold text-slate-900 outline-none focus:border-emerald-600 focus:bg-white shadow-xs transition cursor-pointer"
           >
             {ALL_SITE_PAGES.map((p) => (
               <option key={p.id} value={p.id}>
@@ -99,11 +99,10 @@ export default function SeoAuditedPagesPage() {
               key={p.id}
               type="button"
               onClick={() => setSelectedPageId(p.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer whitespace-nowrap ${
-                selectedPageId === p.id
+              className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer whitespace-nowrap ${selectedPageId === p.id
                   ? "bg-[#23471d] text-white shadow-xs"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-              }`}
+                }`}
             >
               {p.label}
             </button>
@@ -115,7 +114,7 @@ export default function SeoAuditedPagesPage() {
       {loadingSpeed ? (
         <div className="flex flex-col items-center justify-center py-20 bg-white rounded-xl shadow-xs border border-slate-200">
           <Spinner />
-          <p className="mt-4 text-sm font-bold text-slate-500 animate-pulse">Running live SEO Analysis...</p>
+          <p className="mt-4 text-sm font-semibold text-slate-500 animate-pulse">Running live SEO Analysis...</p>
         </div>
       ) : (
         <SeoSiteCheckupReport

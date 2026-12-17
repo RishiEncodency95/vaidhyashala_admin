@@ -96,7 +96,7 @@ export default function ReassignEnquiryModal({ enquiry, owners, onClose, onConfi
           {/* Header */}
           <div className="flex items-start justify-between">
             <div>
-              <h2 id="reassign-title" className="text-[18.5px] font-bold leading-tight text-[#0b1b3f]">
+              <h2 id="reassign-title" className="text-[18.5px] font-semibold leading-tight text-[#0b1b3f]">
                 {unassigned ? "Assign Enquiry" : "Reassign Enquiry"}
               </h2>
               <p className="text-[13px] text-[#475569]">Admin / Team Lead only</p>
@@ -108,7 +108,7 @@ export default function ReassignEnquiryModal({ enquiry, owners, onClose, onConfi
 
           {/* Enquiry */}
           <div className="mt-[7px] rounded-[9px] border border-[#d9ecdf] bg-[#eef7f0] px-[14px] py-[5px]">
-            <p className="text-[14.5px] font-bold text-[#0f172a]">
+            <p className="text-[14.5px] font-semibold text-[#0f172a]">
               #OM-{1047 + enquiry.id} • {enquiry.name}
             </p>
             <p className="text-[13.5px] text-[#334155]">

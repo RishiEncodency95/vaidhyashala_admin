@@ -23,7 +23,7 @@ function SectionCard({ title, icon, children, note }: { title: string; icon: Rea
           {icon}
         </div>
         <div>
-          <h4 className="text-[15px] font-bold text-white tracking-wide">{title}</h4>
+          <h4 className="text-[15px] font-semibold text-white tracking-wide">{title}</h4>
           {note && <p className="text-[11px] text-slate-400 mt-0.5">{note}</p>}
         </div>
       </div>
@@ -59,9 +59,8 @@ export function AuditBrowserHealthSection({ page }: { page: SeoPageDetail["page"
         {(["jsExceptions", "consoleErrors", "consoleWarnings", "failedRequests"] as const).map((key) => (
           <SectionCard
             key={key}
-            title={`${key.replace(/([A-Z])/g, " $1")}${
-              page?.renderedWithJs ? ` (${page?.browserHealth?.[key]?.length ?? 0})` : " — not measured"
-            }`}
+            title={`${key.replace(/([A-Z])/g, " $1")}${page?.renderedWithJs ? ` (${page?.browserHealth?.[key]?.length ?? 0})` : " — not measured"
+              }`}
             icon={<Monitor className="w-5 h-5" />}
             note={
               page?.renderedWithJs
@@ -79,7 +78,7 @@ export function AuditBrowserHealthSection({ page }: { page: SeoPageDetail["page"
                   key={`${problem.type}-${problem.message}-${index}`}
                   className="border-b border-slate-800/60 py-2.5 text-[12px] last:border-0"
                 >
-                  <p className="font-bold text-white">{problem.message}</p>
+                  <p className="font-semibold text-white">{problem.message}</p>
                   {problem.resourceUrl && (
                     <p className="mt-0.5 truncate font-mono text-cyan-300 text-[11px]" title={problem.resourceUrl}>
                       {problem.resourceUrl}

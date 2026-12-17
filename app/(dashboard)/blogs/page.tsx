@@ -136,16 +136,16 @@ export default function BlogAwarenessPage() {
             const dateObj = rawDate ? new Date(rawDate) : null;
             const datePart = dateObj
               ? dateObj.toLocaleDateString("en-GB", {
-                  day: "2-digit",
-                  month: "short",
-                  year: "numeric",
-                })
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              })
               : "—";
             const timePart = dateObj
               ? dateObj.toLocaleTimeString("en-GB", {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })
+                hour: "2-digit",
+                minute: "2-digit",
+              })
               : "";
             const dateTime = dateObj ? `${datePart}, ${timePart}` : null;
 
@@ -158,8 +158,8 @@ export default function BlogAwarenessPage() {
                 p.status === "published"
                   ? "Published"
                   : p.status === "scheduled"
-                  ? "Scheduled"
-                  : "Draft",
+                    ? "Scheduled"
+                    : "Draft",
               views: p.views ?? 0,
               date: datePart,
               dateTime,
@@ -182,7 +182,7 @@ export default function BlogAwarenessPage() {
                 return;
               }
             }
-          } catch {}
+          } catch { }
           setPostsList(POSTS);
         }
       })
@@ -196,7 +196,7 @@ export default function BlogAwarenessPage() {
               return;
             }
           }
-        } catch {}
+        } catch { }
         setPostsList(POSTS);
       });
   };
@@ -231,7 +231,7 @@ export default function BlogAwarenessPage() {
           (p: { id?: string | number; _id?: string }) => String(p.id) !== String(postId) && String(p._id) !== String(postId)
         );
         localStorage.setItem("admin_blogs_data", JSON.stringify(filtered));
-      } catch {}
+      } catch { }
       Swal.fire({
         icon: "success",
         title: "Deleted!",
@@ -326,7 +326,7 @@ export default function BlogAwarenessPage() {
         <div className="mb-[18px] flex shrink-0 items-center justify-between border-b-[2px] border-[#293681] pb-[8px]">
           <div>
             <h1
-              className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
+              className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
               style={{ color: "#23471d" }}
             >
               Blog &amp; Awareness
@@ -401,9 +401,8 @@ export default function BlogAwarenessPage() {
               >
                 <div className="flex items-start gap-1.5">
                   <div
-                    className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${
-                      toneClass[item.tone as keyof typeof toneClass]
-                    }`}
+                    className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${toneClass[item.tone as keyof typeof toneClass]
+                      }`}
                   >
                     <Icon className="h-4 w-4" />
                   </div>
@@ -431,7 +430,7 @@ export default function BlogAwarenessPage() {
                       </span>
 
                       {item.suffix && (
-                        <span className="mb-0.5 text-[9.5px] font-bold text-emerald-700">
+                        <span className="mb-0.5 text-[9.5px] font-semibold text-emerald-700">
                           {item.suffix}
                         </span>
                       )}
@@ -464,13 +463,13 @@ export default function BlogAwarenessPage() {
                 <span className="grid h-[22px] w-[22px] place-items-center rounded-[4px] bg-[#075b33] text-white">
                   <FileText className="h-[12px] w-[12px]" />
                 </span>
-                <h2 className="text-[10px] font-bold text-[#233D4D] uppercase tracking-wide">
+                <h2 className="text-[10px] font-semibold text-[#233D4D] uppercase tracking-wide">
                   Recent Blog Posts
                 </h2>
               </div>
               <button
                 onClick={() => router.push("/blogs")}
-                className="inline-flex items-center gap-1 text-[8.5px] font-bold text-[#075b33] hover:underline"
+                className="inline-flex items-center gap-1 text-[8.5px] font-semibold text-[#075b33] hover:underline"
               >
                 View All Posts
                 <ArrowRight className="h-[11px] w-[11px]" />
@@ -482,19 +481,19 @@ export default function BlogAwarenessPage() {
               <table className="w-full min-w-[720px] border-collapse text-left">
                 <thead>
                   <tr className="h-[32px] border-b border-[#e8e5df] bg-[#233D4D]">
-                    <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                    <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                       Title
                     </th>
-                    <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-bold text-white uppercase tracking-wider">
+                    <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-semibold text-white uppercase tracking-wider">
                       Status
                     </th>
-                    <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-bold text-white uppercase tracking-wider">
+                    <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-semibold text-white uppercase tracking-wider">
                       Views
                     </th>
-                    <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-bold text-white uppercase tracking-wider">
+                    <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-semibold text-white uppercase tracking-wider">
                       Updated By
                     </th>
-                    <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-bold text-white uppercase tracking-wider">
+                    <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-semibold text-white uppercase tracking-wider">
                       Action
                     </th>
                   </tr>
@@ -530,7 +529,7 @@ export default function BlogAwarenessPage() {
                                 </span>
                               )}
                               {post.showOnHome && (
-                                <span className="inline-block rounded-[3px] bg-emerald-100 border border-emerald-300 text-emerald-800 px-[4px] py-[1px] text-[7px] font-bold">
+                                <span className="inline-block rounded-[3px] bg-emerald-100 border border-emerald-300 text-emerald-800 px-[4px] py-[1px] text-[7px] font-semibold">
                                   🏠 Home
                                 </span>
                               )}
@@ -542,13 +541,12 @@ export default function BlogAwarenessPage() {
                       {/* Status */}
                       <td className="px-[12px] py-[8px] whitespace-nowrap">
                         <span
-                          className={`inline-flex items-center rounded-[4px] px-[8px] py-[2px] text-[7.5px] font-bold shadow-xs ${
-                            post.status === "Published"
+                          className={`inline-flex items-center rounded-[4px] px-[8px] py-[2px] text-[7.5px] font-semibold shadow-xs ${post.status === "Published"
                               ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                               : post.status === "Scheduled"
-                              ? "bg-[#fef3c7] text-[#b45309] border border-[#fde68a]"
-                              : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                          }`}
+                                ? "bg-[#fef3c7] text-[#b45309] border border-[#fde68a]"
+                                : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
+                            }`}
                         >
                           {post.status === "Scheduled" ? "⏰ Scheduled" : post.status}
                         </span>
@@ -621,11 +619,11 @@ export default function BlogAwarenessPage() {
             {/* Table Footer */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[6px] text-[8px]">
               <span className="font-semibold text-[#2563eb]">
-                Total Posts: <strong className="font-bold text-[#1d4ed8]">{stats.total}</strong> (Showing 1–{recentPosts.length})
+                Total Posts: <strong className="font-semibold text-[#1d4ed8]">{stats.total}</strong> (Showing 1–{recentPosts.length})
               </span>
               <button
                 onClick={() => router.push("/blogs")}
-                className="inline-flex items-center gap-1 font-bold text-[#075b33] hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-[#075b33] hover:underline"
               >
                 Refresh <ArrowRight className="h-[11px] w-[11px]" />
               </button>
@@ -646,13 +644,13 @@ export default function BlogAwarenessPage() {
                 <span className="grid h-[22px] w-[22px] place-items-center rounded-[4px] bg-[#0284c7] text-white">
                   <Megaphone className="h-[12px] w-[12px]" />
                 </span>
-                <h2 className="text-[10px] font-bold text-[#233D4D] uppercase tracking-wide">
+                <h2 className="text-[10px] font-semibold text-[#233D4D] uppercase tracking-wide">
                   Awareness Campaigns
                 </h2>
               </div>
               <button
-                onClick={() => {}}
-                className="inline-flex items-center gap-1 text-[8.5px] font-bold text-[#075b33] hover:underline"
+                onClick={() => { }}
+                className="inline-flex items-center gap-1 text-[8.5px] font-semibold text-[#075b33] hover:underline"
               >
                 View All
                 <ArrowRight className="h-[11px] w-[11px]" />
@@ -680,11 +678,10 @@ export default function BlogAwarenessPage() {
                   </div>
 
                   <span
-                    className={`rounded-[4px] px-[8px] py-[2px] text-[7.5px] font-bold shadow-xs ${
-                      campaign.status === "Active"
+                    className={`rounded-[4px] px-[8px] py-[2px] text-[7.5px] font-semibold shadow-xs ${campaign.status === "Active"
                         ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                         : "bg-[#f1f5f9] text-[#475569] border border-[#cbd5e1]"
-                    }`}
+                      }`}
                   >
                     {campaign.status}
                   </span>
@@ -697,8 +694,8 @@ export default function BlogAwarenessPage() {
             {/* Campaign Card Footer */}
             <div className="border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[6px]">
               <button
-                onClick={() => {}}
-                className="flex h-[28px] w-full items-center justify-center gap-1.5 rounded-[5px] border border-[#fed7aa] bg-[#fff7ed] text-[8.5px] font-bold text-[#ea580c] transition hover:bg-[#ffedd5] shadow-2xs"
+                onClick={() => { }}
+                className="flex h-[28px] w-full items-center justify-center gap-1.5 rounded-[5px] border border-[#fed7aa] bg-[#fff7ed] text-[8.5px] font-semibold text-[#ea580c] transition hover:bg-[#ffedd5] shadow-2xs"
               >
                 <Plus className="h-[12px] w-[12px]" strokeWidth={1.8} />
                 Create New Campaign
@@ -718,7 +715,7 @@ export default function BlogAwarenessPage() {
             }}
           >
             <div className="flex items-center justify-between border-b border-[#e8e5df] pb-2">
-              <h2 className="text-[10px] font-bold text-[#233D4D] uppercase tracking-wide">
+              <h2 className="text-[10px] font-semibold text-[#233D4D] uppercase tracking-wide">
                 Quick Actions
               </h2>
               <span className="text-[7.5px] font-semibold text-[#6c7587]">Fast Shortcuts</span>
@@ -767,7 +764,7 @@ export default function BlogAwarenessPage() {
             }}
           >
             <div className="flex items-center justify-between border-b border-[#e8e5df] pb-2">
-              <h2 className="text-[10px] font-bold text-[#233D4D] uppercase tracking-wide">
+              <h2 className="text-[10px] font-semibold text-[#233D4D] uppercase tracking-wide">
                 Content Insights (This Month)
               </h2>
               <span className="text-[7.5px] font-semibold text-emerald-700 font-mono">Real-time stats</span>
@@ -810,16 +807,15 @@ export default function BlogAwarenessPage() {
               ].map((item) => (
                 <div key={item.label} className="flex min-w-0 items-start gap-[8px]">
                   <div
-                    className={`grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${
-                      toneClass[item.tone]
-                    }`}
+                    className={`grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${toneClass[item.tone]
+                      }`}
                   >
                     {item.icon}
                   </div>
 
                   <div className="min-w-0">
                     <p
-                      className="text-[17px] font-bold leading-none tracking-tight"
+                      className="text-[17px] font-semibold leading-none tracking-tight"
                       style={{ color: item.numColor }}
                     >
                       {item.value}
@@ -844,7 +840,7 @@ export default function BlogAwarenessPage() {
           </span>
           <div>
             <p className="text-[8.5px] font-medium text-[#0369a1]">
-              <strong className="font-bold text-[#0284c7]">Pro Tip:</strong> Consistent blogging and awareness campaigns significantly improve SEO organic reach, visitor trust, and participant conversions.
+              <strong className="font-semibold text-[#0284c7]">Pro Tip:</strong> Consistent blogging and awareness campaigns significantly improve SEO organic reach, visitor trust, and participant conversions.
             </p>
           </div>
         </section>

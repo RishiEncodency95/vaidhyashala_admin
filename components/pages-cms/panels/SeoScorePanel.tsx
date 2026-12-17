@@ -14,13 +14,13 @@ export function SeoScorePanel() {
       "
     >
       <div className="flex items-center justify-between bg-slate-50 border-b border-[#e7e7e3] px-[16px] py-[9px]">
-        <h2 className="text-[14px] font-bold text-[#263148]">
+        <h2 className="text-[14px] font-semibold text-[#263148]">
           SEO Score
         </h2>
 
         <button
           type="button"
-          className="flex items-center gap-[4px] text-[10px] font-bold text-[#293681] hover:underline"
+          className="flex items-center gap-[4px] text-[10px] font-semibold text-[#293681] hover:underline"
         >
           View Full SEO Analysis
           <ChevronRight className="h-[10px] w-[10px]" />

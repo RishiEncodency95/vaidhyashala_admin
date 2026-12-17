@@ -107,7 +107,7 @@ function FieldLabel({
   optional?: boolean;
 }) {
   return (
-    <label className="mb-[5px] block text-[12px] font-bold text-[#24345e]">
+    <label className="mb-[5px] block text-[12px] font-semibold text-[#24345e]">
       {children}
       {required ? <span className="ml-[2px] text-[#e03a3a]">*</span> : null}
       {optional ? <span className="font-semibold text-[#5f6c87]"> (Optional)</span> : null}
@@ -159,7 +159,7 @@ export default function AddNewFolderPage() {
             <button
               type="button"
               onClick={() => router.push("/gallery")}
-              className="inline-flex h-[40px] items-center gap-[9px] rounded-[7px] border border-[#e1e4e8] bg-white px-[20px] text-[11.5px] font-bold text-[#24345e] shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition hover:bg-[#f8fafc]"
+              className="inline-flex h-[40px] items-center gap-[9px] rounded-[7px] border border-[#e1e4e8] bg-white px-[20px] text-[11.5px] font-semibold text-[#24345e] shadow-[0_1px_2px_rgba(15,23,42,0.02)] transition hover:bg-[#f8fafc]"
             >
               <ArrowLeft className="h-[16px] w-[16px]" strokeWidth={2.2} />
               Back to Media Library
@@ -171,7 +171,7 @@ export default function AddNewFolderPage() {
                 alert("Folder Created Successfully!");
                 router.push("/gallery");
               }}
-              className="inline-flex h-[40px] items-center gap-[9px] rounded-[7px] bg-[linear-gradient(180deg,#066434_0%,#03552c_100%)] px-[22px] text-[11.5px] font-bold text-white shadow-[0_8px_18px_rgba(4,91,48,0.12)] transition hover:opacity-95"
+              className="inline-flex h-[40px] items-center gap-[9px] rounded-[7px] bg-[linear-gradient(180deg,#066434_0%,#03552c_100%)] px-[22px] text-[11.5px] font-semibold text-white shadow-[0_8px_18px_rgba(4,91,48,0.12)] transition hover:opacity-95"
             >
               <FolderPlus className="h-[16px] w-[16px]" strokeWidth={2.2} />
               Create Folder
@@ -212,7 +212,7 @@ export default function AddNewFolderPage() {
                     <select
                       value={parentFolder}
                       onChange={(e) => setParentFolder(e.target.value)}
-                      className="h-[38px] w-full appearance-none rounded-[7px] border border-[#dfe3e8] bg-white pl-[40px] pr-[38px] text-[11.5px] font-bold text-[#24345e] outline-none"
+                      className="h-[38px] w-full appearance-none rounded-[7px] border border-[#dfe3e8] bg-white pl-[40px] pr-[38px] text-[11.5px] font-semibold text-[#24345e] outline-none"
                     >
                       <option>Root (Media Library)</option>
                       <option>Events</option>
@@ -247,7 +247,7 @@ export default function AddNewFolderPage() {
                 <div className="grid h-[28px] w-[28px] shrink-0 place-items-center rounded-full border border-[#cadece] bg-white text-[#0d6b3e]">
                   <CircleHelp className="h-[16px] w-[16px]" strokeWidth={2.2} />
                 </div>
-                <p className="text-[10.5px] font-bold text-[#2d3b4a]">
+                <p className="text-[10.5px] font-semibold text-[#2d3b4a]">
                   <span className="font-semibold text-[#1b2836]">Note:</span>{" "}
                   Folders help you keep your media files organized and easy to find.
                 </p>
@@ -308,7 +308,7 @@ export default function AddNewFolderPage() {
 
                 <div className="mt-[12px] flex items-center justify-between gap-[20px]">
                   <div>
-                    <p className="text-[12px] font-bold text-[#24345e]">
+                    <p className="text-[12px] font-semibold text-[#24345e]">
                       Set as Featured Folder <span className="font-semibold text-[#5f6c87]">(Optional)</span>
                     </p>
                     <p className="mt-[2px] text-[9.5px] font-semibold text-[#60708b]">
@@ -352,7 +352,7 @@ export default function AddNewFolderPage() {
                   <p className="mt-[2px] truncate text-[10px] font-semibold text-[#697791]">
                     {previewDescription}
                   </p>
-                  <p className="mt-[4px] text-[9.5px] font-bold text-[#77839a]">
+                  <p className="mt-[4px] text-[9.5px] font-semibold text-[#77839a]">
                     0 Files <span className="mx-[8px]">•</span> Created on 31 May 2026
                   </p>
                 </div>
@@ -424,7 +424,7 @@ export default function AddNewFolderPage() {
           <button
             type="button"
             onClick={() => router.push("/gallery")}
-            className="inline-flex h-[38px] items-center gap-[9px] rounded-[7px] border border-[#e1e4e8] bg-white px-[20px] text-[11px] font-bold text-[#24345e] transition hover:bg-[#f8fafc]"
+            className="inline-flex h-[38px] items-center gap-[9px] rounded-[7px] border border-[#e1e4e8] bg-white px-[20px] text-[11px] font-semibold text-[#24345e] transition hover:bg-[#f8fafc]"
           >
             <X className="h-[16px] w-[16px]" strokeWidth={2.2} />
             Cancel
@@ -437,7 +437,7 @@ export default function AddNewFolderPage() {
                 alert("Saved as Draft!");
                 router.push("/gallery");
               }}
-              className="inline-flex h-[38px] items-center gap-[9px] rounded-[7px] border border-[#e1e4e8] bg-white px-[22px] text-[11px] font-bold text-[#24345e] transition hover:bg-[#f8fafc]"
+              className="inline-flex h-[38px] items-center gap-[9px] rounded-[7px] border border-[#e1e4e8] bg-white px-[22px] text-[11px] font-semibold text-[#24345e] transition hover:bg-[#f8fafc]"
             >
               <Bookmark className="h-[16px] w-[16px]" strokeWidth={2.1} />
               Save as Draft
@@ -449,7 +449,7 @@ export default function AddNewFolderPage() {
                 alert("Folder Created Successfully!");
                 router.push("/gallery");
               }}
-              className="inline-flex h-[38px] items-center gap-[9px] rounded-[7px] bg-[linear-gradient(180deg,#066434_0%,#03552c_100%)] px-[22px] text-[11px] font-bold text-white shadow-[0_8px_18px_rgba(4,91,48,0.12)] transition hover:opacity-95"
+              className="inline-flex h-[38px] items-center gap-[9px] rounded-[7px] bg-[linear-gradient(180deg,#066434_0%,#03552c_100%)] px-[22px] text-[11px] font-semibold text-white shadow-[0_8px_18px_rgba(4,91,48,0.12)] transition hover:opacity-95"
             >
               <FolderPlus className="h-[16px] w-[16px]" strokeWidth={2.2} />
               Create Folder

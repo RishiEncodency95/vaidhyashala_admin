@@ -10,7 +10,7 @@ export function EditorToolbar({
       <button
         type="button"
         onClick={() => onCommand("bold")}
-        className="px-3 py-1 border-2 border-gray-300 bg-white hover:bg-gray-100 font-bold shadow-sm rounded text-xs text-gray-800 transition-colors"
+        className="px-3 py-1 border-2 border-gray-300 bg-white hover:bg-gray-100 font-semibold shadow-sm rounded text-xs text-gray-800 transition-colors"
         title="Bold"
       >
         B

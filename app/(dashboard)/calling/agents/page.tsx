@@ -117,12 +117,12 @@ export default function VoiceAgentsPage() {
           return (
             <section key={a._id} className={`${panel} p-[12px]`} style={ringShadow}>
               <div className="flex items-start gap-[10px]">
-                <div className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#0A2B5E] to-[#134698] text-[14px] font-bold text-white ring-2 ring-[#fd6e15]/40">
+                <div className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#0A2B5E] to-[#134698] text-[14px] font-semibold text-white ring-2 ring-[#fd6e15]/40">
                   {a.name.slice(0, 1).toUpperCase()}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-[4px]">
-                    <Link href={`/calling/agents/${a._id}`} className="truncate text-[10.5px] font-bold text-[#0A2B5E] hover:underline">
+                    <Link href={`/calling/agents/${a._id}`} className="truncate text-[10.5px] font-semibold text-[#0A2B5E] hover:underline">
                       {a.name}
                     </Link>
                     {a.isDefault && (
@@ -156,7 +156,7 @@ export default function VoiceAgentsPage() {
                 </p>
                 <p className={mutedText}>
                   {a.callsThisWeek || 0} call{a.callsThisWeek === 1 ? "" : "s"} in the last 7 days ·{" "}
-                  <Link href={`/calling/calls?agent=${a._id}`} className="font-bold text-[#134698] hover:underline">
+                  <Link href={`/calling/calls?agent=${a._id}`} className="font-semibold text-[#134698] hover:underline">
                     See calls
                   </Link>
                 </p>

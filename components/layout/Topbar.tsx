@@ -174,7 +174,7 @@ function ServiceClock({
 }) {
   // false on the server, true in the browser
   const mounted = useSyncExternalStore(
-    () => () => {},
+    () => () => { },
     () => true,
     () => false
   );
@@ -408,7 +408,7 @@ export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- today's dismissal is in localStorage, readable only after mount
       setExpiryPopupOpen(true);
     }
-     
+
   }, [isInternal, expiringServices.length]);
 
   const dismissExpiryPopup = () => {
@@ -561,7 +561,7 @@ export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
                   {currentPageTitle(pathname)}
                 </span>
                 <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-300" />
-                <span className="truncate font-bold" style={{ color: "#23471d" }}>
+                <span className="truncate font-semibold" style={{ color: "#23471d" }}>
                   {pagesSubRouteLabel(pathname)}
                 </span>
               </h1>
@@ -574,13 +574,13 @@ export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
                   {careersSectionLabel(pathname)}
                 </span>
                 <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-300" />
-                <span className="truncate font-bold" style={{ color: "#23471d" }}>
+                <span className="truncate font-semibold" style={{ color: "#23471d" }}>
                   {currentPageTitle(pathname)}
                 </span>
               </h1>
             ) : (
               <h1
-                className="truncate text-[15px] font-bold tracking-tight"
+                className="truncate text-[15px] font-semibold tracking-tight"
                 style={{ color: "#4B1426" }}
               >
                 {currentPageTitle(pathname)}
@@ -739,11 +739,11 @@ export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
 
               {/* User Info */}
               <div className="hidden sm:flex items-center gap-1.5 whitespace-nowrap text-left leading-none ml-1">
-                <span className="text-[12px] font-bold text-slate-800">
+                <span className="text-[12px] font-semibold text-slate-800">
                   {admin?.name || displayName}
                 </span>
-                <span className="text-[12px] font-bold text-slate-400">-</span>
-                <span className="text-[10px] font-bold uppercase tracking-wide" style={{ color: "#4B1426" }}>
+                <span className="text-[12px] font-semibold text-slate-400">-</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: "#4B1426" }}>
                   {displayRole}
                 </span>
               </div>
@@ -773,7 +773,7 @@ export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
                   {/* Header */}
                   <div className="px-4 py-3 bg-gradient-to-r from-slate-50 to-white border-b border-slate-200">
                     <p className="text-[10px] text-slate-500 font-medium">Admin Panel</p>
-                    <p className="text-[12px] font-bold text-slate-800">{admin?.name || displayName}</p>
+                    <p className="text-[12px] font-semibold text-slate-800">{admin?.name || displayName}</p>
                   </div>
 
                   {/* Manage Admin Users */}

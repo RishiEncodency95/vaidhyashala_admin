@@ -81,7 +81,7 @@ export default function ReviewQuestionModal({ item, onClose, onSave, onNeedsConf
           {/* Header */}
           <div className="flex items-start gap-[12px]">
             <div className="min-w-0 flex-1">
-              <h2 id="review-question-title" className="text-[15.2px] font-bold leading-tight text-[#0f2a52]">
+              <h2 id="review-question-title" className="text-[15.2px] font-semibold leading-tight text-[#0f2a52]">
                 Review Question
               </h2>
               <p className="mt-[2px] text-[12.2px] text-[#475569]">Add a verified answer to improve future replies.</p>
@@ -96,7 +96,7 @@ export default function ReviewQuestionModal({ item, onClose, onSave, onNeedsConf
 
           {/* Question */}
           <div className="mt-[7px] rounded-[10px] border border-[#e5e7eb] px-[14px] py-[7px]">
-            <p className="text-[13.2px] font-bold text-[#0f2a52]">{item.question}</p>
+            <p className="text-[13.2px] font-semibold text-[#0f2a52]">{item.question}</p>
             <span className="mt-[5px] inline-flex items-center gap-[8px] rounded-[6px] bg-[#fdf1d8] px-[10px] py-[3px] text-[12.2px] text-[#b45309]">
               <ExclamationDot /> No supported answer
             </span>

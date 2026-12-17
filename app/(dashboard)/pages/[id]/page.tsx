@@ -222,7 +222,7 @@ function ServiceCard({
         {icon}
       </div>
 
-      <h3 className="text-[9.8px] font-bold leading-[13px] text-[#33493d]">
+      <h3 className="text-[9.8px] font-semibold leading-[13px] text-[#33493d]">
         {title}
       </h3>
 
@@ -267,7 +267,7 @@ function WebsitePreview() {
         "
       >
         <div className="flex w-[205px] shrink-0 items-center">
-          <span className="text-[14px] font-bold tracking-tight text-[#164e2a]">
+          <span className="text-[14px] font-semibold tracking-tight text-[#164e2a]">
             VAIDHYASHALA
           </span>
         </div>
@@ -377,7 +377,7 @@ function WebsitePreview() {
               max-w-[380px]
               font-serif
               text-[26px]
-              font-bold
+              font-semibold
               leading-[1.04]
               tracking-[-0.025em]
               text-[#243d2f]
@@ -503,11 +503,11 @@ function WebsitePreview() {
         "
       >
         <div className="text-center">
-          <p className="text-[7px] font-bold uppercase tracking-[0.08em] text-[#50815f]">
+          <p className="text-[7px] font-semibold uppercase tracking-[0.08em] text-[#50815f]">
             Featured Sectors
           </p>
 
-          <h2 className="mt-[3px] font-serif text-[17px] font-bold leading-[20px] text-[#314238]">
+          <h2 className="mt-[3px] font-serif text-[17px] font-semibold leading-[20px] text-[#314238]">
             Explore Organic Opportunities
           </h2>
 
@@ -599,7 +599,7 @@ function SeoScoreCircle({ score }: { score: number }) {
 
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <div className="flex items-end">
-          <span className="text-[27px] font-bold tracking-[-0.04em] text-[#14233b]">
+          <span className="text-[27px] font-semibold tracking-[-0.04em] text-[#14233b]">
             {score}
           </span>
 
@@ -830,7 +830,7 @@ function CmsPageDetailPage() {
             </div>
 
             <div>
-              <h1 className="text-[20px] font-bold leading-[22px] tracking-[-0.02em] text-[#193f2c]">
+              <h1 className="text-[20px] font-semibold leading-[22px] tracking-[-0.02em] text-[#193f2c]">
                 View Page
               </h1>
 
@@ -924,7 +924,7 @@ function CmsPageDetailPage() {
                     type={page.type}
                   />
 
-                  <h2 className="text-[18px] font-bold text-[#214735]">
+                  <h2 className="text-[18px] font-semibold text-[#214735]">
                     {page.title}
                   </h2>
 
@@ -1234,7 +1234,7 @@ function CmsPageDetailPage() {
                     Page Views
                   </p>
 
-                  <p className="mt-[1px] text-[14px] font-bold text-[#27364e]">
+                  <p className="mt-[1px] text-[14px] font-semibold text-[#27364e]">
                     {performance.views.toLocaleString("en-IN")}
                   </p>
 
@@ -1248,7 +1248,7 @@ function CmsPageDetailPage() {
                     Visitors
                   </p>
 
-                  <p className="mt-[1px] text-[14px] font-bold text-[#27364e]">
+                  <p className="mt-[1px] text-[14px] font-semibold text-[#27364e]">
                     {performance.visitors.toLocaleString("en-IN")}
                   </p>
 
@@ -1262,7 +1262,7 @@ function CmsPageDetailPage() {
                     Avg. Time
                   </p>
 
-                  <p className="mt-[1px] text-[14px] font-bold text-[#27364e]">
+                  <p className="mt-[1px] text-[14px] font-semibold text-[#27364e]">
                     {`${Math.floor(performance.averageSessionSeconds / 60).toString().padStart(2, "0")}:${Math.round(performance.averageSessionSeconds % 60).toString().padStart(2, "0")}`}
                   </p>
 
@@ -1276,7 +1276,7 @@ function CmsPageDetailPage() {
                     Bounce Rate
                   </p>
 
-                  <p className="mt-[1px] text-[14px] font-bold text-[#27364e]">
+                  <p className="mt-[1px] text-[14px] font-semibold text-[#27364e]">
                     {performance.bounceRate.toFixed(1)}%
                   </p>
 

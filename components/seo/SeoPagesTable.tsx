@@ -77,12 +77,10 @@ const COLUMNS: ColumnDefinition[] = [
               : "text-red-600";
       return (
         <span
-          className={`font-mono text-[11px] font-bold ${tone}`}
-          title={`Google PageSpeed SEO ${score ?? "n/a"} · LCP ${
-            audit.metrics.lcpMs == null ? "no lab data" : `${Math.round(audit.metrics.lcpMs)}ms`
-          } · field data ${audit.fieldData.available ? audit.fieldData.overall ?? "available" : "No Data"} · ${
-            audit.strategy
-          }`}
+          className={`font-mono text-[11px] font-semibold ${tone}`}
+          title={`Google PageSpeed SEO ${score ?? "n/a"} · LCP ${audit.metrics.lcpMs == null ? "no lab data" : `${Math.round(audit.metrics.lcpMs)}ms`
+            } · field data ${audit.fieldData.available ? audit.fieldData.overall ?? "available" : "No Data"} · ${audit.strategy
+            }`}
         >
           {score ?? "—"}
         </span>
@@ -449,10 +447,10 @@ export default function SeoPagesTable({ onSelectPage, onAuditStarted, selectedPa
     <div className="flex flex-col gap-2.5">
       <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[#e5e7eb] px-1 pb-2.5">
         <div>
-          <h2 className="text-[14px] font-bold text-[#23471d]">Page Inventory</h2>
+          <h2 className="text-[14px] font-semibold text-[#23471d]">Page Inventory</h2>
           <p className="mt-0.5 text-[10px] text-[#6c7587]">Click any row to open its complete audit evidence and history.</p>
         </div>
-        <div className="rounded-full bg-[#dcfce7] px-2.5 py-0.5 text-[10px] font-bold text-[#166534] border border-[#bbf7d0]">{meta.total} URLs</div>
+        <div className="rounded-full bg-[#dcfce7] px-2.5 py-0.5 text-[10px] font-semibold text-[#166534] border border-[#bbf7d0]">{meta.total} URLs</div>
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5 rounded-[8px] border border-[#e5e7eb] bg-[#f9fafb] p-2">
@@ -518,11 +516,10 @@ export default function SeoPagesTable({ onSelectPage, onAuditStarted, selectedPa
         <button
           type="button"
           onClick={() => updateFilter({ hasBrokenLinks: filters.hasBrokenLinks ? undefined : true })}
-          className={`h-8 rounded-lg border px-2.5 text-[11px] font-semibold transition-colors ${
-            filters.hasBrokenLinks
+          className={`h-8 rounded-lg border px-2.5 text-[11px] font-semibold transition-colors ${filters.hasBrokenLinks
               ? "border-status-danger-text bg-status-danger-bg text-status-danger-text"
               : "border-surface-border bg-surface-card text-text-secondary hover:bg-surface-sunken"
-          }`}
+            }`}
         >
           Broken links
         </button>
@@ -530,11 +527,10 @@ export default function SeoPagesTable({ onSelectPage, onAuditStarted, selectedPa
         <button
           type="button"
           onClick={() => updateFilter({ orphan: filters.orphan ? undefined : true })}
-          className={`h-8 rounded-lg border px-2.5 text-[11px] font-semibold transition-colors ${
-            filters.orphan
+          className={`h-8 rounded-lg border px-2.5 text-[11px] font-semibold transition-colors ${filters.orphan
               ? "border-status-pending-text bg-status-pending-bg text-status-pending-text"
               : "border-surface-border bg-surface-card text-text-secondary hover:bg-surface-sunken"
-          }`}
+            }`}
         >
           Orphans
         </button>
@@ -618,11 +614,10 @@ export default function SeoPagesTable({ onSelectPage, onAuditStarted, selectedPa
             <div
               className="h-full rounded-full bg-[#1d4ed8] transition-all duration-500"
               style={{
-                width: `${
-                  pageSpeedProgress && pageSpeedProgress.total > 0
+                width: `${pageSpeedProgress && pageSpeedProgress.total > 0
                     ? Math.round((pageSpeedProgress.done / pageSpeedProgress.total) * 100)
                     : 0
-                }%`,
+                  }%`,
               }}
             />
           </div>
@@ -646,7 +641,7 @@ export default function SeoPagesTable({ onSelectPage, onAuditStarted, selectedPa
         <table className="w-full min-w-[980px] border-collapse text-[11px]">
           <thead>
             <tr className="sticky top-0 z-20 border-b border-[#23471d] bg-[#23471d] text-white">
-              <th className="sticky left-0 z-30 bg-[#23471d] px-3 py-2.5 text-left text-[10px] font-bold uppercase tracking-[0.06em] text-white">
+              <th className="sticky left-0 z-30 bg-[#23471d] px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-white">
                 <button type="button" onClick={() => toggleSort("url")} className="hover:text-emerald-200">
                   Page
                 </button>
@@ -654,9 +649,8 @@ export default function SeoPagesTable({ onSelectPage, onAuditStarted, selectedPa
               {activeColumns.map((column) => (
                 <th
                   key={column.key}
-                  className={`whitespace-nowrap px-2.5 py-2.5 text-[10px] font-bold uppercase tracking-[0.055em] text-white ${
-                    column.align === "right" ? "text-right" : "text-left"
-                  }`}
+                  className={`whitespace-nowrap px-2.5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.055em] text-white ${column.align === "right" ? "text-right" : "text-left"
+                    }`}
                 >
                   {column.sortKey ? (
                     <button
@@ -703,9 +697,8 @@ export default function SeoPagesTable({ onSelectPage, onAuditStarted, selectedPa
               <tr
                 key={row.id}
                 onClick={() => onSelectPage(row.id)}
-                className={`group cursor-pointer border-b border-surface-border/60 transition-colors hover:bg-accent-soft/40 ${
-                  selectedPageId === row.id ? "bg-accent-soft" : "odd:bg-surface-card even:bg-surface-sunken/30"
-                }`}
+                className={`group cursor-pointer border-b border-surface-border/60 transition-colors hover:bg-accent-soft/40 ${selectedPageId === row.id ? "bg-accent-soft" : "odd:bg-surface-card even:bg-surface-sunken/30"
+                  }`}
               >
                 <td className="sticky left-0 z-10 max-w-[300px] bg-inherit px-3 py-2 shadow-[1px_0_0_var(--surface-border)]">
                   <div className="flex items-center gap-1.5">

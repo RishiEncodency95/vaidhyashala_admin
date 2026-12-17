@@ -21,7 +21,7 @@ export function QuickActionsPanel({
         py-[10px]
       "
     >
-      <h2 className="text-[14px] font-bold text-[#263148]">
+      <h2 className="text-[14px] font-semibold text-[#263148]">
         Quick Actions
       </h2>
 

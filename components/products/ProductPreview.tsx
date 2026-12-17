@@ -33,7 +33,7 @@ export interface ProductPreviewValues {
 }
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="mb-1.5 text-[10px] font-bold uppercase tracking-wide text-[#6c7587]">{children}</p>
+  <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#6c7587]">{children}</p>
 );
 
 /** Live look of the product's card and its page (/products/<slug>) on the website */
@@ -65,7 +65,7 @@ export default function ProductPreview({ values }: { values: ProductPreviewValue
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#E6DFD1] bg-[#F3EDE2]">
             <ProductImage src={values.image} alt={values.imageAlt || title} className="h-full w-full object-cover" />
           </div>
-          <p className="mt-2 text-[10px] font-bold uppercase tracking-[1.2px] text-[#A58351]">{category}</p>
+          <p className="mt-2 text-[10px] font-semibold uppercase tracking-[1.2px] text-[#A58351]">{category}</p>
           <p className="mt-0.5 font-serif text-[16px] font-medium leading-snug text-[#0D3226]">{title}</p>
           <p className="mt-1 line-clamp-2 text-[12px] font-medium leading-[1.5] text-[#4A5950]">{cardText}</p>
           <span className="mt-2 inline-flex items-center gap-1 border-b border-[#C5A265] pb-0.5 text-[12px] font-medium text-[#0D3226]">
@@ -88,20 +88,19 @@ export default function ProductPreview({ values }: { values: ProductPreviewValue
                   key={`${i}-${src}`}
                   type="button"
                   onClick={() => setActive(i)}
-                  className={`relative aspect-square overflow-hidden rounded-md ${
-                    i === Math.min(active, images.length - 1) ? "border-2 border-[#0D382B]" : "border border-[#DFD7CB] opacity-80"
-                  }`}
+                  className={`relative aspect-square overflow-hidden rounded-md ${i === Math.min(active, images.length - 1) ? "border-2 border-[#0D382B]" : "border border-[#DFD7CB] opacity-80"
+                    }`}
                 >
                   <ProductImage src={src} alt="" className="h-full w-full object-cover" />
                 </button>
               ))}
             </div>
           )}
-          <p className="mt-3 text-[10px] font-bold uppercase tracking-[1.2px] text-[#A07038]">{category}</p>
+          <p className="mt-3 text-[10px] font-semibold uppercase tracking-[1.2px] text-[#A07038]">{category}</p>
           <p className="mt-0.5 font-serif text-[20px] font-medium leading-tight text-[#0A291F]">{title}</p>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
-            {off > 0 && <span className="rounded bg-[#C4933F] px-1.5 py-0.5 text-[10px] font-bold text-white">-{off}%</span>}
-            <span className="text-[18px] font-bold text-[#0D382B]">{price > 0 ? `₹${price.toLocaleString("en-IN")}` : "Price on request"}</span>
+            {off > 0 && <span className="rounded bg-[#C4933F] px-1.5 py-0.5 text-[10px] font-semibold text-white">-{off}%</span>}
+            <span className="text-[18px] font-semibold text-[#0D382B]">{price > 0 ? `₹${price.toLocaleString("en-IN")}` : "Price on request"}</span>
             {off > 0 && <span className="text-[11px] text-[#8C988F]">M.R.P. <s>₹{mrp.toLocaleString("en-IN")}</s></span>}
           </div>
           <p className="mt-1 line-clamp-3 whitespace-pre-line text-[12px] leading-[1.55] text-[#4A5950]">{popupText}</p>
@@ -113,16 +112,16 @@ export default function ProductPreview({ values }: { values: ProductPreviewValue
                   <Icon className="h-3.5 w-3.5" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[11px] font-bold text-[#1F3D31]">{label}</span>
+                  <span className="block text-[11px] font-semibold text-[#1F3D31]">{label}</span>
                   <span className="block truncate text-[11.5px] text-[#55645C]">{value}</span>
                 </span>
               </div>
             ))}
           </div>
-          <div className="mt-2.5 rounded-lg border border-[#ECE5D8] bg-[#F4F1EA] px-3 py-2 text-[11.5px] font-bold text-[#0A291F]">
+          <div className="mt-2.5 rounded-lg border border-[#ECE5D8] bg-[#F4F1EA] px-3 py-2 text-[11.5px] font-semibold text-[#0A291F]">
             Product information
           </div>
-          <div className="mt-1.5 rounded-lg border border-[#ECE5D8] bg-[#FAF8F3] px-3 py-2 text-[11.5px] font-bold text-[#0A291F]">
+          <div className="mt-1.5 rounded-lg border border-[#ECE5D8] bg-[#FAF8F3] px-3 py-2 text-[11.5px] font-semibold text-[#0A291F]">
             Directions &amp; precautions
           </div>
           <div className="mt-2 flex items-start gap-2 rounded-lg border border-[#D5E3D8] bg-[#EDF3EE] p-2.5">

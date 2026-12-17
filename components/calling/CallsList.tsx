@@ -244,7 +244,7 @@ export default function CallsList({
         {/* Call Details: both kinds of calls are here — how many of each, a link to each page */}
         {!fixed && (
           <div className={`${panel} !flex-row flex-wrap items-center gap-[6px] px-[9px] py-[5px]`} style={ringShadow}>
-            <span className={`${mutedText} !font-bold uppercase tracking-wide`}>Shows both</span>
+            <span className={`${mutedText} !font-semibold uppercase tracking-wide`}>Shows both</span>
             <Link href="/calling/inbound" className={`${badge} ${BADGE.green} hover:brightness-95`} title="Calls people made to our number — Inbound Calls">
               <PhoneIncoming className="h-[10px] w-[10px]" /> Incoming{t ? ` · ${t.inbound}` : ""}
             </Link>
@@ -318,7 +318,7 @@ export default function CallsList({
               role="tooltip"
               className="pointer-events-none absolute left-1/2 top-full z-20 mt-[6px] hidden w-[190px] -translate-x-1/2 rounded-[8px] border border-[#e2e8f0] bg-white p-[9px] text-[8.5px] shadow-[0_10px_24px_rgba(15,23,42,0.14)] group-hover/voice:block group-focus/voice:block"
             >
-              <p className="mb-[4px] font-bold text-[#0A2B5E]">Vidya&apos;s voice · {period}</p>
+              <p className="mb-[4px] font-semibold text-[#0A2B5E]">Vidya&apos;s voice · {period}</p>
               <p className="flex justify-between text-[#334155]">
                 <span>ElevenLabs</span>
                 <span className="font-semibold tabular-nums">{rupees(ai.elevenlabs)}</span>
@@ -354,9 +354,8 @@ export default function CallsList({
                   setDirection(d.value);
                   setPage(1);
                 }}
-                className={`whitespace-nowrap rounded-[5px] px-[9px] py-[4px] text-[8.5px] font-semibold transition ${
-                  direction === d.value ? "bg-[#0A2B5E] text-white shadow-[0_3px_8px_rgba(10,43,94,0.25)]" : "text-[#334155] hover:bg-white"
-                }`}
+                className={`whitespace-nowrap rounded-[5px] px-[9px] py-[4px] text-[8.5px] font-semibold transition ${direction === d.value ? "bg-[#0A2B5E] text-white shadow-[0_3px_8px_rgba(10,43,94,0.25)]" : "text-[#334155] hover:bg-white"
+                  }`}
               >
                 {d.label}
               </button>

@@ -24,6 +24,7 @@ import type { FormState } from "@/components/pages-cms/types";
 import typography from "@/app/(dashboard)/pages/PagesTypography.module.css";
 import { errorMessage } from "./shared";
 import { parseSchemaMarkup } from "@/lib/schemaMarkup";
+import type { ItemNumberFields } from "@/components/pages-cms/section-editor/SectionItemsEditor";
 
 /** SEO + Publish data every CMS-managed page (Home 1, Home 2) stores on the backend */
 export interface CmsPageMeta {
@@ -56,9 +57,11 @@ export interface CmsPageMeta {
 
 export type ItemsEditorProps = {
   fieldOptions?: Record<string, Array<{ label: string; value: string }>>;
+  numberFields?: ItemNumberFields;
   title?: string;
   addLabel?: string;
   canAdd?: boolean;
+  onMoveItem?: (from: number, to: number) => void;
 };
 
 interface ShellProps {

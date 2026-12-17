@@ -288,7 +288,7 @@ export default function AdvisoryBoardMembersPage() {
             return parsed.admin.name.trim();
           }
         }
-      } catch {}
+      } catch { }
       try {
         const rawUser = localStorage.getItem("admin_user");
         if (rawUser) {
@@ -297,7 +297,7 @@ export default function AdvisoryBoardMembersPage() {
             return parsed.name.trim();
           }
         }
-      } catch {}
+      } catch { }
     }
     return "Vansh Chaudhary";
   };
@@ -503,7 +503,7 @@ export default function AdvisoryBoardMembersPage() {
         borderColor: "#bae6fd",
         numColor: "#0284c7",
         footer: "View photo assets",
-        onClick: () => {},
+        onClick: () => { },
       },
       {
         title: "DRAFT / INACTIVE",
@@ -672,12 +672,12 @@ export default function AdvisoryBoardMembersPage() {
         const updated = members.map((m) =>
           m.id === selected.id
             ? {
-                ...m,
-                image: uploadedUrl,
-                fileSize: sizeStr,
-                updatedAt: timeNow,
-                updatedBy: activeAdmin,
-              }
+              ...m,
+              image: uploadedUrl,
+              fileSize: sizeStr,
+              updatedAt: timeNow,
+              updatedBy: activeAdmin,
+            }
             : m
         );
         setMembers(updated);
@@ -731,19 +731,19 @@ export default function AdvisoryBoardMembersPage() {
         .map((item) =>
           item.id === editingItem.id
             ? {
-                ...item,
-                name: finalName,
-                designation: finalDesignation,
-                organization: finalOrganization,
-                location: finalLocation,
-                order: finalOrder,
-                image: finalImage,
-                status: formStatus,
-                websiteUrl: formWebsiteUrl.trim(),
-                updatedAt: timeNow,
-                updatedBy: activeAdmin,
-                fileSize: formFileSize || item.fileSize || "15.0 KB",
-              }
+              ...item,
+              name: finalName,
+              designation: finalDesignation,
+              organization: finalOrganization,
+              location: finalLocation,
+              order: finalOrder,
+              image: finalImage,
+              status: formStatus,
+              websiteUrl: formWebsiteUrl.trim(),
+              updatedAt: timeNow,
+              updatedBy: activeAdmin,
+              fileSize: formFileSize || item.fileSize || "15.0 KB",
+            }
             : item
         )
         .sort((a, b) => a.order - b.order);
@@ -898,11 +898,11 @@ export default function AdvisoryBoardMembersPage() {
     const updated = members.map((m) =>
       m.id === id
         ? {
-            ...m,
-            status: newStatus,
-            updatedAt: timeNow,
-            updatedBy: activeAdmin,
-          }
+          ...m,
+          status: newStatus,
+          updatedAt: timeNow,
+          updatedBy: activeAdmin,
+        }
         : m
     );
     setMembers(updated);
@@ -960,7 +960,7 @@ export default function AdvisoryBoardMembersPage() {
         <div className="mb-[18px] flex shrink-0 items-center justify-between border-b-[2px] border-[#293681] pb-[8px]">
           <div>
             <h1
-              className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
+              className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
               style={{ color: "#23471d" }}
             >
               Advisory Board Members
@@ -1015,9 +1015,8 @@ export default function AdvisoryBoardMembersPage() {
               >
                 <div className="flex items-start gap-1.5">
                   <div
-                    className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${
-                      toneClass[item.tone as keyof typeof toneClass]
-                    }`}
+                    className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${toneClass[item.tone as keyof typeof toneClass]
+                      }`}
                   >
                     <Icon className="h-4 w-4" />
                   </div>
@@ -1045,7 +1044,7 @@ export default function AdvisoryBoardMembersPage() {
                       </span>
 
                       {item.suffix && (
-                        <span className="mb-0.5 text-[9.5px] font-bold">
+                        <span className="mb-0.5 text-[9.5px] font-semibold">
                           {item.suffix}
                         </span>
                       )}
@@ -1074,7 +1073,7 @@ export default function AdvisoryBoardMembersPage() {
                 <Settings className="h-[16px] w-[16px]" />
               </span>
               <div>
-                <h2 className="text-[11.5px] font-bold text-[#0369a1]">
+                <h2 className="text-[11.5px] font-semibold text-[#0369a1]">
                   Advisory Board Showcase Section Content
                 </h2>
                 <p className="text-[9px] font-medium text-[#52637a]">
@@ -1086,7 +1085,7 @@ export default function AdvisoryBoardMembersPage() {
             {/* Inputs + Button Container */}
             <div className="flex flex-1 items-end justify-end gap-2 min-w-0">
               <div className="flex-1 min-w-[130px] max-w-[200px]">
-                <label className="mb-0.5 block text-[8px] font-bold uppercase tracking-wider text-[#34445f]">
+                <label className="mb-0.5 block text-[8px] font-semibold uppercase tracking-wider text-[#34445f]">
                   Tagline / Sub Heading
                 </label>
                 <input
@@ -1099,7 +1098,7 @@ export default function AdvisoryBoardMembersPage() {
               </div>
 
               <div className="flex-1 min-w-[150px] max-w-[240px]">
-                <label className="mb-0.5 block text-[8px] font-bold uppercase tracking-wider text-[#34445f]">
+                <label className="mb-0.5 block text-[8px] font-semibold uppercase tracking-wider text-[#34445f]">
                   Section Heading / Title
                 </label>
                 <input
@@ -1113,7 +1112,7 @@ export default function AdvisoryBoardMembersPage() {
 
               <button
                 type="submit"
-                className="h-[32px] shrink-0 inline-flex items-center justify-center gap-1 rounded-[4px] bg-[#0284c7] px-3.5 text-[9.5px] font-bold text-white transition hover:bg-[#0369a1]"
+                className="h-[32px] shrink-0 inline-flex items-center justify-center gap-1 rounded-[4px] bg-[#0284c7] px-3.5 text-[9.5px] font-semibold text-white transition hover:bg-[#0369a1]"
               >
                 {headingSaved ? <Check className="h-3 w-3 text-emerald-200" /> : null}
                 {headingSaved ? "Saved!" : "Update Header"}
@@ -1160,9 +1159,8 @@ export default function AdvisoryBoardMembersPage() {
                   type="button"
                   title="Table View"
                   onClick={() => setViewMode("table")}
-                  className={`grid h-[30px] w-[30px] place-items-center rounded-[4px] ${
-                    viewMode === "table" ? "bg-[#075b33] text-white" : "text-[#586782] hover:bg-slate-100"
-                  }`}
+                  className={`grid h-[30px] w-[30px] place-items-center rounded-[4px] ${viewMode === "table" ? "bg-[#075b33] text-white" : "text-[#586782] hover:bg-slate-100"
+                    }`}
                 >
                   <List className="h-[14px] w-[14px]" />
                 </button>
@@ -1170,9 +1168,8 @@ export default function AdvisoryBoardMembersPage() {
                   type="button"
                   title="Grid View"
                   onClick={() => setViewMode("grid")}
-                  className={`grid h-[30px] w-[30px] place-items-center rounded-[4px] ${
-                    viewMode === "grid" ? "bg-[#075b33] text-white" : "text-[#586782] hover:bg-slate-100"
-                  }`}
+                  className={`grid h-[30px] w-[30px] place-items-center rounded-[4px] ${viewMode === "grid" ? "bg-[#075b33] text-white" : "text-[#586782] hover:bg-slate-100"
+                    }`}
                 >
                   <Grid className="h-[14px] w-[14px]" />
                 </button>
@@ -1203,19 +1200,19 @@ export default function AdvisoryBoardMembersPage() {
                             onChange={handleToggleSelectAll}
                           />
                         </th>
-                        <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Order
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Advisory Member
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Updated By
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Status
                         </th>
-                        <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Actions
                         </th>
                       </tr>
@@ -1240,9 +1237,8 @@ export default function AdvisoryBoardMembersPage() {
                             <tr
                               key={item.id}
                               onClick={() => setSelectedId(item.id)}
-                              className={`transition hover:bg-slate-50/80 cursor-pointer ${
-                                isCurrent ? "bg-[#f4faf6]" : ""
-                              }`}
+                              className={`transition hover:bg-slate-50/80 cursor-pointer ${isCurrent ? "bg-[#f4faf6]" : ""
+                                }`}
                             >
                               <td className="px-[12px] py-[8px] text-center">
                                 <input
@@ -1270,7 +1266,7 @@ export default function AdvisoryBoardMembersPage() {
                                     />
                                   </div>
                                   <div className="min-w-0 overflow-hidden">
-                                    <span className="truncate text-[9px] font-bold text-[#4B1426] block">
+                                    <span className="truncate text-[9px] font-semibold text-[#4B1426] block">
                                       {item.name}
                                     </span>
                                     <span className="mt-[2px] inline-block rounded-[3px] bg-[#f0f4f8] px-[5px] py-[1px] font-mono text-[7px] font-semibold text-[#233D4D]">
@@ -1301,19 +1297,18 @@ export default function AdvisoryBoardMembersPage() {
                                   onChange={(e) => {
                                     handleStatusChange(item.id, e.target.value as "Published" | "Draft");
                                   }}
-                                  className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-bold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${
-                                    item.status === "Published"
+                                  className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-semibold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${item.status === "Published"
                                       ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                                       : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                                  }`}
+                                    }`}
                                   style={{
                                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                                   }}
                                 >
-                                  <option value="Published" className="bg-white text-[#23714a] font-bold">
+                                  <option value="Published" className="bg-white text-[#23714a] font-semibold">
                                     Published
                                   </option>
-                                  <option value="Draft" className="bg-white text-[#c62828] font-bold">
+                                  <option value="Draft" className="bg-white text-[#c62828] font-semibold">
                                     Draft
                                   </option>
                                 </select>
@@ -1374,7 +1369,7 @@ export default function AdvisoryBoardMembersPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[6px] text-[8px]">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-[#2563eb]">
-                      Total Members: <strong className="font-bold text-[#1d4ed8]">{filteredRows.length}</strong>
+                      Total Members: <strong className="font-semibold text-[#1d4ed8]">{filteredRows.length}</strong>
                     </span>
                     <span className="text-[7.5px] text-[#8a92a0]">
                       (Showing {(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filteredRows.length)} of {filteredRows.length})
@@ -1397,11 +1392,10 @@ export default function AdvisoryBoardMembersPage() {
                         key={pageNum}
                         type="button"
                         onClick={() => setCurrentPage(pageNum)}
-                        className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-bold transition ${
-                          currentPage === pageNum
+                        className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-semibold transition ${currentPage === pageNum
                             ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs"
                             : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-                        }`}
+                          }`}
                       >
                         {pageNum}
                       </button>
@@ -1441,11 +1435,10 @@ export default function AdvisoryBoardMembersPage() {
                     <div
                       key={item.id}
                       onClick={() => setSelectedId(item.id)}
-                      className={`group relative flex flex-col rounded-[10px] border bg-white p-3 shadow-sm transition-all cursor-pointer ${
-                        isCurrent
+                      className={`group relative flex flex-col rounded-[10px] border bg-white p-3 shadow-sm transition-all cursor-pointer ${isCurrent
                           ? "border-[#075b33] ring-2 ring-[#075b33]/20"
                           : "border-[#e4e7eb] hover:border-slate-300"
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center gap-3">
                         <div className="relative h-[60px] w-[60px] shrink-0 overflow-hidden rounded-lg border border-gray-100 bg-slate-50">
@@ -1456,7 +1449,7 @@ export default function AdvisoryBoardMembersPage() {
                           />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h3 className="truncate text-[11px] font-bold text-[#19274a]">
+                          <h3 className="truncate text-[11px] font-semibold text-[#19274a]">
                             {item.name}
                           </h3>
                           <span className="mt-1 inline-block rounded-[3px] bg-[#f0f4f8] px-[5px] py-[1px] font-mono text-[7px] font-semibold text-[#233D4D]">
@@ -1467,9 +1460,8 @@ export default function AdvisoryBoardMembersPage() {
                       <div className="mt-3 flex items-center justify-between border-t border-gray-50 pt-2 text-[8px] text-gray-400">
                         <span>Order: #{item.order}</span>
                         <span
-                          className={`rounded px-1.5 py-0.5 font-bold ${
-                            item.status === "Published" ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"
-                          }`}
+                          className={`rounded px-1.5 py-0.5 font-semibold ${item.status === "Published" ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"
+                            }`}
                         >
                           {item.status}
                         </span>
@@ -1492,7 +1484,7 @@ export default function AdvisoryBoardMembersPage() {
               }}
             >
               <div className="flex items-center justify-between">
-                <h2 className="text-[12px] font-bold text-[#19274a]">
+                <h2 className="text-[12px] font-semibold text-[#19274a]">
                   Member Details
                 </h2>
                 <ChevronDown className="h-[14px] w-[14px] rotate-180 text-[#59657a]" />
@@ -1510,15 +1502,14 @@ export default function AdvisoryBoardMembersPage() {
 
                 {/* NAME AND STATUS */}
                 <div className="mt-[12px] flex items-center justify-between gap-[8px]">
-                  <p className="truncate text-[11px] font-bold text-[#19274a]">
+                  <p className="truncate text-[11px] font-semibold text-[#19274a]">
                     {selected.name}
                   </p>
                   <span
-                    className={`shrink-0 rounded-[4px] px-[8px] py-[2px] text-[8.5px] font-bold ${
-                      selected.status === "Published"
+                    className={`shrink-0 rounded-[4px] px-[8px] py-[2px] text-[8.5px] font-semibold ${selected.status === "Published"
                         ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                         : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                    }`}
+                      }`}
                   >
                     {selected.status}
                   </span>
@@ -1528,7 +1519,7 @@ export default function AdvisoryBoardMembersPage() {
                 <div className="mt-[12px] space-y-[7px] text-[9px]">
                   <p>
                     <span className="font-semibold text-[#69758c]">Designation:</span>{" "}
-                    <span className="font-bold text-[#23471d]">{selected.designation}</span>
+                    <span className="font-semibold text-[#23471d]">{selected.designation}</span>
                   </p>
                   <p>
                     <span className="font-semibold text-[#69758c]">Organization:</span>{" "}
@@ -1540,7 +1531,7 @@ export default function AdvisoryBoardMembersPage() {
                   </p>
                   <p>
                     <span className="font-semibold text-[#69758c]">Display Order:</span>{" "}
-                    <span className="font-bold" style={{ color: "#006199" }}>Position #{selected.order}</span>
+                    <span className="font-semibold" style={{ color: "#006199" }}>Position #{selected.order}</span>
                   </p>
                   <p>
                     <span className="font-semibold text-[#69758c]">Updated on:</span>{" "}
@@ -1589,7 +1580,7 @@ export default function AdvisoryBoardMembersPage() {
                   <button
                     type="button"
                     onClick={() => handleDelete(selected)}
-                    className="inline-flex h-[34px] items-center justify-center gap-[6px] rounded-[5px] border border-red-400/30 bg-red-500/10 text-[8.5px] font-bold text-red-600 transition-all hover:bg-red-500/20 hover:border-red-400/50 active:scale-95"
+                    className="inline-flex h-[34px] items-center justify-center gap-[6px] rounded-[5px] border border-red-400/30 bg-red-500/10 text-[8.5px] font-semibold text-red-600 transition-all hover:bg-red-500/20 hover:border-red-400/50 active:scale-95"
                   >
                     <Trash2 className="h-[12px] w-[12px] text-red-600" />
                     Delete
@@ -1600,7 +1591,7 @@ export default function AdvisoryBoardMembersPage() {
 
             {/* QUICK ACTIONS CARD */}
             <section className="rounded-[8px] border border-[#e7e9ec] bg-white px-[14px] py-[13px] shadow-[0_1px_3px_rgba(15,23,42,0.025)]">
-              <h2 className="text-[12px] font-bold text-[#19274a]">
+              <h2 className="text-[12px] font-semibold text-[#19274a]">
                 Quick Actions
               </h2>
 
@@ -1708,19 +1699,18 @@ export default function AdvisoryBoardMembersPage() {
               <select
                 value={formStatus}
                 onChange={(e) => setFormStatus(e.target.value as "Published" | "Draft")}
-                className={`h-[38px] w-full cursor-pointer appearance-none rounded-[4px] px-[12px] pr-[28px] text-[11px] font-bold outline-none bg-no-repeat bg-[right_10px_center] shadow-xs transition ${
-                  formStatus === "Published"
+                className={`h-[38px] w-full cursor-pointer appearance-none rounded-[4px] px-[12px] pr-[28px] text-[11px] font-semibold outline-none bg-no-repeat bg-[right_10px_center] shadow-xs transition ${formStatus === "Published"
                     ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                     : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                }`}
+                  }`}
                 style={{
                   backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                 }}
               >
-                <option value="Published" className="bg-white text-[#23714a] font-bold">
+                <option value="Published" className="bg-white text-[#23714a] font-semibold">
                   Published
                 </option>
-                <option value="Draft" className="bg-white text-[#c62828] font-bold">
+                <option value="Draft" className="bg-white text-[#c62828] font-semibold">
                   Draft
                 </option>
               </select>

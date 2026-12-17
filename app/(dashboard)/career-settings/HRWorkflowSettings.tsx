@@ -154,7 +154,7 @@ export default function HRWorkflowSettings() {
               <Users size={24} />
             </div>
             <div>
-              <h2 className="text-[16px] font-bold text-[#172762]">HR & Workflow</h2>
+              <h2 className="text-[16px] font-semibold text-[#172762]">HR & Workflow</h2>
               <p className="text-[11px] font-medium text-[#506083] mt-[4px]">Manage how applications are forwarded to HR team for review.</p>
             </div>
           </div>
@@ -172,7 +172,7 @@ export default function HRWorkflowSettings() {
           {/* HR Recipient(s) */}
           <div className="flex items-end justify-between gap-[16px] mb-[10px]">
             <div>
-              <label className="block text-[11px] font-bold text-[#172762]">
+              <label className="block text-[11px] font-semibold text-[#172762]">
                 HR Recipient(s) <span className="text-red-500">*</span>
               </label>
               <p className="text-[9.5px] font-medium text-[#506083] mt-[4px]">
@@ -182,7 +182,7 @@ export default function HRWorkflowSettings() {
             <div className="flex items-center gap-[10px] flex-wrap justify-end">
               {TYPES.map((t) => (
                 <div key={t} className="flex items-center gap-[4px]" title={TYPE_STYLE[t].hint}>
-                  <span className={`px-[6px] py-[1px] rounded-[4px] border text-[9px] font-bold ${TYPE_STYLE[t].on}`}>{RECIPIENT_TYPE_LABEL[t]}</span>
+                  <span className={`px-[6px] py-[1px] rounded-[4px] border text-[9px] font-semibold ${TYPE_STYLE[t].on}`}>{RECIPIENT_TYPE_LABEL[t]}</span>
                   <span className="text-[9px] font-medium text-[#506083]">{TYPE_STYLE[t].hint}</span>
                 </div>
               ))}
@@ -197,7 +197,7 @@ export default function HRWorkflowSettings() {
                   <button
                     type="button"
                     onClick={() => setReloadKey((k) => k + 1)}
-                    className="px-[10px] py-[4px] border border-[#E1E6EC] rounded-[6px] text-[10px] font-bold text-[#172762] hover:bg-gray-50"
+                    className="px-[10px] py-[4px] border border-[#E1E6EC] rounded-[6px] text-[10px] font-semibold text-[#172762] hover:bg-gray-50"
                   >
                     Retry
                   </button>
@@ -209,7 +209,7 @@ export default function HRWorkflowSettings() {
           ) : (
             <>
               <div className="border border-[#E1E6EC] rounded-[6px] overflow-hidden">
-                <div className="grid grid-cols-[1.1fr_1fr_1.5fr_150px_60px_36px] gap-[8px] bg-[#F4F7FB] px-[10px] py-[7px] text-[10px] font-bold text-[#506083]">
+                <div className="grid grid-cols-[1.1fr_1fr_1.5fr_150px_60px_36px] gap-[8px] bg-[#F4F7FB] px-[10px] py-[7px] text-[10px] font-semibold text-[#506083]">
                   <div>Name</div>
                   <div>Designation</div>
                   <div>Email ID</div>
@@ -273,9 +273,8 @@ export default function HRWorkflowSettings() {
                           type="button"
                           title={TYPE_STYLE[t].hint}
                           onClick={() => updateRecipient(i, { type: t })}
-                          className={`px-[10px] h-[28px] text-[10px] font-bold border-l first:border-l-0 transition-colors ${
-                            r.type === t ? TYPE_STYLE[t].on : 'bg-white text-[#506083] border-[#E1E6EC] hover:bg-[#F4F7FB]'
-                          }`}
+                          className={`px-[10px] h-[28px] text-[10px] font-semibold border-l first:border-l-0 transition-colors ${r.type === t ? TYPE_STYLE[t].on : 'bg-white text-[#506083] border-[#E1E6EC] hover:bg-[#F4F7FB]'
+                            }`}
                         >
                           {RECIPIENT_TYPE_LABEL[t]}
                         </button>
@@ -300,7 +299,7 @@ export default function HRWorkflowSettings() {
                 <button
                   type="button"
                   onClick={addRecipient}
-                  className="flex items-center gap-[4px] px-[10px] py-[5px] border border-dashed border-[#148943] text-[#148943] rounded-[6px] text-[10px] font-bold hover:bg-[#E8F5E9] transition-colors"
+                  className="flex items-center gap-[4px] px-[10px] py-[5px] border border-dashed border-[#148943] text-[#148943] rounded-[6px] text-[10px] font-semibold hover:bg-[#E8F5E9] transition-colors"
                 >
                   <Plus size={12} />
                   Add Recipient
@@ -320,7 +319,7 @@ export default function HRWorkflowSettings() {
           <div className="grid grid-cols-2 gap-[32px] mt-[18px] pt-[16px] border-t border-[#E1E6EC]">
             {/* Forward to HR */}
             <div>
-              <h3 className="text-[11px] font-bold text-[#172762] mb-[10px]">Forward to HR</h3>
+              <h3 className="text-[11px] font-semibold text-[#172762] mb-[10px]">Forward to HR</h3>
               <div className="flex gap-[12px]">
                 <div className="mt-[2px]">
                   <Toggle
@@ -331,7 +330,7 @@ export default function HRWorkflowSettings() {
                   />
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold text-[#172762]">Manual Forward by Website Team</div>
+                  <div className="text-[11px] font-semibold text-[#172762]">Manual Forward by Website Team</div>
                   <p className="text-[9.5px] font-medium text-[#506083] mt-[4px] leading-[1.3]">
                     Website team can manually forward selected applications to HR.
                   </p>
@@ -341,7 +340,7 @@ export default function HRWorkflowSettings() {
 
             {/* Notify HR */}
             <div>
-              <h3 className="text-[11px] font-bold text-[#172762] mb-[10px]">Notify HR</h3>
+              <h3 className="text-[11px] font-semibold text-[#172762] mb-[10px]">Notify HR</h3>
               <div className="flex gap-[12px]">
                 <div className="mt-[2px]">
                   <Toggle
@@ -352,7 +351,7 @@ export default function HRWorkflowSettings() {
                   />
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold text-[#172762]">Send email notification</div>
+                  <div className="text-[11px] font-semibold text-[#172762]">Send email notification</div>
                   <p className="text-[9.5px] font-medium text-[#506083] mt-[4px] leading-[1.3]">
                     HR will receive email with candidate details when forwarded.
                   </p>
@@ -366,7 +365,7 @@ export default function HRWorkflowSettings() {
               type="button"
               onClick={save}
               disabled={!settings || saving}
-              className="flex items-center gap-[4px] px-[14px] py-[7px] bg-[#148943] text-white rounded-[6px] text-[10px] font-bold hover:bg-[#117639] transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center gap-[4px] px-[14px] py-[7px] bg-[#148943] text-white rounded-[6px] text-[10px] font-semibold hover:bg-[#117639] transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Save size={11} />
               {saving ? 'Saving...' : 'Save HR Settings'}
@@ -378,34 +377,34 @@ export default function HRWorkflowSettings() {
       {/* 2. HR Status Tracking */}
       <div className="bg-white rounded-[8px] border border-[#E1E6EC] p-[20px] shadow-sm">
         <div className="flex items-center gap-[16px] mb-[20px]">
-          <div className="w-[48px] h-[48px] rounded-full bg-[#E8F5E9] text-[#148943] flex items-center justify-center font-bold text-[20px]">
+          <div className="w-[48px] h-[48px] rounded-full bg-[#E8F5E9] text-[#148943] flex items-center justify-center font-semibold text-[20px]">
             2
           </div>
           <div>
-            <h2 className="text-[16px] font-bold text-[#172762]">HR Status Tracking</h2>
+            <h2 className="text-[16px] font-semibold text-[#172762]">HR Status Tracking</h2>
             <p className="text-[11px] font-medium text-[#506083] mt-[4px]">Manage application status flow and default settings for HR review.</p>
           </div>
         </div>
 
         <div>
-          <h3 className="text-[11px] font-bold text-[#172762] mb-[14px]">Status Flow (Read Only for Website Team)</h3>
-          
+          <h3 className="text-[11px] font-semibold text-[#172762] mb-[14px]">Status Flow (Read Only for Website Team)</h3>
+
           <div className="flex items-center flex-wrap gap-[6px]">
-            <div className="bg-[#EBF3FF] text-[#2563EB] px-[16px] py-[8px] rounded-[6px] text-[10px] font-bold min-w-[90px] text-center">Sent to HR</div>
+            <div className="bg-[#EBF3FF] text-[#2563EB] px-[16px] py-[8px] rounded-[6px] text-[10px] font-semibold min-w-[90px] text-center">Sent to HR</div>
             <ArrowRight size={14} className="text-[#94A3B8]" />
-            <div className="bg-[#EBF3FF] text-[#2563EB] px-[16px] py-[8px] rounded-[6px] text-[10px] font-bold min-w-[100px] text-center">Under Review</div>
+            <div className="bg-[#EBF3FF] text-[#2563EB] px-[16px] py-[8px] rounded-[6px] text-[10px] font-semibold min-w-[100px] text-center">Under Review</div>
             <ArrowRight size={14} className="text-[#94A3B8]" />
-            <div className="bg-[#FFF3E0] text-[#D97706] px-[16px] py-[8px] rounded-[6px] text-[10px] font-bold min-w-[90px] text-center">Shortlisted</div>
+            <div className="bg-[#FFF3E0] text-[#D97706] px-[16px] py-[8px] rounded-[6px] text-[10px] font-semibold min-w-[90px] text-center">Shortlisted</div>
             <ArrowRight size={14} className="text-[#94A3B8]" />
-            <div className="bg-[#F3E8FF] text-[#9333EA] px-[16px] py-[8px] rounded-[6px] text-[10px] font-bold min-w-[90px] text-center">Interview</div>
+            <div className="bg-[#F3E8FF] text-[#9333EA] px-[16px] py-[8px] rounded-[6px] text-[10px] font-semibold min-w-[90px] text-center">Interview</div>
             <ArrowRight size={14} className="text-[#94A3B8]" />
-            <div className="bg-[#E8F5E9] text-[#148943] px-[16px] py-[8px] rounded-[6px] text-[10px] font-bold min-w-[90px] text-center">Selected</div>
+            <div className="bg-[#E8F5E9] text-[#148943] px-[16px] py-[8px] rounded-[6px] text-[10px] font-semibold min-w-[90px] text-center">Selected</div>
             <ArrowRight size={14} className="text-[#94A3B8]" />
-            <div className="bg-[#FEE2E2] text-[#DC2626] px-[16px] py-[8px] rounded-[6px] text-[10px] font-bold min-w-[90px] text-center">Rejected</div>
+            <div className="bg-[#FEE2E2] text-[#DC2626] px-[16px] py-[8px] rounded-[6px] text-[10px] font-semibold min-w-[90px] text-center">Rejected</div>
             <ArrowRight size={14} className="text-[#94A3B8]" />
-            <div className="bg-[#F1F5F9] text-[#475569] px-[16px] py-[8px] rounded-[6px] text-[10px] font-bold min-w-[90px] text-center">On Hold</div>
+            <div className="bg-[#F1F5F9] text-[#475569] px-[16px] py-[8px] rounded-[6px] text-[10px] font-semibold min-w-[90px] text-center">On Hold</div>
             <ArrowRight size={14} className="text-[#94A3B8]" />
-            <div className="bg-[#E8F5E9] text-[#148943] px-[16px] py-[8px] rounded-[6px] text-[10px] font-bold min-w-[90px] text-center">Joined</div>
+            <div className="bg-[#E8F5E9] text-[#148943] px-[16px] py-[8px] rounded-[6px] text-[10px] font-semibold min-w-[90px] text-center">Joined</div>
           </div>
 
           <div className="mt-[20px] bg-[#F4F7FB] rounded-[6px] p-[12px] flex items-center gap-[10px]">
@@ -422,11 +421,11 @@ export default function HRWorkflowSettings() {
       {/* 3. Status Sync & Visibility */}
       <div className="bg-white rounded-[8px] border border-[#E1E6EC] p-[20px] shadow-sm mb-[20px]">
         <div className="flex items-center gap-[16px] mb-[20px]">
-          <div className="w-[48px] h-[48px] rounded-full bg-[#E8F5E9] text-[#148943] flex items-center justify-center font-bold text-[20px]">
+          <div className="w-[48px] h-[48px] rounded-full bg-[#E8F5E9] text-[#148943] flex items-center justify-center font-semibold text-[20px]">
             3
           </div>
           <div>
-            <h2 className="text-[16px] font-bold text-[#172762]">Status Sync & Visibility</h2>
+            <h2 className="text-[16px] font-semibold text-[#172762]">Status Sync & Visibility</h2>
             <p className="text-[11px] font-medium text-[#506083] mt-[4px]">Choose what HR information to show in the applications list and candidate details page.</p>
           </div>
         </div>
@@ -434,7 +433,7 @@ export default function HRWorkflowSettings() {
         <div className="grid grid-cols-3 gap-[32px] pt-[8px]">
           {/* Show HR Status */}
           <div>
-            <h3 className="text-[11px] font-bold text-[#172762] mb-[10px]">Show HR Status</h3>
+            <h3 className="text-[11px] font-semibold text-[#172762] mb-[10px]">Show HR Status</h3>
             <div className="flex gap-[12px]">
               <div className="mt-[2px]"><Toggle checked={true} /></div>
               <div>
@@ -447,7 +446,7 @@ export default function HRWorkflowSettings() {
 
           {/* Show Latest HR Remark */}
           <div>
-            <h3 className="text-[11px] font-bold text-[#172762] mb-[10px]">Show Latest HR Remark</h3>
+            <h3 className="text-[11px] font-semibold text-[#172762] mb-[10px]">Show Latest HR Remark</h3>
             <div className="flex gap-[12px]">
               <div className="mt-[2px]"><Toggle checked={true} /></div>
               <div>
@@ -460,7 +459,7 @@ export default function HRWorkflowSettings() {
 
           {/* Show Updated By & Date/Time */}
           <div>
-            <h3 className="text-[11px] font-bold text-[#172762] mb-[10px]">Show Updated By & Date/Time</h3>
+            <h3 className="text-[11px] font-semibold text-[#172762] mb-[10px]">Show Updated By & Date/Time</h3>
             <div className="flex gap-[12px]">
               <div className="mt-[2px]"><Toggle checked={true} /></div>
               <div>

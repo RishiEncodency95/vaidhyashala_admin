@@ -24,7 +24,7 @@ function SectionCard({ title, icon, children, note }: { title: string; icon: Rea
           {icon}
         </div>
         <div>
-          <h4 className="text-[15px] font-bold text-white tracking-wide">{title}</h4>
+          <h4 className="text-[15px] font-semibold text-white tracking-wide">{title}</h4>
           {note && <p className="text-[11.5px] text-slate-300 mt-0.5">{note}</p>}
         </div>
       </div>
@@ -45,7 +45,7 @@ export default function AuditOverviewSection({ page }: { page: SeoPageDetail["pa
           </span>
           <h3 className="text-[17px] font-extrabold tracking-wide text-white uppercase">Overview Audit</h3>
         </div>
-        <span className="text-[11.5px] font-bold text-emerald-300 bg-emerald-950/80 border border-emerald-700/80 px-3.5 py-1 rounded-full">
+        <span className="text-[11.5px] font-semibold text-emerald-300 bg-emerald-950/80 border border-emerald-700/80 px-3.5 py-1 rounded-full">
           Crawl & Structure Metrics
         </span>
       </div>
@@ -57,11 +57,11 @@ export default function AuditOverviewSection({ page }: { page: SeoPageDetail["pa
             label="Indexable"
             value={
               page.indexable ? (
-                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11.5px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/50">
+                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11.5px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/50">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Indexable
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11.5px] font-bold bg-red-500/20 text-red-300 border border-red-500/50">
+                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11.5px] font-semibold bg-red-500/20 text-red-300 border border-red-500/50">
                   No — {page.indexabilityReason ?? "not indexable"}
                 </span>
               )
@@ -94,7 +94,7 @@ export default function AuditOverviewSection({ page }: { page: SeoPageDetail["pa
         note="Each open issue subtracts a fixed penalty by severity. Categories with no data are not scored."
       >
         {(page.scoreBreakdown ?? []).length === 0 ? (
-          <p className="text-[13px] text-emerald-300 font-bold bg-emerald-950/60 p-3.5 rounded-xl border border-emerald-700/60">
+          <p className="text-[13px] text-emerald-300 font-semibold bg-emerald-950/60 p-3.5 rounded-xl border border-emerald-700/60">
             ✓ Excellent! No penalties — this page has zero open issues.
           </p>
         ) : (
@@ -104,7 +104,7 @@ export default function AuditOverviewSection({ page }: { page: SeoPageDetail["pa
                 key={entry.category}
                 className="flex items-center justify-between gap-3 rounded-xl border border-slate-700 bg-slate-900/80 p-3 shadow-sm"
               >
-                <span className="text-[12.5px] font-bold capitalize text-slate-100">{entry.category}</span>
+                <span className="text-[12.5px] font-semibold capitalize text-slate-100">{entry.category}</span>
                 <ScorePill score={entry.score} />
               </div>
             ))}

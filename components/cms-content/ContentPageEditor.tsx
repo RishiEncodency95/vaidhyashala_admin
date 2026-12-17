@@ -14,8 +14,14 @@ import { ContentPageConfig } from "./pageConfigs";
 export const DRAFT_PREFIX = "content-";
 
 export function toDrafts(config: ContentPageConfig, sections: Record<string, ContentSection>): CmsRecord[] {
-  return config.sections.map(({ key, name }) => {
+  return config.sections.map(({ key, name, blank, fieldOptions, numberFields, hiddenFields }) => {
     const { isActive, ...fields } = (sections[key] ?? {}) as CmsRecord;
+    for (const field of hiddenFields ?? []) delete fields[field];
+    if (fieldOptions || numberFields) {
+      const configuredFields = [...Object.keys(fieldOptions ?? {}), ...Object.keys(numberFields ?? {})];
+      const itemDefaults = Object.fromEntries(configuredFields.map((field) => [field, blank?.[field] ?? ""]));
+      fields.items = ((fields.items ?? []) as CmsRecord[]).map((item) => ({ ...itemDefaults, ...item }));
+    }
     return { key: `${DRAFT_PREFIX}${key}`, name, enabled: isActive !== false, ...fields };
   });
 }
@@ -84,6 +90,12 @@ export default function ContentPageEditor({ config }: { config: ContentPageConfi
       for (const [field, message] of sc?.required ?? []) {
         if (items.some((item) => !String(item[field] ?? "").trim())) return `${sc!.name}: ${message}`;
       }
+      for (const [field, { label, min, max }] of Object.entries(sc?.numberFields ?? {})) {
+        if (items.some((item) => {
+          const value = Number(item[field]);
+          return !Number.isInteger(value) || value < min || value > max;
+        })) return `${sc!.name}: ${label} must be a whole number from ${min} to ${max}.`;
+      }
     }
     return null;
   };
@@ -117,7 +129,21 @@ export default function ContentPageEditor({ config }: { config: ContentPageConfi
       getItemsEditorProps={(section) => {
         const sc = sectionConfig(section);
         // fieldOptions (even empty) also stops the item editor adding an "icon" field these lists don't have
-        return { title: sc?.itemsTitle, addLabel: sc?.addLabel, fieldOptions: {} };
+        return {
+          title: sc?.itemsTitle,
+          addLabel: sc?.addLabel,
+          fieldOptions: sc?.fieldOptions ?? {},
+          numberFields: sc?.numberFields,
+          canAdd: !sc?.maxItems || (section.items?.length ?? 0) < sc.maxItems,
+          onMoveItem: sc?.reorderItems ? (from, to) => {
+            setSectionsDraft((previous) => previous.map((draft) => {
+              if (draft.key !== section.key) return draft;
+              const items = [...draft.items];
+              [items[from], items[to]] = [items[to], items[from]];
+              return { ...draft, items };
+            }));
+          } : undefined,
+        };
       }}
       onResetSections={resetToWebsiteDefaults}
       validate={validate}

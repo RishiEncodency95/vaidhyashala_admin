@@ -18,7 +18,7 @@ const NAVY = "#0A2B5E";
 const RING_SHADOW = "rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px";
 const input =
   "h-[30px] w-full rounded-[5px] border border-[#e5e6e2] bg-white px-[9px] text-[9.5px] font-medium text-[#414b5e] outline-none placeholder:text-[#9aa0aa] focus:border-[#0A2B5E]";
-const label = "mb-[4px] block text-[8px] font-bold text-[#0A2B5E]";
+const label = "mb-[4px] block text-[8px] font-semibold text-[#0A2B5E]";
 const iconBtn = "flex h-[25px] w-[25px] items-center justify-center rounded-[6px] border backdrop-blur-md transition-all disabled:cursor-not-allowed disabled:opacity-35";
 const COLUMNS = ["S.No", "Account", "API key", "Admin key", "Total credits", "Used", "Left", "Status", "Actions"];
 const n = (x: number) => Math.round(x).toLocaleString("en-IN");
@@ -177,7 +177,7 @@ export default function CartesiaKeysPage() {
         {/* ── Header ── */}
         <div className="mb-[14px] flex flex-wrap items-start justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
           <div>
-            <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">Cartesia Keys</h1>
+            <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">Cartesia Keys</h1>
             <p className="mt-0.5 text-[9px] font-medium text-[#6c7587]">
               Cartesia accounts lined up for Vidya&apos;s voice — when one&apos;s credits are used up, the next one speaks by itself.
             </p>
@@ -251,7 +251,7 @@ export default function CartesiaKeysPage() {
         {/* ── Add (or edit) an account ── */}
         <div className="mb-[12px] overflow-hidden rounded-[7px] border border-[#e8e5df] bg-white" style={{ boxShadow: RING_SHADOW }}>
           <div className="flex flex-wrap items-center justify-between gap-[8px] border-b border-[#f0f0ec] px-[16px] py-[10px]">
-            <p className="flex items-center gap-[6px] text-[10px] font-bold text-[#0A2B5E]">
+            <p className="flex items-center gap-[6px] text-[10px] font-semibold text-[#0A2B5E]">
               {editing ? <Pencil className="h-[12px] w-[12px]" /> : <Plus className="h-[12px] w-[12px]" />}
               {editing ? `Edit ${editing.name}` : "Add a Cartesia account"}
             </p>
@@ -372,7 +372,7 @@ export default function CartesiaKeysPage() {
                   {COLUMNS.map((h, i) => (
                     <th
                       key={h}
-                      className={`whitespace-nowrap px-[12px] py-[6px] text-[7.5px] font-bold uppercase tracking-wide text-white ${(i >= 4 && i <= 6) || i === COLUMNS.length - 1 ? "text-right" : ""}`}
+                      className={`whitespace-nowrap px-[12px] py-[6px] text-[7.5px] font-semibold uppercase tracking-wide text-white ${(i >= 4 && i <= 6) || i === COLUMNS.length - 1 ? "text-right" : ""}`}
                     >
                       {h}
                     </th>
@@ -412,9 +412,9 @@ export default function CartesiaKeysPage() {
                         <td className="px-[12px] py-[8px] text-[8px] font-semibold text-[#6c7587]">{place}</td>
                         <td className="px-[12px] py-[8px]">
                           <span className="flex min-w-[170px] items-center gap-[9px]">
-                            <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#0A2B5E] text-[7.5px] font-bold text-white">#{place}</span>
+                            <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#0A2B5E] text-[7.5px] font-semibold text-white">#{place}</span>
                             <span className="min-w-0 leading-tight">
-                              <span className="block max-w-[190px] truncate text-[8px] font-bold text-[#0A2B5E]" title={row.name}>
+                              <span className="block max-w-[190px] truncate text-[8px] font-semibold text-[#0A2B5E]" title={row.name}>
                                 {row.name}
                               </span>
                               <span className="block truncate text-[7px] text-[#6c7587]">added {day(row.addedAt)}</span>
@@ -435,10 +435,10 @@ export default function CartesiaKeysPage() {
                             <span className="text-[7.5px] text-[#94a3b8]">— credits counted by this app</span>
                           )}
                         </td>
-                        <td className="whitespace-nowrap px-[12px] py-[8px] text-right text-[8px] font-bold tabular-nums text-[#0A2B5E]">{n(row.total)}</td>
-                        <td className="whitespace-nowrap px-[12px] py-[8px] text-right text-[8px] font-bold tabular-nums text-[#e85a05]">{n(row.used)}</td>
+                        <td className="whitespace-nowrap px-[12px] py-[8px] text-right text-[8px] font-semibold tabular-nums text-[#0A2B5E]">{n(row.total)}</td>
+                        <td className="whitespace-nowrap px-[12px] py-[8px] text-right text-[8px] font-semibold tabular-nums text-[#e85a05]">{n(row.used)}</td>
                         <td className="whitespace-nowrap px-[12px] py-[8px] text-right">
-                          <span className={`block text-[8px] font-bold tabular-nums ${row.left <= 0 ? "text-[#be123c]" : "text-[#15803d]"}`}>{n(row.left)}</span>
+                          <span className={`block text-[8px] font-semibold tabular-nums ${row.left <= 0 ? "text-[#be123c]" : "text-[#15803d]"}`}>{n(row.left)}</span>
                           <span className="ml-auto mt-[3px] block h-[4px] w-[70px] rounded-full bg-[#f1f5f9]">
                             <span
                               className={`block h-full rounded-full ${row.left <= 0 ? "bg-[#e53935]" : share < 20 ? "bg-[#f59e0b]" : "bg-[#22a447]"}`}
@@ -448,7 +448,7 @@ export default function CartesiaKeysPage() {
                           <span className="block text-[6.5px] text-[#6c7587]">{row.creditsFrom === "cartesia" ? "Cartesia's balance" : "counted by this app"}</span>
                         </td>
                         <td className="max-w-[200px] px-[12px] py-[8px]">
-                          <span className={`inline-flex h-[20px] items-center gap-[4px] whitespace-nowrap rounded-[4px] border px-[7px] text-[7px] font-bold shadow-xs ${st.tint}`}>
+                          <span className={`inline-flex h-[20px] items-center gap-[4px] whitespace-nowrap rounded-[4px] border px-[7px] text-[7px] font-semibold shadow-xs ${st.tint}`}>
                             {row.status === "refused" ? <Ban className="h-[10px] w-[10px]" /> : <span className={`h-[6px] w-[6px] rounded-full ${st.dot}`} />}
                             {st.text}
                           </span>

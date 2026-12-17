@@ -604,7 +604,7 @@ function StatCard({
             </span>
           </div>
 
-          <p className={`mt-0.5 text-[7.5px] font-bold ${current.noteColor}`}>
+          <p className={`mt-0.5 text-[7.5px] font-semibold ${current.noteColor}`}>
             {change} current data
           </p>
         </div>
@@ -1727,35 +1727,35 @@ export default function GeneralEnquiriesPage() {
                     h-[32px] border-b border-[#e8e5df] bg-[#233D4D] text-left text-white
                   "
                 >
-                  <th className="px-[9px] text-[8.5px] font-bold uppercase tracking-wider text-white">
+                  <th className="px-[9px] text-[8.5px] font-semibold uppercase tracking-wider text-white">
                     ID
                   </th>
 
-                  <th className="px-[8px] text-[8.5px] font-bold uppercase tracking-wider text-white">
+                  <th className="px-[8px] text-[8.5px] font-semibold uppercase tracking-wider text-white">
                     Name
                   </th>
 
-                  <th className="px-[8px] text-[8.5px] font-bold uppercase tracking-wider text-white">
+                  <th className="px-[8px] text-[8.5px] font-semibold uppercase tracking-wider text-white">
                     Subject
                   </th>
 
-                  <th className="px-[7px] text-[8.5px] font-bold uppercase tracking-wider text-white">
+                  <th className="px-[7px] text-[8.5px] font-semibold uppercase tracking-wider text-white">
                     Category
                   </th>
 
-                  <th className="px-[7px] text-[8.5px] font-bold uppercase tracking-wider text-white">
+                  <th className="px-[7px] text-[8.5px] font-semibold uppercase tracking-wider text-white">
                     Source
                   </th>
 
-                  <th className="px-[7px] text-[8.5px] font-bold uppercase tracking-wider text-white">
+                  <th className="px-[7px] text-[8.5px] font-semibold uppercase tracking-wider text-white">
                     Status
                   </th>
 
-                  <th className="px-[7px] text-[8.5px] font-bold uppercase tracking-wider text-white whitespace-nowrap">
+                  <th className="px-[7px] text-[8.5px] font-semibold uppercase tracking-wider text-white whitespace-nowrap">
                     Date &amp; Time
                   </th>
 
-                  <th className="px-[6px] text-[8.5px] font-bold uppercase tracking-wider text-white">
+                  <th className="px-[6px] text-[8.5px] font-semibold uppercase tracking-wider text-white">
                     Actions
                   </th>
                 </tr>
@@ -1997,26 +1997,24 @@ export default function GeneralEnquiriesPage() {
                             "
                           >
                             <span
-                              className={`inline-flex items-center gap-[4px] rounded-full px-[7px] py-[3px] text-[7px] font-bold ${
-                                normStatus === "closed"
+                              className={`inline-flex items-center gap-[4px] rounded-full px-[7px] py-[3px] text-[7px] font-semibold ${normStatus === "closed"
                                   ? "bg-rose-50 text-rose-700 ring-1 ring-rose-100"
                                   : normStatus === "resolved"
                                     ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100"
                                     : normStatus === "in_progress" || normStatus === "progress"
                                       ? "bg-amber-50 text-amber-700 ring-1 ring-amber-100"
                                       : "bg-blue-50 text-blue-700 ring-1 ring-blue-100"
-                              }`}
+                                }`}
                             >
                               <span
-                                className={`h-[5px] w-[5px] rounded-full ${
-                                  normStatus === "closed"
+                                className={`h-[5px] w-[5px] rounded-full ${normStatus === "closed"
                                     ? "bg-rose-500"
                                     : normStatus === "resolved"
                                       ? "bg-emerald-500"
                                       : normStatus === "in_progress" || normStatus === "progress"
                                         ? "bg-amber-500"
                                         : "bg-blue-500"
-                                }`}
+                                  }`}
                               />
                               {getStatusLabel(
                                 enquiry.status
@@ -2373,18 +2371,18 @@ export default function GeneralEnquiriesPage() {
             </div>
             <div className="px-[12px] pb-[14px] pt-[12px]">
 
-            <div
-              className="
+              <div
+                className="
                 mt-[15px]
                 flex
                 items-center
                 gap-[10px]
               "
-            >
-              {/* DONUT */}
+              >
+                {/* DONUT */}
 
-              <div
-                className="
+                <div
+                  className="
                   flex
                   h-[94px]
                   w-[94px]
@@ -2393,47 +2391,47 @@ export default function GeneralEnquiriesPage() {
                   justify-center
                   rounded-full
                 "
-                style={{
-                  background:
-                    totalEnquiries > 0
-                      ? `conic-gradient(
+                  style={{
+                    background:
+                      totalEnquiries > 0
+                        ? `conic-gradient(
                           #3379DE 0% ${percentage(
-                        newCount,
-                        totalEnquiries
-                      )}%,
+                          newCount,
+                          totalEnquiries
+                        )}%,
 
                           #F49B16 ${percentage(
-                        newCount,
-                        totalEnquiries
-                      )}% ${percentage(
-                        newCount +
-                        progressCount,
-                        totalEnquiries
-                      )}%,
+                          newCount,
+                          totalEnquiries
+                        )}% ${percentage(
+                          newCount +
+                          progressCount,
+                          totalEnquiries
+                        )}%,
 
                           #2CA25F ${percentage(
-                        newCount +
-                        progressCount,
-                        totalEnquiries
-                      )}% ${percentage(
-                        newCount +
-                        progressCount +
-                        resolvedCount,
-                        totalEnquiries
-                      )}%,
+                          newCount +
+                          progressCount,
+                          totalEnquiries
+                        )}% ${percentage(
+                          newCount +
+                          progressCount +
+                          resolvedCount,
+                          totalEnquiries
+                        )}%,
 
                           #E4463E ${percentage(
-                        newCount +
-                        progressCount +
-                        resolvedCount,
-                        totalEnquiries
-                      )}% 100%
+                          newCount +
+                          progressCount +
+                          resolvedCount,
+                          totalEnquiries
+                        )}% 100%
                         )`
-                      : "#EDF0F3",
-                }}
-              >
-                <div
-                  className="
+                        : "#EDF0F3",
+                  }}
+                >
+                  <div
+                    className="
                     flex
                     h-[59px]
                     w-[59px]
@@ -2443,20 +2441,20 @@ export default function GeneralEnquiriesPage() {
                     rounded-full
                     bg-white
                   "
-                >
-                  <span
-                    className="
+                  >
+                    <span
+                      className="
                       text-[12px]
                       font-semibold
                       leading-none
                       text-[#141414]
                     "
-                  >
-                    {totalEnquiries}
-                  </span>
+                    >
+                      {totalEnquiries}
+                    </span>
 
-                  <span
-                    className="
+                    <span
+                      className="
                       mt-[2px]
                       text-[10px]
                       font-semibold
@@ -2464,51 +2462,51 @@ export default function GeneralEnquiriesPage() {
                       tracking-wide
                       text-[#44537B]
                     "
-                  >
-                    Total
-                  </span>
+                    >
+                      Total
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              {/* SUMMARY LIST */}
+                {/* SUMMARY LIST */}
 
-              <div
-                className="
+                <div
+                  className="
                   min-w-0
                   flex-1
                   space-y-[8px]
                 "
-              >
-                {[
-                  {
-                    label: "New",
-                    value: newCount,
-                    color: "#3379DE",
-                  },
-                  {
-                    label:
-                      "In Progress",
-                    value:
-                      progressCount,
-                    color: "#F49B16",
-                  },
-                  {
-                    label:
-                      "Resolved",
-                    value:
-                      resolvedCount,
-                    color: "#2CA25F",
-                  },
-                  {
-                    label: "Closed",
-                    value:
-                      closedCount,
-                    color: "#E4463E",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="
+                >
+                  {[
+                    {
+                      label: "New",
+                      value: newCount,
+                      color: "#3379DE",
+                    },
+                    {
+                      label:
+                        "In Progress",
+                      value:
+                        progressCount,
+                      color: "#F49B16",
+                    },
+                    {
+                      label:
+                        "Resolved",
+                      value:
+                        resolvedCount,
+                      color: "#2CA25F",
+                    },
+                    {
+                      label: "Closed",
+                      value:
+                        closedCount,
+                      color: "#E4463E",
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="
                       flex
                       min-w-0
                       items-center
@@ -2516,43 +2514,43 @@ export default function GeneralEnquiriesPage() {
                       gap-[8px]
                       text-left
                     "
-                  >
-                    <div
-                      className="
+                    >
+                      <div
+                        className="
                         flex
                         min-w-0
                         items-center
                         gap-[6px]
                       "
-                    >
-                      <span
-                        className="
+                      >
+                        <span
+                          className="
                           h-[6px]
                           w-[6px]
                           shrink-0
                           rounded-full
                         "
-                        style={{
-                          backgroundColor:
-                            item.color,
-                        }}
-                      />
+                          style={{
+                            backgroundColor:
+                              item.color,
+                          }}
+                        />
 
-                      <span
-                        className="
+                        <span
+                          className="
                           truncate
                           whitespace-nowrap
                           text-[9px]
                           font-semibold
                           text-[#26386D]
                         "
-                      >
-                        {item.label}
-                      </span>
-                    </div>
+                        >
+                          {item.label}
+                        </span>
+                      </div>
 
-                    <span
-                      className="
+                      <span
+                        className="
                         shrink-0
                         whitespace-nowrap
                         text-left
@@ -2560,19 +2558,19 @@ export default function GeneralEnquiriesPage() {
                         font-semibold
                         text-[#26386D]
                       "
-                    >
-                      {item.value} (
-                      {percentage(
-                        item.value,
-                        totalEnquiries
-                      ).toFixed(1)}
-                      %)
-                    </span>
-                  </div>
-                ))}
+                      >
+                        {item.value} (
+                        {percentage(
+                          item.value,
+                          totalEnquiries
+                        ).toFixed(1)}
+                        %)
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
           </div>
 
           {/* SOURCE */}
@@ -2596,73 +2594,73 @@ export default function GeneralEnquiriesPage() {
 
             <div className="px-[12px] pb-[14px] pt-[12px]">
 
-            <div
-              className="
+              <div
+                className="
                 mt-[15px]
                 space-y-[11px]
               "
-            >
-              {sourceStats.map(
-                (item, index) => {
-                  const meta =
-                    sourceIcon(
-                      item.label
+              >
+                {sourceStats.map(
+                  (item, index) => {
+                    const meta =
+                      sourceIcon(
+                        item.label
+                      );
+
+                    const Icon =
+                      meta.icon;
+
+                    const colors = [
+                      "#327DDF",
+                      "#25A35F",
+                      "#F49D17",
+                      "#8750DB",
+                      "#D93A32",
+                    ];
+
+                    return (
+                      <SidebarBar
+                        key={
+                          item.label
+                        }
+                        label={
+                          item.label
+                        }
+                        value={
+                          item.value
+                        }
+                        percentageValue={
+                          item.percentage
+                        }
+                        color={
+                          colors[
+                          index %
+                          colors.length
+                          ]
+                        }
+                        icon={Icon}
+                        iconBg="#F3F6FA"
+                      />
                     );
+                  }
+                )}
 
-                  const Icon =
-                    meta.icon;
-
-                  const colors = [
-                    "#327DDF",
-                    "#25A35F",
-                    "#F49D17",
-                    "#8750DB",
-                    "#D93A32",
-                  ];
-
-                  return (
-                    <SidebarBar
-                      key={
-                        item.label
-                      }
-                      label={
-                        item.label
-                      }
-                      value={
-                        item.value
-                      }
-                      percentageValue={
-                        item.percentage
-                      }
-                      color={
-                        colors[
-                        index %
-                        colors.length
-                        ]
-                      }
-                      icon={Icon}
-                      iconBg="#F3F6FA"
-                    />
-                  );
-                }
-              )}
-
-              {sourceStats.length ===
-                0 && (
-                  <p
-                    className="
+                {sourceStats.length ===
+                  0 && (
+                    <p
+                      className="
                     py-[15px]
                     text-center
                     text-[10px]
                     font-semibold
                     text-[#667085]
                   "
-                  >
-                    No source data
-                  </p>
-                )}
+                    >
+                      No source data
+                    </p>
+                  )}
+              </div>
             </div>
-          </div>
           </div>
 
           {/* CATEGORIES */}
@@ -2686,63 +2684,63 @@ export default function GeneralEnquiriesPage() {
 
             <div className="px-[12px] pb-[14px] pt-[12px]">
 
-            <div
-              className="
+              <div
+                className="
                 mt-[15px]
                 space-y-[11px]
               "
-            >
-              {categoryStats.map(
-                (item, index) => {
-                  const colors = [
-                    "#29A15D",
-                    "#2784E1",
-                    "#8851DA",
-                    "#F39B16",
-                    "#7C9DB7",
-                  ];
+              >
+                {categoryStats.map(
+                  (item, index) => {
+                    const colors = [
+                      "#29A15D",
+                      "#2784E1",
+                      "#8851DA",
+                      "#F39B16",
+                      "#7C9DB7",
+                    ];
 
-                  return (
-                    <SidebarBar
-                      key={
-                        item.label
-                      }
-                      label={
-                        item.label
-                      }
-                      value={
-                        item.value
-                      }
-                      percentageValue={
-                        item.percentage
-                      }
-                      color={
-                        colors[
-                        index %
-                        colors.length
-                        ]
-                      }
-                    />
-                  );
-                }
-              )}
+                    return (
+                      <SidebarBar
+                        key={
+                          item.label
+                        }
+                        label={
+                          item.label
+                        }
+                        value={
+                          item.value
+                        }
+                        percentageValue={
+                          item.percentage
+                        }
+                        color={
+                          colors[
+                          index %
+                          colors.length
+                          ]
+                        }
+                      />
+                    );
+                  }
+                )}
 
-              {categoryStats.length ===
-                0 && (
-                  <p
-                    className="
+                {categoryStats.length ===
+                  0 && (
+                    <p
+                      className="
                     py-[15px]
                     text-center
                     text-[10px]
                     font-semibold
                     text-[#667085]
                   "
-                  >
-                    No category data
-                  </p>
-                )}
+                    >
+                      No category data
+                    </p>
+                  )}
+              </div>
             </div>
-          </div>
           </div>
 
           {/* QUICK ACTIONS */}
@@ -2766,96 +2764,96 @@ export default function GeneralEnquiriesPage() {
 
             <div className="p-2 space-y-1">
 
-            {[
-              {
-                label:
-                  "Add New Enquiry",
-                icon: Plus,
-                href: "/enquiries/new?category=contact",
-              },
-              {
-                label:
-                  "View All Enquiries",
-                icon: Eye,
-              },
-              {
-                label:
-                  "Assign to Team Member",
-                icon: Users,
-              },
-              {
-                label:
-                  "Create Follow-up",
-                icon: CalendarDays,
-              },
-              {
-                label:
-                  "Download Report",
-                icon: Download,
-              },
-            ].map((action) => {
-              const Icon =
-                action.icon;
+              {[
+                {
+                  label:
+                    "Add New Enquiry",
+                  icon: Plus,
+                  href: "/enquiries/new?category=contact",
+                },
+                {
+                  label:
+                    "View All Enquiries",
+                  icon: Eye,
+                },
+                {
+                  label:
+                    "Assign to Team Member",
+                  icon: Users,
+                },
+                {
+                  label:
+                    "Create Follow-up",
+                  icon: CalendarDays,
+                },
+                {
+                  label:
+                    "Download Report",
+                  icon: Download,
+                },
+              ].map((action) => {
+                const Icon =
+                  action.icon;
 
-              const content = (
-                <>
-                  <span
-                    className="
+                const content = (
+                  <>
+                    <span
+                      className="
                       flex
                       min-w-0
                       items-center
                       gap-[8px]
                     "
-                  >
-                    <Icon
-                      size={14}
-                      className="shrink-0"
-                    />
+                    >
+                      <Icon
+                        size={14}
+                        className="shrink-0"
+                      />
 
-                    <span
-                      className="
+                      <span
+                        className="
                         whitespace-nowrap
                         text-[10px]
                         font-semibold
                       "
-                    >
-                      {action.label}
+                      >
+                        {action.label}
+                      </span>
                     </span>
-                  </span>
 
-                  <ArrowRight
-                    size={14}
-                    className="shrink-0 text-[#909BB0]"
-                  />
-                </>
-              );
+                    <ArrowRight
+                      size={14}
+                      className="shrink-0 text-[#909BB0]"
+                    />
+                  </>
+                );
 
-              const className =
-                "flex h-[40px] w-full items-center justify-between border-b border-[#EDF0F4] px-[12px] text-[#1A2F6D] last:border-b-0 hover:bg-white transition";
+                const className =
+                  "flex h-[40px] w-full items-center justify-between border-b border-[#EDF0F4] px-[12px] text-[#1A2F6D] last:border-b-0 hover:bg-white transition";
 
-              if (action.href) {
+                if (action.href) {
+                  return (
+                    <Link
+                      key={action.label}
+                      href={action.href}
+                      className={className}
+                    >
+                      {content}
+                    </Link>
+                  );
+                }
+
                 return (
-                  <Link
+                  <button
+                    type="button"
                     key={action.label}
-                    href={action.href}
                     className={className}
                   >
                     {content}
-                  </Link>
+                  </button>
                 );
-              }
-
-              return (
-                <button
-                  type="button"
-                  key={action.label}
-                  className={className}
-                >
-                  {content}
-                </button>
-              );
-            })}
-          </div>
+              })}
+            </div>
           </div>
         </aside>
       </div>

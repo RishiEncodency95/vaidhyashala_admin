@@ -325,7 +325,7 @@ export default function BlogReportsPage() {
               type="button"
               onClick={() => void load()}
               disabled={loading}
-              className="inline-flex h-[34px] items-center gap-[6px] rounded-[6px] border border-[#dfe4e8] bg-white px-[12px] text-[10px] font-bold text-[#35445f] transition hover:bg-slate-50 disabled:opacity-60"
+              className="inline-flex h-[34px] items-center gap-[6px] rounded-[6px] border border-[#dfe4e8] bg-white px-[12px] text-[10px] font-semibold text-[#35445f] transition hover:bg-slate-50 disabled:opacity-60"
             >
               <RefreshCw className={`h-[13px] w-[13px] ${loading ? "animate-spin" : ""}`} />
               Refresh
@@ -333,7 +333,7 @@ export default function BlogReportsPage() {
             <button
               type="button"
               onClick={openAdd}
-              className="inline-flex h-[34px] items-center gap-[6px] rounded-[6px] bg-[linear-gradient(180deg,#076636_0%,#03542c_100%)] px-[16px] text-[10px] font-bold text-white shadow-[0_4px_10px_rgba(5,94,49,.12)] transition hover:opacity-95"
+              className="inline-flex h-[34px] items-center gap-[6px] rounded-[6px] bg-[linear-gradient(180deg,#076636_0%,#03542c_100%)] px-[16px] text-[10px] font-semibold text-white shadow-[0_4px_10px_rgba(5,94,49,.12)] transition hover:opacity-95"
             >
               <Plus className="h-[14px] w-[14px]" />
               Add New Report
@@ -344,9 +344,8 @@ export default function BlogReportsPage() {
         {notice && (
           <p
             role="status"
-            className={`mt-[10px] rounded-[6px] border px-[12px] py-[8px] text-[10.5px] font-semibold ${
-              notice.tone === "ok" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-red-200 bg-red-50 text-red-700"
-            }`}
+            className={`mt-[10px] rounded-[6px] border px-[12px] py-[8px] text-[10.5px] font-semibold ${notice.tone === "ok" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-red-200 bg-red-50 text-red-700"
+              }`}
           >
             {notice.text}
           </p>
@@ -403,7 +402,7 @@ export default function BlogReportsPage() {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="h-[40px] rounded-[6px] border border-[#dfe4e8] bg-white px-[12px] text-[10px] font-bold text-[#2a3855] outline-none"
+              className="h-[40px] rounded-[6px] border border-[#dfe4e8] bg-white px-[12px] text-[10px] font-semibold text-[#2a3855] outline-none"
             >
               <option>All Status</option>
               <option>Published</option>
@@ -428,7 +427,7 @@ export default function BlogReportsPage() {
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as (typeof SORTS)[number])}
-              className="h-[40px] rounded-[6px] border border-[#dfe4e8] bg-white px-[12px] text-[10px] font-bold text-[#35445f] outline-none"
+              className="h-[40px] rounded-[6px] border border-[#dfe4e8] bg-white px-[12px] text-[10px] font-semibold text-[#35445f] outline-none"
             >
               {SORTS.map((s) => (
                 <option key={s}>{s}</option>
@@ -502,7 +501,7 @@ export default function BlogReportsPage() {
                             <button
                               type="button"
                               onClick={() => openEdit(item)}
-                              className="inline-flex items-center gap-[5px] rounded-[5px] border border-amber-200 bg-amber-50 px-[8px] py-[4px] text-[9px] font-bold text-amber-700 hover:bg-amber-100"
+                              className="inline-flex items-center gap-[5px] rounded-[5px] border border-amber-200 bg-amber-50 px-[8px] py-[4px] text-[9px] font-semibold text-amber-700 hover:bg-amber-100"
                               title="Upload the PDF for this report"
                             >
                               <FileUp className="h-[11px] w-[11px]" />
@@ -518,15 +517,14 @@ export default function BlogReportsPage() {
                             type="button"
                             onClick={() => void toggleStatus(item)}
                             title={item.status === "published" ? "Click to hide from the website" : "Click to show on the website"}
-                            className={`inline-flex whitespace-nowrap rounded-[5px] border px-[10px] py-[5px] text-[9px] font-bold transition hover:opacity-80 ${
-                              item.status === "published" ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-700"
-                            }`}
+                            className={`inline-flex whitespace-nowrap rounded-[5px] border px-[10px] py-[5px] text-[9px] font-semibold transition hover:opacity-80 ${item.status === "published" ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-700"
+                              }`}
                           >
                             {item.status === "published" ? "Published" : "Hidden"}
                           </button>
                         </td>
                         <td className="px-[12px] text-center">
-                          <span className="text-[10px] font-bold text-[#34425e]">{item.order}</span>
+                          <span className="text-[10px] font-semibold text-[#34425e]">{item.order}</span>
                         </td>
                         <td className="px-[12px]">
                           <div className="flex items-center justify-center gap-[18px]">
@@ -567,8 +565,8 @@ export default function BlogReportsPage() {
                       onClick={() => setPage(n)}
                       className={
                         n === currentPage
-                          ? "grid h-[34px] min-w-[34px] place-items-center rounded-[5px] bg-[#075b33] px-[6px] text-[9px] font-bold text-white"
-                          : "grid h-[34px] min-w-[34px] place-items-center rounded-[5px] border border-[#dfe3e7] bg-white px-[6px] text-[9px] font-bold text-[#35445f]"
+                          ? "grid h-[34px] min-w-[34px] place-items-center rounded-[5px] bg-[#075b33] px-[6px] text-[9px] font-semibold text-white"
+                          : "grid h-[34px] min-w-[34px] place-items-center rounded-[5px] border border-[#dfe3e7] bg-white px-[6px] text-[9px] font-semibold text-[#35445f]"
                       }
                     >
                       {n}
@@ -590,7 +588,7 @@ export default function BlogReportsPage() {
                     setPageSize(Number(e.target.value));
                     setPage(1);
                   }}
-                  className="h-[34px] rounded-[5px] border border-[#dfe3e7] bg-white px-[10px] text-[9px] font-bold text-[#35445f]"
+                  className="h-[34px] rounded-[5px] border border-[#dfe3e7] bg-white px-[10px] text-[9px] font-semibold text-[#35445f]"
                 >
                   {PAGE_SIZES.map((n) => (
                     <option key={n} value={n}>

@@ -12,7 +12,7 @@ function SectionCard({ title, icon, children, note }: { title: string; icon: Rea
           {icon}
         </div>
         <div>
-          <h4 className="text-[15px] font-bold text-white tracking-wide">{title}</h4>
+          <h4 className="text-[15px] font-semibold text-white tracking-wide">{title}</h4>
           {note && <p className="text-[11.5px] text-slate-300 mt-0.5">{note}</p>}
         </div>
       </div>
@@ -33,7 +33,7 @@ export default function AuditKeywordsSection({ page }: { page: SeoPageDetail["pa
           </span>
           <h3 className="text-[17px] font-extrabold tracking-wide text-white uppercase">Keyword Density & Placement</h3>
         </div>
-        <span className="text-[11.5px] font-bold text-pink-300 bg-pink-950/80 border border-pink-700/80 px-3.5 py-1 rounded-full">
+        <span className="text-[11.5px] font-semibold text-pink-300 bg-pink-950/80 border border-pink-700/80 px-3.5 py-1 rounded-full">
           Content Keyword Audit
         </span>
       </div>
@@ -85,7 +85,7 @@ export default function AuditKeywordsSection({ page }: { page: SeoPageDetail["pa
                         {present ? (
                           <span className="inline-flex h-5.5 w-5.5 items-center justify-center rounded-full bg-emerald-500/30 text-emerald-300 font-black text-[12px] border border-emerald-500/50">✓</span>
                         ) : (
-                          <span className="text-slate-500 font-bold text-[12px]">✕</span>
+                          <span className="text-slate-500 font-semibold text-[12px]">✕</span>
                         )}
                       </td>
                     ))}

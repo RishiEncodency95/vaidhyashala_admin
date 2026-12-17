@@ -18,7 +18,7 @@ const LEVELS: Record<number, { label: string; cls: string }> = {
   4: { label: "Emergency", cls: "border-[#fca5a5] bg-[#fef2f2] text-[#b91c1c]" },
 };
 const Level = ({ level }: { level: number }) => (
-  <span className={`whitespace-nowrap rounded-full border px-[6px] py-[1px] text-[7.5px] font-bold ${(LEVELS[level] || LEVELS[1]).cls}`}>
+  <span className={`whitespace-nowrap rounded-full border px-[6px] py-[1px] text-[7.5px] font-semibold ${(LEVELS[level] || LEVELS[1]).cls}`}>
     {level} · {(LEVELS[level] || LEVELS[1]).label}
   </span>
 );
@@ -164,7 +164,7 @@ export default function EmotionsPanel() {
               <HeartHandshake className="h-[15px] w-[15px]" />
             </span>
             <div>
-              <p className="text-[11.5px] font-bold text-[#0A2B5E]">Emotions · {total} scripts</p>
+              <p className="text-[11.5px] font-semibold text-[#0A2B5E]">Emotions · {total} scripts</p>
               <p className="max-w-[640px] text-[9px] leading-[1.5] text-[#64748b]">
                 The team&apos;s scripts for feelings (stress, sadness, a loss, loneliness, “जीने का मन नहीं करता”…). Paste a document as it is: each numbered
                 part with its “Hindi |” and “English |” lines becomes a script. Vidya gets only the one or two closest to what the visitor says, with that
@@ -210,8 +210,8 @@ export default function EmotionsPanel() {
               <div className="flex flex-wrap items-center justify-between gap-[8px] border-b border-[#eef2f7] bg-[#f8fafc] px-[12px] py-[8px]">
                 <button type="button" onClick={() => setOpen((o) => ({ ...o, [g.group]: !shown }))} className="flex items-center gap-[6px] text-left">
                   {shown ? <ChevronDown className="h-[13px] w-[13px] text-[#64748b]" /> : <ChevronRight className="h-[13px] w-[13px] text-[#64748b]" />}
-                  <span className="text-[10.5px] font-bold text-[#0A2B5E]">{g.group}</span>
-                  <span className="rounded-full bg-[#fd6e15] px-[6px] text-[8px] font-bold text-white">{g.scripts.length}</span>
+                  <span className="text-[10.5px] font-semibold text-[#0A2B5E]">{g.group}</span>
+                  <span className="rounded-full bg-[#fd6e15] px-[6px] text-[8px] font-semibold text-white">{g.scripts.length}</span>
                 </button>
                 <button type="button" onClick={() => removeGroup(g)} className="inline-flex items-center gap-[4px] text-[8.5px] font-semibold text-[#b91c1c] hover:underline">
                   <Trash2 className="h-[11px] w-[11px]" /> Delete group
@@ -230,7 +230,7 @@ export default function EmotionsPanel() {
                       <thead>
                         <tr className="bg-[#0A2B5E]">
                           {["No", "When they say", "Level", "Hindi", "English", "On", ""].map((h) => (
-                            <th key={h} className="px-[10px] py-[6px] text-[7.5px] font-bold uppercase tracking-wide text-white">
+                            <th key={h} className="px-[10px] py-[6px] text-[7.5px] font-semibold uppercase tracking-wide text-white">
                               {h}
                             </th>
                           ))}
@@ -299,7 +299,7 @@ export default function EmotionsPanel() {
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-[16px]" onClick={closePaste}>
           <div className="max-h-[92vh] w-full max-w-[860px] overflow-y-auto rounded-[12px] bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-[#e2e8f0] px-[16px] py-[10px]">
-              <p className="flex items-center gap-[6px] text-[12px] font-bold text-[#0A2B5E]">
+              <p className="flex items-center gap-[6px] text-[12px] font-semibold text-[#0A2B5E]">
                 <ClipboardPaste className="h-[14px] w-[14px] text-[#fd6e15]" /> Paste a document
               </p>
               <button type="button" onClick={closePaste} aria-label="Close" className="rounded-[6px] p-[4px] text-[#64748b] hover:bg-[#f1f5f9]">
@@ -333,7 +333,7 @@ export default function EmotionsPanel() {
                   <div className="max-h-[360px] space-y-[6px] overflow-y-auto">
                     {preview.scripts.map((s, i) => (
                       <div key={i} className="rounded-[8px] border border-[#e2e8f0] p-[8px]">
-                        <p className="flex flex-wrap items-center gap-[6px] text-[9.5px] font-bold text-[#0A2B5E]">
+                        <p className="flex flex-wrap items-center gap-[6px] text-[9.5px] font-semibold text-[#0A2B5E]">
                           {s.no} · {s.title} <Level level={s.level} />
                         </p>
                         {s.hi && <p className="mt-[2px] text-[8.5px] text-[#334155]">Hindi: {s.hi}</p>}
@@ -367,7 +367,7 @@ export default function EmotionsPanel() {
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-[16px]" onClick={() => setDraft(null)}>
           <div className="max-h-[92vh] w-full max-w-[620px] overflow-y-auto rounded-[12px] bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-[#e2e8f0] px-[16px] py-[10px]">
-              <p className="text-[12px] font-bold text-[#0A2B5E]">{draft.id ? "Edit script" : "Add a script"}</p>
+              <p className="text-[12px] font-semibold text-[#0A2B5E]">{draft.id ? "Edit script" : "Add a script"}</p>
               <button type="button" onClick={() => setDraft(null)} aria-label="Close" className="rounded-[6px] p-[4px] text-[#64748b] hover:bg-[#f1f5f9]">
                 <X className="h-[14px] w-[14px]" />
               </button>

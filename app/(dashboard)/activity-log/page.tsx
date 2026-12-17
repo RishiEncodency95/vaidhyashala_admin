@@ -22,7 +22,7 @@ const inputClass =
   "h-[30px] w-full rounded-[5px] border border-[#e5e6e2] bg-white px-[9px] text-[9.5px] font-medium text-[#414b5e] outline-none placeholder:text-[#9aa0aa] focus:border-[#8fa98e]";
 const selectClass =
   "h-[30px] max-w-[160px] cursor-pointer appearance-none truncate rounded-[5px] border border-[#e5e6e2] bg-white pl-[9px] pr-[24px] text-[9.5px] font-medium text-[#414b5e] outline-none focus:border-[#8fa98e]";
-const th = "overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-bold uppercase text-white";
+const th = "overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-semibold uppercase text-white";
 
 const ACTION_TONE: Record<string, string> = {
   Created: "bg-emerald-50 text-emerald-700",
@@ -97,7 +97,7 @@ function ChangesView({ changes }: { changes: ActivityChange[] }) {
         return (
           <div key={`${change.entityId}-${i}`} className="overflow-hidden rounded-[6px] border border-[#e2e8f0]">
             <div className="flex items-center gap-2 border-b border-[#e2e8f0] bg-[#f8fafc] px-3 py-1.5">
-              <span className={`rounded-[4px] px-1.5 py-0.5 text-[10px] font-bold ${style.tone}`}>{style.label}</span>
+              <span className={`rounded-[4px] px-1.5 py-0.5 text-[10px] font-semibold ${style.tone}`}>{style.label}</span>
               <span className="text-[11.5px] font-semibold text-[#1e293b]">{fieldLabel(change.entity)}</span>
               {change.entityId && <span className="font-mono text-[10px] text-[#94a3b8]">#{change.entityId.slice(-8)}</span>}
             </div>
@@ -282,7 +282,7 @@ function ActivityLogView({ initial }: { initial: ActivityLogFilters }) {
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[10.2px] font-semibold leading-tight text-[#0f172a]">{item.title}</span>
                 <span className="mt-[2px] flex items-baseline gap-[6px]">
-                  <span className="text-[15px] font-bold leading-none tracking-[-0.03em]" style={{ color: item.numColor }}>
+                  <span className="text-[15px] font-semibold leading-none tracking-[-0.03em]" style={{ color: item.numColor }}>
                     {stats ? item.value : "–"}
                   </span>
                   <span className="truncate text-[9.8px] font-medium leading-none text-[#64748b]">{item.footer}</span>
@@ -310,7 +310,7 @@ function ActivityLogView({ initial }: { initial: ActivityLogFilters }) {
               key={key}
               type="button"
               onClick={() => openTab(key)}
-              className={`relative pb-[9px] text-[10px] font-bold transition-colors ${tab === key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
+              className={`relative pb-[9px] text-[10px] font-semibold transition-colors ${tab === key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
             >
               {label} ({count ?? 0})
               {tab === key && <span className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#166b40]" />}
@@ -428,14 +428,14 @@ function ActivityLogView({ initial }: { initial: ActivityLogFilters }) {
                       <span className="mb-[8px] grid h-[38px] w-[38px] place-items-center rounded-full bg-[#eef6f1] text-[#166b40]">
                         <History className="h-[17px] w-[17px]" />
                       </span>
-                      <p className="text-[11px] font-bold text-[#263148]">{hasFilters ? "No activity matches your filters" : "No activity yet"}</p>
+                      <p className="text-[11px] font-semibold text-[#263148]">{hasFilters ? "No activity matches your filters" : "No activity yet"}</p>
                       <p className="mt-[3px] max-w-[360px] text-[9px] font-medium leading-snug text-[#6c7587]">
                         {hasFilters
                           ? "Try another tab, user, module or date range."
                           : "Every add, update, delete and login in the admin panel will be listed here with the user, page and IP address."}
                       </p>
                       {hasFilters && (
-                        <button type="button" onClick={clearAll} className="mt-[8px] text-[9.5px] font-bold text-[#166b40] hover:underline">
+                        <button type="button" onClick={clearAll} className="mt-[8px] text-[9.5px] font-semibold text-[#166b40] hover:underline">
                           Clear filters
                         </button>
                       )}
@@ -450,17 +450,17 @@ function ActivityLogView({ initial }: { initial: ActivityLogFilters }) {
                       <span className="block truncate text-[7px] font-medium text-[#9aa0aa]">{formatTime(log.createdAt)}</span>
                     </td>
                     <td className="px-[6px] py-[8px]">
-                      <span className="block truncate text-[8.5px] font-bold text-[#4B1426]" title={log.userName}>
+                      <span className="block truncate text-[8.5px] font-semibold text-[#4B1426]" title={log.userName}>
                         {log.userName}
                       </span>
                       {log.userRole && <span className="block truncate text-[7px] font-medium text-[#9aa0aa]">{log.userRole}</span>}
                     </td>
                     <td className="px-[6px] py-[8px]">
-                      <span className={`inline-flex h-[20px] items-center rounded-[4px] px-[6px] text-[7px] font-bold ${ACTION_TONE[log.action] ?? "bg-amber-50 text-amber-700"}`}>
+                      <span className={`inline-flex h-[20px] items-center rounded-[4px] px-[6px] text-[7px] font-semibold ${ACTION_TONE[log.action] ?? "bg-amber-50 text-amber-700"}`}>
                         {log.action}
                       </span>
                     </td>
-                    <td className="truncate px-[6px] py-[8px] text-[7.5px] font-bold text-[#166534]" title={log.module}>
+                    <td className="truncate px-[6px] py-[8px] text-[7.5px] font-semibold text-[#166534]" title={log.module}>
                       {log.module}
                     </td>
                     <td className="truncate px-[6px] py-[8px] font-mono text-[7px] text-[#475569]" title={log.url}>
@@ -469,9 +469,8 @@ function ActivityLogView({ initial }: { initial: ActivityLogFilters }) {
                     <td className="truncate px-[6px] py-[8px] font-mono text-[7px] text-[#475569]">{log.ip || "—"}</td>
                     <td className="px-[6px] py-[8px]">
                       <span
-                        className={`inline-flex h-[20px] items-center rounded-[4px] px-[6px] text-[7px] font-bold ${
-                          log.status === "Success" ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"
-                        }`}
+                        className={`inline-flex h-[20px] items-center rounded-[4px] px-[6px] text-[7px] font-semibold ${log.status === "Success" ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"
+                          }`}
                       >
                         {log.status}
                       </span>

@@ -3,12 +3,15 @@ import type { ReactNode } from "react";
 export function FieldLabel({
   children,
   required = false,
+  htmlFor,
 }: {
   children: ReactNode;
   required?: boolean;
+  htmlFor?: string;
 }) {
   return (
     <label
+      htmlFor={htmlFor}
       className="
         mb-[5px]
         block

@@ -234,14 +234,14 @@ export default function WebsiteFeedbackPage() {
     { title: "TODAY", value: counts.today, icon: CalendarDays, tone: "teal", gradient: "linear-gradient(135deg, #ffffff 0%, #ffffff 42%, #99f6e4 100%)", borderColor: "#99f6e4", numColor: "#0f766e", footer: "Received today", onClick: () => changeTab("all") },
   ];
 
-  const th = "px-[12px] py-[6px] text-[7.5px] font-bold text-white uppercase tracking-wider whitespace-nowrap";
+  const th = "px-[12px] py-[6px] text-[7.5px] font-semibold text-white uppercase tracking-wider whitespace-nowrap";
 
   return (
     <div className={`${typography.pages} min-h-[calc(100vh-100px)] w-full bg-white text-[#18233b]`}>
       <div className="flex min-h-full flex-col px-[18px] pb-[16px] pt-[14px]">
         {/* HEADER */}
         <div className="mb-[14px] border-b-[2px] border-[#293681] pb-[10px]">
-          <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]">Website Feedback</h1>
+          <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]">Website Feedback</h1>
           <p className="mt-0.5 text-[9px] font-medium text-[#6c7587]">
             Feedback sent from the &quot;Share Your Feedback&quot; form on the website (/feedback). Use only feedback marked &quot;Can be featured&quot; as a testimonial.
           </p>
@@ -297,7 +297,7 @@ export default function WebsiteFeedbackPage() {
                 key={t.key}
                 type="button"
                 onClick={() => changeTab(t.key)}
-                className={`relative pb-[9px] text-[10px] font-bold transition-colors ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
+                className={`relative pb-[9px] text-[10px] font-semibold transition-colors ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
               >
                 {t.label} ({counts[t.key]})
                 {tab === t.key && <span className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#166b40]" />}
@@ -360,16 +360,16 @@ export default function WebsiteFeedbackPage() {
                     <tr key={feedback._id} className="transition hover:bg-slate-50/80">
                       <td className="px-[12px] py-[8px] text-[8px] font-semibold text-[#6c7587]">{startIndex + rowIndex + 1}</td>
                       <td className="px-[12px] py-[8px]">
-                        <button type="button" onClick={() => setViewing(feedback)} className="whitespace-nowrap text-[8px] font-bold text-[#4B1426] hover:underline">
+                        <button type="button" onClick={() => setViewing(feedback)} className="whitespace-nowrap text-[8px] font-semibold text-[#4B1426] hover:underline">
                           {feedback.name}
                         </button>
                       </td>
                       <td className="max-w-[140px] truncate px-[12px] py-[8px] text-[8px] font-medium text-[#334155]" title={feedback.company}>{feedback.company}</td>
                       <td className="whitespace-nowrap px-[12px] py-[8px] text-[8px] font-medium text-[#334155]">{feedback.role}</td>
-                      <td className="whitespace-nowrap px-[12px] py-[7px] text-[8px] font-bold text-[#166534]">+91 {feedback.phone}</td>
+                      <td className="whitespace-nowrap px-[12px] py-[7px] text-[8px] font-semibold text-[#166534]">+91 {feedback.phone}</td>
                       <td className="px-[12px] py-[8px]"><Stars value={feedback.ratings?.overall || 0} /></td>
                       <td className="max-w-[220px] truncate px-[12px] py-[8px] text-[8px] font-medium text-[#334155]" title={feedback.valuable}>{feedback.valuable}</td>
-                      <td className="px-[12px] py-[8px] text-[8px] font-bold">
+                      <td className="px-[12px] py-[8px] text-[8px] font-semibold">
                         {feedback.consentToFeature ? <span className="text-[#15803d]">Yes</span> : <span className="text-[#94a3b8]">No</span>}
                       </td>
                       <td className="px-[12px] py-[8px]">
@@ -377,12 +377,12 @@ export default function WebsiteFeedbackPage() {
                           value={feedback.status}
                           disabled={updatingId === feedback._id}
                           onChange={(e) => handleStatusChange(feedback._id, e.target.value as FeedbackStatus)}
-                          className={`h-[22px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-bold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition disabled:opacity-50 ${STATUS_STYLES[feedback.status]}`}
+                          className={`h-[22px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-semibold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition disabled:opacity-50 ${STATUS_STYLES[feedback.status]}`}
                           style={selectArrow}
                         >
-                          <option value="new" className="bg-white font-bold text-[#b78103]">New</option>
-                          <option value="reviewed" className="bg-white font-bold text-[#23714a]">Reviewed</option>
-                          <option value="contacted" className="bg-white font-bold text-[#0369a1]">Contacted</option>
+                          <option value="new" className="bg-white font-semibold text-[#b78103]">New</option>
+                          <option value="reviewed" className="bg-white font-semibold text-[#23714a]">Reviewed</option>
+                          <option value="contacted" className="bg-white font-semibold text-[#0369a1]">Contacted</option>
                         </select>
                       </td>
                       <td className="whitespace-nowrap px-[12px] py-[8px] text-[7.5px] font-medium text-[#6c7587]">{formatDateTime(feedback.createdAt)}</td>
@@ -442,9 +442,8 @@ export default function WebsiteFeedbackPage() {
                     key={pageNum}
                     type="button"
                     onClick={() => setPage(pageNum)}
-                    className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-bold transition ${
-                      safePage === pageNum ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs" : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-                    }`}
+                    className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-semibold transition ${safePage === pageNum ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs" : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
+                      }`}
                   >
                     {pageNum}
                   </button>
@@ -504,7 +503,7 @@ export default function WebsiteFeedbackPage() {
                   <img src={viewing.photo} alt="" className="h-10 w-10 shrink-0 rounded-full border border-[#e4e7eb] object-cover" />
                 )}
                 <div className="min-w-0">
-                  <p className="truncate text-[13px] font-bold text-[#18233b]">{viewing.name}</p>
+                  <p className="truncate text-[13px] font-semibold text-[#18233b]">{viewing.name}</p>
                   <p className="text-[10px] font-medium text-[#6c7587]">{formatDateTime(viewing.createdAt)}</p>
                 </div>
               </div>
@@ -512,7 +511,7 @@ export default function WebsiteFeedbackPage() {
                 value={viewing.status}
                 disabled={updatingId === viewing._id}
                 onChange={(e) => handleStatusChange(viewing._id, e.target.value as FeedbackStatus)}
-                className={`h-[26px] cursor-pointer appearance-none rounded-[4px] px-[10px] pr-[24px] text-[9px] font-bold outline-none bg-no-repeat bg-[right_7px_center] shadow-xs transition disabled:opacity-50 ${STATUS_STYLES[viewing.status]}`}
+                className={`h-[26px] cursor-pointer appearance-none rounded-[4px] px-[10px] pr-[24px] text-[9px] font-semibold outline-none bg-no-repeat bg-[right_7px_center] shadow-xs transition disabled:opacity-50 ${STATUS_STYLES[viewing.status]}`}
                 style={selectArrow}
               >
                 <option value="new">New</option>
@@ -531,7 +530,7 @@ export default function WebsiteFeedbackPage() {
                 { label: "Edition", value: viewing.edition, icon: CalendarDays },
               ].map(({ label, value, icon: FieldIcon }) => (
                 <div key={label} className="rounded-[4px] border border-[#e4e7eb] bg-[#f8fafc] px-2.5 py-1.5">
-                  <p className="flex items-center gap-1 text-[8px] font-bold uppercase tracking-wide text-[#94a3b8]">
+                  <p className="flex items-center gap-1 text-[8px] font-semibold uppercase tracking-wide text-[#94a3b8]">
                     <FieldIcon className="h-2.5 w-2.5" />
                     {label}
                   </p>
@@ -555,17 +554,17 @@ export default function WebsiteFeedbackPage() {
             </div>
 
             <div>
-              <p className="mb-1 text-[8px] font-bold uppercase tracking-wide text-[#94a3b8]">Most valuable part</p>
+              <p className="mb-1 text-[8px] font-semibold uppercase tracking-wide text-[#94a3b8]">Most valuable part</p>
               <div className="rounded-[4px] border border-[#e4e7eb] bg-[#f8fafc] p-3 text-[11px] leading-relaxed text-[#334155] whitespace-pre-wrap">{viewing.valuable}</div>
             </div>
             {viewing.improve && (
               <div>
-                <p className="mb-1 text-[8px] font-bold uppercase tracking-wide text-[#94a3b8]">What can we do better</p>
+                <p className="mb-1 text-[8px] font-semibold uppercase tracking-wide text-[#94a3b8]">What can we do better</p>
                 <div className="rounded-[4px] border border-[#e4e7eb] bg-[#f8fafc] p-3 text-[11px] leading-relaxed text-[#334155] whitespace-pre-wrap">{viewing.improve}</div>
               </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-2 text-[9px] font-bold">
+            <div className="flex flex-wrap items-center gap-2 text-[9px] font-semibold">
               <span className={`rounded-full px-2 py-[3px] ${viewing.consentToFeature ? "bg-[#e8f5e9] text-[#15803d]" : "bg-[#f1f5f9] text-[#64748b]"}`}>
                 {viewing.consentToFeature ? "Can be featured on the website" : "Keep private — do not feature"}
               </span>

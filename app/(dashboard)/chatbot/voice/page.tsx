@@ -56,7 +56,7 @@ const SAMPLE_EN = "Namaste. I'm Vidya. I welcome you on behalf of Vaidhyashala. 
 
 const field =
   "h-[34px] w-full rounded-[6px] border border-[#e8e5df] bg-white px-[10px] text-[9px] font-medium text-[#1e293b] outline-none transition placeholder:text-[#94a3b8] focus:border-[#134698]/40 focus:ring-2 focus:ring-[#134698]/10 disabled:bg-[#f8fafc] disabled:text-[#94a3b8]";
-const label = "mb-[5px] block text-[8.5px] font-bold text-[#0A2B5E]";
+const label = "mb-[5px] block text-[8.5px] font-semibold text-[#0A2B5E]";
 const CREDIT_TONE: Record<string, string> = {
   ok: "text-[#15803d]",
   low: "text-[#b45309]",
@@ -140,10 +140,10 @@ function CartesiaLine({ view }: { view: CartesiaKeysView }) {
           <li className="flex items-center justify-between gap-[6px] text-[8px]">
             <span className="flex min-w-0 items-center gap-[5px]">
               <span className="h-[6px] w-[6px] shrink-0 rounded-full bg-[#22a447]" />
-              <span className="truncate font-bold text-[#0A2B5E]" title={speaking.name}>
+              <span className="truncate font-semibold text-[#0A2B5E]" title={speaking.name}>
                 {speaking.name}
               </span>
-              <span className="shrink-0 rounded-full bg-[#dcfce7] px-[5px] text-[7px] font-bold text-[#15803d]">speaking</span>
+              <span className="shrink-0 rounded-full bg-[#dcfce7] px-[5px] text-[7px] font-semibold text-[#15803d]">speaking</span>
             </span>
             <span className="shrink-0 font-semibold tabular-nums text-[#15803d]">{n(speaking.left)} left</span>
           </li>
@@ -155,7 +155,7 @@ function CartesiaLine({ view }: { view: CartesiaKeysView }) {
               <span className="truncate font-semibold text-[#334155]" title={a.name}>
                 {a.name}
               </span>
-              {i === 0 && <span className="shrink-0 rounded-full bg-[#eef3fb] px-[5px] text-[7px] font-bold text-[#0A2B5E]">next</span>}
+              {i === 0 && <span className="shrink-0 rounded-full bg-[#eef3fb] px-[5px] text-[7px] font-semibold text-[#0A2B5E]">next</span>}
             </span>
             <span className="shrink-0 tabular-nums text-[#475569]">{n(a.left)}</span>
           </li>
@@ -252,11 +252,11 @@ export default function VoiceStudioPage() {
       setForm((f) =>
         f
           ? {
-              ...f,
-              provider: voice.provider,
-              cartesiaVoiceId: f.cartesiaVoiceId || voice.cartesiaVoiceId,
-              cartesiaVoiceName: f.cartesiaVoiceName || voice.cartesiaVoiceName,
-            }
+            ...f,
+            provider: voice.provider,
+            cartesiaVoiceId: f.cartesiaVoiceId || voice.cartesiaVoiceId,
+            cartesiaVoiceName: f.cartesiaVoiceName || voice.cartesiaVoiceName,
+          }
           : f
       );
       if (on) setTab(id);
@@ -341,9 +341,8 @@ export default function VoiceStudioPage() {
 
         {message && (
           <p
-            className={`mb-[10px] rounded-[6px] border px-[10px] py-[6px] text-[8.5px] font-semibold ${
-              message.tone === "ok" ? "border-[#a5d6a7] bg-[#e8f5e9] text-[#23714a]" : "border-[#ef9a9a] bg-[#ffebee] text-[#c62828]"
-            }`}
+            className={`mb-[10px] rounded-[6px] border px-[10px] py-[6px] text-[8.5px] font-semibold ${message.tone === "ok" ? "border-[#a5d6a7] bg-[#e8f5e9] text-[#23714a]" : "border-[#ef9a9a] bg-[#ffebee] text-[#c62828]"
+              }`}
           >
             {message.text}
           </p>
@@ -360,19 +359,18 @@ export default function VoiceStudioPage() {
               return (
                 <div
                   key={s.id}
-                  className={`flex flex-col rounded-[10px] border p-[10px] transition ${
-                    tab === s.id ? "border-[#fd6e15] ring-2 ring-[#fd6e15]/15" : speaking ? "border-[#86efac]" : "border-[#e2e8f0]"
-                  } ${speaking ? "bg-[#f0fdf4]" : "bg-white"}`}
+                  className={`flex flex-col rounded-[10px] border p-[10px] transition ${tab === s.id ? "border-[#fd6e15] ring-2 ring-[#fd6e15]/15" : speaking ? "border-[#86efac]" : "border-[#e2e8f0]"
+                    } ${speaking ? "bg-[#f0fdf4]" : "bg-white"}`}
                 >
                   <div className="flex items-start gap-[8px]">
                     <span className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[8px] ${s.tint}`}>
                       <s.icon className="h-[15px] w-[15px]" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="flex items-center gap-[6px] text-[11px] font-bold text-[#0A2B5E]">
+                      <p className="flex items-center gap-[6px] text-[11px] font-semibold text-[#0A2B5E]">
                         {s.name}
                         {speaking && (
-                          <span className="inline-flex items-center gap-[3px] rounded-full bg-[#16a34a] px-[6px] py-[1px] text-[7.5px] font-bold text-white">
+                          <span className="inline-flex items-center gap-[3px] rounded-full bg-[#16a34a] px-[6px] py-[1px] text-[7.5px] font-semibold text-white">
                             <Check className="h-[9px] w-[9px]" /> Speaking now
                           </span>
                         )}
@@ -587,7 +585,7 @@ export default function VoiceStudioPage() {
                   ] as const
                 ).map(({ key, title }) => (
                   <div key={key}>
-                    <label htmlFor={`test-${key}`} className={`${mutedText} mb-[3px] block font-bold`}>
+                    <label htmlFor={`test-${key}`} className={`${mutedText} mb-[3px] block font-semibold`}>
                       {title}
                     </label>
                     <div className="flex items-start gap-[6px]">
@@ -611,7 +609,7 @@ export default function VoiceStudioPage() {
                   <button
                     type="button"
                     onClick={() => setTestText({ hi: settings.samples?.hi || SAMPLE_HI, en: settings.samples?.en || SAMPLE_EN })}
-                    className="font-bold text-[#134698] hover:underline"
+                    className="font-semibold text-[#134698] hover:underline"
                   >
                     Reset text
                   </button>

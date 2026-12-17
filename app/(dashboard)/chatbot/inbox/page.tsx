@@ -419,8 +419,7 @@ const SUMMARY: { key: Exclude<Quick, "attention">; title: string; note: string; 
 const MENU_ITEM = "block w-full px-[12px] py-[7px] text-left text-[#0f172a] outline-none hover:bg-[#f1f7ee] focus-visible:bg-[#f1f7ee]";
 
 const selectClass = (active: boolean) =>
-  `h-[36px] cursor-pointer appearance-none rounded-[8px] border bg-white pl-[16px] pr-[40px] text-[13.1px] outline-none transition focus:border-[#0b2a6b] ${
-    active ? "border-[#0b2a6b] font-medium text-[#0b2a6b]" : "border-[#dfe3e8] text-[#0f172a]"
+  `h-[36px] cursor-pointer appearance-none rounded-[8px] border bg-white pl-[16px] pr-[40px] text-[13.1px] outline-none transition focus:border-[#0b2a6b] ${active ? "border-[#0b2a6b] font-medium text-[#0b2a6b]" : "border-[#dfe3e8] text-[#0f172a]"
   }`;
 
 // ─── Toast ───────────────────────────────────────────────────────────────────
@@ -488,7 +487,7 @@ function ConfirmDialog({ confirm, onClose }: { confirm: Confirm | null; onClose:
     <div className="fixed inset-0 z-[250] flex items-center justify-center p-4 font-sans">
       <div aria-hidden="true" onClick={onClose} className="absolute inset-0 bg-[#0b1f14]/55 backdrop-blur-[2px]" />
       <div role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" className="relative w-[400px] max-w-full rounded-[14px] bg-white p-[16px] text-[#0f172a] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)]">
-        <h2 id="confirm-title" className="text-[16.5px] font-bold text-[#0b1b3f]">
+        <h2 id="confirm-title" className="text-[16.5px] font-semibold text-[#0b1b3f]">
           {confirm.title}
         </h2>
         <p className="mt-[5px] text-[13.5px] text-[#475569]">{confirm.body}</p>
@@ -927,783 +926,778 @@ export default function ChatbotInboxPage() {
 
   return (
     <div ref={ref} className="w-full overflow-x-hidden bg-white">
-    <div style={{ zoom, width: DESIGN_WIDTH }} className="flex flex-col px-[16px] pb-[12px] pt-[12px] text-[#0f172a]">
-      {/* ── Header ── */}
-      {/* One row: the page name is already in the top bar, so only the subtitle is shown here
+      <div style={{ zoom, width: DESIGN_WIDTH }} className="flex flex-col px-[16px] pb-[12px] pt-[12px] text-[#0f172a]">
+        {/* ── Header ── */}
+        {/* One row: the page name is already in the top bar, so only the subtitle is shown here
           (it truncates if space runs out) */}
-      <div className="flex items-center justify-between gap-x-3 pb-[14px]">
-        <div className="min-w-0">
-          <div className="flex min-w-0 items-center gap-[12px]">
-            <p className="min-w-0 truncate text-[17.5px] font-medium text-[#334155]">Vidya — conversations, enquiries &amp; team follow-ups</p>
-            <span
-              title="Records are live website chats and hand-added enquiries. Assignment, status, follow-ups and notes are saved."
-              className="inline-flex shrink-0 items-center gap-[6px] whitespace-nowrap rounded-[6px] border border-[#cfe9d6] bg-[#eefaf1] px-[11px] py-[4px] text-[13.4px] font-medium text-[#15803d]"
-            >
-              Live data <Info className="h-[14px] w-[14px]" />
-            </span>
-          </div>
-        </div>
-
-        <div className="flex shrink-0 items-center gap-[8px]">
-          <div className="relative flex items-center gap-[2px] rounded-[8px] border border-[#e5e7eb] bg-[#f3f4f6] p-[3px]">
-            {RANGES.map((r) => (
-              <button
-                key={r}
-                type="button"
-                onClick={() => changeRange(r)}
-                aria-pressed={range === r}
-                aria-expanded={r === "Custom" ? customOpen : undefined}
-                className={`inline-flex items-center gap-[5px] whitespace-nowrap rounded-[6px] px-[10px] py-[6px] text-[12.4px] font-medium transition ${
-                  range === r ? "bg-[#0b2a6b] font-semibold text-white shadow-sm" : "text-[#334155] hover:bg-white"
-                }`}
+        <div className="flex items-center justify-between gap-x-3 pb-[14px]">
+          <div className="min-w-0">
+            <div className="flex min-w-0 items-center gap-[12px]">
+              <p className="min-w-0 truncate text-[17.5px] font-medium text-[#334155]">Vidya — conversations, enquiries &amp; team follow-ups</p>
+              <span
+                title="Records are live website chats and hand-added enquiries. Assignment, status, follow-ups and notes are saved."
+                className="inline-flex shrink-0 items-center gap-[6px] whitespace-nowrap rounded-[6px] border border-[#cfe9d6] bg-[#eefaf1] px-[11px] py-[4px] text-[13.4px] font-medium text-[#15803d]"
               >
-                {r === "Custom" && <CalendarDays className="h-[14px] w-[14px]" />}
-                {r === "Custom" && range === "Custom" ? `${shortDate(custom.from)} – ${shortDate(custom.to)}` : r}
-              </button>
-            ))}
-
-            {/* Custom range picker */}
-            {customOpen && (
-              <>
-                <button type="button" aria-label="Close date picker" className="fixed inset-0 z-10 cursor-default" onClick={() => setCustomOpen(false)} />
-                <div role="dialog" aria-label="Custom date range" className="absolute right-0 top-full z-20 mt-[6px] w-[300px] rounded-[10px] border border-[#e5e7eb] bg-white p-[14px] shadow-lg">
-                  <DateRangeCalendar
-                    initial={custom}
-                    max={today}
-                    onCancel={() => setCustomOpen(false)}
-                    onApply={(next) => {
-                      setCustom(next);
-                      setRange("Custom");
-                      setCustomOpen(false);
-                      setPage(1);
-                      showLoading();
-                    }}
-                  />
-                </div>
-              </>
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={() => exportCsv(rows, "inbox-and-leads.csv")}
-            disabled={rows.length === 0}
-            className="inline-flex h-[36px] items-center gap-[7px] rounded-[8px] border border-[#d6dae0] bg-white px-[12px] text-[13.4px] font-medium text-[#0f172a] transition hover:border-[#0b2a6b] hover:text-[#0b2a6b] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <SquareArrowOutUpRight className="h-[16px] w-[16px]" /> Export
-          </button>
-          <button
-            type="button"
-            onClick={() => setNewEnquiryKey(Date.now())}
-            className="inline-flex h-[36px] items-center gap-[7px] rounded-[8px] bg-[#0b2a6b] px-[14px] text-[13.4px] font-medium text-white shadow-sm transition hover:bg-[#124f2f]"
-          >
-            <Plus className="h-[17px] w-[17px]" /> New Enquiry
-          </button>
-        </div>
-      </div>
-
-      {/* ── Summary cards — each one filters the table ── */}
-      <div className="grid grid-cols-2 gap-[12px] xl:grid-cols-4">
-        {SUMMARY.map((c) => {
-          const Icon = c.icon;
-          const active = quick === c.key;
-          return (
-            <button
-              key={c.key}
-              type="button"
-              aria-pressed={active}
-              onClick={() => {
-                setQuick(active ? null : c.key);
-                setPage(1);
-              }}
-              className={`group flex h-[84px] items-center gap-[14px] rounded-[12px] border px-[14px] text-left transition hover:-translate-y-px hover:shadow-md ${c.cardClass} ${active ? `ring-2 ${c.ring}` : ""}`}
-            >
-              <span className={`grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full border bg-white ${c.iconClass}`}>
-                <Icon className="h-[20px] w-[20px]" />
+                Live data <Info className="h-[14px] w-[14px]" />
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[11.2px] font-semibold text-[#0f172a]">{c.title}</span>
-                <span className={`mt-[3px] block text-[24.5px] font-bold leading-none ${c.valueClass}`}>
-                  {loading ? <span className="inline-block h-[22px] w-[34px] animate-pulse rounded-[4px] bg-black/10 align-middle" /> : loadError ? "—" : summaryCount(c.key)}
-                </span>
-                <span className="mt-[5px] block text-[12.6px] text-[#475569]">{active ? "Showing in table — click to clear" : c.note}</span>
-              </span>
-              {active ? <X className="h-[17px] w-[17px] shrink-0 text-[#334155]" /> : <ChevronRight className="h-[17px] w-[17px] shrink-0 text-[#334155] transition group-hover:translate-x-0.5" />}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* ── Conversations table ── */}
-      <div className="mt-[12px] rounded-[12px] border border-[#e3e8e4] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-        <div className="flex items-end justify-between gap-x-4 border-b border-[#eef0f2] px-[16px] pt-[8px]">
-          <p className="pb-[10px] text-[16.6px] font-bold tracking-[-0.01em] text-[#0b1b3f]">All Conversations &amp; Enquiries</p>
-          <div className="flex items-end gap-[14px]">
-            {TABS.map((t) => (
-              <button
-                key={t.key}
-                type="button"
-                onClick={() => {
-                  setTab(t.key);
-                  setPage(1);
-                }}
-                className={`border-b-[3px] px-[14px] pb-[9px] text-[13.1px] transition ${
-                  tab === t.key ? "border-[#0b2a6b] font-semibold text-[#0b2a6b]" : "border-transparent text-[#334155] hover:text-[#0b2a6b]"
-                }`}
-              >
-                {t.label} ({loading ? "…" : loadError ? "—" : tabCount(t.key)})
-              </button>
-            ))}
+            </div>
           </div>
-        </div>
 
-        <div className="px-[14px] pb-[10px] pt-[10px]">
-          {/* Search + filters */}
-          <div className="flex items-center gap-[12px]">
-            <label className="relative min-w-0 flex-1">
-              <Search className="pointer-events-none absolute left-[14px] top-1/2 h-[16px] w-[16px] -translate-y-1/2 text-[#475569]" />
-              <input
-                value={search}
-                onChange={(e) => {
-                  setSearch(e.target.value);
-                  setPage(1);
-                }}
-                placeholder="Search name, mobile, email or message..."
-                className="h-[36px] w-full rounded-[8px] border border-[#dfe3e8] bg-white pl-[40px] pr-[34px] text-[13.1px] text-[#0f172a] outline-none transition placeholder:text-[#64748b] focus:border-[#0b2a6b] focus:ring-2 focus:ring-[#0b2a6b]/15"
-              />
-              {search && (
-                <button type="button" onClick={() => setSearch("")} aria-label="Clear search" className="absolute right-[8px] top-1/2 grid h-[22px] w-[22px] -translate-y-1/2 place-items-center rounded-full text-[#64748b] hover:bg-slate-100">
-                  <X className="h-[14px] w-[14px]" />
-                </button>
-              )}
-            </label>
-            {(Object.keys(FILTER_LABELS) as FilterKey[]).map((k) => (
-              <label key={k} className="relative">
-                <select
-                  value={filters[k]}
-                  onChange={(e) => {
-                    setFilters((prev) => ({ ...prev, [k]: e.target.value }));
-                    setPage(1);
-                  }}
-                  aria-label={FILTER_LABELS[k]}
-                  className={selectClass(!!filters[k])}
+          <div className="flex shrink-0 items-center gap-[8px]">
+            <div className="relative flex items-center gap-[2px] rounded-[8px] border border-[#e5e7eb] bg-[#f3f4f6] p-[3px]">
+              {RANGES.map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => changeRange(r)}
+                  aria-pressed={range === r}
+                  aria-expanded={r === "Custom" ? customOpen : undefined}
+                  className={`inline-flex items-center gap-[5px] whitespace-nowrap rounded-[6px] px-[10px] py-[6px] text-[12.4px] font-medium transition ${range === r ? "bg-[#0b2a6b] font-semibold text-white shadow-sm" : "text-[#334155] hover:bg-white"
+                    }`}
                 >
-                  <option value="">{FILTER_LABELS[k]}</option>
-                  {filterOptions[k].map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-[16px] top-1/2 h-[16px] w-[16px] -translate-y-1/2 text-[#334155]" />
-              </label>
-            ))}
+                  {r === "Custom" && <CalendarDays className="h-[14px] w-[14px]" />}
+                  {r === "Custom" && range === "Custom" ? `${shortDate(custom.from)} – ${shortDate(custom.to)}` : r}
+                </button>
+              ))}
 
-            {/* More filters */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setMoreOpen((o) => !o)}
-                aria-expanded={moreOpen}
-                className={`inline-flex h-[36px] items-center gap-[8px] rounded-[8px] border bg-white px-[16px] text-[13.1px] transition hover:border-[#0b2a6b] ${
-                  moreCount ? "border-[#0b2a6b] font-medium text-[#0b2a6b]" : "border-[#dfe3e8] text-[#0f172a]"
-                }`}
-              >
-                <Filter className="h-[17px] w-[17px]" /> More Filters
-                {moreCount > 0 && <span className="grid h-[19px] min-w-[19px] place-items-center rounded-full bg-[#0b2a6b] px-[5px] text-[11.2px] font-semibold text-white">{moreCount}</span>}
-              </button>
-              {moreOpen && (
+              {/* Custom range picker */}
+              {customOpen && (
                 <>
-                  <button type="button" aria-label="Close filters" className="fixed inset-0 z-10 cursor-default" onClick={() => setMoreOpen(false)} />
-                  <div className="absolute right-0 top-full z-20 mt-[6px] w-[280px] rounded-[10px] border border-[#e5e7eb] bg-white p-[14px] shadow-lg">
-                    <p className="text-[13.4px] font-semibold text-[#0f172a]">More filters</p>
-                    {(
-                      [
-                        { k: "channel", label: "Channel", options: Object.keys(CHANNEL_ICON) },
-                        { k: "tag", label: "Visitor", options: Object.keys(TAG_CLASS) },
-                      ] as const
-                    ).map((f) => (
-                      <label key={f.k} className="mt-[10px] block">
-                        <span className="mb-[3px] block text-[12.4px] text-[#475569]">{f.label}</span>
-                        <span className="relative block">
-                          <select
-                            value={more[f.k]}
-                            onChange={(e) => {
-                              setMore((p) => ({ ...p, [f.k]: e.target.value }));
-                              setPage(1);
-                            }}
-                            className={`${selectClass(!!more[f.k])} w-full`}
-                          >
-                            <option value="">Any</option>
-                            {f.options.map((o) => (
-                              <option key={o} value={o}>
-                                {o}
-                              </option>
-                            ))}
-                          </select>
-                          <ChevronDown className="pointer-events-none absolute right-[14px] top-1/2 h-[16px] w-[16px] -translate-y-1/2 text-[#334155]" />
-                        </span>
-                      </label>
-                    ))}
-                    <label className="mt-[12px] flex cursor-pointer items-center gap-[10px] text-[13.1px] text-[#0f172a]">
-                      <input
-                        type="checkbox"
-                        checked={more.unreadOnly}
-                        onChange={() => {
-                          setMore((p) => ({ ...p, unreadOnly: !p.unreadOnly }));
-                          setPage(1);
-                        }}
-                        className="h-[17px] w-[17px] cursor-pointer accent-[#0b2a6b]"
-                      />
-                      Unread only
-                    </label>
-                    <div className="mt-[14px] flex justify-between">
-                      <button type="button" onClick={() => setMore(NO_MORE)} disabled={moreCount === 0} className="text-[12.6px] font-medium text-[#475569] hover:text-[#0f172a] disabled:opacity-40">
-                        Reset
-                      </button>
-                      <button type="button" onClick={() => setMoreOpen(false)} className="h-[32px] rounded-[7px] bg-[#0b2a6b] px-[14px] text-[12.6px] font-semibold text-white hover:bg-[#124f2f]">
-                        Done
-                      </button>
-                    </div>
+                  <button type="button" aria-label="Close date picker" className="fixed inset-0 z-10 cursor-default" onClick={() => setCustomOpen(false)} />
+                  <div role="dialog" aria-label="Custom date range" className="absolute right-0 top-full z-20 mt-[6px] w-[300px] rounded-[10px] border border-[#e5e7eb] bg-white p-[14px] shadow-lg">
+                    <DateRangeCalendar
+                      initial={custom}
+                      max={today}
+                      onCancel={() => setCustomOpen(false)}
+                      onApply={(next) => {
+                        setCustom(next);
+                        setRange("Custom");
+                        setCustomOpen(false);
+                        setPage(1);
+                        showLoading();
+                      }}
+                    />
                   </div>
                 </>
               )}
             </div>
+            <button
+              type="button"
+              onClick={() => exportCsv(rows, "inbox-and-leads.csv")}
+              disabled={rows.length === 0}
+              className="inline-flex h-[36px] items-center gap-[7px] rounded-[8px] border border-[#d6dae0] bg-white px-[12px] text-[13.4px] font-medium text-[#0f172a] transition hover:border-[#0b2a6b] hover:text-[#0b2a6b] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <SquareArrowOutUpRight className="h-[16px] w-[16px]" /> Export
+            </button>
+            <button
+              type="button"
+              onClick={() => setNewEnquiryKey(Date.now())}
+              className="inline-flex h-[36px] items-center gap-[7px] rounded-[8px] bg-[#0b2a6b] px-[14px] text-[13.4px] font-medium text-white shadow-sm transition hover:bg-[#124f2f]"
+            >
+              <Plus className="h-[17px] w-[17px]" /> New Enquiry
+            </button>
           </div>
+        </div>
 
-          {/* Active filter chips */}
-          {chips.length > 0 && (
-            <div className="mt-[8px] flex flex-wrap items-center gap-[8px]">
-              {chips.map((c) => (
-                <span key={c.key} className="inline-flex h-[26px] items-center gap-[6px] rounded-full border border-[#cfe9d6] bg-[#eefaf1] pl-[10px] pr-[4px] text-[12.4px] font-medium text-[#0b2a6b]">
-                  {c.label}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      c.clear();
-                      setPage(1);
-                    }}
-                    aria-label={`Remove ${c.label}`}
-                    className="grid h-[18px] w-[18px] place-items-center rounded-full hover:bg-[#d3eedb]"
-                  >
-                    <X className="h-[12px] w-[12px]" />
-                  </button>
-                </span>
-              ))}
-              <button type="button" onClick={clearAll} className="px-[4px] text-[12.4px] font-medium text-[#dc2626] hover:underline">
-                Clear all
-              </button>
-            </div>
-          )}
-
-          {/* Bulk actions */}
-          {selectedRows.length > 0 && (
-            <div className="mt-[10px] flex h-[42px] items-center gap-[12px] rounded-[8px] border border-[#cfe9d6] bg-[#eefaf1] px-[12px] text-[13.1px]">
-              <span className="font-semibold text-[#0b2a6b]">{selectedRows.length} selected</span>
-              {!allMatchingSelected && pageAllSelected && rows.length > pageRows.length && (
-                <button type="button" onClick={() => setSelected((prev) => new Set([...prev, ...rows.map((r) => r.id)]))} className="font-medium text-[#0b2a6b] underline underline-offset-2 hover:text-[#124f2f]">
-                  Select all {rows.length} matching
-                </button>
-              )}
-              <span className="h-[18px] w-px bg-[#cfe9d6]" />
-              <label className="relative">
-                <select
-                  value=""
-                  onChange={(e) => {
-                    const owner = e.target.value;
-                    const ids = selectedRows.map((r) => r.id);
-                    const undo = snapshot(ids);
-                    assign(ids, owner);
-                    ids.forEach((id) => log(id, { kind: "event", text: `Assigned to ${owner}` }));
-                    notify(`${ids.length} assigned to ${owner}`, undo);
-                  }}
-                  aria-label="Assign selected to"
-                  className="h-[30px] cursor-pointer appearance-none rounded-[6px] border border-[#f5c27a] bg-white pl-[10px] pr-[28px] text-[12.6px] font-medium text-[#d97706] outline-none"
-                >
-                  <option value="" disabled>
-                    Assign to…
-                  </option>
-                  {owners.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-[8px] top-1/2 h-[14px] w-[14px] -translate-y-1/2 text-[#d97706]" />
-              </label>
-              <label className="relative">
-                <select
-                  value=""
-                  onChange={(e) => {
-                    const priority = e.target.value as Priority;
-                    const ids = selectedRows.map((r) => r.id);
-                    const undo = snapshot(ids);
-                    setPriority(ids, priority);
-                    notify(`Priority set to ${priority} for ${ids.length}`, undo);
-                  }}
-                  aria-label="Set priority for selected"
-                  className="h-[30px] cursor-pointer appearance-none rounded-[6px] border border-[#dfe3e8] bg-white pl-[10px] pr-[28px] text-[12.6px] font-medium text-[#0f172a] outline-none"
-                >
-                  <option value="" disabled>
-                    Set priority…
-                  </option>
-                  {(["High", "Medium", "Low"] as const).map((p) => (
-                    <option key={p} value={p}>
-                      {p}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-[8px] top-1/2 h-[14px] w-[14px] -translate-y-1/2 text-[#334155]" />
-              </label>
+        {/* ── Summary cards — each one filters the table ── */}
+        <div className="grid grid-cols-2 gap-[12px] xl:grid-cols-4">
+          {SUMMARY.map((c) => {
+            const Icon = c.icon;
+            const active = quick === c.key;
+            return (
               <button
+                key={c.key}
                 type="button"
+                aria-pressed={active}
                 onClick={() => {
-                  const ids = selectedRows.filter((r) => r.status !== "Resolved").map((r) => r.id);
-                  if (!ids.length) return notify("Selected records are already resolved");
-                  setConfirm({
-                    title: `Resolve ${ids.length} record${ids.length === 1 ? "" : "s"}?`,
-                    body: "Their pending follow-ups will be cleared. Visitors are not sent an update — use Close / Resolve on a single record for that.",
-                    confirmLabel: "Resolve",
-                    run: () => {
-                      const undo = snapshot(ids);
-                      resolve(ids);
-                      ids.forEach((id) => log(id, { kind: "event", text: "Resolved (bulk action)" }));
-                      notify(`${ids.length} resolved`, undo);
-                    },
-                  });
+                  setQuick(active ? null : c.key);
+                  setPage(1);
                 }}
-                className="inline-flex h-[30px] items-center gap-[6px] rounded-[6px] border border-[#15803d] bg-white px-[10px] text-[12.6px] font-medium text-[#15803d] hover:bg-[#f3fbf5]"
+                className={`group flex h-[84px] items-center gap-[14px] rounded-[12px] border px-[14px] text-left transition hover:-translate-y-px hover:shadow-md ${c.cardClass} ${active ? `ring-2 ${c.ring}` : ""}`}
               >
-                <Check className="h-[14px] w-[14px]" /> Resolve
-              </button>
-              <button
-                type="button"
-                onClick={() => exportCsv(selectedRows, "inbox-selected.csv")}
-                className="inline-flex h-[30px] items-center gap-[6px] rounded-[6px] border border-[#dfe3e8] bg-white px-[10px] text-[12.6px] font-medium text-[#0f172a] hover:border-[#0b2a6b]"
-              >
-                <SquareArrowOutUpRight className="h-[14px] w-[14px]" /> Export
-              </button>
-              <button type="button" onClick={() => setSelected(new Set())} className="ml-auto inline-flex items-center gap-[5px] text-[12.6px] font-medium text-[#475569] hover:text-[#0f172a]">
-                <X className="h-[14px] w-[14px]" /> Clear selection
-              </button>
-            </div>
-          )}
-
-          {/* Table */}
-          <div className="mt-[10px]">
-            <div className="text-[13.1px]">
-              <div className={`${GRID} rounded-[6px] bg-[#f5f7f6] px-[12px] py-[7px] text-[13.1px] font-medium text-[#334155]`}>
-                <input
-                  type="checkbox"
-                  checked={pageAllSelected}
-                  ref={(el) => {
-                    if (el) el.indeterminate = pageSomeSelected && !pageAllSelected;
-                  }}
-                  onChange={togglePage}
-                  disabled={loading || loadError || pageRows.length === 0}
-                  aria-label="Select all on this page"
-                  className="h-[19px] w-[19px] cursor-pointer rounded-[4px] accent-[#0b2a6b]"
-                />
-                {sortHeader("name", "Visitor")}
-                <span>Type / Topic</span>
-                {sortHeader("assignedTo", "Assigned To")}
-                {sortHeader("status", "Status")}
-                {sortHeader("priority", "Priority")}
-                <span>Next Follow-up</span>
-                {sortHeader("minutesAgo", "Last Activity")}
-                <span>Actions</span>
-              </div>
-
-              {loading ? (
-                Array.from({ length: 6 }, (_, i) => (
-                  <div key={i} className={`${GRID} h-[50px] border-b border-[#eef0f2] px-[12px]`} aria-hidden="true">
-                    <span className="h-[17px] w-[17px] rounded-[4px] bg-[#eef0f2]" />
-                    <span className="flex items-center gap-[12px]">
-                      <span className="h-[34px] w-[34px] animate-pulse rounded-full bg-[#eef0f2]" />
-                      <span className="h-[12px] w-[100px] animate-pulse rounded bg-[#eef0f2]" />
-                    </span>
-                    {[170, 120, 110, 60, 120, 70, 68].map((w, j) => (
-                      <span key={j} className="animate-pulse rounded bg-[#eef0f2]" style={{ height: 12, width: w }} />
-                    ))}
-                  </div>
-                ))
-              ) : loadError ? (
-                <div role="alert" className="flex flex-col items-center py-[36px] text-center">
-                  <span className="grid h-[52px] w-[52px] place-items-center rounded-full bg-[#fdecec] text-[#dc2626]">
-                    <AlertTriangle className="h-[24px] w-[24px]" />
+                <span className={`grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full border bg-white ${c.iconClass}`}>
+                  <Icon className="h-[20px] w-[20px]" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[11.2px] font-semibold text-[#0f172a]">{c.title}</span>
+                  <span className={`mt-[3px] block text-[24.5px] font-semibold leading-none ${c.valueClass}`}>
+                    {loading ? <span className="inline-block h-[22px] w-[34px] animate-pulse rounded-[4px] bg-black/10 align-middle" /> : loadError ? "—" : summaryCount(c.key)}
                   </span>
-                  <p className="mt-[10px] text-[14.6px] font-semibold text-[#0f172a]">Couldn’t load conversations</p>
-                  <p className="mt-[2px] text-[13.1px] text-[#64748b]">Something went wrong while fetching the inbox. Check your connection and try again.</p>
-                  <button
-                    type="button"
-                    onClick={showLoading}
-                    className="mt-[12px] inline-flex h-[32px] items-center gap-[7px] rounded-[7px] bg-[#0b2a6b] px-[14px] text-[12.6px] font-semibold text-white hover:bg-[#124f2f]"
-                  >
-                    <RefreshCw className="h-[14px] w-[14px]" /> Retry
-                  </button>
-                </div>
-              ) : pageRows.length === 0 ? (
-                <div className="flex flex-col items-center py-[36px] text-center">
-                  <span className="grid h-[52px] w-[52px] place-items-center rounded-full bg-[#f1f5f3] text-[#64748b]">
-                    <SearchX className="h-[24px] w-[24px]" />
-                  </span>
-                  <p className="mt-[10px] text-[14.6px] font-semibold text-[#0f172a]">No records found</p>
-                  <p className="mt-[2px] text-[13.1px] text-[#64748b]">
-                    {anyFilter || tab !== "all" ? "Nothing matches these filters in the selected date range." : `No conversations or enquiries for “${range}”.`}
-                  </p>
-                  <div className="mt-[12px] flex gap-[8px]">
-                    {(anyFilter || tab !== "all") && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          clearAll();
-                          setTab("all");
-                        }}
-                        className="h-[32px] rounded-[7px] border border-[#dfe3e8] bg-white px-[14px] text-[12.6px] font-medium hover:border-[#0b2a6b]"
-                      >
-                        Clear filters
-                      </button>
-                    )}
-                    {range !== "All Time" && (
-                      <button type="button" onClick={() => changeRange("All Time")} className="h-[32px] rounded-[7px] bg-[#0b2a6b] px-[14px] text-[12.6px] font-semibold text-white hover:bg-[#124f2f]">
-                        Show all time
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ) : (
-                pageRows.map((r) => {
-                  const status = STATUS_STYLE[r.status];
-                  const unassigned = r.assignedTo === "Unassigned";
-                  const action = actionFor(r);
-                  const ChannelIcon = CHANNEL_ICON[r.channel];
-                  return (
-                    <div
-                      key={r.id}
-                      role="button"
-                      tabIndex={0}
-                      onClick={() => openDetail(r.id)}
-                      onKeyDown={(e) => {
-                        if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
-                          e.preventDefault();
-                          openDetail(r.id);
-                        }
-                      }}
-                      aria-label={`Open ${r.name}`}
-                      className={`${GRID} h-[50px] cursor-pointer border-b border-[#eef0f2] px-[12px] outline-none transition last:border-b-0 hover:bg-[#f8faf9] focus-visible:bg-[#f1f7ee] ${
-                        selected.has(r.id) ? "bg-[#f6fbf7]" : ""
-                      }`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={selected.has(r.id)}
-                        onClick={(e) => e.stopPropagation()}
-                        onChange={() => toggle(r.id)}
-                        aria-label={`Select ${r.name}`}
-                        className="h-[19px] w-[19px] cursor-pointer rounded-[4px] accent-[#0b2a6b]"
-                      />
-                      <span className="flex min-w-0 items-center gap-[12px]">
-                        <span className="relative shrink-0">
-                          <span className={`grid h-[34px] w-[34px] place-items-center rounded-full text-[12.4px] font-medium text-white ${r.avatar}`}>{r.initials}</span>
-                          {r.unread && <span title="Unread message" className="absolute -right-[1px] -top-[1px] h-[11px] w-[11px] rounded-full border-2 border-white bg-[#16a34a]" />}
-                        </span>
-                        <span className="min-w-0">
-                          <span className={`block truncate text-[#0f172a] ${r.unread ? "font-semibold" : ""}`}>{r.name}</span>
-                          <span className={`mt-[2px] inline-block rounded-[5px] px-[8px] py-0 text-[10.8px] font-medium ${TAG_CLASS[r.tag]}`}>{r.tag}</span>
-                        </span>
-                      </span>
-                      <span className="min-w-0 pr-[12px]">
-                        <span className="flex min-w-0 items-center gap-[6px] text-[#0f172a]">
-                          <span title={r.channel} className="shrink-0 text-[#64748b]">
-                            <ChannelIcon className="h-[14px] w-[14px]" />
-                          </span>
-                          <span className="truncate">
-                            {r.type} / {r.topic}
-                          </span>
-                        </span>
-                        <span className="mt-[1px] block truncate text-[12.4px] text-[#64748b]">{r.detail}</span>
-                      </span>
-                      <span className="flex min-w-0 items-center gap-[10px] pr-[8px] text-[#0f172a]">
-                        <UserRound className={`h-[18px] w-[18px] shrink-0 ${unassigned ? "text-[#ea7a0c]" : "text-[#334155]"}`} />
-                        <span className={`truncate ${unassigned ? "text-[#d97706]" : ""}`}>{r.assignedTo}</span>
-                      </span>
-                      <span>
-                        <span className={`inline-flex h-[28px] w-[134px] items-center gap-[8px] rounded-[6px] px-[12px] font-medium leading-tight ${status.className}`}>
-                          {status.icon}
-                          {r.status}
-                        </span>
-                      </span>
-                      <span>
-                        <span className={`inline-flex h-[24px] items-center gap-[5px] rounded-[6px] px-[8px] text-[12.4px] font-medium ${PRIORITY_CLASS[r.priority]}`}>
-                          <Flag className="h-[12px] w-[12px]" /> {r.priority}
-                        </span>
-                      </span>
-                      <span className="min-w-0 pr-[8px]">
-                        <FollowUpCell value={r.followUp} />
-                      </span>
-                      <span className="text-[#475569]">{ago(r.minutesAgo)}</span>
-                      <span className="flex items-center gap-[10px]" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-                        <button
-                          type="button"
-                          onClick={() => (action === "Assign" ? setReassignId(r.id) : openDetail(r.id))}
-                          className={`inline-flex h-[30px] w-[68px] items-center justify-center rounded-[6px] border bg-white text-[13.1px] font-medium transition ${ACTION_CLASS[action]}`}
-                        >
-                          {action}
-                        </button>
-                        <span className="relative">
-                          <button
-                            type="button"
-                            id={`menu-trigger-${r.id}`}
-                            onClick={(e) => openMenu(r.id, e.currentTarget)}
-                            aria-label={`More actions for ${r.name}`}
-                            aria-haspopup="menu"
-                            aria-expanded={menuId === r.id}
-                            className="grid h-[28px] w-[22px] place-items-center rounded-[4px] text-[#334155] hover:bg-slate-100 hover:text-[#0f172a]"
-                          >
-                            <MoreVertical className="h-[19px] w-[19px]" />
-                          </button>
-                          {menuId === r.id && (
-                            <>
-                              <button type="button" aria-label="Close menu" className="fixed inset-0 z-10 cursor-default" onClick={() => setMenuId(null)} />
-                              <span
-                                ref={menuRef}
-                                role="menu"
-                                aria-label={`Actions for ${r.name}`}
-                                onKeyDown={menuKeys}
-                                className={`absolute right-0 z-20 block w-[200px] ${menuUp ? "bottom-full mb-[4px]" : "top-full mt-[4px]"}`}
-                              >
-                              <span className="block overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white py-[4px] text-[13.1px] shadow-lg">
-                                {[
-                                  { label: "View details", run: () => openDetail(r.id) },
-                                  {
-                                    label: unassigned ? "Assign" : "Reassign",
-                                    run: () => {
-                                      setMenuId(null);
-                                      setReassignId(r.id);
-                                    },
-                                  },
-                                  { label: "Add internal note", run: () => openDetail(r.id, "note") },
-                                ].map((item) => (
-                                  <button key={item.label} type="button" role="menuitem" onClick={item.run} className={MENU_ITEM}>
-                                    {item.label}
-                                  </button>
-                                ))}
-                                <span className="flex items-center gap-[6px] px-[12px] py-[6px]">
-                                  <span className="text-[12.4px] text-[#64748b]">Priority</span>
-                                  {(["High", "Medium", "Low"] as const).map((p) => (
-                                    <button
-                                      key={p}
-                                      type="button"
-                                      onClick={() => {
-                                        setMenuId(null);
-                                        if (p === r.priority) return;
-                                        const undo = snapshot([r.id]);
-                                        setPriority([r.id], p);
-                                        notify(`${r.name}: priority set to ${p}`, undo);
-                                      }}
-                                      role="menuitemradio"
-                                      aria-checked={p === r.priority}
-                                      aria-label={`Priority ${p}`}
-                                      className={`rounded-[5px] px-[6px] py-[1px] text-[11.6px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-[#0b2a6b] ${p === r.priority ? `${PRIORITY_CLASS[p]} ring-1 ring-current` : "text-[#475569] hover:bg-slate-100"}`}
-                                    >
-                                      {p}
-                                    </button>
-                                  ))}
-                                </span>
-                                {r.status !== "Resolved" && (
-                                  <button
-                                    type="button"
-                                    role="menuitem"
-                                    onClick={() => {
-                                      setMenuId(null);
-                                      setResolveId(r.id);
-                                    }}
-                                    className={MENU_ITEM}
-                                  >
-                                    Close / Resolve
-                                  </button>
-                                )}
-                                <span className="my-[4px] block h-px bg-[#eef0f2]" />
-                                <button
-                                  type="button"
-                                  role="menuitem"
-                                  onClick={() => markSpam(r)}
-                                  className="flex w-full items-center gap-[8px] px-[12px] py-[7px] text-left text-[#dc2626] outline-none hover:bg-[#fdf2f2] focus-visible:bg-[#fdf2f2]"
-                                >
-                                  <Ban className="h-[14px] w-[14px]" /> Mark as spam
-                                </button>
-                              </span>
-                              </span>
-                            </>
-                          )}
-                        </span>
-                      </span>
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </div>
+                  <span className="mt-[5px] block text-[12.6px] text-[#475569]">{active ? "Showing in table — click to clear" : c.note}</span>
+                </span>
+                {active ? <X className="h-[17px] w-[17px] shrink-0 text-[#334155]" /> : <ChevronRight className="h-[17px] w-[17px] shrink-0 text-[#334155] transition group-hover:translate-x-0.5" />}
+              </button>
+            );
+          })}
+        </div>
 
-          {/* Pagination */}
-          <div className="mt-[10px] flex items-center justify-between gap-3 text-[13.1px] text-[#475569]">
-            <span>
-              {loading ? "Loading…" : rows.length ? `Showing ${firstShown} – ${lastShown} of ${rows.length} record${rows.length === 1 ? "" : "s"}` : "0 records"}
-            </span>
-            <div className="flex flex-wrap items-center gap-[10px]">
-              <span>Rows per page:</span>
-              <label className="relative">
-                <select
-                  value={perPage}
-                  onChange={(e) => {
-                    setPerPage(Number(e.target.value));
+        {/* ── Conversations table ── */}
+        <div className="mt-[12px] rounded-[12px] border border-[#e3e8e4] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+          <div className="flex items-end justify-between gap-x-4 border-b border-[#eef0f2] px-[16px] pt-[8px]">
+            <p className="pb-[10px] text-[16.6px] font-semibold tracking-[-0.01em] text-[#0b1b3f]">All Conversations &amp; Enquiries</p>
+            <div className="flex items-end gap-[14px]">
+              {TABS.map((t) => (
+                <button
+                  key={t.key}
+                  type="button"
+                  onClick={() => {
+                    setTab(t.key);
                     setPage(1);
                   }}
-                  aria-label="Rows per page"
-                  className="h-[28px] cursor-pointer appearance-none rounded-[6px] border border-[#dfe3e8] bg-white pl-[10px] pr-[30px] text-[12.6px] font-medium text-[#0f172a] outline-none focus:border-[#0b2a6b]"
-                >
-                  {[10, 25, 50].map((n) => (
-                    <option key={n} value={n}>
-                      {n}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-[9px] top-1/2 h-[14px] w-[14px] -translate-y-1/2 text-[#334155]" />
-              </label>
-              <div className="ml-[16px] flex items-center gap-[8px]">
-                <button
-                  type="button"
-                  onClick={() => setPage(Math.max(1, current - 1))}
-                  disabled={current === 1}
-                  aria-label="Previous page"
-                  className="grid h-[27px] w-[27px] place-items-center rounded-[6px] border border-[#dfe3e8] bg-white text-[#334155] hover:border-[#0b2a6b] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#dfe3e8]"
-                >
-                  <ChevronLeft className="h-[15px] w-[15px]" />
-                </button>
-                {pageList(current, pageCount).map((n, i) =>
-                  n === "gap" ? (
-                    <span key={`gap-${i}`} className="w-[16px] text-center text-[#94a3b8]">
-                      …
-                    </span>
-                  ) : (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => setPage(n)}
-                    aria-current={current === n ? "page" : undefined}
-                    className={`grid h-[27px] w-[27px] place-items-center rounded-[6px] border text-[13.1px] font-medium transition ${
-                      current === n ? "border-[#0b2a6b] bg-[#0b2a6b] text-white" : "border-[#dfe3e8] bg-white text-[#334155] hover:border-[#0b2a6b]"
+                  className={`border-b-[3px] px-[14px] pb-[9px] text-[13.1px] transition ${tab === t.key ? "border-[#0b2a6b] font-semibold text-[#0b2a6b]" : "border-transparent text-[#334155] hover:text-[#0b2a6b]"
                     }`}
-                  >
-                    {n}
-                  </button>
-                  )
-                )}
-                <button
-                  type="button"
-                  onClick={() => setPage(Math.min(pageCount, current + 1))}
-                  disabled={current === pageCount}
-                  aria-label="Next page"
-                  className="grid h-[27px] w-[27px] place-items-center rounded-[6px] border border-[#dfe3e8] bg-white text-[#334155] hover:border-[#0b2a6b] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#dfe3e8]"
                 >
-                  <ChevronRight className="h-[15px] w-[15px]" />
+                  {t.label} ({loading ? "…" : loadError ? "—" : tabCount(t.key)})
                 </button>
-              </div>
+              ))}
             </div>
           </div>
 
-          {/* Attention bar — hidden once nothing is overdue or unassigned */}
-          {!loading && overdueCount + unassignedCount > 0 && (
-            <div className="mt-[16px] flex h-[46px] items-center justify-between gap-2 rounded-[8px] bg-[#fdf2f2] px-[10px]">
-              <span className="flex items-center gap-[14px] text-[14.6px] font-medium text-[#dc2626]">
-                <span className="grid h-[24px] w-[24px] place-items-center rounded-full bg-[#dc2626] text-white">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" className="h-[14px] w-[14px]" aria-hidden="true">
-                    <path d="M12 6v8M12 18.5h.01" />
-                  </svg>
-                </span>
-                {overdueCount} overdue repl{overdueCount === 1 ? "y" : "ies"} <span className="text-[#dc2626]">•</span> {unassignedCount} unassigned enquir{unassignedCount === 1 ? "y" : "ies"}
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  clearAll();
-                  setTab("all");
-                  setQuick("attention");
-                  setSort({ key: "priority", dir: "asc" });
-                }}
-                className="inline-flex items-center gap-[8px] pr-[6px] text-[13.6px] font-medium text-[#dc2626] hover:underline"
-              >
-                Review Now <ArrowRight className="h-[14px] w-[14px]" />
-              </button>
+          <div className="px-[14px] pb-[10px] pt-[10px]">
+            {/* Search + filters */}
+            <div className="flex items-center gap-[12px]">
+              <label className="relative min-w-0 flex-1">
+                <Search className="pointer-events-none absolute left-[14px] top-1/2 h-[16px] w-[16px] -translate-y-1/2 text-[#475569]" />
+                <input
+                  value={search}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setPage(1);
+                  }}
+                  placeholder="Search name, mobile, email or message..."
+                  className="h-[36px] w-full rounded-[8px] border border-[#dfe3e8] bg-white pl-[40px] pr-[34px] text-[13.1px] text-[#0f172a] outline-none transition placeholder:text-[#64748b] focus:border-[#0b2a6b] focus:ring-2 focus:ring-[#0b2a6b]/15"
+                />
+                {search && (
+                  <button type="button" onClick={() => setSearch("")} aria-label="Clear search" className="absolute right-[8px] top-1/2 grid h-[22px] w-[22px] -translate-y-1/2 place-items-center rounded-full text-[#64748b] hover:bg-slate-100">
+                    <X className="h-[14px] w-[14px]" />
+                  </button>
+                )}
+              </label>
+              {(Object.keys(FILTER_LABELS) as FilterKey[]).map((k) => (
+                <label key={k} className="relative">
+                  <select
+                    value={filters[k]}
+                    onChange={(e) => {
+                      setFilters((prev) => ({ ...prev, [k]: e.target.value }));
+                      setPage(1);
+                    }}
+                    aria-label={FILTER_LABELS[k]}
+                    className={selectClass(!!filters[k])}
+                  >
+                    <option value="">{FILTER_LABELS[k]}</option>
+                    {filterOptions[k].map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-[16px] top-1/2 h-[16px] w-[16px] -translate-y-1/2 text-[#334155]" />
+                </label>
+              ))}
+
+              {/* More filters */}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setMoreOpen((o) => !o)}
+                  aria-expanded={moreOpen}
+                  className={`inline-flex h-[36px] items-center gap-[8px] rounded-[8px] border bg-white px-[16px] text-[13.1px] transition hover:border-[#0b2a6b] ${moreCount ? "border-[#0b2a6b] font-medium text-[#0b2a6b]" : "border-[#dfe3e8] text-[#0f172a]"
+                    }`}
+                >
+                  <Filter className="h-[17px] w-[17px]" /> More Filters
+                  {moreCount > 0 && <span className="grid h-[19px] min-w-[19px] place-items-center rounded-full bg-[#0b2a6b] px-[5px] text-[11.2px] font-semibold text-white">{moreCount}</span>}
+                </button>
+                {moreOpen && (
+                  <>
+                    <button type="button" aria-label="Close filters" className="fixed inset-0 z-10 cursor-default" onClick={() => setMoreOpen(false)} />
+                    <div className="absolute right-0 top-full z-20 mt-[6px] w-[280px] rounded-[10px] border border-[#e5e7eb] bg-white p-[14px] shadow-lg">
+                      <p className="text-[13.4px] font-semibold text-[#0f172a]">More filters</p>
+                      {(
+                        [
+                          { k: "channel", label: "Channel", options: Object.keys(CHANNEL_ICON) },
+                          { k: "tag", label: "Visitor", options: Object.keys(TAG_CLASS) },
+                        ] as const
+                      ).map((f) => (
+                        <label key={f.k} className="mt-[10px] block">
+                          <span className="mb-[3px] block text-[12.4px] text-[#475569]">{f.label}</span>
+                          <span className="relative block">
+                            <select
+                              value={more[f.k]}
+                              onChange={(e) => {
+                                setMore((p) => ({ ...p, [f.k]: e.target.value }));
+                                setPage(1);
+                              }}
+                              className={`${selectClass(!!more[f.k])} w-full`}
+                            >
+                              <option value="">Any</option>
+                              {f.options.map((o) => (
+                                <option key={o} value={o}>
+                                  {o}
+                                </option>
+                              ))}
+                            </select>
+                            <ChevronDown className="pointer-events-none absolute right-[14px] top-1/2 h-[16px] w-[16px] -translate-y-1/2 text-[#334155]" />
+                          </span>
+                        </label>
+                      ))}
+                      <label className="mt-[12px] flex cursor-pointer items-center gap-[10px] text-[13.1px] text-[#0f172a]">
+                        <input
+                          type="checkbox"
+                          checked={more.unreadOnly}
+                          onChange={() => {
+                            setMore((p) => ({ ...p, unreadOnly: !p.unreadOnly }));
+                            setPage(1);
+                          }}
+                          className="h-[17px] w-[17px] cursor-pointer accent-[#0b2a6b]"
+                        />
+                        Unread only
+                      </label>
+                      <div className="mt-[14px] flex justify-between">
+                        <button type="button" onClick={() => setMore(NO_MORE)} disabled={moreCount === 0} className="text-[12.6px] font-medium text-[#475569] hover:text-[#0f172a] disabled:opacity-40">
+                          Reset
+                        </button>
+                        <button type="button" onClick={() => setMoreOpen(false)} className="h-[32px] rounded-[7px] bg-[#0b2a6b] px-[14px] text-[12.6px] font-semibold text-white hover:bg-[#124f2f]">
+                          Done
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
             </div>
-          )}
 
-          <p className="mt-[14px] flex items-center gap-[10px] px-[8px] text-[13.1px] text-[#475569]">
-            <Info className="h-[18px] w-[18px]" /> Click a record to view chat history, reply, assign responsibility or update status.
-          </p>
+            {/* Active filter chips */}
+            {chips.length > 0 && (
+              <div className="mt-[8px] flex flex-wrap items-center gap-[8px]">
+                {chips.map((c) => (
+                  <span key={c.key} className="inline-flex h-[26px] items-center gap-[6px] rounded-full border border-[#cfe9d6] bg-[#eefaf1] pl-[10px] pr-[4px] text-[12.4px] font-medium text-[#0b2a6b]">
+                    {c.label}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        c.clear();
+                        setPage(1);
+                      }}
+                      aria-label={`Remove ${c.label}`}
+                      className="grid h-[18px] w-[18px] place-items-center rounded-full hover:bg-[#d3eedb]"
+                    >
+                      <X className="h-[12px] w-[12px]" />
+                    </button>
+                  </span>
+                ))}
+                <button type="button" onClick={clearAll} className="px-[4px] text-[12.4px] font-medium text-[#dc2626] hover:underline">
+                  Clear all
+                </button>
+              </div>
+            )}
+
+            {/* Bulk actions */}
+            {selectedRows.length > 0 && (
+              <div className="mt-[10px] flex h-[42px] items-center gap-[12px] rounded-[8px] border border-[#cfe9d6] bg-[#eefaf1] px-[12px] text-[13.1px]">
+                <span className="font-semibold text-[#0b2a6b]">{selectedRows.length} selected</span>
+                {!allMatchingSelected && pageAllSelected && rows.length > pageRows.length && (
+                  <button type="button" onClick={() => setSelected((prev) => new Set([...prev, ...rows.map((r) => r.id)]))} className="font-medium text-[#0b2a6b] underline underline-offset-2 hover:text-[#124f2f]">
+                    Select all {rows.length} matching
+                  </button>
+                )}
+                <span className="h-[18px] w-px bg-[#cfe9d6]" />
+                <label className="relative">
+                  <select
+                    value=""
+                    onChange={(e) => {
+                      const owner = e.target.value;
+                      const ids = selectedRows.map((r) => r.id);
+                      const undo = snapshot(ids);
+                      assign(ids, owner);
+                      ids.forEach((id) => log(id, { kind: "event", text: `Assigned to ${owner}` }));
+                      notify(`${ids.length} assigned to ${owner}`, undo);
+                    }}
+                    aria-label="Assign selected to"
+                    className="h-[30px] cursor-pointer appearance-none rounded-[6px] border border-[#f5c27a] bg-white pl-[10px] pr-[28px] text-[12.6px] font-medium text-[#d97706] outline-none"
+                  >
+                    <option value="" disabled>
+                      Assign to…
+                    </option>
+                    {owners.map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-[8px] top-1/2 h-[14px] w-[14px] -translate-y-1/2 text-[#d97706]" />
+                </label>
+                <label className="relative">
+                  <select
+                    value=""
+                    onChange={(e) => {
+                      const priority = e.target.value as Priority;
+                      const ids = selectedRows.map((r) => r.id);
+                      const undo = snapshot(ids);
+                      setPriority(ids, priority);
+                      notify(`Priority set to ${priority} for ${ids.length}`, undo);
+                    }}
+                    aria-label="Set priority for selected"
+                    className="h-[30px] cursor-pointer appearance-none rounded-[6px] border border-[#dfe3e8] bg-white pl-[10px] pr-[28px] text-[12.6px] font-medium text-[#0f172a] outline-none"
+                  >
+                    <option value="" disabled>
+                      Set priority…
+                    </option>
+                    {(["High", "Medium", "Low"] as const).map((p) => (
+                      <option key={p} value={p}>
+                        {p}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-[8px] top-1/2 h-[14px] w-[14px] -translate-y-1/2 text-[#334155]" />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const ids = selectedRows.filter((r) => r.status !== "Resolved").map((r) => r.id);
+                    if (!ids.length) return notify("Selected records are already resolved");
+                    setConfirm({
+                      title: `Resolve ${ids.length} record${ids.length === 1 ? "" : "s"}?`,
+                      body: "Their pending follow-ups will be cleared. Visitors are not sent an update — use Close / Resolve on a single record for that.",
+                      confirmLabel: "Resolve",
+                      run: () => {
+                        const undo = snapshot(ids);
+                        resolve(ids);
+                        ids.forEach((id) => log(id, { kind: "event", text: "Resolved (bulk action)" }));
+                        notify(`${ids.length} resolved`, undo);
+                      },
+                    });
+                  }}
+                  className="inline-flex h-[30px] items-center gap-[6px] rounded-[6px] border border-[#15803d] bg-white px-[10px] text-[12.6px] font-medium text-[#15803d] hover:bg-[#f3fbf5]"
+                >
+                  <Check className="h-[14px] w-[14px]" /> Resolve
+                </button>
+                <button
+                  type="button"
+                  onClick={() => exportCsv(selectedRows, "inbox-selected.csv")}
+                  className="inline-flex h-[30px] items-center gap-[6px] rounded-[6px] border border-[#dfe3e8] bg-white px-[10px] text-[12.6px] font-medium text-[#0f172a] hover:border-[#0b2a6b]"
+                >
+                  <SquareArrowOutUpRight className="h-[14px] w-[14px]" /> Export
+                </button>
+                <button type="button" onClick={() => setSelected(new Set())} className="ml-auto inline-flex items-center gap-[5px] text-[12.6px] font-medium text-[#475569] hover:text-[#0f172a]">
+                  <X className="h-[14px] w-[14px]" /> Clear selection
+                </button>
+              </div>
+            )}
+
+            {/* Table */}
+            <div className="mt-[10px]">
+              <div className="text-[13.1px]">
+                <div className={`${GRID} rounded-[6px] bg-[#f5f7f6] px-[12px] py-[7px] text-[13.1px] font-medium text-[#334155]`}>
+                  <input
+                    type="checkbox"
+                    checked={pageAllSelected}
+                    ref={(el) => {
+                      if (el) el.indeterminate = pageSomeSelected && !pageAllSelected;
+                    }}
+                    onChange={togglePage}
+                    disabled={loading || loadError || pageRows.length === 0}
+                    aria-label="Select all on this page"
+                    className="h-[19px] w-[19px] cursor-pointer rounded-[4px] accent-[#0b2a6b]"
+                  />
+                  {sortHeader("name", "Visitor")}
+                  <span>Type / Topic</span>
+                  {sortHeader("assignedTo", "Assigned To")}
+                  {sortHeader("status", "Status")}
+                  {sortHeader("priority", "Priority")}
+                  <span>Next Follow-up</span>
+                  {sortHeader("minutesAgo", "Last Activity")}
+                  <span>Actions</span>
+                </div>
+
+                {loading ? (
+                  Array.from({ length: 6 }, (_, i) => (
+                    <div key={i} className={`${GRID} h-[50px] border-b border-[#eef0f2] px-[12px]`} aria-hidden="true">
+                      <span className="h-[17px] w-[17px] rounded-[4px] bg-[#eef0f2]" />
+                      <span className="flex items-center gap-[12px]">
+                        <span className="h-[34px] w-[34px] animate-pulse rounded-full bg-[#eef0f2]" />
+                        <span className="h-[12px] w-[100px] animate-pulse rounded bg-[#eef0f2]" />
+                      </span>
+                      {[170, 120, 110, 60, 120, 70, 68].map((w, j) => (
+                        <span key={j} className="animate-pulse rounded bg-[#eef0f2]" style={{ height: 12, width: w }} />
+                      ))}
+                    </div>
+                  ))
+                ) : loadError ? (
+                  <div role="alert" className="flex flex-col items-center py-[36px] text-center">
+                    <span className="grid h-[52px] w-[52px] place-items-center rounded-full bg-[#fdecec] text-[#dc2626]">
+                      <AlertTriangle className="h-[24px] w-[24px]" />
+                    </span>
+                    <p className="mt-[10px] text-[14.6px] font-semibold text-[#0f172a]">Couldn’t load conversations</p>
+                    <p className="mt-[2px] text-[13.1px] text-[#64748b]">Something went wrong while fetching the inbox. Check your connection and try again.</p>
+                    <button
+                      type="button"
+                      onClick={showLoading}
+                      className="mt-[12px] inline-flex h-[32px] items-center gap-[7px] rounded-[7px] bg-[#0b2a6b] px-[14px] text-[12.6px] font-semibold text-white hover:bg-[#124f2f]"
+                    >
+                      <RefreshCw className="h-[14px] w-[14px]" /> Retry
+                    </button>
+                  </div>
+                ) : pageRows.length === 0 ? (
+                  <div className="flex flex-col items-center py-[36px] text-center">
+                    <span className="grid h-[52px] w-[52px] place-items-center rounded-full bg-[#f1f5f3] text-[#64748b]">
+                      <SearchX className="h-[24px] w-[24px]" />
+                    </span>
+                    <p className="mt-[10px] text-[14.6px] font-semibold text-[#0f172a]">No records found</p>
+                    <p className="mt-[2px] text-[13.1px] text-[#64748b]">
+                      {anyFilter || tab !== "all" ? "Nothing matches these filters in the selected date range." : `No conversations or enquiries for “${range}”.`}
+                    </p>
+                    <div className="mt-[12px] flex gap-[8px]">
+                      {(anyFilter || tab !== "all") && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            clearAll();
+                            setTab("all");
+                          }}
+                          className="h-[32px] rounded-[7px] border border-[#dfe3e8] bg-white px-[14px] text-[12.6px] font-medium hover:border-[#0b2a6b]"
+                        >
+                          Clear filters
+                        </button>
+                      )}
+                      {range !== "All Time" && (
+                        <button type="button" onClick={() => changeRange("All Time")} className="h-[32px] rounded-[7px] bg-[#0b2a6b] px-[14px] text-[12.6px] font-semibold text-white hover:bg-[#124f2f]">
+                          Show all time
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  pageRows.map((r) => {
+                    const status = STATUS_STYLE[r.status];
+                    const unassigned = r.assignedTo === "Unassigned";
+                    const action = actionFor(r);
+                    const ChannelIcon = CHANNEL_ICON[r.channel];
+                    return (
+                      <div
+                        key={r.id}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => openDetail(r.id)}
+                        onKeyDown={(e) => {
+                          if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+                            e.preventDefault();
+                            openDetail(r.id);
+                          }
+                        }}
+                        aria-label={`Open ${r.name}`}
+                        className={`${GRID} h-[50px] cursor-pointer border-b border-[#eef0f2] px-[12px] outline-none transition last:border-b-0 hover:bg-[#f8faf9] focus-visible:bg-[#f1f7ee] ${selected.has(r.id) ? "bg-[#f6fbf7]" : ""
+                          }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={selected.has(r.id)}
+                          onClick={(e) => e.stopPropagation()}
+                          onChange={() => toggle(r.id)}
+                          aria-label={`Select ${r.name}`}
+                          className="h-[19px] w-[19px] cursor-pointer rounded-[4px] accent-[#0b2a6b]"
+                        />
+                        <span className="flex min-w-0 items-center gap-[12px]">
+                          <span className="relative shrink-0">
+                            <span className={`grid h-[34px] w-[34px] place-items-center rounded-full text-[12.4px] font-medium text-white ${r.avatar}`}>{r.initials}</span>
+                            {r.unread && <span title="Unread message" className="absolute -right-[1px] -top-[1px] h-[11px] w-[11px] rounded-full border-2 border-white bg-[#16a34a]" />}
+                          </span>
+                          <span className="min-w-0">
+                            <span className={`block truncate text-[#0f172a] ${r.unread ? "font-semibold" : ""}`}>{r.name}</span>
+                            <span className={`mt-[2px] inline-block rounded-[5px] px-[8px] py-0 text-[10.8px] font-medium ${TAG_CLASS[r.tag]}`}>{r.tag}</span>
+                          </span>
+                        </span>
+                        <span className="min-w-0 pr-[12px]">
+                          <span className="flex min-w-0 items-center gap-[6px] text-[#0f172a]">
+                            <span title={r.channel} className="shrink-0 text-[#64748b]">
+                              <ChannelIcon className="h-[14px] w-[14px]" />
+                            </span>
+                            <span className="truncate">
+                              {r.type} / {r.topic}
+                            </span>
+                          </span>
+                          <span className="mt-[1px] block truncate text-[12.4px] text-[#64748b]">{r.detail}</span>
+                        </span>
+                        <span className="flex min-w-0 items-center gap-[10px] pr-[8px] text-[#0f172a]">
+                          <UserRound className={`h-[18px] w-[18px] shrink-0 ${unassigned ? "text-[#ea7a0c]" : "text-[#334155]"}`} />
+                          <span className={`truncate ${unassigned ? "text-[#d97706]" : ""}`}>{r.assignedTo}</span>
+                        </span>
+                        <span>
+                          <span className={`inline-flex h-[28px] w-[134px] items-center gap-[8px] rounded-[6px] px-[12px] font-medium leading-tight ${status.className}`}>
+                            {status.icon}
+                            {r.status}
+                          </span>
+                        </span>
+                        <span>
+                          <span className={`inline-flex h-[24px] items-center gap-[5px] rounded-[6px] px-[8px] text-[12.4px] font-medium ${PRIORITY_CLASS[r.priority]}`}>
+                            <Flag className="h-[12px] w-[12px]" /> {r.priority}
+                          </span>
+                        </span>
+                        <span className="min-w-0 pr-[8px]">
+                          <FollowUpCell value={r.followUp} />
+                        </span>
+                        <span className="text-[#475569]">{ago(r.minutesAgo)}</span>
+                        <span className="flex items-center gap-[10px]" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+                          <button
+                            type="button"
+                            onClick={() => (action === "Assign" ? setReassignId(r.id) : openDetail(r.id))}
+                            className={`inline-flex h-[30px] w-[68px] items-center justify-center rounded-[6px] border bg-white text-[13.1px] font-medium transition ${ACTION_CLASS[action]}`}
+                          >
+                            {action}
+                          </button>
+                          <span className="relative">
+                            <button
+                              type="button"
+                              id={`menu-trigger-${r.id}`}
+                              onClick={(e) => openMenu(r.id, e.currentTarget)}
+                              aria-label={`More actions for ${r.name}`}
+                              aria-haspopup="menu"
+                              aria-expanded={menuId === r.id}
+                              className="grid h-[28px] w-[22px] place-items-center rounded-[4px] text-[#334155] hover:bg-slate-100 hover:text-[#0f172a]"
+                            >
+                              <MoreVertical className="h-[19px] w-[19px]" />
+                            </button>
+                            {menuId === r.id && (
+                              <>
+                                <button type="button" aria-label="Close menu" className="fixed inset-0 z-10 cursor-default" onClick={() => setMenuId(null)} />
+                                <span
+                                  ref={menuRef}
+                                  role="menu"
+                                  aria-label={`Actions for ${r.name}`}
+                                  onKeyDown={menuKeys}
+                                  className={`absolute right-0 z-20 block w-[200px] ${menuUp ? "bottom-full mb-[4px]" : "top-full mt-[4px]"}`}
+                                >
+                                  <span className="block overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white py-[4px] text-[13.1px] shadow-lg">
+                                    {[
+                                      { label: "View details", run: () => openDetail(r.id) },
+                                      {
+                                        label: unassigned ? "Assign" : "Reassign",
+                                        run: () => {
+                                          setMenuId(null);
+                                          setReassignId(r.id);
+                                        },
+                                      },
+                                      { label: "Add internal note", run: () => openDetail(r.id, "note") },
+                                    ].map((item) => (
+                                      <button key={item.label} type="button" role="menuitem" onClick={item.run} className={MENU_ITEM}>
+                                        {item.label}
+                                      </button>
+                                    ))}
+                                    <span className="flex items-center gap-[6px] px-[12px] py-[6px]">
+                                      <span className="text-[12.4px] text-[#64748b]">Priority</span>
+                                      {(["High", "Medium", "Low"] as const).map((p) => (
+                                        <button
+                                          key={p}
+                                          type="button"
+                                          onClick={() => {
+                                            setMenuId(null);
+                                            if (p === r.priority) return;
+                                            const undo = snapshot([r.id]);
+                                            setPriority([r.id], p);
+                                            notify(`${r.name}: priority set to ${p}`, undo);
+                                          }}
+                                          role="menuitemradio"
+                                          aria-checked={p === r.priority}
+                                          aria-label={`Priority ${p}`}
+                                          className={`rounded-[5px] px-[6px] py-[1px] text-[11.6px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-[#0b2a6b] ${p === r.priority ? `${PRIORITY_CLASS[p]} ring-1 ring-current` : "text-[#475569] hover:bg-slate-100"}`}
+                                        >
+                                          {p}
+                                        </button>
+                                      ))}
+                                    </span>
+                                    {r.status !== "Resolved" && (
+                                      <button
+                                        type="button"
+                                        role="menuitem"
+                                        onClick={() => {
+                                          setMenuId(null);
+                                          setResolveId(r.id);
+                                        }}
+                                        className={MENU_ITEM}
+                                      >
+                                        Close / Resolve
+                                      </button>
+                                    )}
+                                    <span className="my-[4px] block h-px bg-[#eef0f2]" />
+                                    <button
+                                      type="button"
+                                      role="menuitem"
+                                      onClick={() => markSpam(r)}
+                                      className="flex w-full items-center gap-[8px] px-[12px] py-[7px] text-left text-[#dc2626] outline-none hover:bg-[#fdf2f2] focus-visible:bg-[#fdf2f2]"
+                                    >
+                                      <Ban className="h-[14px] w-[14px]" /> Mark as spam
+                                    </button>
+                                  </span>
+                                </span>
+                              </>
+                            )}
+                          </span>
+                        </span>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+
+            {/* Pagination */}
+            <div className="mt-[10px] flex items-center justify-between gap-3 text-[13.1px] text-[#475569]">
+              <span>
+                {loading ? "Loading…" : rows.length ? `Showing ${firstShown} – ${lastShown} of ${rows.length} record${rows.length === 1 ? "" : "s"}` : "0 records"}
+              </span>
+              <div className="flex flex-wrap items-center gap-[10px]">
+                <span>Rows per page:</span>
+                <label className="relative">
+                  <select
+                    value={perPage}
+                    onChange={(e) => {
+                      setPerPage(Number(e.target.value));
+                      setPage(1);
+                    }}
+                    aria-label="Rows per page"
+                    className="h-[28px] cursor-pointer appearance-none rounded-[6px] border border-[#dfe3e8] bg-white pl-[10px] pr-[30px] text-[12.6px] font-medium text-[#0f172a] outline-none focus:border-[#0b2a6b]"
+                  >
+                    {[10, 25, 50].map((n) => (
+                      <option key={n} value={n}>
+                        {n}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-[9px] top-1/2 h-[14px] w-[14px] -translate-y-1/2 text-[#334155]" />
+                </label>
+                <div className="ml-[16px] flex items-center gap-[8px]">
+                  <button
+                    type="button"
+                    onClick={() => setPage(Math.max(1, current - 1))}
+                    disabled={current === 1}
+                    aria-label="Previous page"
+                    className="grid h-[27px] w-[27px] place-items-center rounded-[6px] border border-[#dfe3e8] bg-white text-[#334155] hover:border-[#0b2a6b] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#dfe3e8]"
+                  >
+                    <ChevronLeft className="h-[15px] w-[15px]" />
+                  </button>
+                  {pageList(current, pageCount).map((n, i) =>
+                    n === "gap" ? (
+                      <span key={`gap-${i}`} className="w-[16px] text-center text-[#94a3b8]">
+                        …
+                      </span>
+                    ) : (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => setPage(n)}
+                        aria-current={current === n ? "page" : undefined}
+                        className={`grid h-[27px] w-[27px] place-items-center rounded-[6px] border text-[13.1px] font-medium transition ${current === n ? "border-[#0b2a6b] bg-[#0b2a6b] text-white" : "border-[#dfe3e8] bg-white text-[#334155] hover:border-[#0b2a6b]"
+                          }`}
+                      >
+                        {n}
+                      </button>
+                    )
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setPage(Math.min(pageCount, current + 1))}
+                    disabled={current === pageCount}
+                    aria-label="Next page"
+                    className="grid h-[27px] w-[27px] place-items-center rounded-[6px] border border-[#dfe3e8] bg-white text-[#334155] hover:border-[#0b2a6b] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#dfe3e8]"
+                  >
+                    <ChevronRight className="h-[15px] w-[15px]" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Attention bar — hidden once nothing is overdue or unassigned */}
+            {!loading && overdueCount + unassignedCount > 0 && (
+              <div className="mt-[16px] flex h-[46px] items-center justify-between gap-2 rounded-[8px] bg-[#fdf2f2] px-[10px]">
+                <span className="flex items-center gap-[14px] text-[14.6px] font-medium text-[#dc2626]">
+                  <span className="grid h-[24px] w-[24px] place-items-center rounded-full bg-[#dc2626] text-white">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" className="h-[14px] w-[14px]" aria-hidden="true">
+                      <path d="M12 6v8M12 18.5h.01" />
+                    </svg>
+                  </span>
+                  {overdueCount} overdue repl{overdueCount === 1 ? "y" : "ies"} <span className="text-[#dc2626]">•</span> {unassignedCount} unassigned enquir{unassignedCount === 1 ? "y" : "ies"}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearAll();
+                    setTab("all");
+                    setQuick("attention");
+                    setSort({ key: "priority", dir: "asc" });
+                  }}
+                  className="inline-flex items-center gap-[8px] pr-[6px] text-[13.6px] font-medium text-[#dc2626] hover:underline"
+                >
+                  Review Now <ArrowRight className="h-[14px] w-[14px]" />
+                </button>
+              </div>
+            )}
+
+            <p className="mt-[14px] flex items-center gap-[10px] px-[8px] text-[13.1px] text-[#475569]">
+              <Info className="h-[18px] w-[18px]" /> Click a record to view chat history, reply, assign responsibility or update status.
+            </p>
+          </div>
         </div>
-      </div>
 
-      {/* ── Popups (rendered into document.body) ── */}
-      <NewEnquiryModal key={newEnquiryKey ?? "closed"} open={newEnquiryKey !== null} owners={owners} onClose={() => setNewEnquiryKey(null)} onCreate={createEnquiry} />
-      <EnquiryDetailModal
-        key={`detail-${detail?.id ?? "closed"}-${detail?.mode}`}
-        enquiry={
-          detailRow && {
-            ...detailRow,
-            followUp: followUpText(detailRow.followUp),
-            lastActivity: ago(detailRow.minutesAgo),
-            review: actionFor(detailRow) === "Review",
+        {/* ── Popups (rendered into document.body) ── */}
+        <NewEnquiryModal key={newEnquiryKey ?? "closed"} open={newEnquiryKey !== null} owners={owners} onClose={() => setNewEnquiryKey(null)} onCreate={createEnquiry} />
+        <EnquiryDetailModal
+          key={`detail-${detail?.id ?? "closed"}-${detail?.mode}`}
+          enquiry={
+            detailRow && {
+              ...detailRow,
+              followUp: followUpText(detailRow.followUp),
+              lastActivity: ago(detailRow.minutesAgo),
+              review: actionFor(detailRow) === "Review",
+            }
           }
-        }
-        activity={detail ? activity[detail.id] ?? [] : []}
-        initialMode={detail?.mode}
-        onClose={() => setDetail(null)}
-        onReply={(text) => detail && replyTo(detail.id, text)}
-        onNote={(text) => detail && log(detail.id, { kind: "note", text })}
-        onAssign={() => {
-          setReassignId(detail?.id ?? null);
-          setDetail(null);
-        }}
-        onResolve={() => {
-          setResolveId(detail?.id ?? null);
-          setDetail(null);
-        }}
-      />
-      <ReassignEnquiryModal
-        key={reassignId ?? "closed"}
-        enquiry={reassignRow}
-        owners={ownerInfo}
-        onClose={() => setReassignId(null)}
-        onConfirm={({ team, owner, reason, note }) => {
-          if (reassignId === null) return;
-          const wasUnassigned = reassignRow?.assignedTo === "Unassigned";
-          assign([reassignId], owner);
-          patch([reassignId], () => ({ team }));
-          log(reassignId, { kind: "event", text: `${wasUnassigned ? "Assigned" : "Reassigned"} to ${owner} (${team}) — ${reason}` }, ...(note ? [{ kind: "note" as const, text: note }] : []));
-          notify(`${reassignRow?.name} ${wasUnassigned ? "assigned" : "reassigned"} to ${owner}`);
-          setReassignId(null);
-        }}
-      />
-      <ResolveEnquiryModal
-        key={`resolve-${resolveId ?? "closed"}`}
-        enquiry={resolveRow}
-        onClose={() => setResolveId(null)}
-        onResolve={({ status, outcome, summary, sendUpdate, channel, message }) => {
-          if (resolveId === null) return;
-          resolve([resolveId]);
-          log(
-            resolveId,
-            { kind: "event", text: `${status} — ${outcome}` },
-            { kind: "note", text: summary },
-            ...(sendUpdate ? [{ kind: "reply" as const, text: `${message}\n\n(${channel === "Website chat" ? "recorded only" : `via ${channel}`})` }] : [])
-          );
-          notify(`${resolveRow?.name}: ${status.toLowerCase()}${sendUpdate && channel !== "Website chat" ? `, update opened in ${channel}` : ""}`);
-          setResolveId(null);
-        }}
-      />
-      <ConfirmDialog confirm={confirm} onClose={closeConfirm} />
-      <ToastBar key={toast?.id} toast={toast} onDone={closeToast} />
-    </div>
+          activity={detail ? activity[detail.id] ?? [] : []}
+          initialMode={detail?.mode}
+          onClose={() => setDetail(null)}
+          onReply={(text) => detail && replyTo(detail.id, text)}
+          onNote={(text) => detail && log(detail.id, { kind: "note", text })}
+          onAssign={() => {
+            setReassignId(detail?.id ?? null);
+            setDetail(null);
+          }}
+          onResolve={() => {
+            setResolveId(detail?.id ?? null);
+            setDetail(null);
+          }}
+        />
+        <ReassignEnquiryModal
+          key={reassignId ?? "closed"}
+          enquiry={reassignRow}
+          owners={ownerInfo}
+          onClose={() => setReassignId(null)}
+          onConfirm={({ team, owner, reason, note }) => {
+            if (reassignId === null) return;
+            const wasUnassigned = reassignRow?.assignedTo === "Unassigned";
+            assign([reassignId], owner);
+            patch([reassignId], () => ({ team }));
+            log(reassignId, { kind: "event", text: `${wasUnassigned ? "Assigned" : "Reassigned"} to ${owner} (${team}) — ${reason}` }, ...(note ? [{ kind: "note" as const, text: note }] : []));
+            notify(`${reassignRow?.name} ${wasUnassigned ? "assigned" : "reassigned"} to ${owner}`);
+            setReassignId(null);
+          }}
+        />
+        <ResolveEnquiryModal
+          key={`resolve-${resolveId ?? "closed"}`}
+          enquiry={resolveRow}
+          onClose={() => setResolveId(null)}
+          onResolve={({ status, outcome, summary, sendUpdate, channel, message }) => {
+            if (resolveId === null) return;
+            resolve([resolveId]);
+            log(
+              resolveId,
+              { kind: "event", text: `${status} — ${outcome}` },
+              { kind: "note", text: summary },
+              ...(sendUpdate ? [{ kind: "reply" as const, text: `${message}\n\n(${channel === "Website chat" ? "recorded only" : `via ${channel}`})` }] : [])
+            );
+            notify(`${resolveRow?.name}: ${status.toLowerCase()}${sendUpdate && channel !== "Website chat" ? `, update opened in ${channel}` : ""}`);
+            setResolveId(null);
+          }}
+        />
+        <ConfirmDialog confirm={confirm} onClose={closeConfirm} />
+        <ToastBar key={toast?.id} toast={toast} onDone={closeToast} />
+      </div>
     </div>
   );
 }

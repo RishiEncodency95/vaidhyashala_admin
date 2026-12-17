@@ -16,7 +16,8 @@ import {
   useReorder,
   type ConfirmOptions,
   type Notify,
-  type TabHandle, ManagerStoreContext, useDraftSection, useSyncSection } from "./managerUi";
+  type TabHandle, ManagerStoreContext, useDraftSection, useSyncSection
+} from "./managerUi";
 import ReviewQuestionModal, { type ReviewItem } from "./ReviewQuestionModal";
 import AnswerPopup from "./AnswerPopup";
 
@@ -426,9 +427,8 @@ export default function QuestionsAnswersTab({ onChange, onOpenHistory, notify, r
               onClick={() => setStatusFilter(statusFilter === name ? "All Status" : name)}
               aria-pressed={statusFilter === name}
               title={statusFilter === name ? "Show all statuses" : `Show only ${name}`}
-              className={`h-[28px] rounded-[6px] border px-[14px] text-[12.2px] transition ${
-                statusFilter === name ? "border-[#0A2B5E] bg-[#0A2B5E] font-medium text-white" : "border-[#d6dae0] bg-white text-[#0f172a] hover:border-[#0A2B5E]"
-              }`}
+              className={`h-[28px] rounded-[6px] border px-[14px] text-[12.2px] transition ${statusFilter === name ? "border-[#0A2B5E] bg-[#0A2B5E] font-medium text-white" : "border-[#d6dae0] bg-white text-[#0f172a] hover:border-[#0A2B5E]"
+                }`}
             >
               {name} ({counts(name)})
             </button>
@@ -450,9 +450,8 @@ export default function QuestionsAnswersTab({ onChange, onOpenHistory, notify, r
               key={a.id}
               {...drag.row(a.id)}
               onClick={() => openPopup(a)}
-              className={`${drag.rowClass(a.id)} grid min-h-[40px] cursor-pointer ${TABLE_COLUMNS} items-center border-t border-[#eef0f2] px-[2px] text-[12.2px] transition ${
-                popup?.id === a.id ? "bg-[#eef3fb]" : "hover:bg-[#f8faf9]"
-              }`}
+              className={`${drag.rowClass(a.id)} grid min-h-[40px] cursor-pointer ${TABLE_COLUMNS} items-center border-t border-[#eef0f2] px-[2px] text-[12.2px] transition ${popup?.id === a.id ? "bg-[#eef3fb]" : "hover:bg-[#f8faf9]"
+                }`}
             >
               <DragHandle props={drag.handle(a.id, a.question)} className="mx-auto h-[28px] w-[24px]" />
               <QuestionCell text={a.question} />
@@ -524,7 +523,7 @@ export default function QuestionsAnswersTab({ onChange, onOpenHistory, notify, r
         <div className={`${cardClass} px-[16px] pb-[12px] pt-[10px]`}>
           <div className={`${cardHead} -mx-[16px] -mt-[10px]`}>
             <CardTitle icon={MessageCircleQuestion} title="Questions Needing Review">
-              <span className="grid h-[20px] min-w-[20px] place-items-center rounded-full bg-[#fde7b0] px-[5px] text-[11.2px] font-bold text-[#92400e]">{queue.length}</span>
+              <span className="grid h-[20px] min-w-[20px] place-items-center rounded-full bg-[#fde7b0] px-[5px] text-[11.2px] font-semibold text-[#92400e]">{queue.length}</span>
             </CardTitle>
           </div>
           <div className="mt-[10px] overflow-hidden rounded-[8px] border border-[#eef0f2]">
@@ -541,13 +540,12 @@ export default function QuestionsAnswersTab({ onChange, onOpenHistory, notify, r
                 <button
                   type="button"
                   onClick={() => setReviewId(item.id)}
-                  className={`inline-flex h-[34px] items-center justify-center gap-[7px] rounded-[7px] border bg-white text-[12.2px] font-medium transition ${
-                    item.awaiting
+                  className={`inline-flex h-[34px] items-center justify-center gap-[7px] rounded-[7px] border bg-white text-[12.2px] font-medium transition ${item.awaiting
                       ? "border-[#f5c27a] text-[#b45309] hover:bg-[#fffaf0]"
                       : item.action === "Add Answer"
                         ? "border-[#9db4d6] text-[#0A2B5E] hover:bg-[#f4f7fb]"
                         : "border-[#d6dae0] text-[#0f172a] hover:border-[#0A2B5E]"
-                  }`}
+                    }`}
                 >
                   {item.awaiting ? (
                     "Awaiting Team"

@@ -213,7 +213,7 @@ export default function UploadNewMediaPage() {
                       e.stopPropagation();
                       fileInputRef.current?.click();
                     }}
-                    className="mt-[8px] inline-flex h-[36px] items-center gap-[8px] rounded-[6px] bg-[linear-gradient(180deg,#066434_0%,#03562d_100%)] px-[28px] text-[11px] font-bold text-white shadow-[0_8px_18px_rgba(4,91,48,0.12)] transition hover:opacity-95"
+                    className="mt-[8px] inline-flex h-[36px] items-center gap-[8px] rounded-[6px] bg-[linear-gradient(180deg,#066434_0%,#03562d_100%)] px-[28px] text-[11px] font-semibold text-white shadow-[0_8px_18px_rgba(4,91,48,0.12)] transition hover:opacity-95"
                   >
                     <FolderClosed className="h-[15px] w-[15px]" strokeWidth={2.2} />
                     {selectedFiles.length > 0 ? "Add / Replace Files" : "Browse Files"}
@@ -358,7 +358,7 @@ export default function UploadNewMediaPage() {
               <div className="mt-[10px] flex h-[64px] items-center justify-center rounded-[8px] border border-[#e5ebf6] bg-[linear-gradient(180deg,#f8fbff_0%,#f3f7fd_100%)] px-[20px]">
                 <div className="text-center">
                   <ImageUp className="mx-auto h-[17px] w-[17px] text-[#8390a9]" strokeWidth={2.1} />
-                  <p className="mt-[3px] text-[11.5px] font-bold text-[#24345e]">
+                  <p className="mt-[3px] text-[11.5px] font-semibold text-[#24345e]">
                     No files in queue
                   </p>
                   <p className="mt-[1px] text-[10px] font-semibold text-[#60708b]">
@@ -387,7 +387,7 @@ export default function UploadNewMediaPage() {
                     <select
                       value={folder}
                       onChange={(e) => setFolder(e.target.value)}
-                      className="h-[38px] w-full appearance-none rounded-[7px] border border-[#dfe4ea] bg-white pl-[39px] pr-[36px] text-[11.5px] font-bold text-[#24345e] outline-none"
+                      className="h-[38px] w-full appearance-none rounded-[7px] border border-[#dfe4ea] bg-white pl-[39px] pr-[36px] text-[11.5px] font-semibold text-[#24345e] outline-none"
                     >
                       <option>Root (Media Library)</option>
                       <option>Blog Images</option>
@@ -456,7 +456,7 @@ export default function UploadNewMediaPage() {
 
                 <div className="flex items-center justify-between gap-[16px] pt-[2px]">
                   <div>
-                    <p className="text-[12px] font-bold text-[#24345e]">
+                    <p className="text-[12px] font-semibold text-[#24345e]">
                       Set as Featured <span className="font-semibold text-[#5f6c87]">(if applicable)</span>
                     </p>
                     <p className="mt-[3px] text-[10.5px] font-semibold text-[#66738c]">
@@ -513,7 +513,7 @@ export default function UploadNewMediaPage() {
                     <Info className="h-[16px] w-[16px]" strokeWidth={2.2} />
                   </div>
 
-                  <p className="text-[11px] font-bold leading-[1.6] text-[#293848]">
+                  <p className="text-[11px] font-semibold leading-[1.6] text-[#293848]">
                     <span className="font-semibold text-[#1b2836]">Note:</span>{" "}
                     Your media files will be organized and stored securely. You can manage them anytime from the Media Library.
                   </p>
@@ -528,7 +528,7 @@ export default function UploadNewMediaPage() {
           <button
             type="button"
             onClick={() => router.push("/gallery")}
-            className="inline-flex h-[38px] items-center gap-[9px] rounded-[7px] border border-[#e1e4e8] bg-white px-[22px] text-[11px] font-bold text-[#24345e] transition hover:bg-slate-50"
+            className="inline-flex h-[38px] items-center gap-[9px] rounded-[7px] border border-[#e1e4e8] bg-white px-[22px] text-[11px] font-semibold text-[#24345e] transition hover:bg-slate-50"
           >
             <X className="h-[16px] w-[16px]" strokeWidth={2.2} />
             Cancel
@@ -541,7 +541,7 @@ export default function UploadNewMediaPage() {
                 alert("Saved as Draft!");
                 router.push("/gallery");
               }}
-              className="inline-flex h-[38px] items-center gap-[9px] rounded-[7px] border border-[#e1e4e8] bg-white px-[22px] text-[11px] font-bold text-[#24345e] transition hover:bg-slate-50"
+              className="inline-flex h-[38px] items-center gap-[9px] rounded-[7px] border border-[#e1e4e8] bg-white px-[22px] text-[11px] font-semibold text-[#24345e] transition hover:bg-slate-50"
             >
               <Bookmark className="h-[16px] w-[16px]" strokeWidth={2.1} />
               Save as Draft
@@ -553,7 +553,7 @@ export default function UploadNewMediaPage() {
                 alert("Media Uploaded & Saved Successfully!");
                 router.push("/gallery");
               }}
-              className="inline-flex h-[38px] items-center gap-[9px] rounded-[7px] bg-[linear-gradient(180deg,#066434_0%,#03552c_100%)] px-[24px] text-[11px] font-bold text-white shadow-[0_8px_18px_rgba(4,91,48,0.12)] transition hover:opacity-95"
+              className="inline-flex h-[38px] items-center gap-[9px] rounded-[7px] bg-[linear-gradient(180deg,#066434_0%,#03552c_100%)] px-[24px] text-[11px] font-semibold text-white shadow-[0_8px_18px_rgba(4,91,48,0.12)] transition hover:opacity-95"
             >
               <Upload className="h-[16px] w-[16px]" strokeWidth={2.1} />
               Upload &amp; Save

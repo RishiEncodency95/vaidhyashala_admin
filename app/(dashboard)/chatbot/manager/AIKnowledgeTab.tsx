@@ -329,9 +329,8 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
       key={t}
       type="button"
       onClick={() => setSub(t)}
-      className={`h-[30px] rounded-[7px] border px-[14px] text-[12.2px] transition ${
-        sub === t ? "border-[#cfe9d6] border-b-[3px] border-b-[#0A2B5E] bg-[#eaf6ee] font-medium text-[#0A2B5E]" : "border-[#dfe3e8] bg-white text-[#0f172a] hover:border-[#0A2B5E]"
-      }`}
+      className={`h-[30px] rounded-[7px] border px-[14px] text-[12.2px] transition ${sub === t ? "border-[#cfe9d6] border-b-[3px] border-b-[#0A2B5E] bg-[#eaf6ee] font-medium text-[#0A2B5E]" : "border-[#dfe3e8] bg-white text-[#0f172a] hover:border-[#0A2B5E]"
+        }`}
     >
       {t === "Review Queue" ? `Review Queue (${reviewItems.length})` : t}
     </button>
@@ -532,21 +531,21 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                               ...(s.url ? [{ label: "Open website page", onSelect: () => window.open(`https://${s.url}`, "_blank", "noopener,noreferrer") }] : []),
                               ...(s.kind === "web"
                                 ? [
-                                    {
-                                      label: "Check this page now",
-                                      onSelect: () => {
-                                        if (!s.sid) return;
-                                        notify(`Checking “${s.name}”…`);
-                                        chatbotManagerApi
-                                          .refreshSource(s.sid)
-                                          .then((res) => {
-                                            loadSources();
-                                            notify(res.changed ? `“${s.name}” changed — review the update` : res.source.error ? `“${s.name}”: ${res.source.error}` : `“${s.name}” checked — no new changes found`, res.source.error ? { tone: "error" } : undefined);
-                                          })
-                                          .catch((e: Error) => notify(e.message || "Could not check this page.", { tone: "error" }));
-                                      },
+                                  {
+                                    label: "Check this page now",
+                                    onSelect: () => {
+                                      if (!s.sid) return;
+                                      notify(`Checking “${s.name}”…`);
+                                      chatbotManagerApi
+                                        .refreshSource(s.sid)
+                                        .then((res) => {
+                                          loadSources();
+                                          notify(res.changed ? `“${s.name}” changed — review the update` : res.source.error ? `“${s.name}”: ${res.source.error}` : `“${s.name}” checked — no new changes found`, res.source.error ? { tone: "error" } : undefined);
+                                        })
+                                        .catch((e: Error) => notify(e.message || "Could not check this page.", { tone: "error" }));
                                     },
-                                  ]
+                                  },
+                                ]
                                 : []),
                               { label: "Delete source", danger: true, onSelect: () => deleteSource(s) },
                             ]}
@@ -598,7 +597,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
             <div className={`${cardClass} flex h-[42px] shrink-0 items-center gap-[14px] px-[14px]`}>
               {/* One line at any width: the rules shrink and truncate (full text on hover), the
                   title and button never wrap */}
-              <p className="shrink-0 whitespace-nowrap text-[13.2px] font-bold text-[#0A2B5E]">Answer Controls</p>
+              <p className="shrink-0 whitespace-nowrap text-[13.2px] font-semibold text-[#0A2B5E]">Answer Controls</p>
               <div className="ml-auto flex min-w-0 items-center gap-[14px]">
                 {(
                   [
@@ -628,7 +627,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
 
           <div className={`${cardClass} flex min-h-0 flex-1 flex-col px-[14px] pb-[8px] pt-[8px]`}>
             <div className="flex items-center justify-between">
-              <p className="text-[13.2px] font-bold text-[#0A2B5E]">Needs Your Review ({reviewItems.length})</p>
+              <p className="text-[13.2px] font-semibold text-[#0A2B5E]">Needs Your Review ({reviewItems.length})</p>
               <button type="button" onClick={() => setSub("Review Queue")} className="flex items-center gap-[8px] text-[12.2px] font-medium text-[#0A2B5E] hover:underline">
                 View All <ArrowRight className="h-[15px] w-[15px]" />
               </button>
@@ -650,9 +649,8 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                     <button
                       type="button"
                       onClick={() => setReviewQuestionId(r.id)}
-                      className={`h-[26px] w-[100px] rounded-[7px] border bg-white text-[11.2px] font-medium transition ${
-                        r.awaiting ? "border-[#f5c27a] text-[#b45309] hover:bg-[#fffaf0]" : "border-[#9db4d6] text-[#0A2B5E] hover:bg-[#f4f7fb]"
-                      }`}
+                      className={`h-[26px] w-[100px] rounded-[7px] border bg-white text-[11.2px] font-medium transition ${r.awaiting ? "border-[#f5c27a] text-[#b45309] hover:bg-[#fffaf0]" : "border-[#9db4d6] text-[#0A2B5E] hover:bg-[#f4f7fb]"
+                        }`}
                     >
                       {r.awaiting ? "Awaiting Team" : r.action}
                     </button>

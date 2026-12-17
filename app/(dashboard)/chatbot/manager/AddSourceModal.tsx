@@ -257,7 +257,7 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
           {/* Header */}
           <div className="flex items-start justify-between">
             <div>
-              <h2 id="add-source-title" className="text-[15.2px] font-bold leading-tight text-[#0f2a52]">
+              <h2 id="add-source-title" className="text-[15.2px] font-semibold leading-tight text-[#0f2a52]">
                 Add Knowledge Source
               </h2>
               <div className="mt-[3px] flex items-center gap-[10px]">
@@ -283,9 +283,8 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
                   setErrors({});
                 }}
                 aria-pressed={tab === k}
-                className={`flex h-[34px] items-center justify-center gap-[10px] rounded-[7px] border text-[12.2px] transition ${
-                  tab === k ? "border-[#cfe9d6] border-b-[3px] border-b-[#0A2B5E] bg-[#eaf6ee] font-medium text-[#0A2B5E]" : "border-[#e5e7eb] bg-white text-[#0f172a] hover:border-[#0A2B5E]"
-                }`}
+                className={`flex h-[34px] items-center justify-center gap-[10px] rounded-[7px] border text-[12.2px] transition ${tab === k ? "border-[#cfe9d6] border-b-[3px] border-b-[#0A2B5E] bg-[#eaf6ee] font-medium text-[#0A2B5E]" : "border-[#e5e7eb] bg-white text-[#0f172a] hover:border-[#0A2B5E]"
+                  }`}
               >
                 <Icon className={`h-[19px] w-[19px] ${tab === k ? "text-[#0A2B5E]" : ""}`} /> {tabLabel}
               </button>
@@ -341,9 +340,8 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
                   setDragging(false);
                   pickFile(e.dataTransfer.files?.[0]);
                 }}
-                className={`flex flex-col items-center rounded-[8px] border border-dashed px-[12px] py-[9px] text-center transition ${
-                  dragging ? "border-[#0A2B5E] bg-[#eaf6ee]" : errors.file ? "border-[#f87171] bg-[#fdf6f6]" : "border-[#cbd5e1] bg-[#f8fafc]"
-                }`}
+                className={`flex flex-col items-center rounded-[8px] border border-dashed px-[12px] py-[9px] text-center transition ${dragging ? "border-[#0A2B5E] bg-[#eaf6ee]" : errors.file ? "border-[#f87171] bg-[#fdf6f6]" : "border-[#cbd5e1] bg-[#f8fafc]"
+                  }`}
               >
                 <CloudUpload className="h-[28px] w-[28px] text-[#334155]" strokeWidth={1.6} />
                 <p className="mt-[2px] text-[12.2px] text-[#0f172a]">
@@ -406,9 +404,8 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
                       setErrors({});
                     }}
                     aria-pressed={textMode === mode}
-                    className={`flex h-[32px] items-center justify-center gap-[10px] rounded-[7px] border text-[12.2px] transition ${
-                      textMode === mode ? "border-[#cfe9d6] border-b-[3px] border-b-[#0A2B5E] bg-[#eaf6ee] font-medium text-[#0A2B5E]" : "border-[#e5e7eb] bg-white text-[#0f172a] hover:border-[#0A2B5E]"
-                    }`}
+                    className={`flex h-[32px] items-center justify-center gap-[10px] rounded-[7px] border text-[12.2px] transition ${textMode === mode ? "border-[#cfe9d6] border-b-[3px] border-b-[#0A2B5E] bg-[#eaf6ee] font-medium text-[#0A2B5E]" : "border-[#e5e7eb] bg-white text-[#0f172a] hover:border-[#0A2B5E]"
+                      }`}
                   >
                     <Icon className="h-[18px] w-[18px]" /> {modeLabel}
                   </button>

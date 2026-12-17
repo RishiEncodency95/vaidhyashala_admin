@@ -25,7 +25,7 @@ const rupees = (n: number) => `₹${Number(n || 0).toLocaleString("en-IN", { max
 const when = (v: string) =>
   new Date(v).toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
 
-const TH = "whitespace-nowrap px-[10px] py-[7px] text-[10.5px] font-bold uppercase tracking-wide text-white";
+const TH = "whitespace-nowrap px-[10px] py-[7px] text-[10.5px] font-semibold uppercase tracking-wide text-white";
 const TABS: { key: PaymentStatus | ""; label: string }[] = [
   { key: "paid", label: "Paid" },
   { key: "pending", label: "Payment pending" },
@@ -132,12 +132,12 @@ export default function OrdersPage() {
       <div className="flex min-h-full flex-col px-[18px] pb-[16px] pt-[14px]">
         <div className="mb-[14px] flex flex-wrap items-end justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
           <div>
-            <h1 className="text-[22px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]">Orders</h1>
+            <h1 className="text-[22px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]">Orders</h1>
             <p className="mt-0.5 text-[12px] font-medium text-[#6c7587]">Orders placed from the website cart and paid with Razorpay.</p>
           </div>
           <div className="rounded-[7px] border border-emerald-200 bg-emerald-50 px-4 py-2 text-right">
-            <p className="text-[10.5px] font-bold uppercase tracking-wide text-emerald-700">Paid revenue</p>
-            <p className="text-[18px] font-bold text-emerald-800">{rupees(data?.revenue ?? 0)}</p>
+            <p className="text-[10.5px] font-semibold uppercase tracking-wide text-emerald-700">Paid revenue</p>
+            <p className="text-[18px] font-semibold text-emerald-800">{rupees(data?.revenue ?? 0)}</p>
           </div>
         </div>
 
@@ -153,7 +153,7 @@ export default function OrdersPage() {
                     setTab(t.key);
                     setPage(1);
                   }}
-                  className={`relative pb-[9px] text-[12.5px] font-bold ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
+                  className={`relative pb-[9px] text-[12.5px] font-semibold ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
                 >
                   {t.label} ({n})
                   {tab === t.key && <span className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#166b40]" />}
@@ -204,17 +204,17 @@ export default function OrdersPage() {
                       }}
                       className="cursor-pointer hover:bg-slate-50/80"
                     >
-                      <td className="px-[10px] py-[9px] text-[12.5px] font-bold text-[#18233b]">{o.orderNumber}</td>
+                      <td className="px-[10px] py-[9px] text-[12.5px] font-semibold text-[#18233b]">{o.orderNumber}</td>
                       <td className="px-[10px] py-[9px]">
-                        <p className="text-[12.5px] font-bold text-[#18233b]">{o.customer.name}</p>
+                        <p className="text-[12.5px] font-semibold text-[#18233b]">{o.customer.name}</p>
                         <p className="text-[11.5px] text-[#6c7587]">{o.customer.mobile}</p>
                       </td>
                       <td className="max-w-[260px] truncate px-[10px] py-[9px] text-[12px] text-[#334155]">
                         {o.items.map((i) => `${i.title} × ${i.qty}`).join(", ")}
                       </td>
-                      <td className="px-[10px] py-[9px] text-right text-[13px] font-bold text-[#18233b]">{rupees(o.total)}</td>
+                      <td className="px-[10px] py-[9px] text-right text-[13px] font-semibold text-[#18233b]">{rupees(o.total)}</td>
                       <td className="px-[10px] py-[9px] text-center">
-                        <span className={`rounded-full border px-2 py-0.5 text-[11px] font-bold ${PAYMENT_BADGE[o.paymentStatus]}`}>{cap(o.paymentStatus)}</span>
+                        <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${PAYMENT_BADGE[o.paymentStatus]}`}>{cap(o.paymentStatus)}</span>
                       </td>
                       <td className="px-[10px] py-[9px]" onClick={(e) => e.stopPropagation()}>
                         <select
@@ -250,13 +250,13 @@ export default function OrdersPage() {
           <div className="space-y-4 text-[13px] text-[#334155]">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="rounded-lg border border-[#e8e5df] p-3">
-                <p className="text-[10.5px] font-bold uppercase text-[#6c7587]">Customer</p>
-                <p className="mt-1 font-bold text-[#18233b]">{open.customer.name}</p>
+                <p className="text-[10.5px] font-semibold uppercase text-[#6c7587]">Customer</p>
+                <p className="mt-1 font-semibold text-[#18233b]">{open.customer.name}</p>
                 <p><a className="text-sky-700" href={`tel:${open.customer.mobile}`}>{open.customer.mobile}</a></p>
                 {open.customer.email && <p><a className="text-sky-700" href={`mailto:${open.customer.email}`}>{open.customer.email}</a></p>}
               </div>
               <div className="rounded-lg border border-[#e8e5df] p-3">
-                <p className="text-[10.5px] font-bold uppercase text-[#6c7587]">Deliver to</p>
+                <p className="text-[10.5px] font-semibold uppercase text-[#6c7587]">Deliver to</p>
                 <p className="mt-1">{open.address.line1}</p>
                 {open.address.line2 && <p>{open.address.line2}</p>}
                 <p>{open.address.city}, {open.address.state} – {open.address.pincode}</p>
@@ -274,12 +274,12 @@ export default function OrdersPage() {
                 {open.discount > 0 && (
                   <tr><td className="py-1.5 text-emerald-700">Discount (from MRP)</td><td className="py-1.5 text-right text-emerald-700">− {rupees(open.discount)}</td></tr>
                 )}
-                <tr><td className="py-2 font-bold text-[#18233b]">Total</td><td className="py-2 text-right text-[15px] font-bold text-[#18233b]">{rupees(open.total)}</td></tr>
+                <tr><td className="py-2 font-semibold text-[#18233b]">Total</td><td className="py-2 text-right text-[15px] font-semibold text-[#18233b]">{rupees(open.total)}</td></tr>
               </tbody>
             </table>
 
             <div className="flex flex-wrap items-center gap-3">
-              <span className={`rounded-full border px-2 py-0.5 text-[11px] font-bold ${PAYMENT_BADGE[open.paymentStatus]}`}>Payment: {cap(open.paymentStatus)}</span>
+              <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${PAYMENT_BADGE[open.paymentStatus]}`}>Payment: {cap(open.paymentStatus)}</span>
               {open.razorpayPaymentId && <span className="text-[11.5px] text-[#6c7587]">Razorpay: {open.razorpayPaymentId}</span>}
               <label className="ml-auto flex items-center gap-2 text-[12px] font-semibold">
                 Status
@@ -290,7 +290,7 @@ export default function OrdersPage() {
             </div>
 
             <div>
-              <p className="mb-1 text-[11px] font-bold uppercase text-[#6c7587]">Clinic note (not shown to the customer)</p>
+              <p className="mb-1 text-[11px] font-semibold uppercase text-[#6c7587]">Clinic note (not shown to the customer)</p>
               <textarea
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
@@ -301,14 +301,14 @@ export default function OrdersPage() {
               />
               <div className="mt-2 flex items-center justify-between">
                 {open.paymentStatus !== "paid" ? (
-                  <button onClick={() => remove(open)} className="inline-flex items-center gap-1 text-[12px] font-bold text-red-600 hover:underline">
+                  <button onClick={() => remove(open)} className="inline-flex items-center gap-1 text-[12px] font-semibold text-red-600 hover:underline">
                     <Trash2 className="h-3.5 w-3.5" /> Delete unpaid order
                   </button>
                 ) : <span />}
                 <button
                   onClick={saveNote}
                   disabled={saving || note === (open.adminNote || "")}
-                  className="inline-flex h-[32px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-bold text-white disabled:opacity-50"
+                  className="inline-flex h-[32px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-semibold text-white disabled:opacity-50"
                 >
                   {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />} Save note
                 </button>

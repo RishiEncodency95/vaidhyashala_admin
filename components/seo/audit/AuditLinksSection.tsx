@@ -23,7 +23,7 @@ function SectionCard({ title, icon, children }: { title: string; icon: React.Rea
         <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40">
           {icon}
         </div>
-        <h4 className="text-[15px] font-bold text-white tracking-wide">{title}</h4>
+        <h4 className="text-[15px] font-semibold text-white tracking-wide">{title}</h4>
       </div>
       {children}
     </div>
@@ -44,7 +44,7 @@ export default function AuditLinksSection({ page, detail }: { page: SeoPageDetai
           </span>
           <h3 className="text-[17px] font-extrabold tracking-wide text-white uppercase">Links & Redirect Chains</h3>
         </div>
-        <span className="text-[11.5px] font-bold text-amber-300 bg-amber-950/80 border border-amber-700/80 px-3.5 py-1 rounded-full">
+        <span className="text-[11.5px] font-semibold text-amber-300 bg-amber-950/80 border border-amber-700/80 px-3.5 py-1 rounded-full">
           Link Architecture
         </span>
       </div>
@@ -62,13 +62,13 @@ export default function AuditLinksSection({ page, detail }: { page: SeoPageDetai
         <SectionCard title={`Incoming Internal Links (${(detail?.links?.incoming ?? []).length})`} icon={<Link2 className="w-5 h-5" />}>
           <div className="max-h-[220px] overflow-y-auto">
             {(detail?.links?.incoming ?? []).length === 0 ? (
-              <p className="text-[13px] text-red-300 font-bold bg-red-950/60 p-3.5 rounded-xl border border-red-700/60">
+              <p className="text-[13px] text-red-300 font-semibold bg-red-950/60 p-3.5 rounded-xl border border-red-700/60">
                 Orphan Page — Nothing on the site links to this page.
               </p>
             ) : (
               (detail?.links?.incoming ?? []).map((link: { source: string; anchorText: string }, index: number) => (
                 <div key={`${link.source}-${index}`} className="border-b border-slate-800 py-2 text-[12.5px] last:border-0">
-                  <span className="block truncate font-mono text-emerald-300 font-bold">{link.source}</span>
+                  <span className="block truncate font-mono text-emerald-300 font-semibold">{link.source}</span>
                   {link.anchorText && (
                     <span className="text-slate-300 text-[11.5px]">&ldquo;{link.anchorText}&rdquo;</span>
                   )}
@@ -121,11 +121,10 @@ export default function AuditLinksSection({ page, detail }: { page: SeoPageDetai
                     key={filter}
                     type="button"
                     onClick={() => setLinkFilter(filter)}
-                    className={`rounded-lg border px-3 py-1.5 text-[12px] font-extrabold transition-all cursor-pointer ${
-                      linkFilter === filter
+                    className={`rounded-lg border px-3 py-1.5 text-[12px] font-extrabold transition-all cursor-pointer ${linkFilter === filter
                         ? "border-amber-400 bg-amber-500 text-slate-950 shadow-md font-black"
                         : "border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700"
-                    }`}
+                      }`}
                   >
                     {labels[filter]} <span className="ml-1 opacity-80">({counts[filter]})</span>
                   </button>
@@ -155,10 +154,10 @@ export default function AuditLinksSection({ page, detail }: { page: SeoPageDetai
                           <td className="whitespace-nowrap py-2.5 px-4">
                             <HttpStatusBadge status={link.httpStatus} />
                             {link.redirectHops > 0 && (
-                              <span className="ml-2 text-slate-300 font-bold">{link.redirectHops} hop</span>
+                              <span className="ml-2 text-slate-300 font-semibold">{link.redirectHops} hop</span>
                             )}
                             {link.isNofollow && (
-                              <span className="ml-2 rounded-full bg-slate-800 px-2 py-0.5 text-[10.5px] font-bold text-slate-200 border border-slate-600">
+                              <span className="ml-2 rounded-full bg-slate-800 px-2 py-0.5 text-[10.5px] font-semibold text-slate-200 border border-slate-600">
                                 nofollow
                               </span>
                             )}
@@ -180,7 +179,7 @@ export default function AuditLinksSection({ page, detail }: { page: SeoPageDetai
           <div className="rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-3.5 flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400 block">Link Silo Architecture Health</span>
-              <span className="text-[13.5px] font-bold text-white">Silo Strategy: Optimal Internal Link Pass</span>
+              <span className="text-[13.5px] font-semibold text-white">Silo Strategy: Optimal Internal Link Pass</span>
             </div>
             <span className="text-[10px] font-black bg-emerald-950 text-emerald-300 px-2.5 py-1 rounded-full border border-emerald-700 uppercase">
               0 Cannibalization Conflict

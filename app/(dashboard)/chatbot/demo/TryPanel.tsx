@@ -69,7 +69,7 @@ export function ChatTry({ onActivity }: { onActivity: () => void }) {
       if (!call) return;
       live.current = null;
       call.stop();
-      void post("/chat/call/end", { sessionId: session.current }).catch(() => {});
+      void post("/chat/call/end", { sessionId: session.current }).catch(() => { });
     };
   }, []);
 
@@ -116,7 +116,7 @@ export function ChatTry({ onActivity }: { onActivity: () => void }) {
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
-      for (;;) {
+      for (; ;) {
         const { value, done } = await reader.read();
         if (done) break;
         buffer += decoder.decode(value, { stream: true });
@@ -156,7 +156,7 @@ export function ChatTry({ onActivity }: { onActivity: () => void }) {
     if (call) {
       callRef.current = null;
       call.stop();
-      void post("/chat/call/end", { sessionId: sessionRef.current }).catch(() => {});
+      void post("/chat/call/end", { sessionId: sessionRef.current }).catch(() => { });
     }
     setCallState("off");
     setSpeaking(false);
@@ -286,7 +286,7 @@ export function ChatTry({ onActivity }: { onActivity: () => void }) {
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-[#e2e8f0] px-[12px] py-[8px]">
         <div>
-          <p className="text-[10.5px] font-bold text-[#0A2B5E]">Try it here — talk to Vidya</p>
+          <p className="text-[10.5px] font-semibold text-[#0A2B5E]">Try it here — talk to Vidya</p>
           <p className="text-[8.5px] text-[#64748b]">Type, or press Talk and speak. Saved in Chat Visitors as “{DEMO_NAME}”.</p>
         </div>
         <button type="button" onClick={restart} title="New chat" className="grid h-[26px] w-[26px] place-items-center rounded-[6px] border border-[#e2e8f0] text-[#475569] hover:bg-[#f8fafc]">
@@ -310,9 +310,8 @@ export function ChatTry({ onActivity }: { onActivity: () => void }) {
           ) : (
             <div key={l.id} className={`flex ${l.from === "you" ? "justify-end" : "justify-start"}`}>
               <p
-                className={`max-w-[85%] whitespace-pre-wrap rounded-[10px] px-[10px] py-[6px] text-[10px] leading-[1.45] ${
-                  l.from === "you" ? "rounded-br-[3px] bg-[#0A2B5E] text-white" : "rounded-bl-[3px] border border-[#e2e8f0] bg-white text-[#0f172a]"
-                }`}
+                className={`max-w-[85%] whitespace-pre-wrap rounded-[10px] px-[10px] py-[6px] text-[10px] leading-[1.45] ${l.from === "you" ? "rounded-br-[3px] bg-[#0A2B5E] text-white" : "rounded-bl-[3px] border border-[#e2e8f0] bg-white text-[#0f172a]"
+                  }`}
               >
                 {l.text}
               </p>
@@ -400,7 +399,7 @@ export function PhoneTry({ onActivity }: { onActivity: () => void }) {
   return (
     <div className="flex h-full flex-col">
       <div className="border-b border-[#e2e8f0] px-[12px] py-[8px]">
-        <p className="text-[10.5px] font-bold text-[#0A2B5E]">Try it here — a real phone call</p>
+        <p className="text-[10.5px] font-semibold text-[#0A2B5E]">Try it here — a real phone call</p>
         <p className="text-[8.5px] text-[#64748b]">Vidya calls this number from the Plivo line, as the helpline agent.</p>
       </div>
       <form onSubmit={call} className="space-y-[8px] px-[12px] py-[12px]">
@@ -422,7 +421,7 @@ export function PhoneTry({ onActivity }: { onActivity: () => void }) {
         {status && <p className={`text-[9.5px] font-semibold leading-[1.45] ${status.ok ? "text-[#0A2B5E]" : "text-[#b91c1c]"}`}>{status.text}</p>}
       </form>
       <div className="mt-auto border-t border-[#e2e8f0] bg-[#f8fafc] px-[12px] py-[10px] text-[8.5px] leading-[1.55] text-[#64748b]">
-        <p className="mb-[3px] font-bold text-[#0A2B5E]">What lights up</p>
+        <p className="mb-[3px] font-semibold text-[#0A2B5E]">What lights up</p>
         Plivo answers → live audio → Deepgram hears you → Sarvam writes it down → OpenAI replies → her voice. Ask for a senior and you&apos;ll see Transfer → Ring
         senior → Senior joined; hang up for Call ended → Summary.
         <p className="mt-[4px]">Costs a real call (Plivo) and its AI, like any call.</p>

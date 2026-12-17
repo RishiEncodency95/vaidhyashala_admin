@@ -167,7 +167,7 @@ export default function TransferTeamPage() {
       .sort(
         (a, b) =>
           CALL_LEVEL_ORDER.indexOf(a.level) -
-            CALL_LEVEL_ORDER.indexOf(b.level) ||
+          CALL_LEVEL_ORDER.indexOf(b.level) ||
           (a.order || 0) - (b.order || 0) ||
           a.name.localeCompare(b.name),
       );
@@ -273,11 +273,11 @@ export default function TransferTeamPage() {
     setData((d) =>
       d
         ? {
-            ...d,
-            members: d.members.map((x) =>
-              x._id === m._id ? { ...x, onDuty: on } : x,
-            ),
-          }
+          ...d,
+          members: d.members.map((x) =>
+            x._id === m._id ? { ...x, onDuty: on } : x,
+          ),
+        }
         : d,
     );
     try {
@@ -481,7 +481,7 @@ export default function TransferTeamPage() {
                     key={`${r.phone}-${i}`}
                     className="flex items-center gap-[5px] rounded-[6px] border border-[#e8e5df] bg-white px-[8px] py-[4px] text-[9px]"
                   >
-                    <span className="grid h-[16px] w-[16px] place-items-center rounded-full bg-[#0A2B5E] text-[8px] font-bold text-white">
+                    <span className="grid h-[16px] w-[16px] place-items-center rounded-full bg-[#0A2B5E] text-[8px] font-semibold text-white">
                       {i + 1}
                     </span>
                     <span className="font-semibold text-[#0f172a]">
@@ -570,7 +570,7 @@ export default function TransferTeamPage() {
                   <button
                     type="button"
                     onClick={() => setTeamFilter(t._id)}
-                    className="font-bold text-[#e85a05] hover:underline"
+                    className="font-semibold text-[#e85a05] hover:underline"
                   >
                     show people
                   </button>
@@ -656,16 +656,16 @@ export default function TransferTeamPage() {
                   : null;
                 const boss =
                   m.level === "hod" ||
-                  m.level === "super_hod" ||
-                  m.level === "admin"
+                    m.level === "super_hod" ||
+                    m.level === "admin"
                     ? memberName(m.reportsTo)
                     : inTeamLevel(m.level)
                       ? members.find(
-                          (x) =>
-                            x.level === "hod" &&
-                            x.teamId === m.teamId &&
-                            x._id !== m._id,
-                        )?.name
+                        (x) =>
+                          x.level === "hod" &&
+                          x.teamId === m.teamId &&
+                          x._id !== m._id,
+                      )?.name
                       : "";
                 return (
                   <tr key={m._id} className={m.onDuty ? "" : "bg-[#fff5f5]"}>
@@ -713,7 +713,7 @@ export default function TransferTeamPage() {
                           />
                         </span>
                         <span
-                          className={`text-[8.5px] font-bold ${m.onDuty ? "text-[#23714a]" : "text-[#c62828]"}`}
+                          className={`text-[8.5px] font-semibold ${m.onDuty ? "text-[#23714a]" : "text-[#c62828]"}`}
                         >
                           {m.onDuty ? "On" : "Off"}
                         </span>
@@ -900,51 +900,51 @@ export default function TransferTeamPage() {
             {(memberForm.value.level === "hod" ||
               memberForm.value.level === "super_hod" ||
               memberForm.value.level === "admin") && (
-              <FormField
-                label="Reports to"
-                hint={
-                  memberForm.value.level === "hod"
-                    ? "Their Super HOD (rung first after them)"
-                    : memberForm.value.level === "super_hod"
-                      ? "The Admin"
-                      : "The Super Admin"
-                }
-              >
-                <select
-                  value={memberForm.value.reportsTo || ""}
-                  onChange={(e) =>
-                    setMemberForm(
-                      (f) =>
-                        f && {
-                          ...f,
-                          value: {
-                            ...f.value,
-                            reportsTo: e.target.value || null,
-                          },
-                        },
-                    )
+                <FormField
+                  label="Reports to"
+                  hint={
+                    memberForm.value.level === "hod"
+                      ? "Their Super HOD (rung first after them)"
+                      : memberForm.value.level === "super_hod"
+                        ? "The Admin"
+                        : "The Super Admin"
                   }
-                  className={`${selectCls} h-[34px] w-full`}
                 >
-                  <option value="">—</option>
-                  {members
-                    .filter(
-                      (m) =>
-                        (memberForm.value.level === "hod"
-                          ? m.level === "super_hod"
-                          : memberForm.value.level === "super_hod"
-                            ? m.level === "admin"
-                            : m.level === "super_admin") &&
-                        m._id !== memberForm.id,
-                    )
-                    .map((m) => (
-                      <option key={m._id} value={m._id}>
-                        {m.name}
-                      </option>
-                    ))}
-                </select>
-              </FormField>
-            )}
+                  <select
+                    value={memberForm.value.reportsTo || ""}
+                    onChange={(e) =>
+                      setMemberForm(
+                        (f) =>
+                          f && {
+                            ...f,
+                            value: {
+                              ...f.value,
+                              reportsTo: e.target.value || null,
+                            },
+                          },
+                      )
+                    }
+                    className={`${selectCls} h-[34px] w-full`}
+                  >
+                    <option value="">—</option>
+                    {members
+                      .filter(
+                        (m) =>
+                          (memberForm.value.level === "hod"
+                            ? m.level === "super_hod"
+                            : memberForm.value.level === "super_hod"
+                              ? m.level === "admin"
+                              : m.level === "super_admin") &&
+                          m._id !== memberForm.id,
+                      )
+                      .map((m) => (
+                        <option key={m._id} value={m._id}>
+                          {m.name}
+                        </option>
+                      ))}
+                  </select>
+                </FormField>
+              )}
             <FormField
               label="Order within the level"
               hint="Lower is rung first"
@@ -1125,7 +1125,7 @@ function Modal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[#e8e5df] px-[16px] py-[10px]">
-          <p className="text-[12px] font-bold text-[#0A2B5E]">{title}</p>
+          <p className="text-[12px] font-semibold text-[#0A2B5E]">{title}</p>
           <button
             type="button"
             onClick={onClose}

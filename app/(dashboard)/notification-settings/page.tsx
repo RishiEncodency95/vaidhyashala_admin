@@ -219,9 +219,8 @@ export default function NotificationSettingsPage() {
             {everSaved !== null && (
               <span
                 title={everSaved ? "These rules decide the team and owner of new enquiries" : "The inbox uses the Chatbot Manager's Forms & Routing teams until you save"}
-                className={`inline-flex shrink-0 items-center gap-[7px] whitespace-nowrap rounded-[6px] border px-[11px] py-[4px] text-[13.4px] font-medium ${
-                  dirty ? "border-[#fde68a] bg-[#fffbeb] text-[#b45309]" : everSaved ? "border-[#cfe9d6] bg-[#eefaf1] text-[#15803d]" : "border-[#e2e8f0] bg-[#f8fafc] text-[#475569]"
-                }`}
+                className={`inline-flex shrink-0 items-center gap-[7px] whitespace-nowrap rounded-[6px] border px-[11px] py-[4px] text-[13.4px] font-medium ${dirty ? "border-[#fde68a] bg-[#fffbeb] text-[#b45309]" : everSaved ? "border-[#cfe9d6] bg-[#eefaf1] text-[#15803d]" : "border-[#e2e8f0] bg-[#f8fafc] text-[#475569]"
+                  }`}
               >
                 {dirty ? <CircleAlert className="h-[15px] w-[15px]" /> : <CheckCircle2 className="h-[15px] w-[15px]" />}
                 {dirty ? "Unsaved changes" : everSaved ? "Live" : "Not saved yet"}
@@ -246,9 +245,8 @@ export default function NotificationSettingsPage() {
               key={label}
               type="button"
               onClick={() => setTab(label)}
-              className={`-mb-px flex items-center gap-[12px] border-b-[3px] px-[12px] pb-[9px] pt-[2px] text-[15.6px] transition ${
-                tab === label ? "border-[#15633a] font-medium text-[#15633a]" : "border-transparent text-[#334155] hover:text-[#15633a]"
-              }`}
+              className={`-mb-px flex items-center gap-[12px] border-b-[3px] px-[12px] pb-[9px] pt-[2px] text-[15.6px] transition ${tab === label ? "border-[#15633a] font-medium text-[#15633a]" : "border-transparent text-[#334155] hover:text-[#15633a]"
+                }`}
             >
               <Icon className="h-[20px] w-[20px]" /> {label}
             </button>
@@ -261,7 +259,7 @@ export default function NotificationSettingsPage() {
             <div className={`${cardClass} px-[16px] pb-[8px] pt-[8px]`}>
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-[21.5px] font-bold leading-tight text-[#0f2a1c]">Enquiry Assignment</p>
+                  <p className="text-[21.5px] font-semibold leading-tight text-[#0f2a1c]">Enquiry Assignment</p>
                   <p className="mt-[1px] text-[14.6px] text-[#64748b]">Route each topic to the right team and responsible employee.</p>
                 </div>
                 <button
@@ -351,133 +349,133 @@ export default function NotificationSettingsPage() {
             <div className="grid grid-cols-[808px_1fr] gap-[14px]">
               {/* Rule details */}
               {selected ? (
-              <div className={`${cardClass} px-[18px] pb-[8px] pt-[8px]`}>
-                <div className="flex items-center gap-[12px]">
-                  <p className="truncate text-[21.5px] font-bold leading-tight text-[#0f2a1c]">Rule Details — {selected.topic}</p>
-                  <span className={`inline-flex shrink-0 items-center gap-[6px] rounded-[6px] px-[9px] py-[3px] text-[12.6px] ${selected.active ? "bg-[#eefaf1] text-[#15803d]" : "bg-[#f1f5f9] text-[#64748b]"}`}>
-                    {selected.active ? "Active" : "Off"}
-                  </span>
-                </div>
-                <p className="mt-[1px] text-[14.1px] text-[#64748b]">Configure how enquiries for this topic are assigned to your team.</p>
-
-                <div className="mt-[8px] grid grid-cols-2 gap-x-[30px] gap-y-[6px]">
-                  <div>
-                    <span className={labelClass}>
-                      Eligible Employees
-                      <Req />
+                <div className={`${cardClass} px-[18px] pb-[8px] pt-[8px]`}>
+                  <div className="flex items-center gap-[12px]">
+                    <p className="truncate text-[21.5px] font-semibold leading-tight text-[#0f2a1c]">Rule Details — {selected.topic}</p>
+                    <span className={`inline-flex shrink-0 items-center gap-[6px] rounded-[6px] px-[9px] py-[3px] text-[12.6px] ${selected.active ? "bg-[#eefaf1] text-[#15803d]" : "bg-[#f1f5f9] text-[#64748b]"}`}>
+                      {selected.active ? "Active" : "Off"}
                     </span>
-                    <div className="relative flex min-h-[62px] flex-wrap content-start gap-[6px] rounded-[7px] border border-[#dfe3e8] py-[5px] pl-[6px] pr-[40px]">
-                      {selected.employees.length === 0 && (
-                        <span className="px-[4px] py-[2px] text-[12.6px] text-[#94a3b8]">{activeStaff.length ? "Add staff from the list" : "No active staff — add them in Staff"}</span>
-                      )}
-                      {selected.employees.map((e) => (
-                        <span key={e} className="inline-flex h-[24px] items-center gap-[10px] rounded-[5px] bg-[#f1f3f5] pl-[10px] pr-[8px] text-[12.6px] text-[#0f172a]">
-                          {e}
-                          <button type="button" aria-label={`Remove ${e}`} onClick={() => setDetail({ employees: selected.employees.filter((x) => x !== e) })} className="hover:text-[#dc2626]">
-                            <X className="h-[13px] w-[13px]" />
-                          </button>
-                        </span>
-                      ))}
-                      <label className="absolute inset-y-0 right-0 grid w-[40px] place-items-center">
-                        <select
-                          value=""
-                          onChange={(e) => e.target.value && setDetail({ employees: [...selected.employees, e.target.value] })}
-                          aria-label="Add eligible employee"
-                          className="absolute inset-0 cursor-pointer opacity-0"
-                        >
-                          <option value="">Add employee</option>
-                          {activeStaff.filter((e) => !selected.employees.includes(e)).map((e) => (
-                            <option key={e} value={e}>
-                              {e}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown className="pointer-events-none h-[16px] w-[16px] text-[#0f172a]" />
-                      </label>
+                  </div>
+                  <p className="mt-[1px] text-[14.1px] text-[#64748b]">Configure how enquiries for this topic are assigned to your team.</p>
+
+                  <div className="mt-[8px] grid grid-cols-2 gap-x-[30px] gap-y-[6px]">
+                    <div>
+                      <span className={labelClass}>
+                        Eligible Employees
+                        <Req />
+                      </span>
+                      <div className="relative flex min-h-[62px] flex-wrap content-start gap-[6px] rounded-[7px] border border-[#dfe3e8] py-[5px] pl-[6px] pr-[40px]">
+                        {selected.employees.length === 0 && (
+                          <span className="px-[4px] py-[2px] text-[12.6px] text-[#94a3b8]">{activeStaff.length ? "Add staff from the list" : "No active staff — add them in Staff"}</span>
+                        )}
+                        {selected.employees.map((e) => (
+                          <span key={e} className="inline-flex h-[24px] items-center gap-[10px] rounded-[5px] bg-[#f1f3f5] pl-[10px] pr-[8px] text-[12.6px] text-[#0f172a]">
+                            {e}
+                            <button type="button" aria-label={`Remove ${e}`} onClick={() => setDetail({ employees: selected.employees.filter((x) => x !== e) })} className="hover:text-[#dc2626]">
+                              <X className="h-[13px] w-[13px]" />
+                            </button>
+                          </span>
+                        ))}
+                        <label className="absolute inset-y-0 right-0 grid w-[40px] place-items-center">
+                          <select
+                            value=""
+                            onChange={(e) => e.target.value && setDetail({ employees: [...selected.employees, e.target.value] })}
+                            aria-label="Add eligible employee"
+                            className="absolute inset-0 cursor-pointer opacity-0"
+                          >
+                            <option value="">Add employee</option>
+                            {activeStaff.filter((e) => !selected.employees.includes(e)).map((e) => (
+                              <option key={e} value={e}>
+                                {e}
+                              </option>
+                            ))}
+                          </select>
+                          <ChevronDown className="pointer-events-none h-[16px] w-[16px] text-[#0f172a]" />
+                        </label>
+                      </div>
+                    </div>
+                    <label>
+                      <span className={labelClass}>
+                        Maximum Open Enquiries / Employee
+                        <Req />
+                      </span>
+                      <input
+                        value={String(selected.maxOpen)}
+                        onChange={(e) => setDetail({ maxOpen: Number(e.target.value.replace(/\D/g, "").slice(0, 3)) || 0 })}
+                        inputMode="numeric"
+                        className={inputClass}
+                      />
+                      <span className="mt-[4px] block text-[12.6px] text-[#94a3b8]">0 = no limit</span>
+                    </label>
+
+                    <div>
+                      <span className={labelClass}>
+                        Assign Only During
+                        <Req />
+                      </span>
+                      <Select value={selected.during} options={DURING} onChange={(during) => setDetail({ during })} label="Assign only during" selectClassName={fieldSelect} />
+                    </div>
+                    <div>
+                      <span className={labelClass}>
+                        When Employee Unavailable / At Limit
+                        <Req />
+                      </span>
+                      <Select value={selected.unavailable} options={UNAVAILABLE} onChange={(unavailable) => setDetail({ unavailable })} label="When employee unavailable" selectClassName={fieldSelect} />
+                    </div>
+
+                    <div>
+                      <span className={labelClass}>
+                        Backup Owner
+                        <Req />
+                      </span>
+                      <Select value={selected.backup} options={backupChoices(selected.backup)} onChange={(backup) => setDetail({ backup })} label="Backup owner" selectClassName={fieldSelect} />
+                    </div>
+                    <div>
+                      <span className={labelClass}>
+                        If No Employee Available
+                        <Req />
+                      </span>
+                      <Select value={selected.noneAvailable} options={NONE_AVAILABLE} onChange={(noneAvailable) => setDetail({ noneAvailable })} label="If no employee available" selectClassName={fieldSelect} />
                     </div>
                   </div>
-                  <label>
-                    <span className={labelClass}>
-                      Maximum Open Enquiries / Employee
-                      <Req />
-                    </span>
+
+                  <label className="mt-[6px] flex cursor-pointer items-start gap-[10px]">
                     <input
-                      value={String(selected.maxOpen)}
-                      onChange={(e) => setDetail({ maxOpen: Number(e.target.value.replace(/\D/g, "").slice(0, 3)) || 0 })}
-                      inputMode="numeric"
-                      className={inputClass}
+                      type="checkbox"
+                      checked={selected.keepOwner}
+                      onChange={() => setDetail({ keepOwner: !selected.keepOwner })}
+                      className="mt-[1px] h-[18px] w-[18px] cursor-pointer accent-[#15633a]"
                     />
-                    <span className="mt-[4px] block text-[12.6px] text-[#94a3b8]">0 = no limit</span>
+                    <span>
+                      <span className="block text-[14.1px] text-[#0f172a]">Keep returning enquiries with existing owner</span>
+                      <span className="block text-[12.6px] text-[#64748b]">Use verified visitor profile; respect staff access and availability.</span>
+                    </span>
                   </label>
 
-                  <div>
-                    <span className={labelClass}>
-                      Assign Only During
-                      <Req />
-                    </span>
-                    <Select value={selected.during} options={DURING} onChange={(during) => setDetail({ during })} label="Assign only during" selectClassName={fieldSelect} />
-                  </div>
-                  <div>
-                    <span className={labelClass}>
-                      When Employee Unavailable / At Limit
-                      <Req />
-                    </span>
-                    <Select value={selected.unavailable} options={UNAVAILABLE} onChange={(unavailable) => setDetail({ unavailable })} label="When employee unavailable" selectClassName={fieldSelect} />
-                  </div>
-
-                  <div>
-                    <span className={labelClass}>
-                      Backup Owner
-                      <Req />
-                    </span>
-                    <Select value={selected.backup} options={backupChoices(selected.backup)} onChange={(backup) => setDetail({ backup })} label="Backup owner" selectClassName={fieldSelect} />
-                  </div>
-                  <div>
-                    <span className={labelClass}>
-                      If No Employee Available
-                      <Req />
-                    </span>
-                    <Select value={selected.noneAvailable} options={NONE_AVAILABLE} onChange={(noneAvailable) => setDetail({ noneAvailable })} label="If no employee available" selectClassName={fieldSelect} />
+                  <div className="mt-[8px] flex items-center gap-[18px]">
+                    <span className="text-[14.1px] font-medium text-[#0f172a]">No Response Action</span>
+                    <Select value={selected.noResponse} options={NO_RESPONSE} onChange={(noResponse) => setDetail({ noResponse })} label="No response action" className="w-[204px]" selectClassName={fieldSelect} />
+                    <label className="ml-[14px] flex cursor-pointer items-center gap-[10px] text-[14.1px] text-[#0f172a]">
+                      <input type="checkbox" checked={selected.reassign} onChange={() => setDetail({ reassign: !selected.reassign })} className="h-[18px] w-[18px] cursor-pointer accent-[#15633a]" />
+                      Reassign after overdue delay
+                    </label>
+                    <Select
+                      value={selected.delay}
+                      options={DELAYS}
+                      onChange={(delay) => setDetail({ delay })}
+                      label="Overdue delay"
+                      className={`w-[190px] ${selected.reassign ? "" : "pointer-events-none opacity-50"}`}
+                      selectClassName={`${fieldSelect} ${selected.reassign ? "" : "!bg-[#f7f8fa] !text-[#94a3b8]"}`}
+                    />
                   </div>
                 </div>
-
-                <label className="mt-[6px] flex cursor-pointer items-start gap-[10px]">
-                  <input
-                    type="checkbox"
-                    checked={selected.keepOwner}
-                    onChange={() => setDetail({ keepOwner: !selected.keepOwner })}
-                    className="mt-[1px] h-[18px] w-[18px] cursor-pointer accent-[#15633a]"
-                  />
-                  <span>
-                    <span className="block text-[14.1px] text-[#0f172a]">Keep returning enquiries with existing owner</span>
-                    <span className="block text-[12.6px] text-[#64748b]">Use verified visitor profile; respect staff access and availability.</span>
-                  </span>
-                </label>
-
-                <div className="mt-[8px] flex items-center gap-[18px]">
-                  <span className="text-[14.1px] font-medium text-[#0f172a]">No Response Action</span>
-                  <Select value={selected.noResponse} options={NO_RESPONSE} onChange={(noResponse) => setDetail({ noResponse })} label="No response action" className="w-[204px]" selectClassName={fieldSelect} />
-                  <label className="ml-[14px] flex cursor-pointer items-center gap-[10px] text-[14.1px] text-[#0f172a]">
-                    <input type="checkbox" checked={selected.reassign} onChange={() => setDetail({ reassign: !selected.reassign })} className="h-[18px] w-[18px] cursor-pointer accent-[#15633a]" />
-                    Reassign after overdue delay
-                  </label>
-                  <Select
-                    value={selected.delay}
-                    options={DELAYS}
-                    onChange={(delay) => setDetail({ delay })}
-                    label="Overdue delay"
-                    className={`w-[190px] ${selected.reassign ? "" : "pointer-events-none opacity-50"}`}
-                    selectClassName={`${fieldSelect} ${selected.reassign ? "" : "!bg-[#f7f8fa] !text-[#94a3b8]"}`}
-                  />
-                </div>
-              </div>
               ) : (
                 <div className={`${cardClass} px-[18px] py-[12px] text-[14.1px] text-[#64748b]`}>Add a rule to set who gets each enquiry.</div>
               )}
 
               {/* Team capacity + default routing */}
               <div className={`${cardClass} flex flex-col px-[16px] pb-[8px] pt-[8px]`}>
-                <p className="text-[19.5px] font-bold leading-tight text-[#0f2a1c]">Team Capacity</p>
+                <p className="text-[19.5px] font-semibold leading-tight text-[#0f2a1c]">Team Capacity</p>
                 <div className="mt-[6px] overflow-hidden rounded-[8px] border border-[#eef0f2] text-[13.6px]">
                   <div className="grid grid-cols-[174px_1fr_96px] bg-[#f7f8fa] px-[14px] py-[5px] font-medium text-[#0f172a]">
                     <span>Employee</span>
@@ -503,7 +501,7 @@ export default function NotificationSettingsPage() {
                   })}
                 </div>
 
-                <p className="mt-[10px] text-[19.5px] font-bold leading-tight text-[#0f2a1c]">Default Routing</p>
+                <p className="mt-[10px] text-[19.5px] font-semibold leading-tight text-[#0f2a1c]">Default Routing</p>
                 <span className={`${labelClass} mt-[4px]`}>
                   Unmatched Topic
                   <Req />
@@ -552,9 +550,8 @@ export default function NotificationSettingsPage() {
         {/* ── Footer ── */}
         <div className="mt-[10px] flex items-center gap-[16px]">
           <p
-            className={`flex h-[36px] flex-1 items-center gap-[12px] rounded-[7px] px-[12px] text-[13.1px] ${
-              message ? (message.ok ? "bg-[#eefaf1] text-[#15803d]" : "bg-[#fef2f2] text-[#dc2626]") : "bg-[#f1f4f8] text-[#64748b]"
-            }`}
+            className={`flex h-[36px] flex-1 items-center gap-[12px] rounded-[7px] px-[12px] text-[13.1px] ${message ? (message.ok ? "bg-[#eefaf1] text-[#15803d]" : "bg-[#fef2f2] text-[#dc2626]") : "bg-[#f1f4f8] text-[#64748b]"
+              }`}
           >
             <Info className="h-[19px] w-[19px] text-[#334155]" />
             {message

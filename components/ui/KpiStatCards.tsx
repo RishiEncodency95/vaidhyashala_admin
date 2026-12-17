@@ -127,8 +127,8 @@ export default function KpiStatCards({
   const sz = compact === "xs"
     ? { card: "h-[74px]", icon: "h-[22px] w-[22px]", iconSvg: "h-3 w-3", title: "text-[7px]", value: "text-[14px]", small: "text-[7px]", footer: "text-[7px]", arrow: "h-2 w-2" }
     : compact
-    ? { card: "h-[82px]", icon: "h-[26px] w-[26px]", iconSvg: "h-3.5 w-3.5", title: "text-[7.5px]", value: "text-[17px]", small: "text-[8px]", footer: "text-[7.5px]", arrow: "h-2.5 w-2.5" }
-    : { card: "h-[98px]", icon: "h-[30px] w-[30px]", iconSvg: "h-4 w-4", title: "text-[8.5px]", value: "text-[21px]", small: "text-[9.5px]", footer: "text-[8px]", arrow: "h-3 w-3" };
+      ? { card: "h-[82px]", icon: "h-[26px] w-[26px]", iconSvg: "h-3.5 w-3.5", title: "text-[7.5px]", value: "text-[17px]", small: "text-[8px]", footer: "text-[7.5px]", arrow: "h-2.5 w-2.5" }
+      : { card: "h-[98px]", icon: "h-[30px] w-[30px]", iconSvg: "h-4 w-4", title: "text-[8.5px]", value: "text-[21px]", small: "text-[9.5px]", footer: "text-[8px]", arrow: "h-3 w-3" };
   return (
     <div className={gridClassName}>
       {items.map((item) => {
@@ -166,13 +166,12 @@ export default function KpiStatCards({
                     <AnimatedCounter value={item.value} />
                   </span>
 
-                  {item.suffix && <span className={`mb-0.5 ${sz.small} font-bold`}>{item.suffix}</span>}
+                  {item.suffix && <span className={`mb-0.5 ${sz.small} font-semibold`}>{item.suffix}</span>}
 
                   {item.trend && (
                     <span
-                      className={`mb-0.5 ml-auto ${sz.small} font-bold ${
-                        item.trend.startsWith("↓") ? "text-[#dc2626]" : "text-[#16a34a]"
-                      }`}
+                      className={`mb-0.5 ml-auto ${sz.small} font-semibold ${item.trend.startsWith("↓") ? "text-[#dc2626]" : "text-[#16a34a]"
+                        }`}
                     >
                       {item.trend}
                     </span>

@@ -148,7 +148,7 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
   return (
     <section className="rounded-[8px] border border-[#e8e5df] bg-white">
       <div className="border-b border-[#f0f0ec] px-4 py-3">
-        <h2 className="text-[14px] font-bold text-[#23471d]">{title}</h2>
+        <h2 className="text-[14px] font-semibold text-[#23471d]">{title}</h2>
         {hint && <p className="mt-0.5 text-[11.5px] font-medium text-[#6c7587]">{hint}</p>}
       </div>
       <div className="space-y-4 px-4 py-4">{children}</div>
@@ -361,7 +361,7 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center">
         <p className="text-[13px] font-semibold text-red-600">{loadError}</p>
-        <Link href="/products" className="text-[12px] font-bold text-[#166b40] hover:underline">
+        <Link href="/products" className="text-[12px] font-semibold text-[#166b40] hover:underline">
           ← Back to Products
         </Link>
       </div>
@@ -374,10 +374,10 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
         {/* HEADER */}
         <div className="mb-[14px] flex flex-wrap items-center justify-between gap-3 border-b-[2px] border-[#293681] pb-[10px]">
           <div className="min-w-0">
-            <Link href="/products" className="inline-flex items-center gap-1 text-[11.5px] font-bold text-[#6c7587] hover:text-[#166b40]">
+            <Link href="/products" className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#6c7587] hover:text-[#166b40]">
               <ArrowLeft className="h-3.5 w-3.5" /> Products
             </Link>
-            <h1 className="mt-0.5 truncate text-[22px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]">
+            <h1 className="mt-0.5 truncate text-[22px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]">
               {isEdit ? `Edit: ${values.title || "Product"}` : "Add Product"}
             </h1>
             {websiteSlug && (
@@ -393,14 +393,14 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
                 href={`${PUBLIC_SITE_URL}/products/${slug || "#catalogue"}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-bold text-[#414b5e] hover:bg-slate-50"
+                className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-semibold text-[#414b5e] hover:bg-slate-50"
               >
                 <ExternalLink className="h-3.5 w-3.5" /> View on website
               </a>
             )}
             <Link
               href="/products"
-              className="inline-flex h-[34px] items-center rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-bold text-[#414b5e] hover:bg-slate-50"
+              className="inline-flex h-[34px] items-center rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-semibold text-[#414b5e] hover:bg-slate-50"
             >
               Cancel
             </Link>
@@ -408,7 +408,7 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
               type="button"
               onClick={save}
               disabled={saving}
-              className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-bold text-white shadow-sm transition hover:bg-[#12593a] disabled:opacity-60"
+              className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-semibold text-white shadow-sm transition hover:bg-[#12593a] disabled:opacity-60"
             >
               {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
               {isEdit ? "Save Changes" : "Add Product"}
@@ -439,7 +439,7 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
                   <button
                     type="button"
                     onClick={addCategory}
-                    className="inline-flex h-[35px] shrink-0 items-center gap-1 border border-[#0f766e] bg-[#f0fdf4] px-3 text-[11px] font-bold text-[#0f766e] hover:bg-[#dcfce7]"
+                    className="inline-flex h-[35px] shrink-0 items-center gap-1 border border-[#0f766e] bg-[#f0fdf4] px-3 text-[11px] font-semibold text-[#0f766e] hover:bg-[#dcfce7]"
                   >
                     <Plus className="h-3.5 w-3.5" /> New category
                   </button>
@@ -689,7 +689,7 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
                   <FieldLabel>Show on website</FieldLabel>
                   <div className="flex items-center gap-2">
                     <Toggle checked={values.isActive} onChange={set("isActive")} />
-                    <span className={`text-[12px] font-bold ${values.isActive ? "text-[#16a34a]" : "text-[#dc2626]"}`}>
+                    <span className={`text-[12px] font-semibold ${values.isActive ? "text-[#16a34a]" : "text-[#dc2626]"}`}>
                       {values.isActive ? "Visible" : "Hidden"}
                     </span>
                   </div>
@@ -712,7 +712,7 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
           {/* LIVE PREVIEW */}
           <aside className="min-w-0">
             <div className="rounded-[8px] border border-[#e8e5df] bg-white p-4 xl:sticky xl:top-4">
-              <p className="mb-3 text-[13px] font-bold text-[#23471d]">Live preview</p>
+              <p className="mb-3 text-[13px] font-semibold text-[#23471d]">Live preview</p>
               <ProductPreview values={{ ...values, categoryName }} />
             </div>
           </aside>

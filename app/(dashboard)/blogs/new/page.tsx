@@ -279,7 +279,7 @@ function AddNewPostContent() {
               }));
               if (found.image) setImagePreview(found.image);
             }
-          } catch {}
+          } catch { }
         })
         .finally(() => {
           setIsLoading(false);
@@ -445,15 +445,15 @@ function AddNewPostContent() {
           storedBlogs.unshift(newPostItem);
         }
         localStorage.setItem("admin_blogs_data", JSON.stringify(storedBlogs));
-      } catch {}
+      } catch { }
 
       await Swal.fire({
         icon: "success",
         title: editId
           ? "Blog Updated!"
           : blogData.status === "scheduled"
-          ? "Blog Scheduled Successfully!"
-          : "Blog Story Published!",
+            ? "Blog Scheduled Successfully!"
+            : "Blog Story Published!",
         text:
           blogData.status === "scheduled"
             ? `"${blogData.title}" is scheduled to publish on ${scheduledDate} at ${scheduledTime}.`
@@ -486,7 +486,7 @@ function AddNewPostContent() {
         <div className="mb-[18px] flex shrink-0 items-center justify-between border-b-[2px] border-[#293681] pb-[8px]">
           <div>
             <h1
-              className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
+              className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
               style={{ color: "#23471d" }}
             >
               {editId ? "Update Blog Post" : "Add New Post"}
@@ -511,7 +511,7 @@ function AddNewPostContent() {
             <button
               type="button"
               onClick={handleSaveDraft}
-              className="flex h-[30px] items-center justify-center gap-[5px] rounded-[6px] border border-[#fecaca] bg-[#fef2f2] px-[14px] text-[8.5px] font-bold text-[#dc2626] transition hover:bg-[#fee2e2] shadow-sm"
+              className="flex h-[30px] items-center justify-center gap-[5px] rounded-[6px] border border-[#fecaca] bg-[#fef2f2] px-[14px] text-[8.5px] font-semibold text-[#dc2626] transition hover:bg-[#fee2e2] shadow-sm"
             >
               <Save className="h-[12px] w-[12px] text-[#dc2626]" strokeWidth={2} />
               Save Draft
@@ -522,7 +522,7 @@ function AddNewPostContent() {
               type="button"
               onClick={handleSubmit}
               disabled={isLoading}
-              className="flex h-[30px] items-center justify-center gap-[5px] rounded-[6px] bg-[#075b33] px-[16px] text-[8.5px] font-bold text-white shadow-[0_5px_12px_rgba(7,91,51,0.25)] transition hover:bg-[#054626] disabled:opacity-50"
+              className="flex h-[30px] items-center justify-center gap-[5px] rounded-[6px] bg-[#075b33] px-[16px] text-[8.5px] font-semibold text-white shadow-[0_5px_12px_rgba(7,91,51,0.25)] transition hover:bg-[#054626] disabled:opacity-50"
             >
               <Check className="h-[12px] w-[12px]" strokeWidth={2.2} />
               <span>{isLoading ? "Saving..." : editId ? "Update Post" : "Publish Blog"}</span>
@@ -545,20 +545,19 @@ function AddNewPostContent() {
               <div className="space-y-3">
                 {/* Publication Status */}
                 <div>
-                  <label className="block text-[8.5px] font-bold text-[#526078] uppercase tracking-wider mb-1">
+                  <label className="block text-[8.5px] font-semibold text-[#526078] uppercase tracking-wider mb-1">
                     Publication Status
                   </label>
                   <select
                     name="status"
                     value={blogData.status}
                     onChange={handleInputChange}
-                    className={`w-full px-3 py-2 border rounded-[5px] font-bold text-[9px] uppercase tracking-wider outline-none transition ${
-                      blogData.status === "published"
+                    className={`w-full px-3 py-2 border rounded-[5px] font-semibold text-[9px] uppercase tracking-wider outline-none transition ${blogData.status === "published"
                         ? "bg-[#e8f5e9] border-[#a5d6a7] text-[#23714a]"
                         : blogData.status === "scheduled"
-                        ? "bg-[#fef3c7] border-[#fde68a] text-[#b45309]"
-                        : "bg-[#ffebee] border-[#ef9a9a] text-[#c62828]"
-                    }`}
+                          ? "bg-[#fef3c7] border-[#fde68a] text-[#b45309]"
+                          : "bg-[#ffebee] border-[#ef9a9a] text-[#c62828]"
+                      }`}
                   >
                     <option value="published">● Published (Live)</option>
                     <option value="scheduled">⏰ Scheduled (Future)</option>
@@ -579,7 +578,7 @@ function AddNewPostContent() {
                   />
                   <label
                     htmlFor="featured"
-                    className="text-[8.5px] font-bold text-[#233D4D] uppercase tracking-wide cursor-pointer"
+                    className="text-[8.5px] font-semibold text-[#233D4D] uppercase tracking-wide cursor-pointer"
                   >
                     Show on Home Page
                   </label>
@@ -590,7 +589,7 @@ function AddNewPostContent() {
                   <div className="flex items-center justify-between">
                     <label
                       htmlFor="scheduleToggle"
-                      className="flex items-center gap-1.5 text-[8.5px] font-bold text-[#233D4D] uppercase tracking-wider cursor-pointer"
+                      className="flex items-center gap-1.5 text-[8.5px] font-semibold text-[#233D4D] uppercase tracking-wider cursor-pointer"
                     >
                       <Calendar className="h-3.5 w-3.5 text-[#0284c7]" />
                       Schedule for Later
@@ -646,7 +645,7 @@ function AddNewPostContent() {
 
                 {/* Estimated Read Time */}
                 <div>
-                  <label className="block text-[8.5px] font-bold text-[#526078] uppercase tracking-wider mb-1">
+                  <label className="block text-[8.5px] font-semibold text-[#526078] uppercase tracking-wider mb-1">
                     Read Time
                   </label>
                   <input
@@ -673,7 +672,7 @@ function AddNewPostContent() {
                 <div className="grid h-[24px] w-[24px] place-items-center rounded-[4px] bg-blue-50 text-blue-600">
                   <Globe className="w-3.5 h-3.5" />
                 </div>
-                <h2 className="text-[10px] font-bold text-[#233D4D] uppercase tracking-wider">
+                <h2 className="text-[10px] font-semibold text-[#233D4D] uppercase tracking-wider">
                   SEO Metadata
                 </h2>
               </div>
@@ -682,10 +681,10 @@ function AddNewPostContent() {
                 {/* Meta Title */}
                 <div>
                   <div className="flex justify-between items-center mb-1">
-                    <label className="text-[8.5px] font-bold text-[#526078] uppercase tracking-wider">
+                    <label className="text-[8.5px] font-semibold text-[#526078] uppercase tracking-wider">
                       Meta Title
                     </label>
-                    <span className="text-[8px] font-bold text-[#0284c7]">
+                    <span className="text-[8px] font-semibold text-[#0284c7]">
                       {blogData.metaTitle.length}/65
                     </span>
                   </div>
@@ -703,13 +702,12 @@ function AddNewPostContent() {
                 {/* Meta Description */}
                 <div>
                   <div className="flex justify-between items-center mb-1">
-                    <label className="text-[8.5px] font-bold text-[#526078] uppercase tracking-wider">
+                    <label className="text-[8.5px] font-semibold text-[#526078] uppercase tracking-wider">
                       Meta Description (SEO)
                     </label>
                     <span
-                      className={`text-[8px] font-bold ${
-                        blogData.metaDescription.length > 155 ? "text-red-500" : "text-[#0284c7]"
-                      }`}
+                      className={`text-[8px] font-semibold ${blogData.metaDescription.length > 155 ? "text-red-500" : "text-[#0284c7]"
+                        }`}
                     >
                       {blogData.metaDescription.length}/155
                     </span>
@@ -727,7 +725,7 @@ function AddNewPostContent() {
 
                 {/* Canonical Tag */}
                 <div>
-                  <label className="block text-[8.5px] font-bold text-[#526078] uppercase tracking-wider mb-1">
+                  <label className="block text-[8.5px] font-semibold text-[#526078] uppercase tracking-wider mb-1">
                     Canonical Tag
                   </label>
                   <input
@@ -754,7 +752,7 @@ function AddNewPostContent() {
                 <div className="grid h-[24px] w-[24px] place-items-center rounded-[4px] bg-blue-50 text-blue-600">
                   <Upload className="w-3.5 h-3.5" />
                 </div>
-                <h2 className="text-[10px] font-bold text-[#233D4D] uppercase tracking-wider">
+                <h2 className="text-[10px] font-semibold text-[#233D4D] uppercase tracking-wider">
                   Social Sharing (OG)
                 </h2>
               </div>
@@ -762,7 +760,7 @@ function AddNewPostContent() {
               <div className="space-y-3">
                 {/* OG Title */}
                 <div>
-                  <label className="block text-[8.5px] font-bold text-[#526078] uppercase tracking-wider mb-1">
+                  <label className="block text-[8.5px] font-semibold text-[#526078] uppercase tracking-wider mb-1">
                     OG Title
                   </label>
                   <input
@@ -777,7 +775,7 @@ function AddNewPostContent() {
 
                 {/* OG Image */}
                 <div>
-                  <label className="block text-[8.5px] font-bold text-[#526078] uppercase tracking-wider mb-1">
+                  <label className="block text-[8.5px] font-semibold text-[#526078] uppercase tracking-wider mb-1">
                     OG Image (Social Preview)
                   </label>
                   <div
@@ -802,7 +800,7 @@ function AddNewPostContent() {
                     ) : (
                       <div className="py-1 flex flex-col items-center justify-center">
                         <Upload className="h-5 w-5 text-[#94a3b8] mb-1" />
-                        <span className="text-[8px] font-bold uppercase tracking-wider text-[#64748b]">
+                        <span className="text-[8px] font-semibold uppercase tracking-wider text-[#64748b]">
                           Upload OG Image
                         </span>
                       </div>
@@ -812,7 +810,7 @@ function AddNewPostContent() {
 
                 {/* Additional OG Tags */}
                 <div>
-                  <label className="block text-[8.5px] font-bold text-[#526078] uppercase tracking-wider mb-1">
+                  <label className="block text-[8.5px] font-semibold text-[#526078] uppercase tracking-wider mb-1">
                     Additional OG Tags
                   </label>
                   <RichTextEditor
@@ -840,7 +838,7 @@ function AddNewPostContent() {
                 <div className="grid h-[24px] w-[24px] place-items-center rounded-[4px] bg-blue-50 text-blue-600">
                   <Code className="w-3.5 h-3.5" />
                 </div>
-                <h2 className="text-[10px] font-bold text-[#233D4D] uppercase tracking-wider">
+                <h2 className="text-[10px] font-semibold text-[#233D4D] uppercase tracking-wider">
                   Schema Markup (JSON-LD)
                 </h2>
               </div>
@@ -874,17 +872,17 @@ function AddNewPostContent() {
                   <div className="grid h-[26px] w-[26px] place-items-center rounded-[4px] bg-[#075b33] text-white shadow-xs">
                     <FileText className="w-3.5 h-3.5" />
                   </div>
-                  <h2 className="text-[11px] font-bold text-[#233D4D] uppercase tracking-wide">
+                  <h2 className="text-[11px] font-semibold text-[#233D4D] uppercase tracking-wide">
                     Blog Primary Content
                   </h2>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="text-[8px] font-bold text-[#64748b] uppercase tracking-wider">
-                    Words: <strong className="text-[#075b33] font-bold">{wordCount}</strong>
+                  <span className="text-[8px] font-semibold text-[#64748b] uppercase tracking-wider">
+                    Words: <strong className="text-[#075b33] font-semibold">{wordCount}</strong>
                   </span>
                   {isLoading && (
-                    <div className="flex items-center gap-1.5 text-[8.5px] font-bold text-[#134698] animate-pulse">
+                    <div className="flex items-center gap-1.5 text-[8.5px] font-semibold text-[#134698] animate-pulse">
                       <div className="w-2.5 h-2.5 border-2 border-[#134698] border-t-transparent rounded-full animate-spin"></div>
                       Processing...
                     </div>
@@ -898,7 +896,7 @@ function AddNewPostContent() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                   {/* Blog Main Title */}
                   <div className="md:col-span-1 space-y-1">
-                    <label className="block text-[8.5px] font-bold text-[#233D4D] uppercase tracking-wider">
+                    <label className="block text-[8.5px] font-semibold text-[#233D4D] uppercase tracking-wider">
                       Blog Main Title <span className="text-[#dc2626]">*</span>
                     </label>
                     <input
@@ -914,7 +912,7 @@ function AddNewPostContent() {
 
                   {/* Hero Title (H1 for SEO) */}
                   <div className="md:col-span-1 space-y-1">
-                    <label className="block text-[8.5px] font-bold text-[#233D4D] uppercase tracking-wider">
+                    <label className="block text-[8.5px] font-semibold text-[#233D4D] uppercase tracking-wider">
                       Hero Title (H1 for SEO)
                     </label>
                     <input
@@ -929,7 +927,7 @@ function AddNewPostContent() {
 
                   {/* Permalink / URL Slug */}
                   <div className="md:col-span-1 space-y-1">
-                    <label className="block text-[8.5px] font-bold text-[#233D4D] uppercase tracking-wider">
+                    <label className="block text-[8.5px] font-semibold text-[#233D4D] uppercase tracking-wider">
                       Permalink / URL Slug <span className="text-[#dc2626]">*</span>
                     </label>
                     <input
@@ -946,7 +944,7 @@ function AddNewPostContent() {
 
                 {/* Blog Category */}
                 <div className="space-y-1">
-                  <label className="block text-[8.5px] font-bold text-[#233D4D] uppercase tracking-wider">
+                  <label className="block text-[8.5px] font-semibold text-[#233D4D] uppercase tracking-wider">
                     Blog Category <span className="text-[#dc2626]">*</span>
                   </label>
                   <select
@@ -965,7 +963,7 @@ function AddNewPostContent() {
 
                 {/* Meta Keywords (SEO) */}
                 <div className="space-y-1">
-                  <label className="block text-[8.5px] font-bold text-[#233D4D] uppercase tracking-wider">
+                  <label className="block text-[8.5px] font-semibold text-[#233D4D] uppercase tracking-wider">
                     Meta Keywords (SEO)
                   </label>
                   <textarea
@@ -983,7 +981,7 @@ function AddNewPostContent() {
                   <div className="flex flex-col md:flex-row items-center gap-4">
                     {/* Image Dropzone / Preview */}
                     <div className="w-full md:w-1/3">
-                      <label className="block text-[8.5px] font-bold text-[#233D4D] uppercase tracking-wider mb-1.5">
+                      <label className="block text-[8.5px] font-semibold text-[#233D4D] uppercase tracking-wider mb-1.5">
                         Feature Image <span className="text-[#dc2626]">*</span>
                       </label>
                       <div
@@ -1019,7 +1017,7 @@ function AddNewPostContent() {
                         ) : (
                           <div className="flex flex-col items-center p-2 text-center">
                             <Upload className="h-6 w-6 text-[#94a3b8] mb-1" />
-                            <span className="text-[8.5px] font-bold text-[#075b33] uppercase tracking-wider">
+                            <span className="text-[8.5px] font-semibold text-[#075b33] uppercase tracking-wider">
                               Upload Image
                             </span>
                             <span className="text-[7px] text-[#94a3b8] mt-0.5">
@@ -1033,7 +1031,7 @@ function AddNewPostContent() {
                     {/* Image Alt Text & Guide */}
                     <div className="w-full md:w-2/3 space-y-2">
                       <div>
-                        <label className="block text-[8.5px] font-bold text-[#233D4D] uppercase tracking-wider mb-1">
+                        <label className="block text-[8.5px] font-semibold text-[#233D4D] uppercase tracking-wider mb-1">
                           Image Alt Text (SEO)
                         </label>
                         <input
@@ -1058,7 +1056,7 @@ function AddNewPostContent() {
                     <label className="block text-[11px] font-semibold text-gray-500 uppercase tracking-widest">
                       Detailed Blog Description <span className="text-[#dc2626]">*</span>
                     </label>
-                    <span className="px-2 py-0.5 bg-green-50 text-green-600 text-[9px] font-bold rounded uppercase border border-green-100">
+                    <span className="px-2 py-0.5 bg-green-50 text-green-600 text-[9px] font-semibold rounded uppercase border border-green-100">
                       Rich Text Active
                     </span>
                   </div>
@@ -1078,7 +1076,7 @@ function AddNewPostContent() {
                   <button
                     type="button"
                     onClick={handleSaveDraft}
-                    className="flex h-[34px] items-center justify-center gap-1.5 rounded-[6px] border border-[#fecaca] bg-[#fef2f2] px-5 text-[9.5px] font-bold text-[#dc2626] hover:bg-[#fee2e2] transition shadow-xs"
+                    className="flex h-[34px] items-center justify-center gap-1.5 rounded-[6px] border border-[#fecaca] bg-[#fef2f2] px-5 text-[9.5px] font-semibold text-[#dc2626] hover:bg-[#fee2e2] transition shadow-xs"
                   >
                     <Save className="h-3.5 w-3.5 text-[#dc2626]" />
                     Save as Draft
@@ -1087,7 +1085,7 @@ function AddNewPostContent() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="flex h-[34px] items-center justify-center gap-2 rounded-[6px] bg-[#075b33] px-6 text-[10px] font-bold text-white shadow-[0_5px_12px_rgba(7,91,51,0.25)] transition hover:bg-[#054626] disabled:opacity-50"
+                    className="flex h-[34px] items-center justify-center gap-2 rounded-[6px] bg-[#075b33] px-6 text-[10px] font-semibold text-white shadow-[0_5px_12px_rgba(7,91,51,0.25)] transition hover:bg-[#054626] disabled:opacity-50"
                   >
                     {isLoading ? (
                       <div className="h-3.5 w-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -1110,7 +1108,7 @@ export default function AddNewPostPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#fffefb] text-[#23471d] font-bold text-sm">
+        <div className="min-h-screen flex items-center justify-center bg-[#fffefb] text-[#23471d] font-semibold text-sm">
           Loading Blog Editor...
         </div>
       }

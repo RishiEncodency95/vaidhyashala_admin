@@ -241,7 +241,7 @@ export default function AgentCanvas({
                     <span className="relative grid shrink-0 place-items-center">{n.icon}</span>
                     {agent && (
                       <span className="min-w-0 text-left">
-                        <span className="block truncate text-[14px] font-bold leading-[1.2]" style={{ color: C.text }}>
+                        <span className="block truncate text-[14px] font-semibold leading-[1.2]" style={{ color: C.text }}>
                           {n.title}
                         </span>
                         <span className="mt-[2px] block text-[9.5px] leading-[1.3]" style={{ color: C.muted }}>
@@ -250,7 +250,7 @@ export default function AgentCanvas({
                       </span>
                     )}
                     {agent && (
-                      <span className={`absolute right-[10px] top-[8px] rounded-full px-[7px] py-[1px] text-[8px] font-bold ${info.active ? "bg-[#22c55e]/15 text-[#4ade80]" : "bg-white/10 text-[#a3a3ab]"}`}>
+                      <span className={`absolute right-[10px] top-[8px] rounded-full px-[7px] py-[1px] text-[8px] font-semibold ${info.active ? "bg-[#22c55e]/15 text-[#4ade80]" : "bg-white/10 text-[#a3a3ab]"}`}>
                         {info.active ? "Active" : "Off"}
                       </span>
                     )}
@@ -281,7 +281,7 @@ export default function AgentCanvas({
                 )}
                 {!agent && (
                   <div className="pointer-events-none absolute left-1/2 top-full mt-[6px] -translate-x-1/2 text-center" style={{ width: LABEL_W }}>
-                    <span className="block text-[11px] font-bold leading-[1.2]" style={{ color: isOpen ? "#fdba74" : C.text }}>
+                    <span className="block text-[11px] font-semibold leading-[1.2]" style={{ color: isOpen ? "#fdba74" : C.text }}>
                       {n.title}
                     </span>
                     <span className="mt-[1px] block text-[8.5px] leading-[1.25]" style={{ color: C.muted }}>
@@ -319,7 +319,7 @@ export default function AgentCanvas({
                     boxShadow: isOpen && !on ? "0 0 0 4px rgba(253,110,21,.22)" : "0 6px 14px -8px rgba(0,0,0,.6)",
                   }
                 )}
-                <span className="mt-[6px] text-[10.5px] font-bold leading-[1.2]" style={{ color: isOpen ? "#fdba74" : C.text }}>
+                <span className="mt-[6px] text-[10.5px] font-semibold leading-[1.2]" style={{ color: isOpen ? "#fdba74" : C.text }}>
                   {n.title}
                 </span>
                 <span className="text-[8.5px] leading-[1.25]" style={{ color: C.muted }}>
@@ -333,8 +333,8 @@ export default function AgentCanvas({
 
       <div className="pointer-events-none absolute left-[12px] top-[10px] flex items-center gap-[7px] rounded-[9px] bg-[#1f1f22]/90 px-[10px] py-[5px] ring-1 ring-white/10">
         <RiRobot2Line className="h-[13px] w-[13px] text-[#fd6e15]" />
-        <span className="max-w-[260px] truncate text-[10px] font-bold text-white">{info.name || "New agent"} · Phone calls</span>
-        <span className={`flex items-center gap-[4px] rounded-full px-[7px] py-[1px] text-[8px] font-bold ${info.active ? "bg-[#22c55e]/15 text-[#4ade80]" : "bg-white/10 text-[#a3a3ab]"}`}>
+        <span className="max-w-[260px] truncate text-[10px] font-semibold text-white">{info.name || "New agent"} · Phone calls</span>
+        <span className={`flex items-center gap-[4px] rounded-full px-[7px] py-[1px] text-[8px] font-semibold ${info.active ? "bg-[#22c55e]/15 text-[#4ade80]" : "bg-white/10 text-[#a3a3ab]"}`}>
           <span className={`h-[5px] w-[5px] rounded-full ${info.active ? "bg-[#4ade80]" : "bg-[#a3a3ab]"} ${busy ? "animate-ping" : ""}`} /> {busy ? "Running" : info.active ? "Active" : "Off"}
         </span>
       </div>
@@ -346,7 +346,7 @@ export default function AgentCanvas({
         <button
           type="button"
           onClick={onTest}
-          className="flex h-[30px] items-center gap-[5px] rounded-[8px] bg-[#fd6e15] px-[14px] text-[10px] font-bold text-white shadow-[0_4px_14px_rgba(253,110,21,0.45)] transition hover:bg-[#e85a05]"
+          className="flex h-[30px] items-center gap-[5px] rounded-[8px] bg-[#fd6e15] px-[14px] text-[10px] font-semibold text-white shadow-[0_4px_14px_rgba(253,110,21,0.45)] transition hover:bg-[#e85a05]"
         >
           <MessageCircle className="h-[13px] w-[13px]" /> Test Chat
         </button>
@@ -354,7 +354,7 @@ export default function AgentCanvas({
           <button
             type="button"
             onClick={onPhone}
-            className="flex h-[30px] items-center gap-[5px] rounded-[8px] bg-[#1f1f22] px-[14px] text-[10px] font-bold text-white ring-1 ring-white/20 transition hover:ring-white/40"
+            className="flex h-[30px] items-center gap-[5px] rounded-[8px] bg-[#1f1f22] px-[14px] text-[10px] font-semibold text-white ring-1 ring-white/20 transition hover:ring-white/40"
           >
             <PhoneCall className="h-[13px] w-[13px]" /> Phone Call
           </button>

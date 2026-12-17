@@ -93,7 +93,7 @@ export default function TransferSettingsModal({
       .sort(
         (a, b) =>
           CALL_LEVEL_ORDER.indexOf(a.level) -
-            CALL_LEVEL_ORDER.indexOf(b.level) ||
+          CALL_LEVEL_ORDER.indexOf(b.level) ||
           (a.order || 0) - (b.order || 0) ||
           a.name.localeCompare(b.name),
       );
@@ -147,7 +147,7 @@ export default function TransferSettingsModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[#e8e5df] px-[16px] py-[10px]">
-          <p className="flex items-center gap-[6px] text-[12px] font-bold text-[#0A2B5E]">
+          <p className="flex items-center gap-[6px] text-[12px] font-semibold text-[#0A2B5E]">
             <Timer className="h-[14px] w-[14px] text-[#e85a05]" /> Transfer
             Settings
           </p>
@@ -229,7 +229,7 @@ export default function TransferSettingsModal({
                 The whole wait lasts the hold time in{" "}
                 <Link
                   href="/calling/settings"
-                  className="font-bold text-[#e85a05] hover:underline"
+                  className="font-semibold text-[#e85a05] hover:underline"
                 >
                   Calling Settings
                 </Link>{" "}
@@ -258,7 +258,7 @@ export default function TransferSettingsModal({
                   {timeline.rows.map((r, i) => (
                     <li key={i}>
                       <div className="flex items-center gap-[8px] rounded-[6px] bg-white px-[8px] py-[5px] ring-1 ring-[#e8e5df]">
-                        <span className="w-[34px] shrink-0 font-mono text-[9px] font-bold text-[#0A2B5E]">
+                        <span className="w-[34px] shrink-0 font-mono text-[9px] font-semibold text-[#0A2B5E]">
                           {clock(r.at)}
                         </span>
                         <PhoneCall className="h-[11px] w-[11px] shrink-0 text-[#23714a]" />

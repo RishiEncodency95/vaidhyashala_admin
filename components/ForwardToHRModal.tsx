@@ -50,8 +50,8 @@ const resultTone = (result: string) =>
   result === "Eligible"
     ? { ring: "border-[#16A34A]", text: "text-[#16A34A]", chip: "bg-[#DCFCE7] text-[#16A34A]" }
     : result === "Partial Match"
-    ? { ring: "border-[#D97706]", text: "text-[#B45309]", chip: "bg-[#FEF3C7] text-[#B45309]" }
-    : { ring: "border-[#DC2626]", text: "text-[#DC2626]", chip: "bg-[#FEE2E2] text-[#DC2626]" };
+      ? { ring: "border-[#D97706]", text: "text-[#B45309]", chip: "bg-[#FEF3C7] text-[#B45309]" }
+      : { ring: "border-[#DC2626]", text: "text-[#DC2626]", chip: "bg-[#FEE2E2] text-[#DC2626]" };
 
 export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit }: ForwardToHRModalProps) {
   const [hrSettings, setHrSettings] = useState<HrSettings | null>(null);
@@ -147,7 +147,7 @@ export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit 
               <Send size={18} className="ml-[-1px] mt-[1px]" />
             </div>
             <div>
-              <h2 className="text-[16px] font-bold text-[#172762] mb-[1px]">Forward to HR</h2>
+              <h2 className="text-[16px] font-semibold text-[#172762] mb-[1px]">Forward to HR</h2>
               <p className="text-[11px] font-medium text-[#506083]">Send this candidate to HR for further review and hiring process.</p>
             </div>
           </div>
@@ -159,7 +159,7 @@ export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit 
           {/* Candidate Profile Card */}
           {candidate ? (
             <div className="bg-white border border-[#E1E6EC] rounded-[10px] p-[10px] flex items-center gap-[12px]">
-              <div className="w-[46px] h-[46px] rounded-full bg-[#e8f5e9] flex-shrink-0 overflow-hidden flex items-center justify-center text-[#1b5e20] font-bold text-[13px]">
+              <div className="w-[46px] h-[46px] rounded-full bg-[#e8f5e9] flex-shrink-0 overflow-hidden flex items-center justify-center text-[#1b5e20] font-semibold text-[13px]">
                 {candidate.avatarUrl && !avatarFailed ? (
                   <img
                     src={candidate.avatarUrl}
@@ -173,7 +173,7 @@ export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit 
               </div>
 
               <div className="flex-1 min-w-0">
-                <h3 className="text-[14px] font-bold text-[#172762] leading-tight mb-[2px]">{candidate.name}</h3>
+                <h3 className="text-[14px] font-semibold text-[#172762] leading-tight mb-[2px]">{candidate.name}</h3>
                 <p className="text-[10px] font-semibold text-[#172762] mb-[4px]">
                   {candidate.position}
                   {candidate.department ? ` · ${candidate.department}` : ""}
@@ -218,7 +218,7 @@ export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit 
                   <span className={`text-[18px] font-black ${tone.text}`}>{candidate.aiScore}%</span>
                 </div>
                 <div className="max-w-[180px]">
-                  <div className={`inline-block px-[6px] py-[2px] ${tone.chip} text-[9px] font-bold rounded-[4px] mb-[2px]`}>
+                  <div className={`inline-block px-[6px] py-[2px] ${tone.chip} text-[9px] font-semibold rounded-[4px] mb-[2px]`}>
                     {candidate.aiResult}
                   </div>
                   {candidate.aiSummary && (
@@ -238,7 +238,7 @@ export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit 
 
             {/* Step 1 */}
             <div className="flex gap-[10px]">
-              <div className="w-[20px] h-[20px] rounded-full bg-[#16A34A] text-white flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-[2px]">1</div>
+              <div className="w-[20px] h-[20px] rounded-full bg-[#16A34A] text-white flex items-center justify-center font-semibold text-[10px] flex-shrink-0 mt-[2px]">1</div>
               <div className="flex-1">
                 <div className="flex justify-between items-start">
                   <div>
@@ -253,9 +253,8 @@ export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit 
 
                 {/* Recipients (from Career Settings → HR & Workflow): small chips, click to tick / untick */}
                 <div
-                  className={`border rounded-[6px] p-[4px] flex flex-wrap items-center gap-[4px] bg-white min-h-[28px] ${
-                    selected.length === 0 ? "border-[#DC2626]" : "border-[#2563EB]"
-                  }`}
+                  className={`border rounded-[6px] p-[4px] flex flex-wrap items-center gap-[4px] bg-white min-h-[28px] ${selected.length === 0 ? "border-[#DC2626]" : "border-[#2563EB]"
+                    }`}
                 >
                   {activeRecipients.length === 0 ? (
                     <span className="text-[10px] font-medium text-[#94a3b8] px-[4px]">
@@ -277,24 +276,22 @@ export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit 
                             onClick={() =>
                               setRecipients(checked ? selected.filter((x) => x !== r.email) : [...selected, r.email])
                             }
-                            className={`flex items-center gap-[4px] px-[5px] py-[2px] rounded-[4px] text-[10px] font-bold border transition-colors ${
-                              checked
+                            className={`flex items-center gap-[4px] px-[5px] py-[2px] rounded-[4px] text-[10px] font-semibold border transition-colors ${checked
                                 ? "bg-[#E8F1FF] text-[#2563EB] border-[#D5E6FA]"
                                 : "bg-white text-[#94a3b8] border-[#E1E6EC] hover:text-[#506083]"
-                            }`}
+                              }`}
                           >
                             <span
-                              className={`w-[10px] h-[10px] rounded-[2px] flex items-center justify-center flex-shrink-0 ${
-                                checked ? "bg-[#2563EB]" : "border border-[#CBD5E1] bg-white"
-                              }`}
+                              className={`w-[10px] h-[10px] rounded-[2px] flex items-center justify-center flex-shrink-0 ${checked ? "bg-[#2563EB]" : "border border-[#CBD5E1] bg-white"
+                                }`}
                             >
                               {checked && (
                                 <svg width="7" height="5" viewBox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M1 3L3 5L7 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                                  <path d="M1 3L3 5L7 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                 </svg>
                               )}
                             </span>
-                            <span className={`px-[3px] rounded-[3px] text-[8px] font-bold ${TYPE_BADGE[r.type]}`}>{RECIPIENT_TYPE_LABEL[r.type]}</span>
+                            <span className={`px-[3px] rounded-[3px] text-[8px] font-semibold ${TYPE_BADGE[r.type]}`}>{RECIPIENT_TYPE_LABEL[r.type]}</span>
                             {r.name || r.email}
                             {r.designation ? <span className="font-medium text-[#506083]">({r.designation})</span> : null}
                           </button>
@@ -303,7 +300,7 @@ export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit 
                       <button
                         type="button"
                         onClick={() => setRecipients(selected.length === activeRecipients.length ? [] : allEmails)}
-                        className="ml-auto px-[4px] text-[8px] font-bold text-[#2563EB] hover:underline"
+                        className="ml-auto px-[4px] text-[8px] font-semibold text-[#2563EB] hover:underline"
                       >
                         {selected.length}/{activeRecipients.length} · {selected.length === activeRecipients.length ? "Clear all" : "Select all"}
                       </button>
@@ -326,7 +323,7 @@ export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit 
 
             {/* Step 2 */}
             <div className="flex gap-[10px]">
-              <div className="w-[20px] h-[20px] rounded-full bg-[#16A34A] text-white flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-[2px]">2</div>
+              <div className="w-[20px] h-[20px] rounded-full bg-[#16A34A] text-white flex items-center justify-center font-semibold text-[10px] flex-shrink-0 mt-[2px]">2</div>
               <div className="flex-1">
                 <div className="mb-[4px] flex justify-between items-end">
                   <div>
@@ -349,7 +346,7 @@ export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit 
 
             {/* Step 3 */}
             <div className="flex gap-[10px]">
-              <div className="w-[20px] h-[20px] rounded-full bg-[#16A34A] text-white flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-[2px]">3</div>
+              <div className="w-[20px] h-[20px] rounded-full bg-[#16A34A] text-white flex items-center justify-center font-semibold text-[10px] flex-shrink-0 mt-[2px]">3</div>
               <div className="flex-1">
                 <div className="mb-[4px]">
                   <h4 className="text-[11px] font-semibold text-[#172762]">What to Share with HR <span className="text-[#DC2626]">*</span></h4>
@@ -375,18 +372,16 @@ export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit 
                             prev.includes(card.label) ? prev.filter((x) => x !== card.label) : [...prev, card.label]
                           )
                         }
-                        className={`rounded-[6px] p-[6px] relative border transition-colors cursor-pointer ${
-                          checked ? "border-[#16A34A] bg-[#F4FAF6]" : "border-[#E1E6EC] bg-white opacity-70 hover:opacity-100"
-                        }`}
+                        className={`rounded-[6px] p-[6px] relative border transition-colors cursor-pointer ${checked ? "border-[#16A34A] bg-[#F4FAF6]" : "border-[#E1E6EC] bg-white opacity-70 hover:opacity-100"
+                          }`}
                       >
                         <div
-                          className={`absolute top-[4px] right-[4px] w-[12px] h-[12px] rounded-full flex items-center justify-center ${
-                            checked ? "bg-[#16A34A]" : "border border-[#CBD5E1] bg-white"
-                          }`}
+                          className={`absolute top-[4px] right-[4px] w-[12px] h-[12px] rounded-full flex items-center justify-center ${checked ? "bg-[#16A34A]" : "border border-[#CBD5E1] bg-white"
+                            }`}
                         >
                           {checked && (
                             <svg width="8" height="6" viewBox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M1 3L3 5L7 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M1 3L3 5L7 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                           )}
                         </div>
@@ -394,7 +389,7 @@ export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit 
                           <div className={`w-[24px] h-[24px] rounded-[4px] ${card.bg} flex items-center justify-center`}>
                             {card.icon}
                           </div>
-                          <span className="text-[9px] font-bold text-[#172762] leading-tight">{card.label}</span>
+                          <span className="text-[9px] font-semibold text-[#172762] leading-tight">{card.label}</span>
                         </div>
                       </button>
                     );
@@ -421,14 +416,14 @@ export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit 
           <button
             onClick={close}
             disabled={submitting}
-            className="px-[16px] py-[6px] bg-white border border-[#E1E6EC] text-[#172762] text-[12px] font-bold rounded-[6px] hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className="px-[16px] py-[6px] bg-white border border-[#E1E6EC] text-[#172762] text-[12px] font-semibold rounded-[6px] hover:bg-gray-50 transition-colors disabled:opacity-50"
           >
             Cancel
           </button>
           <button
             onClick={submit}
             disabled={!canSubmit}
-            className="px-[16px] py-[6px] bg-[#148943] text-white text-[12px] font-bold rounded-[6px] hover:bg-[#117639] transition-colors flex items-center gap-[4px] disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-[16px] py-[6px] bg-[#148943] text-white text-[12px] font-semibold rounded-[6px] hover:bg-[#117639] transition-colors flex items-center gap-[4px] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Send size={12} className="ml-[-2px]" />
             {submitting ? "Forwarding..." : "Forward to HR"}

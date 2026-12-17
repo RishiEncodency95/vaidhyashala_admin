@@ -69,12 +69,12 @@ const displayName = (v: Pick<ChatVisitor, "name" | "ip">) => v.name || `Visitor 
 const initials = (v: Pick<ChatVisitor, "name" | "ip">) =>
   v.name
     ? v.name
-        .split(/\s+/)
-        .filter(Boolean)
-        .map((w) => w[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => w[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase()
     : "V";
 
 const AVATARS = ["bg-[#0A2B5E]", "bg-[#fd6e15]", "bg-[#134698]", "bg-[#e85a05]"];
@@ -92,16 +92,16 @@ const KPI: {
   border: string;
   num: string;
 }[] = [
-  { key: "all", filter: "all", title: "TOTAL VISITORS", footer: "Named + IP only", icon: UsersRound, tone: "bg-[#eef3fb] text-[#0A2B5E] ring-[#c9d6ec]", tint: "#d6e2f5", border: "#c3d3ee", num: NAVY },
-  // A name saved in the chat (real customers), and only their IP known (28 Nov 2026)
-  { key: "named", filter: "named", title: "NAMED CUSTOMERS", footer: "Name saved in the chat", icon: UserRound, tone: "bg-emerald-50 text-emerald-700 ring-emerald-200", tint: "#c9f5d9", border: "#a7e8be", num: "#15803d" },
-  { key: "unnamed", filter: "unnamed", title: "IP ONLY", footer: "No name given", icon: Globe, tone: "bg-[#f1f5f9] text-[#475569] ring-[#cbd5e1]", tint: "#e2e8f0", border: "#cbd5e1", num: "#475569" },
-  { key: "active", filter: "active", title: "ACTIVE", footer: "Can chat", icon: UserCheck, tone: "bg-emerald-50 text-emerald-700 ring-emerald-200", tint: "#c9f5d9", border: "#a7e8be", num: "#15803d" },
-  { key: "blocked", filter: "blocked", title: "BLOCKED IPs", footer: "View blocked", icon: ShieldBan, tone: "bg-rose-50 text-rose-700 ring-rose-200", tint: "#fecdd3", border: "#fda4af", num: "#be123c" },
-  { key: "open", filter: "open", title: "OPEN CHATS", footer: "View open chats", icon: MessagesSquare, tone: "bg-[#fff4ea] text-[#e85a05] ring-[#fdc89c]", tint: "#ffdcbf", border: "#fdc89c", num: "#e85a05" },
-  { key: "closed", filter: "closed", title: "CLOSED CHATS", footer: "View closed chats", icon: MessageSquareX, tone: "bg-[#eaf2fd] text-[#134698] ring-[#bcd3f3]", tint: "#cfe2fb", border: "#b3cdf3", num: "#134698" },
-  { key: "today", title: "CHATTED TODAY", footer: "Last activity today", icon: CalendarClock, tone: "bg-[#fff4ea] text-[#e85a05] ring-[#fdc89c]", tint: "#ffdcbf", border: "#fdc89c", num: "#e85a05" },
-];
+    { key: "all", filter: "all", title: "TOTAL VISITORS", footer: "Named + IP only", icon: UsersRound, tone: "bg-[#eef3fb] text-[#0A2B5E] ring-[#c9d6ec]", tint: "#d6e2f5", border: "#c3d3ee", num: NAVY },
+    // A name saved in the chat (real customers), and only their IP known (28 Nov 2026)
+    { key: "named", filter: "named", title: "NAMED CUSTOMERS", footer: "Name saved in the chat", icon: UserRound, tone: "bg-emerald-50 text-emerald-700 ring-emerald-200", tint: "#c9f5d9", border: "#a7e8be", num: "#15803d" },
+    { key: "unnamed", filter: "unnamed", title: "IP ONLY", footer: "No name given", icon: Globe, tone: "bg-[#f1f5f9] text-[#475569] ring-[#cbd5e1]", tint: "#e2e8f0", border: "#cbd5e1", num: "#475569" },
+    { key: "active", filter: "active", title: "ACTIVE", footer: "Can chat", icon: UserCheck, tone: "bg-emerald-50 text-emerald-700 ring-emerald-200", tint: "#c9f5d9", border: "#a7e8be", num: "#15803d" },
+    { key: "blocked", filter: "blocked", title: "BLOCKED IPs", footer: "View blocked", icon: ShieldBan, tone: "bg-rose-50 text-rose-700 ring-rose-200", tint: "#fecdd3", border: "#fda4af", num: "#be123c" },
+    { key: "open", filter: "open", title: "OPEN CHATS", footer: "View open chats", icon: MessagesSquare, tone: "bg-[#fff4ea] text-[#e85a05] ring-[#fdc89c]", tint: "#ffdcbf", border: "#fdc89c", num: "#e85a05" },
+    { key: "closed", filter: "closed", title: "CLOSED CHATS", footer: "View closed chats", icon: MessageSquareX, tone: "bg-[#eaf2fd] text-[#134698] ring-[#bcd3f3]", tint: "#cfe2fb", border: "#b3cdf3", num: "#134698" },
+    { key: "today", title: "CHATTED TODAY", footer: "Last activity today", icon: CalendarClock, tone: "bg-[#fff4ea] text-[#e85a05] ring-[#fdc89c]", tint: "#ffdcbf", border: "#fdc89c", num: "#e85a05" },
+  ];
 
 const FILTER_OPTIONS: { value: VisitorFilter; label: string }[] = [
   { value: "all", label: "All Visitors" },
@@ -115,20 +115,20 @@ const FILTER_OPTIONS: { value: VisitorFilter; label: string }[] = [
 
 const StatusPill = ({ status }: { status: ChatVisitor["status"] }) =>
   status === "blocked" ? (
-    <span className="inline-flex h-[20px] items-center gap-[4px] rounded-[4px] border border-[#ef9a9a] bg-[#ffebee] px-[7px] text-[7px] font-bold text-[#c62828] shadow-xs">
+    <span className="inline-flex h-[20px] items-center gap-[4px] rounded-[4px] border border-[#ef9a9a] bg-[#ffebee] px-[7px] text-[7px] font-semibold text-[#c62828] shadow-xs">
       <ShieldBan className="h-[11px] w-[11px]" /> Blocked
     </span>
   ) : (
-    <span className="inline-flex h-[20px] items-center gap-[4px] rounded-[4px] border border-[#a5d6a7] bg-[#e8f5e9] px-[7px] text-[7px] font-bold text-[#23714a] shadow-xs">
+    <span className="inline-flex h-[20px] items-center gap-[4px] rounded-[4px] border border-[#a5d6a7] bg-[#e8f5e9] px-[7px] text-[7px] font-semibold text-[#23714a] shadow-xs">
       <span className="h-[6px] w-[6px] rounded-full bg-[#22a447]" /> Active
     </span>
   );
 
 const ChatPill = ({ open }: { open: boolean }) =>
   open ? (
-    <span className="inline-flex h-[20px] items-center rounded-[4px] border border-[#fdc89c] bg-[#fff4ea] px-[7px] text-[7px] font-bold text-[#e85a05] shadow-xs">Open</span>
+    <span className="inline-flex h-[20px] items-center rounded-[4px] border border-[#fdc89c] bg-[#fff4ea] px-[7px] text-[7px] font-semibold text-[#e85a05] shadow-xs">Open</span>
   ) : (
-    <span className="inline-flex h-[20px] items-center rounded-[4px] border border-[#cbd5e1] bg-[#f1f5f9] px-[7px] text-[7px] font-bold text-[#475569] shadow-xs">Closed</span>
+    <span className="inline-flex h-[20px] items-center rounded-[4px] border border-[#cbd5e1] bg-[#f1f5f9] px-[7px] text-[7px] font-semibold text-[#475569] shadow-xs">Closed</span>
   );
 
 const iconBtn = "flex h-[25px] w-[25px] items-center justify-center rounded-[6px] border backdrop-blur-md transition-all disabled:cursor-not-allowed disabled:opacity-35";
@@ -384,7 +384,7 @@ export default function ChatVisitorsPage() {
         {/* ── Header ── */}
         <div className="mb-[14px] flex flex-wrap items-start justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
           <div>
-            <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">Chat Visitors</h1>
+            <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">Chat Visitors</h1>
             <p className="mt-0.5 text-[9px] font-medium text-[#6c7587]">
               Everyone Vidya has chatted with — their status, last chat and controls to block, close, clear or delete a chat.
             </p>
@@ -437,9 +437,8 @@ export default function ChatVisitorsPage() {
                   setFilter(k.filter);
                   setPage(1);
                 }}
-                className={`group relative flex h-[82px] flex-col overflow-hidden rounded-[10px] border p-1.5 !pb-4.5 text-left transition-all hover:translate-y-[-1px] ${
-                  active ? "ring-2 ring-[#fd6e15]" : ""
-                } ${k.filter ? "cursor-pointer" : "cursor-default"}`}
+                className={`group relative flex h-[82px] flex-col overflow-hidden rounded-[10px] border p-1.5 !pb-4.5 text-left transition-all hover:translate-y-[-1px] ${active ? "ring-2 ring-[#fd6e15]" : ""
+                  } ${k.filter ? "cursor-pointer" : "cursor-default"}`}
                 style={{ background: `linear-gradient(135deg, #ffffff 0%, #ffffff 42%, ${k.tint} 100%)`, borderColor: k.border, boxShadow: RING_SHADOW }}
               >
                 <span className="flex items-start gap-1.5">
@@ -552,7 +551,7 @@ export default function ChatVisitorsPage() {
                     {["S.No", "Visitor", "IP Address", "Status", "Chats", "AI Cost", "Last Chat", "Last Activity", "Chat", "Actions"].map((h, i, all) => (
                       <th
                         key={h}
-                        className={`whitespace-nowrap px-[12px] py-[6px] text-[7.5px] font-bold uppercase tracking-wide text-white ${i === all.length - 1 ? "text-right" : ""}`}
+                        className={`whitespace-nowrap px-[12px] py-[6px] text-[7.5px] font-semibold uppercase tracking-wide text-white ${i === all.length - 1 ? "text-right" : ""}`}
                       >
                         {i === 0 ? (
                           <label className="inline-flex cursor-pointer items-center gap-[6px]">
@@ -614,9 +613,9 @@ export default function ChatVisitorsPage() {
                           </td>
                           <td className="px-[12px] py-[8px]">
                             <span className="flex min-w-[170px] items-center gap-[9px]">
-                              <span className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full text-[7.5px] font-bold text-white ${avatarOf(v.key)}`}>{initials(v)}</span>
+                              <span className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full text-[7.5px] font-semibold text-white ${avatarOf(v.key)}`}>{initials(v)}</span>
                               <span className="min-w-0 leading-tight">
-                                <span className="block truncate text-[8px] font-bold text-[#0A2B5E]">{displayName(v)}</span>
+                                <span className="block truncate text-[8px] font-semibold text-[#0A2B5E]">{displayName(v)}</span>
                                 <span className="block truncate text-[7px] text-[#6c7587]">{v.phone || v.email || "No contact shared"}</span>
                               </span>
                             </span>
@@ -632,9 +631,9 @@ export default function ChatVisitorsPage() {
                           <td className="whitespace-nowrap px-[12px] py-[8px]">
                             <StatusPill status={v.status} />
                           </td>
-                          <td className="px-[12px] py-[8px] text-[8px] font-bold text-[#334155]">{v.chats}</td>
+                          <td className="px-[12px] py-[8px] text-[8px] font-semibold text-[#334155]">{v.chats}</td>
                           <td
-                            className="whitespace-nowrap px-[12px] py-[8px] text-[8px] font-bold text-[#15803d]"
+                            className="whitespace-nowrap px-[12px] py-[8px] text-[8px] font-semibold text-[#15803d]"
                             title={
                               v.cost
                                 ? `OpenAI ${rupees(v.cost.openai)} · Deepgram ${rupees(v.cost.deepgram)} · Sarvam ${rupees(v.cost.sarvam)} · ElevenLabs ${rupees(v.cost.elevenlabs)}${v.cost.cartesia ? ` · Cartesia ${rupees(v.cost.cartesia)}` : ""}${v.cost.older ? ` · before 26 Nov ${rupees(v.cost.older)}` : ""}`
@@ -645,7 +644,7 @@ export default function ChatVisitorsPage() {
                           </td>
                           <td className="max-w-[240px] px-[12px] py-[8px]" title={v.lastMessage?.content}>
                             <span className="block truncate text-[8px] font-medium text-[#334155]">
-                              <span className={`font-bold ${v.lastMessage?.role === "user" ? "text-[#e85a05]" : "text-[#134698]"}`}>
+                              <span className={`font-semibold ${v.lastMessage?.role === "user" ? "text-[#e85a05]" : "text-[#134698]"}`}>
                                 {v.lastMessage ? (v.lastMessage.role === "user" ? "Visitor: " : "Vidya: ") : ""}
                               </span>
                               {v.lastMessage?.content || (v.clearedAt ? <i className="text-[#6c7587]">Chat cleared</i> : "—")}
@@ -745,20 +744,19 @@ export default function ChatVisitorsPage() {
                 {/* 1 2 … 9 10 11 … 31 32: not every page (2 Dec 2026: 32 page numbers ran off the footer) */}
                 {pageItems(current, pageCount).map((n, i) =>
                   n === null ? (
-                    <span key={`gap-${i}`} className="px-[2px] text-[8px] font-bold text-[#94a3b8]">
+                    <span key={`gap-${i}`} className="px-[2px] text-[8px] font-semibold text-[#94a3b8]">
                       …
                     </span>
                   ) : (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => setPage(n)}
-                    className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-bold transition ${
-                      n === current ? "border-[#0A2B5E] bg-[#0A2B5E] text-white" : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-                    }`}
-                  >
-                    {n}
-                  </button>
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => setPage(n)}
+                      className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-semibold transition ${n === current ? "border-[#0A2B5E] bg-[#0A2B5E] text-white" : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
+                        }`}
+                    >
+                      {n}
+                    </button>
                   )
                 )}
                 <button
@@ -778,7 +776,7 @@ export default function ChatVisitorsPage() {
           {/* ── Visitor details ── */}
           <aside className="flex min-h-0 flex-col overflow-hidden rounded-[7px] border border-[#e8e5df] bg-white xl:sticky xl:top-2" style={{ boxShadow: RING_SHADOW }}>
             <div className="flex h-[38px] shrink-0 items-center justify-between border-b border-[#e8e5df] bg-[#fafafa] px-[14px]">
-              <h2 className="text-[10px] font-bold uppercase tracking-wide text-[#0A2B5E]">Visitor Details</h2>
+              <h2 className="text-[10px] font-semibold uppercase tracking-wide text-[#0A2B5E]">Visitor Details</h2>
               <div className="flex items-center gap-[8px]">
                 {detailLoading && <RefreshCw className="h-[12px] w-[12px] animate-spin text-[#6c7587]" />}
                 {selected && (
@@ -788,9 +786,8 @@ export default function ChatVisitorsPage() {
                     disabled={!detail || detail.key !== selected.key || selected.messages === 0}
                     aria-pressed={translateOpen || Boolean(shownTranslated)}
                     title="Translate the chat"
-                    className={`inline-flex h-[24px] items-center gap-[4px] rounded-full border px-[9px] text-[8px] font-semibold transition disabled:opacity-50 ${
-                      translateOpen || shownTranslated ? "border-[#6b1420] bg-[#6b1420] text-white" : "border-[#e1c48f] bg-white text-[#6b1420] hover:bg-[#fdf0dc]"
-                    }`}
+                    className={`inline-flex h-[24px] items-center gap-[4px] rounded-full border px-[9px] text-[8px] font-semibold transition disabled:opacity-50 ${translateOpen || shownTranslated ? "border-[#6b1420] bg-[#6b1420] text-white" : "border-[#e1c48f] bg-white text-[#6b1420] hover:bg-[#fdf0dc]"
+                      }`}
                   >
                     <Languages className="h-[11px] w-[11px]" /> Translate
                   </button>
@@ -803,9 +800,9 @@ export default function ChatVisitorsPage() {
             ) : (
               <>
                 <div className="flex items-center gap-[10px] px-[14px] pt-[12px]">
-                  <span className={`grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full text-[9px] font-bold text-white ${avatarOf(selected.key)}`}>{initials(selected)}</span>
+                  <span className={`grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full text-[9px] font-semibold text-white ${avatarOf(selected.key)}`}>{initials(selected)}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[9.5px] font-bold text-[#0A2B5E]">{displayName(selected)}</p>
+                    <p className="truncate text-[9.5px] font-semibold text-[#0A2B5E]">{displayName(selected)}</p>
                     <button
                       type="button"
                       onClick={() => copyIp(selected.ip)}
@@ -833,7 +830,7 @@ export default function ChatVisitorsPage() {
                     ] as [LucideIcon, string, string][]
                   ).map(([Icon, label, value]) => (
                     <div key={label} className="min-w-0 rounded-[4px] border border-[#e4e7eb] bg-[#f8fafc] px-[8px] py-[5px]">
-                      <dt className="flex items-center gap-1 text-[7px] font-bold uppercase tracking-wide text-[#94a3b8]">
+                      <dt className="flex items-center gap-1 text-[7px] font-semibold uppercase tracking-wide text-[#94a3b8]">
                         <Icon className="h-2.5 w-2.5" /> {label}
                       </dt>
                       <dd className="mt-[1px] truncate text-[7.5px] font-semibold text-[#18233b]" title={value}>
@@ -842,7 +839,7 @@ export default function ChatVisitorsPage() {
                     </div>
                   ))}
                   <div className="col-span-2 min-w-0 rounded-[4px] border border-[#e4e7eb] bg-[#f8fafc] px-[8px] py-[5px]">
-                    <dt className="flex items-center gap-1 text-[7px] font-bold uppercase tracking-wide text-[#94a3b8]">
+                    <dt className="flex items-center gap-1 text-[7px] font-semibold uppercase tracking-wide text-[#94a3b8]">
                       <MonitorSmartphone className="h-2.5 w-2.5" /> Device
                     </dt>
                     <dd className="mt-[1px] truncate text-[7.5px] font-semibold text-[#18233b]" title={selected.userAgent}>
@@ -851,7 +848,7 @@ export default function ChatVisitorsPage() {
                   </div>
                   {selected.cost && (
                     <div className="col-span-2 min-w-0 rounded-[4px] border border-[#a7e8be] bg-[#f0fdf4] px-[8px] py-[6px]">
-                      <dt className="flex items-center gap-1 text-[7px] font-bold uppercase tracking-wide text-[#15803d]">
+                      <dt className="flex items-center gap-1 text-[7px] font-semibold uppercase tracking-wide text-[#15803d]">
                         <IndianRupee className="h-2.5 w-2.5" /> AI cost · {rupees(selected.cost.total)}
                       </dt>
                       <dd className="mt-[4px] flex flex-wrap gap-[4px]">
@@ -886,7 +883,7 @@ export default function ChatVisitorsPage() {
                 </dl>
 
                 {/* Chat history */}
-                <p className="mx-[14px] mt-[12px] text-[7.5px] font-bold uppercase tracking-wide text-[#0A2B5E]">Chat History</p>
+                <p className="mx-[14px] mt-[12px] text-[7.5px] font-semibold uppercase tracking-wide text-[#0A2B5E]">Chat History</p>
                 {/* Translate: the chats in another language, to read (the chats themselves are never changed) */}
                 {(translateOpen || shownTranslated || translateError?.ip === selected.key) && (
                   <div className="mx-[14px] mt-[6px] overflow-hidden rounded-[8px] border border-[#ecd3a6]">

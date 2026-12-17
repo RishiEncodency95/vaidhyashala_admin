@@ -28,7 +28,7 @@ export function PublishPanel({
       "
     >
       <div className="flex items-center justify-between bg-slate-50 border-b border-[#e7e7e3] px-[16px] py-[9px]">
-        <h2 className="text-[14px] font-bold text-[#263148]">
+        <h2 className="text-[14px] font-semibold text-[#263148]">
           Publish
         </h2>
 
@@ -55,7 +55,7 @@ export function PublishPanel({
                 showConfirmButton: false,
               });
             }}
-            className={`h-[26px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[10px] font-bold outline-none bg-no-repeat bg-[right_6px_center] ${form.status === "Published"
+            className={`h-[26px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[10px] font-semibold outline-none bg-no-repeat bg-[right_6px_center] ${form.status === "Published"
               ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
               : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
               }`}
@@ -85,7 +85,7 @@ export function PublishPanel({
                 showConfirmButton: false,
               });
             }}
-            className={`h-[26px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[10px] font-bold outline-none bg-no-repeat bg-[right_6px_center] ${form.visibility === "Public"
+            className={`h-[26px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[10px] font-semibold outline-none bg-no-repeat bg-[right_6px_center] ${form.visibility === "Public"
               ? "bg-[#e3f2fd] text-[#1565c0] border border-[#90caf9]"
               : "bg-[#f3e5f5] text-[#7b1fa2] border border-[#ce93d8]"
               }`}
@@ -109,8 +109,8 @@ export function PublishPanel({
                   value={
                     form.publishedAt
                       ? new Date(new Date(form.publishedAt).getTime() - new Date().getTimezoneOffset() * 60000)
-                          .toISOString()
-                          .slice(0, 16)
+                        .toISOString()
+                        .slice(0, 16)
                       : ""
                   }
                   onChange={(e) => {
@@ -124,7 +124,7 @@ export function PublishPanel({
                 <button
                   type="button"
                   onClick={() => setIsEditingPublishDate(false)}
-                  className="px-1.5 py-0.5 text-[9px] font-bold bg-[#134698] text-white rounded cursor-pointer"
+                  className="px-1.5 py-0.5 text-[9px] font-semibold bg-[#134698] text-white rounded cursor-pointer"
                 >
                   Done
                 </button>

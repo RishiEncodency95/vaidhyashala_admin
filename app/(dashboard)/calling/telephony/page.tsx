@@ -118,7 +118,7 @@ export default function TelephonyPage() {
                     ) : (
                       <>
                         No configurations yet.{" "}
-                        <button type="button" onClick={() => setAdding(true)} className="font-bold text-[#e85a05] hover:underline">
+                        <button type="button" onClick={() => setAdding(true)} className="font-semibold text-[#e85a05] hover:underline">
                           Add configuration
                         </button>
                       </>

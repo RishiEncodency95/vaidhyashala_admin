@@ -1,4 +1,5 @@
 import type { CmsRecord } from "@/lib/cmsJson";
+import type { ItemsEditorProps } from "@/components/cms-home/CmsPageEditorShell";
 
 /** How a section shows in the Pages & CMS editor */
 export interface ContentSectionConfig {
@@ -8,6 +9,11 @@ export interface ContentSectionConfig {
   addLabel?: string;
   /** New item for "Add …" */
   blank?: CmsRecord;
+  fieldOptions?: ItemsEditorProps["fieldOptions"];
+  numberFields?: ItemsEditorProps["numberFields"];
+  hiddenFields?: string[];
+  reorderItems?: boolean;
+  maxItems?: number;
   /** Item fields that must be filled: [field, message] */
   required?: Array<[string, string]>;
 }
@@ -31,10 +37,25 @@ export const CONTENT_PAGES: ContentPageConfig[] = [
       { key: "hero", name: "Hero" },
       {
         key: "holisticCare",
-        name: "Holistic Care",
-        itemsTitle: "Care Pillars",
+        name: "About Vaidhyashala",
+        itemsTitle: "Care Pillar Cards",
         addLabel: "Add Pillar",
-        blank: { iconImage: "", title: "", description: "" },
+        blank: { icon: "leaf", iconImage: "", iconWidth: 48, iconHeight: 48, title: "", description: "" },
+        fieldOptions: {
+          icon: [
+            { label: "Flower", value: "flower" },
+            { label: "Sprout", value: "sprout" },
+            { label: "Hand with heart", value: "hand-heart" },
+            { label: "Leaf", value: "leaf" },
+          ],
+        },
+        numberFields: {
+          iconWidth: { label: "Icon width (px)", min: 1, max: 256 },
+          iconHeight: { label: "Icon height (px)", min: 1, max: 256 },
+        },
+        hiddenFields: ["image", "imageAlt"],
+        reorderItems: true,
+        maxItems: 6,
         required: [["title", "Every pillar needs a title."]],
       },
       {
@@ -134,9 +155,27 @@ export const CONTENT_PAGES: ContentPageConfig[] = [
       {
         key: "healthConcerns",
         name: "Explore by Health Concern",
-        itemsTitle: "Health Concerns",
+        itemsTitle: "Health Concern Cards",
         addLabel: "Add Concern",
-        blank: { label: "", iconImage: "", link: "" },
+        blank: { label: "", icon: "leaf", iconImage: "", iconWidth: 24, iconHeight: 24, link: "" },
+        fieldOptions: {
+          icon: [
+            { label: "Digestive health", value: "digestive" },
+            { label: "Joint & mobility", value: "joint" },
+            { label: "Skin & hair", value: "skin-hair" },
+            { label: "Women's health", value: "womens-health" },
+            { label: "Respiratory concerns", value: "respiratory" },
+            { label: "Stress & sleep", value: "stress-sleep" },
+            { label: "Leaf", value: "leaf" },
+          ],
+        },
+        numberFields: {
+          iconWidth: { label: "Icon width (px)", min: 1, max: 256 },
+          iconHeight: { label: "Icon height (px)", min: 1, max: 256 },
+        },
+        hiddenFields: ["image", "imageAlt"],
+        reorderItems: true,
+        maxItems: 20,
         required: [["label", "Every concern needs a name."]],
       },
       {
@@ -180,15 +219,53 @@ export const CONTENT_PAGES: ContentPageConfig[] = [
         name: "Understanding Panchakarma",
         itemsTitle: "Steps (Preparation → Aftercare)",
         addLabel: "Add Step",
-        blank: { image: "", number: "", title: "", description: "", iconImage: "", imageAlt: "" },
+        blank: {
+          image: "", imageAlt: "", imageWidth: 640, imageHeight: 320,
+          icon: "leaf", iconImage: "", iconWidth: 32, iconHeight: 32,
+          number: "", title: "", description: "",
+        },
+        fieldOptions: {
+          icon: [
+            { label: "Preparation", value: "preparation" },
+            { label: "Selected procedures", value: "procedures" },
+            { label: "Aftercare", value: "aftercare" },
+            { label: "Leaf", value: "leaf" },
+          ],
+        },
+        numberFields: {
+          iconWidth: { label: "Icon width (px)", min: 1, max: 256 },
+          iconHeight: { label: "Icon height (px)", min: 1, max: 256 },
+          imageWidth: { label: "Photo width (px)", min: 1, max: 4096 },
+          imageHeight: { label: "Photo height (px)", min: 1, max: 4096 },
+        },
+        hiddenFields: ["image", "imageAlt"],
+        reorderItems: true,
+        maxItems: 10,
         required: [["title", "Every step needs a title."]],
       },
       {
         key: "classicalProcedures",
         name: "The Five Classical Procedures",
-        itemsTitle: "Procedures",
+        itemsTitle: "Procedure Cards",
         addLabel: "Add Procedure",
-        blank: { iconImage: "", title: "", description: "" },
+        blank: { icon: "leaf", iconImage: "", iconWidth: 64, iconHeight: 64, title: "", description: "" },
+        fieldOptions: {
+          icon: [
+            { label: "Stomach", value: "stomach" },
+            { label: "Intestines", value: "intestines" },
+            { label: "Colon", value: "colon" },
+            { label: "Nose", value: "nose" },
+            { label: "Droplet", value: "droplet" },
+            { label: "Leaf", value: "leaf" },
+          ],
+        },
+        numberFields: {
+          iconWidth: { label: "Icon width (px)", min: 1, max: 256 },
+          iconHeight: { label: "Icon height (px)", min: 1, max: 256 },
+        },
+        hiddenFields: ["image", "imageAlt"],
+        reorderItems: true,
+        maxItems: 10,
         required: [["title", "Every procedure needs a name."]],
       },
       {

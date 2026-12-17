@@ -75,7 +75,7 @@ export default function PublishModal({ tab, onTabChange, onClose, versions, hasD
     <div className="flex flex-col">
       {list.map((ver, i) => (
         <div key={ver.minor} className={`flex items-center gap-[14px] py-[5px] ${i > 0 ? "border-t border-[#eef0f2]" : ""}`}>
-          <span className="w-[34px] text-[13.2px] font-bold text-[#0f172a]">{v(ver.minor)}</span>
+          <span className="w-[34px] text-[13.2px] font-semibold text-[#0f172a]">{v(ver.minor)}</span>
           <span className={`w-[76px] rounded-full py-[2px] text-center text-[11.2px] ${i === 0 ? "bg-[#dcf3e1] text-[#15803d]" : "bg-[#eef1f4] text-[#475569]"}`}>{i === 0 ? "Live" : "Previous"}</span>
           <span className="min-w-0 flex-1">
             <span className="block text-[12.2px] text-[#334155]">
@@ -124,7 +124,7 @@ export default function PublishModal({ tab, onTabChange, onClose, versions, hasD
         <div className="min-h-0 overflow-y-auto px-[18px] pb-[11px] pt-[11px]">
           {/* Header: title + chips on one line, subtitle underneath */}
           <div className="flex items-center gap-[12px]">
-            <h2 id="publish-title" className="mr-auto whitespace-nowrap text-[15.2px] font-bold leading-tight text-[#0A2B5E]">
+            <h2 id="publish-title" className="mr-auto whitespace-nowrap text-[15.2px] font-semibold leading-tight text-[#0A2B5E]">
               Publish &amp; Version History
             </h2>
             <div className="flex shrink-0 items-center gap-[8px]">
@@ -155,9 +155,8 @@ export default function PublishModal({ tab, onTabChange, onClose, versions, hasD
                 key={key}
                 type="button"
                 onClick={() => onTabChange(key)}
-                className={`-mb-px border-b-[3px] px-[16px] pb-[7px] text-[12.2px] transition ${
-                  tab === key ? "border-[#0A2B5E] font-semibold text-[#0A2B5E]" : "border-transparent text-[#334155] hover:text-[#0A2B5E]"
-                }`}
+                className={`-mb-px border-b-[3px] px-[16px] pb-[7px] text-[12.2px] transition ${tab === key ? "border-[#0A2B5E] font-semibold text-[#0A2B5E]" : "border-transparent text-[#334155] hover:text-[#0A2B5E]"
+                  }`}
               >
                 {name}
               </button>
@@ -167,7 +166,7 @@ export default function PublishModal({ tab, onTabChange, onClose, versions, hasD
           <div className="mt-[7px] rounded-[10px] border border-[#eef0f2] px-[16px] pb-[8px] pt-[8px]">
             {tab === "publish" ? (
               <>
-                <p className="text-[13.2px] font-bold text-[#0A2B5E]">Changes ready to publish</p>
+                <p className="text-[13.2px] font-semibold text-[#0A2B5E]">Changes ready to publish</p>
                 {hasDraft ? (
                   <div className="mt-[4px] flex flex-col">
                     {changeRows.length === 0 && <p className="py-[5px] text-[12.2px] text-[#334155]">Draft changes are saved and ready to publish.</p>}
@@ -209,13 +208,13 @@ export default function PublishModal({ tab, onTabChange, onClose, versions, hasD
                 <p className="mt-[4px] text-[11.2px] text-[#475569]">Publishing applies to new chats. Active chats continue on their current version.</p>
 
                 <div className="mt-[6px] border-t border-[#eef0f2] pt-[8px]">
-                  <p className="text-[13.2px] font-bold text-[#0A2B5E]">Recent versions</p>
+                  <p className="text-[13.2px] font-semibold text-[#0A2B5E]">Recent versions</p>
                   {versionRows}
                 </div>
               </>
             ) : (
               <>
-                <p className="text-[13.2px] font-bold text-[#0A2B5E]">All versions</p>
+                <p className="text-[13.2px] font-semibold text-[#0A2B5E]">All versions</p>
                 {versionRows}
               </>
             )}

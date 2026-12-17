@@ -278,7 +278,7 @@ function CheckDot({ size = 18 }: { size?: number }) {
 function InfoDot({ size = 24 }: { size?: number }) {
   return (
     <span
-      className="aspect-square rounded-full bg-[#2F80ED] flex items-center justify-center shrink-0 text-white font-bold"
+      className="aspect-square rounded-full bg-[#2F80ED] flex items-center justify-center shrink-0 text-white font-semibold"
       style={{ width: size, height: size, fontSize: size * 0.62 }}
     >
       i
@@ -438,7 +438,7 @@ export default function CandidateApplicationSubmittedTemplate({
           <Image src="/email-assets/hr/logo_icon.webp" alt="" width={460} height={373} priority unoptimized className="absolute left-[161px] top-[10px] w-[90px] h-auto" />
           <Image src="/email-assets/hr/logo_word.webp" alt="Vaidhyashala - Innovative Healing" width={1110} height={363} priority unoptimized className="absolute left-[110px] top-[64px] w-[196px] h-auto" />
 
-          <h1 className={`${HEADING} absolute left-[57px] w-[600px] top-[242px] text-center text-[36px] font-bold leading-[40px]`}>
+          <h1 className={`${HEADING} absolute left-[57px] w-[600px] top-[242px] text-center text-[36px] font-semibold leading-[40px]`}>
             Your Application Has Been
             <br />
             Successfully Submitted!
@@ -449,15 +449,15 @@ export default function CandidateApplicationSubmittedTemplate({
 
           {/* ============ GREETING ============ */}
           <p className={`absolute left-[47px] top-[405px] text-[21px] leading-none ${NAVY}`}>
-            Dear <strong className="font-bold">{candidateName}</strong>,
+            Dear <strong className="font-semibold">{candidateName}</strong>,
           </p>
-          <p className={`absolute left-[47px] top-[438px] text-[16px] font-bold leading-none ${NAVY}`}>Namo Gange Namaskar!</p>
+          <p className={`absolute left-[47px] top-[438px] text-[16px] font-semibold leading-none ${NAVY}`}>Namo Gange Namaskar!</p>
           <p className={`absolute left-[47px] top-[461px] w-[730px] text-[16px] leading-[21.5px] ${NAVY}`}>
-            Thank you for your interest in becoming a part of <strong className="font-bold">Vaidhyashala – Innovative Healing.</strong>
+            Thank you for your interest in becoming a part of <strong className="font-semibold">Vaidhyashala – Innovative Healing.</strong>
             <br />
             We are pleased to confirm that your application has been successfully received for the position of
             <br />
-            <strong className="font-bold">{roleTitle}.</strong> We appreciate the time and effort you have invested in sharing your professional
+            <strong className="font-semibold">{roleTitle}.</strong> We appreciate the time and effort you have invested in sharing your professional
             <br />
             qualifications, experience and aspirations with us.
           </p>
@@ -466,14 +466,14 @@ export default function CandidateApplicationSubmittedTemplate({
           <section className={cardClass} style={{ left: 35, top: 563, width: 958, height: 164 }}>
             <div className="absolute left-[24px] top-[8px] flex items-center gap-[14px]">
               <DocBadge />
-              <h2 className={`${HEADING} text-[22px] font-bold leading-none`}>Your Application Details</h2>
+              <h2 className={`${HEADING} text-[22px] font-semibold leading-none`}>Your Application Details</h2>
             </div>
 
             {leftDetails.map(({ icon, label, value }, idx) => (
               <div key={label} className="absolute left-[20px] w-[457px] h-[34px] rounded-[6px] bg-white flex items-center" style={{ top: 45 + idx * 37 }}>
                 <span className="absolute left-[20px] w-[26px] flex justify-center">{icon}</span>
                 <span className="absolute left-[62px] text-[14.5px] text-[#3B4C78]">{label}</span>
-                <span className={`absolute left-[220px] text-[14.5px] font-bold ${NAVY}`}>{value}</span>
+                <span className={`absolute left-[220px] text-[14.5px] font-semibold ${NAVY}`}>{value}</span>
               </div>
             ))}
 
@@ -482,14 +482,14 @@ export default function CandidateApplicationSubmittedTemplate({
                 <CalendarFilled color={DARK} className="w-[23px] h-[23px]" />
               </span>
               <span className="absolute left-[64px] text-[14.5px] text-[#3B4C78]">Application Date</span>
-              <span className={`absolute left-[209px] text-[14.5px] font-bold ${NAVY}`}>{applicationDate}</span>
+              <span className={`absolute left-[209px] text-[14.5px] font-semibold ${NAVY}`}>{applicationDate}</span>
             </div>
             <div className="absolute left-[495px] w-[445px] h-[34px] rounded-[6px] bg-white flex items-center" style={{ top: 82 }}>
               <span className="absolute left-[18px] w-[26px] flex justify-center">
                 <PeopleOutline color={DARK} className="w-[26px] h-[21px]" />
               </span>
               <span className="absolute left-[64px] text-[14.5px] text-[#3B4C78]">AI Profile Match</span>
-              <span className="absolute left-[209px] text-[15px] font-bold text-[#0B6B44]">{matchScore}%</span>
+              <span className="absolute left-[209px] text-[15px] font-semibold text-[#0B6B44]">{matchScore}%</span>
             </div>
             <div className="absolute left-[495px] w-[445px] h-[34px] rounded-[6px] bg-white flex items-center" style={{ top: 119 }}>
               <span className="absolute left-[18px] w-[26px] flex justify-center">
@@ -507,7 +507,7 @@ export default function CandidateApplicationSubmittedTemplate({
             <span className="absolute left-[15px] top-[2px] w-[46px] h-[46px] rounded-full bg-[#0B6B44] flex items-center justify-center">
               <ChartBars className="w-[24px] h-[24px]" />
             </span>
-            <h2 className={`${HEADING} absolute left-[77px] top-[9px] text-[22px] font-bold leading-none`}>AI Screening Result</h2>
+            <h2 className={`${HEADING} absolute left-[77px] top-[9px] text-[22px] font-semibold leading-none`}>AI Screening Result</h2>
             <p className={`absolute left-[77px] top-[37px] text-[12.5px] leading-none whitespace-nowrap ${NAVY}`}>
               Here is your profile match and analysis for the applied position.
             </p>
@@ -515,8 +515,8 @@ export default function CandidateApplicationSubmittedTemplate({
             <div className="absolute left-[16px] top-[57px] w-[144px] h-[144px]">
               <MatchDonut score={matchScore} />
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className={`text-[36px] font-bold leading-none ${NAVY}`}>{matchScore}%</span>
-                <span className={`mt-[6px] text-[12.5px] font-bold leading-none ${NAVY}`}>Match Score</span>
+                <span className={`text-[36px] font-semibold leading-none ${NAVY}`}>{matchScore}%</span>
+                <span className={`mt-[6px] text-[12.5px] font-semibold leading-none ${NAVY}`}>Match Score</span>
               </div>
             </div>
 
@@ -524,8 +524,8 @@ export default function CandidateApplicationSubmittedTemplate({
               <span className="absolute left-[11px] top-[12px] w-[28px] h-[28px] rounded-full bg-[#0B8A4F] flex items-center justify-center">
                 <Check className="w-[17px] h-[17px] text-white stroke-[3.4]" />
               </span>
-              <p className={`${HEADING} absolute left-[50px] top-[15px] text-[15.5px] font-bold leading-none`}>Eligibility Result</p>
-              <p className="absolute left-[50px] top-[42px] text-[20px] font-bold leading-none text-[#0B6B44] whitespace-nowrap">Eligible to Apply</p>
+              <p className={`${HEADING} absolute left-[50px] top-[15px] text-[15.5px] font-semibold leading-none`}>Eligibility Result</p>
+              <p className="absolute left-[50px] top-[42px] text-[20px] font-semibold leading-none text-[#0B6B44] whitespace-nowrap">Eligible to Apply</p>
               <p className={`absolute left-[50px] top-[74px] text-[12px] leading-[14.5px] ${NAVY}`}>
                 You are eligible to apply for
                 <br />
@@ -539,7 +539,7 @@ export default function CandidateApplicationSubmittedTemplate({
             <span className="absolute left-[446px] top-[9px] w-[38px] h-[38px] rounded-full bg-[#0B6B44] flex items-center justify-center">
               <MortarIcon className="w-[22px] h-[20px]" />
             </span>
-            <h3 className={`${HEADING} absolute left-[496px] top-[14px] text-[16px] font-bold leading-none`}>Match Breakdown</h3>
+            <h3 className={`${HEADING} absolute left-[496px] top-[14px] text-[16px] font-semibold leading-none`}>Match Breakdown</h3>
             <p className={`absolute left-[496px] top-[35px] text-[12px] leading-none whitespace-nowrap ${NAVY}`}>
               Here&apos;s how your profile aligns with the job requirements:
             </p>
@@ -563,7 +563,7 @@ export default function CandidateApplicationSubmittedTemplate({
                   <div className="absolute h-[9px] rounded-full bg-[#E3E5E4] overflow-hidden" style={{ left: textLeft, top: top + 20, width: barWidth }}>
                     <div className="h-full rounded-full bg-gradient-to-r from-[#0B6B44] to-[#13A05F]" style={{ width: `${value}%` }} />
                   </div>
-                  <span className="absolute text-[13px] font-bold leading-none text-[#0D2E26]" style={{ right: 958 - pctRight, top: top + 17 }}>
+                  <span className="absolute text-[13px] font-semibold leading-none text-[#0D2E26]" style={{ right: 958 - pctRight, top: top + 17 }}>
                     {value}%
                   </span>
                 </React.Fragment>
@@ -584,16 +584,16 @@ export default function CandidateApplicationSubmittedTemplate({
 
           {/* ============ WHAT HAPPENS NEXT ============ */}
           <Settings className="absolute left-[48px] top-[1010px] w-[32px] h-[32px] text-[#0A3D2B] fill-[#0A3D2B] stroke-[2] [&>circle]:fill-white" />
-          <h2 className={`${HEADING} absolute left-[92px] top-[1015px] text-[22px] font-bold leading-none`}>What Happens Next?</h2>
+          <h2 className={`${HEADING} absolute left-[92px] top-[1015px] text-[22px] font-semibold leading-none`}>What Happens Next?</h2>
 
           {nextSteps.map(({ icon, title, desc, left, width }, idx) => (
             <React.Fragment key={title}>
               <div className="absolute top-[1044px] h-[143px] rounded-[8px] border border-[#E3ECE1] bg-[#F2F8EF]" style={{ left, width }}>
-                <span className="absolute left-[12px] top-[7px] w-[33px] h-[33px] rounded-full bg-[#0B8A4F] flex items-center justify-center text-white text-[17px] font-bold">
+                <span className="absolute left-[12px] top-[7px] w-[33px] h-[33px] rounded-full bg-[#0B8A4F] flex items-center justify-center text-white text-[17px] font-semibold">
                   {idx + 1}
                 </span>
                 <span className="absolute left-[58px] top-[5px] w-[40px] h-[36px] flex items-center justify-center">{icon}</span>
-                <h3 className={`${HEADING} absolute left-[16px] top-[46px] text-[15.5px] font-bold leading-none whitespace-nowrap`}>{title}</h3>
+                <h3 className={`${HEADING} absolute left-[16px] top-[46px] text-[15.5px] font-semibold leading-none whitespace-nowrap`}>{title}</h3>
                 <p className={`absolute left-[16px] top-[65px] text-[14px] leading-[16.8px] whitespace-nowrap ${NAVY}`}>{desc}</p>
               </div>
               {idx < nextSteps.length - 1 && (
@@ -607,7 +607,7 @@ export default function CandidateApplicationSubmittedTemplate({
             <span className="absolute left-[9px] top-[7px]">
               <InfoDot size={24} />
             </span>
-            <h2 className="absolute left-[43px] top-[9px] text-[18px] font-bold leading-none text-[#0C1456]">Important Information</h2>
+            <h2 className="absolute left-[43px] top-[9px] text-[18px] font-semibold leading-none text-[#0C1456]">Important Information</h2>
             <ul className="absolute left-[39px] top-[33px]">
               {infoPoints.map((point, idx) => (
                 <li key={idx} className="flex items-start gap-[11px] text-[13.2px] leading-[15px] text-[#1B2468]" style={{ minHeight: idx === 1 ? 37 : 23 }}>
@@ -621,7 +621,7 @@ export default function CandidateApplicationSubmittedTemplate({
           {/* ============ NEED ASSISTANCE ============ */}
           <section className={cardClass} style={{ left: 577, top: 1194, width: 414, height: 146 }}>
             <LotusIcon className="absolute left-[8px] top-[6px] w-[60px] h-[48px]" />
-            <h2 className="absolute left-[78px] top-[9px] text-[17px] font-bold leading-none text-[#0A1A14]">Need Assistance?</h2>
+            <h2 className="absolute left-[78px] top-[9px] text-[17px] font-semibold leading-none text-[#0A1A14]">Need Assistance?</h2>
             <p className="absolute left-[78px] top-[29px] text-[13.35px] leading-[16px] text-[#1A2552]">
               If you have any queries regarding your application,
               <br />
@@ -656,8 +656,8 @@ export default function CandidateApplicationSubmittedTemplate({
           <div className="absolute left-[47px] top-[1346px] text-[14.85px] leading-none text-[#151B5A]">
             <p>We look forward to exploring the possibility of welcoming you to our team.</p>
             <p className="mt-[8px]">Warm regards,</p>
-            <p className="mt-[4px] text-[15.9px] font-bold text-[#0B1040]">Talent Acquisition Team</p>
-            <p className="mt-[5px] text-[15.9px] font-bold text-[#0B1040]">Vaidhyashala – Innovative Healing</p>
+            <p className="mt-[4px] text-[15.9px] font-semibold text-[#0B1040]">Talent Acquisition Team</p>
+            <p className="mt-[5px] text-[15.9px] font-semibold text-[#0B1040]">Vaidhyashala – Innovative Healing</p>
           </div>
 
           {values.map(({ icon, label, x }) => (

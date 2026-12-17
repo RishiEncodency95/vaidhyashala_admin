@@ -226,7 +226,7 @@ export default function ExhibitorListPage() {
             return parsed.admin.name.trim();
           }
         }
-      } catch {}
+      } catch { }
       try {
         const rawUser = localStorage.getItem("admin_user");
         if (rawUser) {
@@ -235,7 +235,7 @@ export default function ExhibitorListPage() {
             return parsed.name.trim();
           }
         }
-      } catch {}
+      } catch { }
     }
     return "Super Admin";
   };
@@ -436,7 +436,7 @@ export default function ExhibitorListPage() {
             setExhibitors(sorted);
             try {
               localStorage.setItem("bharat_exhibitor_list_data", JSON.stringify(sorted));
-            } catch {}
+            } catch { }
           }
         }
 
@@ -447,13 +447,13 @@ export default function ExhibitorListPage() {
               setHeading(json.data.title);
               try {
                 localStorage.setItem("bharat_exhibitor_heading", json.data.title);
-              } catch {}
+              } catch { }
             }
             if (json.data.subtitle) {
               setSubheading(json.data.subtitle);
               try {
                 localStorage.setItem("bharat_exhibitor_subheading", json.data.subtitle);
-              } catch {}
+              } catch { }
             }
           }
         }
@@ -480,7 +480,7 @@ export default function ExhibitorListPage() {
           body: payload,
         });
         if (res.ok) saved = true;
-      } catch {}
+      } catch { }
 
       if (!saved) {
         await fetch(`${BACKEND_URL}/api/website/participate/exhibitor-list/header`, {
@@ -637,19 +637,19 @@ export default function ExhibitorListPage() {
         const updated = exhibitors.map((ex) =>
           ex.id === selected.id
             ? {
-                ...ex,
-                logo: uploadedUrl,
-                image: uploadedUrl,
-                fileSize: sizeStr,
-                updatedAt: timeNow,
-                updatedBy: activeAdmin,
-              }
+              ...ex,
+              logo: uploadedUrl,
+              image: uploadedUrl,
+              fileSize: sizeStr,
+              updatedAt: timeNow,
+              updatedBy: activeAdmin,
+            }
             : ex
         );
         setExhibitors(updated);
         try {
           localStorage.setItem("bharat_exhibitor_list_data", JSON.stringify(updated));
-        } catch {}
+        } catch { }
 
         try {
           const payload = {
@@ -791,7 +791,7 @@ export default function ExhibitorListPage() {
       if (created.length > 0) setSelectedId(created[0].id);
       try {
         localStorage.setItem("bharat_exhibitor_list_data", JSON.stringify(updatedList));
-      } catch {}
+      } catch { }
 
       clearBulkFiles();
       setIsBulkOpen(false);
@@ -819,28 +819,28 @@ export default function ExhibitorListPage() {
         .map((item) =>
           item.id === editingItem.id
             ? {
-                ...item,
-                name: finalName,
-                title: finalName,
-                category: formCategory,
-                location: formLocation.trim() || "India",
-                order: finalOrder,
-                logo: finalLogo,
-                image: finalLogo,
-                altText: finalAlt,
-                status: formStatus,
-                websiteUrl: formWebsiteUrl.trim(),
-                updatedAt: timeNow,
-                updatedBy: activeAdmin,
-                fileSize: formFileSize || item.fileSize || "15.0 KB",
-              }
+              ...item,
+              name: finalName,
+              title: finalName,
+              category: formCategory,
+              location: formLocation.trim() || "India",
+              order: finalOrder,
+              logo: finalLogo,
+              image: finalLogo,
+              altText: finalAlt,
+              status: formStatus,
+              websiteUrl: formWebsiteUrl.trim(),
+              updatedAt: timeNow,
+              updatedBy: activeAdmin,
+              fileSize: formFileSize || item.fileSize || "15.0 KB",
+            }
             : item
         )
         .sort((a, b) => a.order - b.order);
       setExhibitors(updatedList);
       try {
         localStorage.setItem("bharat_exhibitor_list_data", JSON.stringify(updatedList));
-      } catch {}
+      } catch { }
 
       try {
         const payload = {
@@ -937,7 +937,7 @@ export default function ExhibitorListPage() {
       setSelectedId(newId);
       try {
         localStorage.setItem("bharat_exhibitor_list_data", JSON.stringify(updatedList));
-      } catch {}
+      } catch { }
 
       showSuccess(`New Exhibitor "${finalName}" added successfully!`);
     }
@@ -966,7 +966,7 @@ export default function ExhibitorListPage() {
     setExhibitors(updated);
     try {
       localStorage.setItem("bharat_exhibitor_list_data", JSON.stringify(updated));
-    } catch {}
+    } catch { }
     if (selectedId === item.id && updated.length > 0) {
       setSelectedId(updated[0].id);
     }
@@ -996,17 +996,17 @@ export default function ExhibitorListPage() {
     const updated = exhibitors.map((ex) =>
       ex.id === id
         ? {
-            ...ex,
-            status: newStatus,
-            updatedAt: timeNow,
-            updatedBy: activeAdmin,
-          }
+          ...ex,
+          status: newStatus,
+          updatedAt: timeNow,
+          updatedBy: activeAdmin,
+        }
         : ex
     );
     setExhibitors(updated);
     try {
       localStorage.setItem("bharat_exhibitor_list_data", JSON.stringify(updated));
-    } catch {}
+    } catch { }
 
     if (target) {
       try {
@@ -1062,7 +1062,7 @@ export default function ExhibitorListPage() {
         <div className="mb-[18px] flex shrink-0 items-center justify-between border-b-[2px] border-[#293681] pb-[8px]">
           <div>
             <h1
-              className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
+              className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
               style={{ color: "#23471d" }}
             >
               Exhibitor List
@@ -1129,9 +1129,8 @@ export default function ExhibitorListPage() {
               >
                 <div className="flex items-start gap-1.5">
                   <div
-                    className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${
-                      toneClass[item.tone as keyof typeof toneClass]
-                    }`}
+                    className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${toneClass[item.tone as keyof typeof toneClass]
+                      }`}
                   >
                     <Icon className="h-4 w-4" />
                   </div>
@@ -1159,7 +1158,7 @@ export default function ExhibitorListPage() {
                       </span>
 
                       {item.suffix && (
-                        <span className="mb-0.5 text-[9.5px] font-bold">
+                        <span className="mb-0.5 text-[9.5px] font-semibold">
                           {item.suffix}
                         </span>
                       )}
@@ -1190,7 +1189,7 @@ export default function ExhibitorListPage() {
                 <Settings className="h-[16px] w-[16px]" />
               </span>
               <div>
-                <h2 className="text-[11.5px] font-bold text-[#0369a1]">
+                <h2 className="text-[11.5px] font-semibold text-[#0369a1]">
                   Exhibitors Showcase Section Content
                 </h2>
                 <p className="text-[9px] font-medium text-[#52637a]">
@@ -1202,7 +1201,7 @@ export default function ExhibitorListPage() {
             {/* Inputs + Button Container - Compact & Auto-fitting */}
             <div className="flex flex-1 items-end justify-end gap-2 min-w-0">
               <div className="flex-1 min-w-[130px] max-w-[180px]">
-                <label className="mb-0.5 block text-[8px] font-bold uppercase tracking-wider text-[#34445f]">
+                <label className="mb-0.5 block text-[8px] font-semibold uppercase tracking-wider text-[#34445f]">
                   Heading
                 </label>
                 <input
@@ -1215,7 +1214,7 @@ export default function ExhibitorListPage() {
               </div>
 
               <div className="flex-1 min-w-[150px] max-w-[210px]">
-                <label className="mb-0.5 block text-[8px] font-bold uppercase tracking-wider text-[#34445f]">
+                <label className="mb-0.5 block text-[8px] font-semibold uppercase tracking-wider text-[#34445f]">
                   Sub Heading
                 </label>
                 <input
@@ -1229,7 +1228,7 @@ export default function ExhibitorListPage() {
 
               <button
                 type="submit"
-                className="h-[32px] shrink-0 inline-flex items-center justify-center gap-1 rounded-[4px] bg-[#0284c7] px-3.5 text-[9.5px] font-bold text-white transition hover:bg-[#0369a1]"
+                className="h-[32px] shrink-0 inline-flex items-center justify-center gap-1 rounded-[4px] bg-[#0284c7] px-3.5 text-[9.5px] font-semibold text-white transition hover:bg-[#0369a1]"
               >
                 {headingSaved ? <Check className="h-3 w-3 text-emerald-200" /> : null}
                 {headingSaved ? "Saved!" : "Update Header"}
@@ -1278,9 +1277,8 @@ export default function ExhibitorListPage() {
                   type="button"
                   title="Table View"
                   onClick={() => setViewMode("table")}
-                  className={`grid h-[30px] w-[30px] place-items-center rounded-[4px] ${
-                    viewMode === "table" ? "bg-[#075b33] text-white" : "text-[#586782] hover:bg-slate-100"
-                  }`}
+                  className={`grid h-[30px] w-[30px] place-items-center rounded-[4px] ${viewMode === "table" ? "bg-[#075b33] text-white" : "text-[#586782] hover:bg-slate-100"
+                    }`}
                 >
                   <List className="h-[14px] w-[14px]" />
                 </button>
@@ -1288,9 +1286,8 @@ export default function ExhibitorListPage() {
                   type="button"
                   title="Grid View"
                   onClick={() => setViewMode("grid")}
-                  className={`grid h-[30px] w-[30px] place-items-center rounded-[4px] ${
-                    viewMode === "grid" ? "bg-[#075b33] text-white" : "text-[#586782] hover:bg-slate-100"
-                  }`}
+                  className={`grid h-[30px] w-[30px] place-items-center rounded-[4px] ${viewMode === "grid" ? "bg-[#075b33] text-white" : "text-[#586782] hover:bg-slate-100"
+                    }`}
                 >
                   <Grid className="h-[14px] w-[14px]" />
                 </button>
@@ -1321,22 +1318,22 @@ export default function ExhibitorListPage() {
                             onChange={handleToggleSelectAll}
                           />
                         </th>
-                        <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Order
                         </th>
                         <th
-                          className="py-[6px] pr-[12px] text-[8.5px] font-bold text-white uppercase tracking-wider"
+                          className="py-[6px] pr-[12px] text-[8.5px] font-semibold text-white uppercase tracking-wider"
                           style={{ paddingLeft: "52px" }}
                         >
                           Exhibitor
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Updated By
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Status
                         </th>
-                        <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Actions
                         </th>
                       </tr>
@@ -1361,9 +1358,8 @@ export default function ExhibitorListPage() {
                             <tr
                               key={item.id}
                               onClick={() => setSelectedId(item.id)}
-                              className={`transition hover:bg-slate-50/80 cursor-pointer ${
-                                isCurrent ? "bg-[#f4faf6]" : ""
-                              }`}
+                              className={`transition hover:bg-slate-50/80 cursor-pointer ${isCurrent ? "bg-[#f4faf6]" : ""
+                                }`}
                             >
                               <td className="px-[12px] py-[8px] text-center">
                                 <input
@@ -1422,19 +1418,18 @@ export default function ExhibitorListPage() {
                                   onChange={(e) => {
                                     handleStatusChange(item.id, e.target.value as "Published" | "Draft");
                                   }}
-                                  className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-bold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${
-                                    item.status === "Published"
+                                  className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-semibold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${item.status === "Published"
                                       ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                                       : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                                  }`}
+                                    }`}
                                   style={{
                                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                                   }}
                                 >
-                                  <option value="Published" className="bg-white text-[#23714a] font-bold">
+                                  <option value="Published" className="bg-white text-[#23714a] font-semibold">
                                     Published
                                   </option>
-                                  <option value="Draft" className="bg-white text-[#c62828] font-bold">
+                                  <option value="Draft" className="bg-white text-[#c62828] font-semibold">
                                     Draft
                                   </option>
                                 </select>
@@ -1495,7 +1490,7 @@ export default function ExhibitorListPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[6px] text-[8px]">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-[#2563eb]">
-                      Total Exhibitors: <strong className="font-bold text-[#1d4ed8]">{filteredRows.length}</strong>
+                      Total Exhibitors: <strong className="font-semibold text-[#1d4ed8]">{filteredRows.length}</strong>
                     </span>
                     <span className="text-[7.5px] text-[#8a92a0]">
                       (Showing {(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filteredRows.length)} of {filteredRows.length})
@@ -1518,11 +1513,10 @@ export default function ExhibitorListPage() {
                         key={pageNum}
                         type="button"
                         onClick={() => setCurrentPage(pageNum)}
-                        className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-bold transition ${
-                          currentPage === pageNum
+                        className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-semibold transition ${currentPage === pageNum
                             ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs"
                             : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-                        }`}
+                          }`}
                       >
                         {pageNum}
                       </button>
@@ -1562,11 +1556,10 @@ export default function ExhibitorListPage() {
                     <div
                       key={item.id}
                       onClick={() => setSelectedId(item.id)}
-                      className={`group relative flex flex-col items-center justify-center rounded-[10px] border bg-white p-3 shadow-sm transition-all cursor-pointer ${
-                        isCurrent
+                      className={`group relative flex flex-col items-center justify-center rounded-[10px] border bg-white p-3 shadow-sm transition-all cursor-pointer ${isCurrent
                           ? "border-[#075b33] ring-2 ring-[#075b33]/20"
                           : "border-[#e4e7eb] hover:border-slate-300"
-                      }`}
+                        }`}
                     >
                       <div className="relative flex h-[90px] w-full items-center justify-center">
                         <img
@@ -1575,7 +1568,7 @@ export default function ExhibitorListPage() {
                           className="max-h-[80px] max-w-full object-contain"
                         />
                       </div>
-                      <p className="mt-2 text-center text-[10px] font-bold text-[#19274a] line-clamp-1">
+                      <p className="mt-2 text-center text-[10px] font-semibold text-[#19274a] line-clamp-1">
                         {item.name}
                       </p>
                     </div>
@@ -1598,7 +1591,7 @@ export default function ExhibitorListPage() {
               }}
             >
               <div className="flex items-center justify-between">
-                <h2 className="text-[12px] font-bold text-[#19274a]">
+                <h2 className="text-[12px] font-semibold text-[#19274a]">
                   Exhibitor Details
                 </h2>
                 <ChevronDown className="h-[14px] w-[14px] rotate-180 text-[#59657a]" />
@@ -1616,15 +1609,14 @@ export default function ExhibitorListPage() {
 
                 {/* NAME AND STATUS */}
                 <div className="mt-[12px] flex items-center justify-between gap-[8px]">
-                  <p className="truncate text-[11px] font-bold text-[#19274a]">
+                  <p className="truncate text-[11px] font-semibold text-[#19274a]">
                     {selected.name}
                   </p>
                   <span
-                    className={`shrink-0 rounded-[4px] px-[8px] py-[2px] text-[8.5px] font-bold ${
-                      selected.status === "Published"
+                    className={`shrink-0 rounded-[4px] px-[8px] py-[2px] text-[8.5px] font-semibold ${selected.status === "Published"
                         ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                         : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                    }`}
+                      }`}
                   >
                     {selected.status}
                   </span>
@@ -1634,7 +1626,7 @@ export default function ExhibitorListPage() {
                 <div className="mt-[12px] space-y-[7px] text-[9px]">
                   <p>
                     <span className="font-semibold text-[#69758c]">Display Order:</span>{" "}
-                    <span className="font-bold" style={{ color: "#006199" }}>Position #{selected.order}</span>
+                    <span className="font-semibold" style={{ color: "#006199" }}>Position #{selected.order}</span>
                   </p>
                   <p>
                     <span className="font-semibold text-[#69758c]">Updated on:</span>{" "}
@@ -1655,7 +1647,7 @@ export default function ExhibitorListPage() {
                 {/* LOGO ALT TEXT TAG DISPLAY */}
                 <div className="mt-[12px]">
                   <div className="flex items-center justify-between mb-1">
-                    <p className="text-[9px] font-bold text-[#34425e]">Logo Alt Tag (SEO):</p>
+                    <p className="text-[9px] font-semibold text-[#34425e]">Logo Alt Tag (SEO):</p>
                     <button
                       type="button"
                       onClick={() => {
@@ -1727,7 +1719,7 @@ export default function ExhibitorListPage() {
                   <button
                     type="button"
                     onClick={() => handleDelete(selected)}
-                    className="inline-flex h-[34px] items-center justify-center gap-[6px] rounded-[5px] border border-red-400/30 bg-red-500/10 text-[8.5px] font-bold text-red-600 transition-all hover:bg-red-500/20 hover:border-red-400/50 active:scale-95"
+                    className="inline-flex h-[34px] items-center justify-center gap-[6px] rounded-[5px] border border-red-400/30 bg-red-500/10 text-[8.5px] font-semibold text-red-600 transition-all hover:bg-red-500/20 hover:border-red-400/50 active:scale-95"
                   >
                     <Trash2 className="h-[12px] w-[12px] text-red-600" />
                     Delete
@@ -1738,7 +1730,7 @@ export default function ExhibitorListPage() {
 
             {/* QUICK ACTIONS CARD */}
             <section className="rounded-[8px] border border-[#e7e9ec] bg-white px-[14px] py-[13px] shadow-[0_1px_3px_rgba(15,23,42,0.025)]">
-              <h2 className="text-[12px] font-bold text-[#19274a]">
+              <h2 className="text-[12px] font-semibold text-[#19274a]">
                 Quick Actions
               </h2>
 
@@ -1822,19 +1814,18 @@ export default function ExhibitorListPage() {
                 <select
                   value={formStatus}
                   onChange={(e) => setFormStatus(e.target.value as "Published" | "Draft")}
-                  className={`h-[38px] w-full cursor-pointer appearance-none rounded-[4px] px-[12px] pr-[28px] text-[11px] font-bold outline-none bg-no-repeat bg-[right_10px_center] shadow-xs transition ${
-                    formStatus === "Published"
+                  className={`h-[38px] w-full cursor-pointer appearance-none rounded-[4px] px-[12px] pr-[28px] text-[11px] font-semibold outline-none bg-no-repeat bg-[right_10px_center] shadow-xs transition ${formStatus === "Published"
                       ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                       : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                  }`}
+                    }`}
                   style={{
                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                   }}
                 >
-                  <option value="Published" className="bg-white text-[#23714a] font-bold">
+                  <option value="Published" className="bg-white text-[#23714a] font-semibold">
                     Published
                   </option>
-                  <option value="Draft" className="bg-white text-[#c62828] font-bold">
+                  <option value="Draft" className="bg-white text-[#c62828] font-semibold">
                     Draft
                   </option>
                 </select>
@@ -2039,11 +2030,10 @@ export default function ExhibitorListPage() {
                 <select
                   value={bulkStatus}
                   onChange={(e) => setBulkStatus(e.target.value as "Published" | "Draft")}
-                  className={`h-[38px] w-full cursor-pointer rounded-[4px] px-[12px] text-[11px] font-bold outline-none shadow-xs ${
-                    bulkStatus === "Published"
+                  className={`h-[38px] w-full cursor-pointer rounded-[4px] px-[12px] text-[11px] font-semibold outline-none shadow-xs ${bulkStatus === "Published"
                       ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                       : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                  }`}
+                    }`}
                 >
                   <option value="Published">Published</option>
                   <option value="Draft">Draft</option>

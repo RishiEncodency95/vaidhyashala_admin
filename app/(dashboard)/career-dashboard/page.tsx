@@ -121,7 +121,7 @@ function Card({
     <div className={`border border-[#e8e5df] bg-white ${className}`}>
       {title && (
         <div className="flex items-center justify-between border-b border-[#f0f0ec] px-[12px] py-[9px]">
-          <h2 className={`text-[11px] font-bold ${titleClassName}`}>{title}</h2>
+          <h2 className={`text-[11px] font-semibold ${titleClassName}`}>{title}</h2>
           {right}
         </div>
       )}
@@ -146,7 +146,7 @@ function PerformanceTooltip({
   if (!active || !payload || payload.length === 0) return null;
   return (
     <div className="rounded-[6px] border border-[#e5e6e2] bg-white px-[9px] py-[7px] text-[9px] shadow-[0_8px_20px_rgba(15,23,42,0.12)]">
-      <p className="mb-1 font-bold text-[#263148]">{label}</p>
+      <p className="mb-1 font-semibold text-[#263148]">{label}</p>
       {payload.map((entry) => (
         <p key={entry.name} className="flex items-center gap-1.5 font-semibold text-[#334155]">
           <span className="h-[6px] w-[6px] rounded-full" style={{ backgroundColor: entry.color }} />
@@ -259,7 +259,7 @@ export default function CareerDashboardPage() {
         ================================================= */}
         <div className="mb-[18px] flex flex-wrap items-center justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[8px]">
           <div>
-            <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]">
+            <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]">
               Careers Dashboard
             </h1>
             <p className="mt-0.5 text-[9px] font-medium text-[#6c7587]">
@@ -318,7 +318,7 @@ export default function CareerDashboardPage() {
                           style={{ width: `${stage.value ? Math.max(2, (stage.value / funnelBase) * 100) : 0}%`, backgroundColor: stage.color }}
                         />
                       </div>
-                      <span className="text-right text-[10px] font-bold text-[#263148]">
+                      <span className="text-right text-[10px] font-semibold text-[#263148]">
                         {data ? fmt(stage.value) : "–"} <span className="font-medium text-[#8a92a0]">({pctOf(stage.value, funnelTop)})</span>
                       </span>
                     </div>
@@ -329,48 +329,48 @@ export default function CareerDashboardPage() {
               {/* RIGHT: PERFORMANCE + AI SCREENING */}
               <div className="flex flex-col gap-[10px]">
                 <div id="career-performance">
-                <Card
-                  title="Career Page Performance"
-                  right={
-                    <label className="relative flex items-center gap-1 text-[8.5px] font-semibold text-[#334155] hover:text-[#166b40]">
-                      {chart === "monthly" ? "Monthly" : chart === "weekly" ? "Weekly" : "Daily"}
-                      <ChevronDown className="h-[11px] w-[11px]" />
-                      <select value={chart} onChange={(e) => setChart(e.target.value as typeof chart)} aria-label="Chart period" className="absolute inset-0 cursor-pointer opacity-0">
-                        <option value="monthly">Monthly (6 months)</option>
-                        <option value="weekly">Weekly (8 weeks)</option>
-                        <option value="daily">Daily (14 days)</option>
-                      </select>
-                    </label>
-                  }
-                >
-                  <div className="mb-[8px] flex items-center gap-[12px] text-[7.5px] font-bold text-black">
-                    <span className="flex items-center gap-1.5">
-                      <span className="h-[9px] w-[9px] rounded-full bg-[#16a34a]" /> Page Views
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <span className="h-[9px] w-[9px] rounded-full bg-[#2563eb]" /> Apply Clicks
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <span className="h-[9px] w-[9px] rounded-full bg-[#f59e0b]" /> CV Uploads
-                    </span>
-                  </div>
-                  <ResponsiveContainer width="100%" height={168}>
-                    <LineChart data={PERFORMANCE_DATA} margin={{ top: 4, right: 6, bottom: 0, left: -18 }}>
-                      <CartesianGrid vertical={false} stroke="#eef0ec" />
-                      <XAxis
-                        dataKey="month"
-                        tickLine={false}
-                        axisLine={false}
-                        tick={{ fill: "#000000", fontSize: 9, fontWeight: 700 }}
-                      />
-                      <YAxis tickLine={false} axisLine={false} tick={{ fill: "#000000", fontSize: 9, fontWeight: 700 }} width={44} />
-                      <Tooltip content={<PerformanceTooltip />} cursor={{ stroke: "#e5e6e2" }} />
-                      <Line type="monotone" dataKey="pageViews" name="Page Views" stroke="#16a34a" strokeWidth={2} dot={{ r: 3, fill: "#16a34a" }} />
-                      <Line type="monotone" dataKey="applyClicks" name="Apply Clicks" stroke="#2563eb" strokeWidth={2} dot={{ r: 3, fill: "#2563eb" }} />
-                      <Line type="monotone" dataKey="cvUploads" name="CV Uploads" stroke="#f59e0b" strokeWidth={2} dot={{ r: 3, fill: "#f59e0b" }} />
-                    </LineChart>
-                  </ResponsiveContainer>
-                </Card>
+                  <Card
+                    title="Career Page Performance"
+                    right={
+                      <label className="relative flex items-center gap-1 text-[8.5px] font-semibold text-[#334155] hover:text-[#166b40]">
+                        {chart === "monthly" ? "Monthly" : chart === "weekly" ? "Weekly" : "Daily"}
+                        <ChevronDown className="h-[11px] w-[11px]" />
+                        <select value={chart} onChange={(e) => setChart(e.target.value as typeof chart)} aria-label="Chart period" className="absolute inset-0 cursor-pointer opacity-0">
+                          <option value="monthly">Monthly (6 months)</option>
+                          <option value="weekly">Weekly (8 weeks)</option>
+                          <option value="daily">Daily (14 days)</option>
+                        </select>
+                      </label>
+                    }
+                  >
+                    <div className="mb-[8px] flex items-center gap-[12px] text-[7.5px] font-semibold text-black">
+                      <span className="flex items-center gap-1.5">
+                        <span className="h-[9px] w-[9px] rounded-full bg-[#16a34a]" /> Page Views
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <span className="h-[9px] w-[9px] rounded-full bg-[#2563eb]" /> Apply Clicks
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <span className="h-[9px] w-[9px] rounded-full bg-[#f59e0b]" /> CV Uploads
+                      </span>
+                    </div>
+                    <ResponsiveContainer width="100%" height={168}>
+                      <LineChart data={PERFORMANCE_DATA} margin={{ top: 4, right: 6, bottom: 0, left: -18 }}>
+                        <CartesianGrid vertical={false} stroke="#eef0ec" />
+                        <XAxis
+                          dataKey="month"
+                          tickLine={false}
+                          axisLine={false}
+                          tick={{ fill: "#000000", fontSize: 9, fontWeight: 700 }}
+                        />
+                        <YAxis tickLine={false} axisLine={false} tick={{ fill: "#000000", fontSize: 9, fontWeight: 700 }} width={44} />
+                        <Tooltip content={<PerformanceTooltip />} cursor={{ stroke: "#e5e6e2" }} />
+                        <Line type="monotone" dataKey="pageViews" name="Page Views" stroke="#16a34a" strokeWidth={2} dot={{ r: 3, fill: "#16a34a" }} />
+                        <Line type="monotone" dataKey="applyClicks" name="Apply Clicks" stroke="#2563eb" strokeWidth={2} dot={{ r: 3, fill: "#2563eb" }} />
+                        <Line type="monotone" dataKey="cvUploads" name="CV Uploads" stroke="#f59e0b" strokeWidth={2} dot={{ r: 3, fill: "#f59e0b" }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </Card>
                 </div>
 
                 <Card title="AI Screening Results">
@@ -395,7 +395,7 @@ export default function CareerDashboardPage() {
                       </ResponsiveContainer>
                       <div className="pointer-events-none absolute inset-0 grid place-items-center">
                         <div className="text-center">
-                          <p className="text-[16px] font-bold leading-none text-[#18233b]">
+                          <p className="text-[16px] font-semibold leading-none text-[#18233b]">
                             <AnimatedCounter value={AI_SCREENING_TOTAL} />
                           </p>
                           <p className="mt-0.5 text-[7px] font-semibold text-[#8a92a0]">Total</p>
@@ -410,7 +410,7 @@ export default function CareerDashboardPage() {
                           <span className="min-w-0 flex-1 truncate text-[8.5px] font-semibold text-[#334155]">
                             {slice.label}
                           </span>
-                          <span className="shrink-0 text-[8.5px] font-bold text-[#263148]">
+                          <span className="shrink-0 text-[8.5px] font-semibold text-[#263148]">
                             {fmt(slice.value)} <span className="font-medium text-[#8a92a0]">({pctOf(slice.value, AI_SCREENING_TOTAL)})</span>
                           </span>
                         </div>
@@ -430,7 +430,7 @@ export default function CareerDashboardPage() {
               right={
                 <Link
                   href="/applications-ai-response"
-                  className="flex items-center gap-1 text-[8.5px] font-bold text-[#293681] hover:text-[#4B1426]"
+                  className="flex items-center gap-1 text-[8.5px] font-semibold text-[#293681] hover:text-[#4B1426]"
                 >
                   View All
                   <ArrowRight className="h-[11px] w-[11px]" />
@@ -442,15 +442,15 @@ export default function CareerDashboardPage() {
                 <table className="w-full min-w-[760px] border-collapse text-left">
                   <thead>
                     <tr className="h-[28px] border-b border-[#e8e5df] bg-[#233D4D]">
-                      <th className="w-[26px] px-[8px] py-[5px] text-[7px] font-bold text-white uppercase">#</th>
-                      <th className="px-[8px] py-[5px] text-[7px] font-bold text-white uppercase">Candidate Name</th>
-                      <th className="px-[8px] py-[5px] text-[7px] font-bold text-white uppercase">Job Position</th>
-                      <th className="px-[8px] py-[5px] text-[7px] font-bold text-white uppercase">Applied On</th>
-                      <th className="px-[8px] py-[5px] text-[7px] font-bold text-white uppercase">Match Score</th>
-                      <th className="px-[8px] py-[5px] text-[7px] font-bold text-white uppercase">Result</th>
-                      <th className="px-[8px] py-[5px] text-[7px] font-bold text-white uppercase">App. Status</th>
-                      <th className="px-[8px] py-[5px] text-[7px] font-bold text-white uppercase">Source</th>
-                      <th className="px-[8px] py-[5px] text-right text-[7px] font-bold text-white uppercase">Action</th>
+                      <th className="w-[26px] px-[8px] py-[5px] text-[7px] font-semibold text-white uppercase">#</th>
+                      <th className="px-[8px] py-[5px] text-[7px] font-semibold text-white uppercase">Candidate Name</th>
+                      <th className="px-[8px] py-[5px] text-[7px] font-semibold text-white uppercase">Job Position</th>
+                      <th className="px-[8px] py-[5px] text-[7px] font-semibold text-white uppercase">Applied On</th>
+                      <th className="px-[8px] py-[5px] text-[7px] font-semibold text-white uppercase">Match Score</th>
+                      <th className="px-[8px] py-[5px] text-[7px] font-semibold text-white uppercase">Result</th>
+                      <th className="px-[8px] py-[5px] text-[7px] font-semibold text-white uppercase">App. Status</th>
+                      <th className="px-[8px] py-[5px] text-[7px] font-semibold text-white uppercase">Source</th>
+                      <th className="px-[8px] py-[5px] text-right text-[7px] font-semibold text-white uppercase">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#f0f0ec]">
@@ -467,29 +467,29 @@ export default function CareerDashboardPage() {
                         <td className="px-[8px] py-[7px]">
                           <div className="flex items-center gap-[7px]">
                             <span
-                              className={`grid h-[19px] w-[19px] shrink-0 place-items-center rounded-full text-[7.5px] font-bold ${AVATAR_COLORS[index % AVATAR_COLORS.length]}`}
+                              className={`grid h-[19px] w-[19px] shrink-0 place-items-center rounded-full text-[7.5px] font-semibold ${AVATAR_COLORS[index % AVATAR_COLORS.length]}`}
                             >
                               {app.name.charAt(0)}
                             </span>
-                            <span className="truncate text-[7.8px] font-bold text-[#18233b]">{app.name}</span>
+                            <span className="truncate text-[7.8px] font-semibold text-[#18233b]">{app.name}</span>
                           </div>
                         </td>
                         <td className="px-[8px] py-[7px] truncate text-[7.8px] font-medium text-[#334155]">{app.position}</td>
                         <td className="px-[8px] py-[7px] truncate text-[7.8px] font-medium text-[#334155]">{shortDate(app.appliedOn)}</td>
                         <td className="px-[8px] py-[7px]">
                           <span
-                            className={`text-[7.8px] font-bold ${app.matchScore >= 60 ? "text-[#16a34a]" : app.matchScore >= 50 ? "text-[#b78103]" : "text-[#c62828]"}`}
+                            className={`text-[7.8px] font-semibold ${app.matchScore >= 60 ? "text-[#16a34a]" : app.matchScore >= 50 ? "text-[#b78103]" : "text-[#c62828]"}`}
                           >
                             {app.matchScore}%
                           </span>
                         </td>
                         <td className="px-[8px] py-[7px]">
-                          <span className={`inline-flex h-[19px] items-center rounded-[4px] px-[7px] text-[7px] font-bold ${RESULT_STYLES[app.result]}`}>
+                          <span className={`inline-flex h-[19px] items-center rounded-[4px] px-[7px] text-[7px] font-semibold ${RESULT_STYLES[app.result]}`}>
                             {app.result}
                           </span>
                         </td>
                         <td className="px-[8px] py-[7px]">
-                          <span className={`text-[7.5px] font-bold ${app.status === "Completed" ? "text-[#166534]" : "text-[#94a3b8]"}`}>
+                          <span className={`text-[7.5px] font-semibold ${app.status === "Completed" ? "text-[#166534]" : "text-[#94a3b8]"}`}>
                             {app.status}
                           </span>
                         </td>
@@ -536,7 +536,7 @@ export default function CareerDashboardPage() {
 
             {/* QUICK ACTIONS */}
             <div className="border border-[#e7e7e3] bg-[#f6f9fe] p-[12px]">
-              <h2 className="mb-[8px] text-[11px] font-bold text-[#263148]">Quick Actions</h2>
+              <h2 className="mb-[8px] text-[11px] font-semibold text-[#263148]">Quick Actions</h2>
               <div className="flex flex-col gap-[2px]">
                 {QUICK_ACTIONS.map(({ label, icon: Icon, href, external }) => {
                   if (href) {
@@ -571,7 +571,7 @@ export default function CareerDashboardPage() {
 
             {/* TOP JOB LOCATIONS */}
             <div className="border border-[#e7e7e3] bg-white p-[12px]">
-              <h2 className="mb-[9px] flex items-center gap-[6px] text-[11px] font-bold text-[#263148]">
+              <h2 className="mb-[9px] flex items-center gap-[6px] text-[11px] font-semibold text-[#263148]">
                 <MapPin className="h-[12px] w-[12px] text-[#166b40]" />
                 Top Job Locations <span className="font-medium text-[#8a92a0]">(by applications)</span>
               </h2>
@@ -586,7 +586,7 @@ export default function CareerDashboardPage() {
                         style={{ width: `${(loc.count / maxLocationCount) * 100}%` }}
                       />
                     </div>
-                    <span className="text-right text-[8.5px] font-bold text-[#263148]">{loc.count}</span>
+                    <span className="text-right text-[8.5px] font-semibold text-[#263148]">{loc.count}</span>
                   </div>
                 ))}
               </div>
@@ -598,13 +598,13 @@ export default function CareerDashboardPage() {
                 <Headphones className="h-[13px] w-[13px]" />
               </span>
               <div className="min-w-0">
-                <p className="text-[9.5px] font-bold text-[#23471d]">Need Help?</p>
+                <p className="text-[9.5px] font-semibold text-[#23471d]">Need Help?</p>
                 <p className="mt-0.5 text-[8px] font-medium leading-snug text-[#3f5a4a]">
                   For support, contact IT Team
                 </p>
                 <a
                   href="mailto:it.support@bharatorganicexpo.com"
-                  className="text-[8px] font-bold text-[#166b40] hover:underline"
+                  className="text-[8px] font-semibold text-[#166b40] hover:underline"
                 >
                   it.support@bharatorganicexpo.com
                 </a>

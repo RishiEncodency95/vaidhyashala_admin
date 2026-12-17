@@ -77,7 +77,7 @@ export function OpenAiAuditModal({
     try {
       const targetPageId = page?.id || page?.path?.replace(/^\//, "") || "home";
       const cleanTitleName = targetPageId === "home" ? "Home Pavilion" : targetPageId.replace(/-/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase());
-      
+
       const newTitle = item.suggestedTitle && !item.suggestedTitle.startsWith("<")
         ? item.suggestedTitle
         : `Vaidhyashala | ${cleanTitleName} & Bio-Agriculture`;
@@ -165,7 +165,7 @@ export function OpenAiAuditModal({
               type="button"
               disabled={aiLoading}
               onClick={() => onReGenerate(activeProvider === "openai" ? "gemini" : "openai")}
-              className="inline-flex items-center gap-1.5 rounded-lg border bg-slate-800 hover:bg-slate-700 border-slate-600 px-2.5 py-1 text-[11px] font-bold text-slate-200 transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border bg-slate-800 hover:bg-slate-700 border-slate-600 px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition-all cursor-pointer disabled:opacity-50"
             >
               <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
               <span>Check with Other Tool</span>
@@ -175,7 +175,7 @@ export function OpenAiAuditModal({
               type="button"
               disabled={aiLoading}
               onClick={() => onReGenerate(activeProvider)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-500/40 px-2.5 py-1 text-[11px] font-bold text-emerald-300 transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-500/40 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 transition-all cursor-pointer disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${aiLoading ? "animate-spin text-emerald-400" : ""}`} />
               <span>{aiLoading ? "Auditing..." : "Re-Audit Page"}</span>
@@ -208,7 +208,7 @@ export function OpenAiAuditModal({
           {!aiLoading && !rec && (
             <div className="rounded-xl border border-slate-800 bg-[#0d1527] p-8 text-center">
               <Sparkles className="mx-auto mb-2.5 h-8 w-8 text-emerald-400" />
-              <h4 className="text-[14px] font-bold text-white">No Audit Report Generated Yet</h4>
+              <h4 className="text-[14px] font-semibold text-white">No Audit Report Generated Yet</h4>
               <p className="mt-1 text-[12px] text-slate-400">
                 Click <strong>Re-Audit Page</strong> to launch live technical inspection.
               </p>
@@ -220,19 +220,19 @@ export function OpenAiAuditModal({
               {/* 1. Quick Stats Overview Bar */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <div className="rounded-lg border border-emerald-500/30 bg-[#1e293b] p-2.5 shadow-sm">
-                  <span className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Overall Score</span>
+                  <span className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400">Overall Score</span>
                   <div className="text-[17px] font-black text-emerald-400 mt-0.5">{scoreText}</div>
                 </div>
                 <div className="rounded-lg border border-slate-700 bg-[#1e293b] p-2.5 shadow-sm">
-                  <span className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Word Count</span>
+                  <span className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400">Word Count</span>
                   <div className="text-[17px] font-black text-white mt-0.5">{wordText}</div>
                 </div>
                 <div className="rounded-lg border border-teal-500/30 bg-[#1e293b] p-2.5 shadow-sm">
-                  <span className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Performance (LCP)</span>
+                  <span className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400">Performance (LCP)</span>
                   <div className="text-[17px] font-black text-teal-300 mt-0.5">{lcpText}</div>
                 </div>
                 <div className="rounded-lg border border-amber-500/30 bg-[#1e293b] p-2.5 shadow-sm">
-                  <span className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Audit Fix Items</span>
+                  <span className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400">Audit Fix Items</span>
                   <div className="text-[17px] font-black text-amber-400 mt-0.5">
                     {remainingFixes > 0 ? (
                       <span>{remainingFixes} Fixes</span>
@@ -250,7 +250,7 @@ export function OpenAiAuditModal({
                     <Search className="w-3.5 h-3.5 text-blue-400" />
                     Google Search SERP Snippet Live Preview
                   </h4>
-                  <div className="flex items-center gap-2 text-[10px] font-bold">
+                  <div className="flex items-center gap-2 text-[10px] font-semibold">
                     <span className={`px-2 py-0.5 rounded border ${isTitleOk ? "bg-emerald-950 text-emerald-300 border-emerald-700" : "bg-amber-950 text-amber-300 border-amber-700"}`}>
                       Title: {titleLength}/60 Chars
                     </span>
@@ -265,7 +265,7 @@ export function OpenAiAuditModal({
                     <span className="text-emerald-400">https://bharatorganicexpo.com</span>
                     <span>› {page?.path?.replace(/^\//, "") || "route"}</span>
                   </div>
-                  <h4 className="text-[15px] font-bold text-[#8ab4f8] hover:underline cursor-pointer truncate">
+                  <h4 className="text-[15px] font-semibold text-[#8ab4f8] hover:underline cursor-pointer truncate">
                     {page?.title || "Vaidhyashala"}
                   </h4>
                   <p className="text-[12px] text-slate-300 leading-normal line-clamp-2">
@@ -277,7 +277,7 @@ export function OpenAiAuditModal({
               {/* 3. Complete Section Telemetry Matrix */}
               <div className="rounded-xl border border-slate-700 bg-[#1e293b] p-3.5 shadow-md space-y-3">
                 <h4 className="text-[13px] font-black text-white uppercase tracking-wider flex items-center gap-2 border-b border-slate-700 pb-2.5">
-                  <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">📊</span>
+                  <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">📊</span>
                   Full Page Telemetry & Multi-Section Breakdown
                 </h4>
 
@@ -286,7 +286,7 @@ export function OpenAiAuditModal({
                   <div className="rounded-lg border border-slate-700 bg-slate-900/90 p-3 space-y-1.5">
                     <div className="flex items-center justify-between font-extrabold text-emerald-400 border-b border-slate-800 pb-1.5">
                       <span>01 Overview & Crawl Health</span>
-                      <span className="text-[9.5px] font-bold bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded border border-emerald-800 uppercase">STATUS: {httpText}</span>
+                      <span className="text-[9.5px] font-semibold bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded border border-emerald-800 uppercase">STATUS: {httpText}</span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11.5px] text-slate-300">
                       <div>HTTP Status: <strong className="text-emerald-400">{httpText}</strong></div>
@@ -300,7 +300,7 @@ export function OpenAiAuditModal({
                   <div className="rounded-lg border border-slate-700 bg-slate-900/90 p-3 space-y-1.5">
                     <div className="flex items-center justify-between font-extrabold text-blue-400 border-b border-slate-800 pb-1.5">
                       <span>02 Search Console Analytics</span>
-                      <span className="text-[9.5px] font-bold bg-blue-950 text-blue-300 px-2 py-0.5 rounded border border-blue-800 uppercase">SEARCH DATA</span>
+                      <span className="text-[9.5px] font-semibold bg-blue-950 text-blue-300 px-2 py-0.5 rounded border border-blue-800 uppercase">SEARCH DATA</span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11.5px] text-slate-300">
                       <div>Clicks: <strong className="text-white">{num(page?.search?.clicks)}</strong></div>
@@ -314,7 +314,7 @@ export function OpenAiAuditModal({
                   <div className="rounded-lg border border-slate-700 bg-slate-900/90 p-3 space-y-1.5">
                     <div className="flex items-center justify-between font-extrabold text-cyan-400 border-b border-slate-800 pb-1.5">
                       <span>03 Metadata & Canonicals</span>
-                      <span className={`text-[9.5px] font-bold px-2 py-0.5 rounded border uppercase ${metaBadge === "PASSED" ? "bg-emerald-950 text-emerald-300 border-emerald-800" : "bg-amber-950 text-amber-300 border-amber-800"}`}>{metaBadge}</span>
+                      <span className={`text-[9.5px] font-semibold px-2 py-0.5 rounded border uppercase ${metaBadge === "PASSED" ? "bg-emerald-950 text-emerald-300 border-emerald-800" : "bg-amber-950 text-amber-300 border-amber-800"}`}>{metaBadge}</span>
                     </div>
                     <div className="space-y-1 text-[11.5px] text-slate-300">
                       <div>Title Tag: <strong className="text-white">{page?.title} ({titleLength} / 60 chars)</strong></div>
@@ -327,7 +327,7 @@ export function OpenAiAuditModal({
                   <div className="rounded-lg border border-slate-700 bg-slate-900/90 p-3 space-y-1.5">
                     <div className="flex items-center justify-between font-extrabold text-purple-400 border-b border-slate-800 pb-1.5">
                       <span>04 Keyword Placement & Content Density</span>
-                      <span className="text-[9.5px] font-bold bg-purple-950 text-purple-300 px-2 py-0.5 rounded border border-purple-800 uppercase">{trackedTerms} TRACKED</span>
+                      <span className="text-[9.5px] font-semibold bg-purple-950 text-purple-300 px-2 py-0.5 rounded border border-purple-800 uppercase">{trackedTerms} TRACKED</span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11.5px] text-slate-300">
                       <div>Target Terms: <strong className="text-white">{keywordTerms}</strong></div>
@@ -341,7 +341,7 @@ export function OpenAiAuditModal({
                   <div className="rounded-lg border border-slate-700 bg-slate-900/90 p-3 space-y-1.5">
                     <div className="flex items-center justify-between font-extrabold text-pink-400 border-b border-slate-800 pb-1.5">
                       <span>05 Social SEO & Sharing Cards</span>
-                      <span className="text-[9.5px] font-bold bg-pink-950 text-pink-300 px-2 py-0.5 rounded border border-pink-800 uppercase">{ogBadge}</span>
+                      <span className="text-[9.5px] font-semibold bg-pink-950 text-pink-300 px-2 py-0.5 rounded border border-pink-800 uppercase">{ogBadge}</span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11.5px] text-slate-300">
                       <div>og:title: <strong className="text-white truncate block">{page?.title}</strong></div>
@@ -354,7 +354,7 @@ export function OpenAiAuditModal({
                   <div className="rounded-lg border border-slate-700 bg-slate-900/90 p-3 space-y-1.5">
                     <div className="flex items-center justify-between font-extrabold text-amber-400 border-b border-slate-800 pb-1.5">
                       <span>06 Schema.org & Rich Snippets</span>
-                      <span className="text-[9.5px] font-bold bg-amber-950 text-amber-300 px-2 py-0.5 rounded border border-amber-800 uppercase">{schemaBadge}</span>
+                      <span className="text-[9.5px] font-semibold bg-amber-950 text-amber-300 px-2 py-0.5 rounded border border-amber-800 uppercase">{schemaBadge}</span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11.5px] text-slate-300">
                       <div>Declared Type: <strong className="text-amber-300">{schemaTypesText}</strong></div>
@@ -367,7 +367,7 @@ export function OpenAiAuditModal({
                   <div className="rounded-lg border border-slate-700 bg-slate-900/90 p-3 space-y-1.5">
                     <div className="flex items-center justify-between font-extrabold text-teal-400 border-b border-slate-800 pb-1.5">
                       <span>07 Internal Link Silo & Outgoing Anchor Links</span>
-                      <span className="text-[9.5px] font-bold bg-teal-950 text-teal-300 px-2 py-0.5 rounded border border-teal-800 uppercase">SILO ACTIVE</span>
+                      <span className="text-[9.5px] font-semibold bg-teal-950 text-teal-300 px-2 py-0.5 rounded border border-teal-800 uppercase">SILO ACTIVE</span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11.5px] text-slate-300">
                       <div>Inbound Links: <strong className="text-white">{num(inboundLinks)}</strong></div>
@@ -381,7 +381,7 @@ export function OpenAiAuditModal({
                   <div className="rounded-lg border border-slate-700 bg-slate-900/90 p-3 space-y-1.5">
                     <div className="flex items-center justify-between font-extrabold text-emerald-400 border-b border-slate-800 pb-1.5">
                       <span>08 Lighthouse & Core Web Vitals</span>
-                      <span className="text-[9.5px] font-bold bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded border border-emerald-800 uppercase">PERFORMANCE: {perfScore != null ? `${perfScore}/100` : "—"}</span>
+                      <span className="text-[9.5px] font-semibold bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded border border-emerald-800 uppercase">PERFORMANCE: {perfScore != null ? `${perfScore}/100` : "—"}</span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11.5px] text-slate-300">
                       <div>LCP: <strong className="text-emerald-400">{lcpText}</strong></div>
@@ -415,10 +415,10 @@ export function OpenAiAuditModal({
               <div className="rounded-xl border border-slate-700 bg-[#1e293b] p-4 shadow-md space-y-3">
                 <div className="flex items-center justify-between border-b border-slate-700 pb-2.5">
                   <h4 className="text-[13px] font-black text-white uppercase tracking-wider flex items-center gap-2">
-                    <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">🛣️</span>
+                    <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">🛣️</span>
                     Strategic SEO Remediation Roadmap
                   </h4>
-                  <span className="text-[9.5px] font-bold text-slate-400 uppercase tracking-widest bg-slate-800 px-2 py-0.5 rounded border border-slate-700">3-Phase Execution Plan</span>
+                  <span className="text-[9.5px] font-semibold text-slate-400 uppercase tracking-widest bg-slate-800 px-2 py-0.5 rounded border border-slate-700">3-Phase Execution Plan</span>
                 </div>
 
                 <div className="space-y-2.5 pt-0.5">
@@ -456,21 +456,21 @@ export function OpenAiAuditModal({
                         <div className="flex items-start gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-red-400 shrink-0 mt-0.5" />
                           <div>
-                            <strong className="text-white font-bold block">1. Title Tag & Keyword Placement Audit:</strong>
+                            <strong className="text-white font-semibold block">1. Title Tag & Keyword Placement Audit:</strong>
                             <span>Front-load targeted search keywords (&apos;Vaidhyashala&apos;, &apos;Bio-Agriculture&apos;) within the opening 50 characters. Keep total length strictly between 50 and 60 characters to eliminate SERP truncation.</span>
                           </div>
                         </div>
                         <div className="flex items-start gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-red-400 shrink-0 mt-0.5" />
                           <div>
-                            <strong className="text-white font-bold block">2. Meta Description CTR Expansion:</strong>
+                            <strong className="text-white font-semibold block">2. Meta Description CTR Expansion:</strong>
                             <span>Expand meta description snippets to 140-150 characters featuring explicit calls to action (&apos;Book Stall Space&apos;, &apos;Register Visitor Pass&apos;) to maximize organic CTR weight.</span>
                           </div>
                         </div>
                         <div className="flex items-start gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-red-400 shrink-0 mt-0.5" />
                           <div>
-                            <strong className="text-white font-bold block">3. Broken Internal Links & Indexability Clearance:</strong>
+                            <strong className="text-white font-semibold block">3. Broken Internal Links & Indexability Clearance:</strong>
                             <span>Scan all of the site&apos;s crawled routes for 404 response errors, ensure self-referencing canonical tags, and replace generic anchor text (&apos;click here&apos;) with keyword-descriptive links.</span>
                           </div>
                         </div>
@@ -512,21 +512,21 @@ export function OpenAiAuditModal({
                         <div className="flex items-start gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                           <div>
-                            <strong className="text-white font-bold block">1. Schema.org JSON-LD Contextual Metadata:</strong>
+                            <strong className="text-white font-semibold block">1. Schema.org JSON-LD Contextual Metadata:</strong>
                             <span>Embed validated JSON-LD script blocks: Event & Organization schema for Home, ContactPage for /contact, AboutPage for /about, with APEDA & Namo Gange Trust publisher authority.</span>
                           </div>
                         </div>
                         <div className="flex items-start gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                           <div>
-                            <strong className="text-white font-bold block">2. Strict Heading Nesting & H1 Enforcement:</strong>
+                            <strong className="text-white font-semibold block">2. Strict Heading Nesting & H1 Enforcement:</strong>
                             <span>Audit H1-H4 heading outline hierarchy. Enforce exactly one main hero &lt;h1&gt; title tag per page followed sequentially by logical &lt;h2&gt; and &lt;h3&gt; sub-section headers.</span>
                           </div>
                         </div>
                         <div className="flex items-start gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                           <div>
-                            <strong className="text-white font-bold block">3. Open Graph & Twitter Social Cards:</strong>
+                            <strong className="text-white font-semibold block">3. Open Graph & Twitter Social Cards:</strong>
                             <span>Define explicit og:title, og:description, og:image (1200x630px web banner), og:url, and twitter:card tags to guarantee rich social media preview cards on WhatsApp and LinkedIn.</span>
                           </div>
                         </div>
@@ -568,21 +568,21 @@ export function OpenAiAuditModal({
                         <div className="flex items-start gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                           <div>
-                            <strong className="text-white font-bold block">1. LCP Hero Asset Preloading & CLS Stabilization:</strong>
+                            <strong className="text-white font-semibold block">1. LCP Hero Asset Preloading & CLS Stabilization:</strong>
                             <span>Preload Largest Contentful Paint hero images with &lt;link rel=&quot;preload&quot; as=&quot;image&quot; fetchpriority=&quot;high&quot; /&gt; and set explicit image width and height dimensions to eliminate CLS layout shifts (&lt;0.1).</span>
                           </div>
                         </div>
                         <div className="flex items-start gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                           <div>
-                            <strong className="text-white font-bold block">2. Edge CDN Caching & HSTS Security Headers:</strong>
+                            <strong className="text-white font-semibold block">2. Edge CDN Caching & HSTS Security Headers:</strong>
                             <span>Configure Cloudflare edge caching directives (Cache-Control: max-age=3600), enable Brotli asset compression, and enforce HTTP Strict Transport Security (HSTS).</span>
                           </div>
                         </div>
                         <div className="flex items-start gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                           <div>
-                            <strong className="text-white font-bold block">3. Contextual Keyword Siloing & PageRank Flow:</strong>
+                            <strong className="text-white font-semibold block">3. Contextual Keyword Siloing & PageRank Flow:</strong>
                             <span>Establish internal keyword siloing link structures connecting pavilion categories (/exhibition-categories, /organic-certification) directly to high-converting buyer registration routes.</span>
                           </div>
                         </div>
@@ -606,28 +606,28 @@ export function OpenAiAuditModal({
                       <button
                         type="button"
                         onClick={() => setPriorityFilter("all")}
-                        className={`px-2 py-0.5 rounded font-bold transition-all cursor-pointer ${priorityFilter === "all" ? "bg-emerald-500 text-slate-950" : "text-slate-300 hover:text-white"}`}
+                        className={`px-2 py-0.5 rounded font-semibold transition-all cursor-pointer ${priorityFilter === "all" ? "bg-emerald-500 text-slate-950" : "text-slate-300 hover:text-white"}`}
                       >
                         All ({allItems.length})
                       </button>
                       <button
                         type="button"
                         onClick={() => setPriorityFilter("high")}
-                        className={`px-2 py-0.5 rounded font-bold transition-all cursor-pointer ${priorityFilter === "high" ? "bg-red-500 text-white" : "text-slate-300 hover:text-white"}`}
+                        className={`px-2 py-0.5 rounded font-semibold transition-all cursor-pointer ${priorityFilter === "high" ? "bg-red-500 text-white" : "text-slate-300 hover:text-white"}`}
                       >
                         High
                       </button>
                       <button
                         type="button"
                         onClick={() => setPriorityFilter("medium")}
-                        className={`px-2 py-0.5 rounded font-bold transition-all cursor-pointer ${priorityFilter === "medium" ? "bg-amber-500 text-slate-950" : "text-slate-300 hover:text-white"}`}
+                        className={`px-2 py-0.5 rounded font-semibold transition-all cursor-pointer ${priorityFilter === "medium" ? "bg-amber-500 text-slate-950" : "text-slate-300 hover:text-white"}`}
                       >
                         Medium
                       </button>
                       <button
                         type="button"
                         onClick={() => setPriorityFilter("low")}
-                        className={`px-2 py-0.5 rounded font-bold transition-all cursor-pointer ${priorityFilter === "low" ? "bg-blue-500 text-white" : "text-slate-300 hover:text-white"}`}
+                        className={`px-2 py-0.5 rounded font-semibold transition-all cursor-pointer ${priorityFilter === "low" ? "bg-blue-500 text-white" : "text-slate-300 hover:text-white"}`}
                       >
                         Low
                       </button>
@@ -638,7 +638,7 @@ export function OpenAiAuditModal({
                       <button
                         type="button"
                         onClick={toggleExpandAll}
-                        className="inline-flex items-center gap-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[10.5px] font-bold px-2.5 py-1 rounded-lg transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[10.5px] font-semibold px-2.5 py-1 rounded-lg transition-all cursor-pointer"
                       >
                         <Eye className="w-3 h-3 text-cyan-400" />
                         <span>{isAllExpanded ? "Collapse All" : "Expand All"}</span>
@@ -650,7 +650,7 @@ export function OpenAiAuditModal({
                 {filteredItems.length === 0 && (
                   <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-6 text-center space-y-2">
                     <CheckCircle2 className="mx-auto h-7 w-7 text-emerald-400" />
-                    <h5 className="text-[13.5px] font-bold text-white">No Issues Found for this Priority Filter</h5>
+                    <h5 className="text-[13.5px] font-semibold text-white">No Issues Found for this Priority Filter</h5>
                     <p className="text-[11.5px] text-slate-300">
                       No <strong>{priorityFilter}</strong> priority findings came back for route <strong>{page?.path}</strong> in this audit run.
                     </p>
@@ -664,11 +664,10 @@ export function OpenAiAuditModal({
                   return (
                     <div
                       key={idx}
-                      className={`rounded-2xl border transition-all overflow-hidden ${
-                        isItemFixed
+                      className={`rounded-2xl border transition-all overflow-hidden ${isItemFixed
                           ? "border-emerald-500/60 bg-emerald-950/20"
                           : "border-slate-700 bg-[#1e293b]"
-                      }`}
+                        }`}
                     >
                       {/* Card Clickable Header */}
                       <div
@@ -677,15 +676,14 @@ export function OpenAiAuditModal({
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <span
-                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[11px] font-black border ${
-                              isItemFixed
+                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[11px] font-black border ${isItemFixed
                                 ? "bg-emerald-500 text-slate-950 border-emerald-400"
                                 : "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-                            }`}
+                              }`}
                           >
                             {isItemFixed ? "✓" : idx + 1}
                           </span>
-                          <h5 className="text-[13.5px] font-bold text-white flex items-center gap-2 truncate">
+                          <h5 className="text-[13.5px] font-semibold text-white flex items-center gap-2 truncate">
                             <span>{item.title}</span>
                             {isItemFixed && (
                               <span className="text-[9.5px] font-black uppercase bg-emerald-950 text-emerald-300 border border-emerald-700 px-2 py-0.5 rounded shrink-0">
@@ -696,16 +694,15 @@ export function OpenAiAuditModal({
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                           {item.category && (
-                            <span className="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-0.5 text-[10px] font-bold text-teal-300">
+                            <span className="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-0.5 text-[10px] font-semibold text-teal-300">
                               {item.category}
                             </span>
                           )}
                           <span
-                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${
-                              item.priority === "high"
+                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${item.priority === "high"
                                 ? "bg-red-500/20 text-red-300 border border-red-500/40"
                                 : "bg-amber-500/20 text-amber-300 border border-amber-500/40"
-                            }`}
+                              }`}
                           >
                             {item.priority} Priority
                           </span>
@@ -750,7 +747,7 @@ export function OpenAiAuditModal({
                                 <button
                                   type="button"
                                   onClick={() => navigator.clipboard.writeText(item.implementation)}
-                                  className="text-[10px] font-bold text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2 py-0.5 rounded transition-all cursor-pointer"
+                                  className="text-[10px] font-semibold text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2 py-0.5 rounded transition-all cursor-pointer"
                                 >
                                   Copy Code
                                 </button>
@@ -766,7 +763,7 @@ export function OpenAiAuditModal({
                           {item.suggestedTitle && (
                             <div className="flex items-center gap-2 border-t border-slate-800/80 pt-2.5 text-[12px]">
                               <span className="font-semibold text-slate-400">Suggested Title:</span>
-                              <span className="font-bold text-emerald-300">{item.suggestedTitle}</span>
+                              <span className="font-semibold text-emerald-300">{item.suggestedTitle}</span>
                             </div>
                           )}
                           {item.suggestedDescription && (
@@ -799,13 +796,12 @@ export function OpenAiAuditModal({
                                 e.stopPropagation();
                                 handleApplyFix(idx, item);
                               }}
-                              className={`px-3.5 py-1.5 rounded-lg text-[11.5px] font-black transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
-                                isItemFixed
+                              className={`px-3.5 py-1.5 rounded-lg text-[11.5px] font-black transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${isItemFixed
                                   ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 opacity-75 cursor-not-allowed"
                                   : applyingFixIdx === idx
-                                  ? "bg-amber-500 text-slate-950 opacity-80 cursor-wait"
-                                  : "bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-95"
-                              }`}
+                                    ? "bg-amber-500 text-slate-950 opacity-80 cursor-wait"
+                                    : "bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-95"
+                                }`}
                             >
                               {applyingFixIdx === idx ? (
                                 <>

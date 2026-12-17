@@ -128,8 +128,8 @@ const toFileUrl = (url?: string) =>
   !url
     ? ""
     : /^(https?:|data:|blob:)/i.test(url)
-    ? url
-    : `${BACKEND_URL}${url.startsWith("/") ? "" : "/"}${url}`;
+      ? url
+      : `${BACKEND_URL}${url.startsWith("/") ? "" : "/"}${url}`;
 
 // Cloudinary refuses to serve PDFs from its public URLs on this account (401), so CV PDFs
 // are opened through the backend's /api/files/pdf endpoint, which streams them inline.
@@ -158,7 +158,7 @@ function CandidateAvatar({ app, className }: { app: CandidateApplication; classN
     );
   }
   return (
-    <div className={`${className} flex items-center justify-center bg-[#e8f5e9] text-[#1b5e20] font-bold text-[11px]`}>
+    <div className={`${className} flex items-center justify-center bg-[#e8f5e9] text-[#1b5e20] font-semibold text-[11px]`}>
       {initialsOf(app.name)}
     </div>
   );
@@ -368,8 +368,8 @@ function ApplicationsAiResponse() {
       const emailLine = email?.sent
         ? `<p style="margin:8px 0 0;font-size:13px;color:#4ADE80;font-weight:600">Email sent to HR.</p>`
         : email?.skipped
-        ? `<p style="margin:8px 0 0;font-size:13px;color:#FBBF24;font-weight:600">Email notification is off in Career Settings, so no email was sent.</p>`
-        : `<p style="margin:8px 0 0;font-size:13px;color:#F87171;font-weight:600">Marked as Sent to HR, but the email could not be sent${email?.error ? `: ${escapeHtml(email.error)}` : ""}.</p>`;
+          ? `<p style="margin:8px 0 0;font-size:13px;color:#FBBF24;font-weight:600">Email notification is off in Career Settings, so no email was sent.</p>`
+          : `<p style="margin:8px 0 0;font-size:13px;color:#F87171;font-weight:600">Marked as Sent to HR, but the email could not be sent${email?.error ? `: ${escapeHtml(email.error)}` : ""}.</p>`;
       void Swal.fire({
         icon: email && !email.sent && !email.skipped ? "warning" : "success",
         title: "Forwarded to HR!",
@@ -661,8 +661,8 @@ function ApplicationsAiResponse() {
     }
   };
 
-  const chipClass = "inline-flex h-[20px] items-center whitespace-nowrap rounded-[4px] border px-[7px] text-[10.5px] font-bold shadow-xs";
-  const thClass = "px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-bold text-white uppercase tracking-wider";
+  const chipClass = "inline-flex h-[20px] items-center whitespace-nowrap rounded-[4px] border px-[7px] text-[10.5px] font-semibold shadow-xs";
+  const thClass = "px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-semibold text-white uppercase tracking-wider";
 
   return (
     <div className={`${typography.pages} min-h-screen w-full bg-[#fffefb] px-[18px] py-[14px] text-[#1e293b] font-sans text-[11px]`}>
@@ -670,7 +670,7 @@ function ApplicationsAiResponse() {
       <div className="mb-[18px] flex shrink-0 items-center justify-between border-b-[2px] border-[#293681] pb-[8px]">
         <div>
           <h1
-            className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
+            className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
             style={{ color: "#23471d" }}
           >
             Applications & AI Response
@@ -861,10 +861,10 @@ function ApplicationsAiResponse() {
                         {loading
                           ? "Loading applications..."
                           : loadError
-                          ? `Could not load applications: ${loadError}`
-                          : applications.length === 0
-                          ? "No applications yet. They appear here when candidates upload a CV on the Careers page."
-                          : "No applications match your filter criteria."}
+                            ? `Could not load applications: ${loadError}`
+                            : applications.length === 0
+                              ? "No applications yet. They appear here when candidates upload a CV on the Careers page."
+                              : "No applications match your filter criteria."}
                       </td>
                     </tr>
                   ) : (
@@ -892,7 +892,7 @@ function ApplicationsAiResponse() {
                               <div style={{ boxShadow: "0 2px 8px rgba(0,0,0,0.08), 0 0 0 1.5px #e2e8f0" }} className="shrink-0 rounded-full">
                                 <CandidateAvatar app={app} className="h-[26px] w-[26px] rounded-full border-[2px] border-white" />
                               </div>
-                              <span className="text-[11px] font-bold text-[#1b5e20]">{app.name}</span>
+                              <span className="text-[11px] font-semibold text-[#1b5e20]">{app.name}</span>
                               <span className="text-[10px] font-semibold text-[#4B1426]">· {app.experienceYrs}</span>
                             </div>
                           </td>
@@ -901,14 +901,14 @@ function ApplicationsAiResponse() {
                           <td className="px-[12px] py-[6px] whitespace-nowrap">
                             <div className="flex items-center gap-1">
                               <Briefcase className="h-3 w-3 shrink-0 text-[#d26019]" />
-                              <span className="max-w-[160px] truncate text-[11px] font-bold text-[#0f766e]" title={app.position}>{app.position}</span>
+                              <span className="max-w-[160px] truncate text-[11px] font-semibold text-[#0f766e]" title={app.position}>{app.position}</span>
                               {app.department && <span className="text-[10px] font-medium text-[#64748b]">· {app.department}</span>}
                             </div>
                           </td>
 
                           {/* Contact */}
                           <td className="px-[12px] py-[6px] whitespace-nowrap">
-                            <span className="text-[11px] font-bold text-[#dc2626]">{app.phone}</span>
+                            <span className="text-[11px] font-semibold text-[#dc2626]">{app.phone}</span>
                             <span className="ml-1.5 text-[10px] font-medium text-[#64748b]">· {app.email}</span>
                           </td>
 
@@ -934,7 +934,7 @@ function ApplicationsAiResponse() {
 
                           {/* Applied On */}
                           <td className="px-[12px] py-[6px] whitespace-nowrap">
-                            <span className="text-[11px] font-bold text-[#293681]">{app.appliedOn}</span>
+                            <span className="text-[11px] font-semibold text-[#293681]">{app.appliedOn}</span>
                             <span className="ml-1.5 text-[10px] font-medium text-[#64748b]">{app.appliedTime}</span>
                           </td>
 
@@ -974,7 +974,7 @@ function ApplicationsAiResponse() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[6px] text-[8px]">
               <div className="flex items-center gap-2">
                 <span className="font-semibold text-[#2563eb]">
-                  Total Applications: <strong className="font-bold text-[#1d4ed8]">{filteredApplications.length}</strong>
+                  Total Applications: <strong className="font-semibold text-[#1d4ed8]">{filteredApplications.length}</strong>
                 </span>
                 <span className="text-[7.5px] text-[#8a92a0]">
                   (Showing {filteredApplications.length > 0 ? startIndex + 1 : 0}–{endIndex} of {filteredApplications.length})
@@ -997,11 +997,10 @@ function ApplicationsAiResponse() {
                     key={page}
                     type="button"
                     onClick={() => setCurrentPage(page)}
-                    className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-bold transition cursor-pointer ${
-                      currentPage === page
+                    className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-semibold transition cursor-pointer ${currentPage === page
                         ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs"
                         : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-                    }`}
+                      }`}
                   >
                     {page}
                   </button>
@@ -1041,7 +1040,7 @@ function ApplicationsAiResponse() {
           <div className="w-full lg:w-[360px] xl:w-[380px] bg-white border border-slate-200 rounded-lg overflow-hidden shadow-2xs shrink-0 lg:sticky lg:top-3">
             {/* Header with Close X icon */}
             <div className="flex items-center justify-between px-3 py-2 border-b border-slate-200 bg-white">
-              <span className="text-[10px] font-bold text-black uppercase tracking-wider">CANDIDATE DETAILS</span>
+              <span className="text-[10px] font-semibold text-black uppercase tracking-wider">CANDIDATE DETAILS</span>
               <button
                 type="button"
                 onClick={() => setSelectedCandidate(null)}
@@ -1057,9 +1056,9 @@ function ApplicationsAiResponse() {
                 <CandidateAvatar app={selectedCandidate} className="w-12 h-12 rounded-full border border-slate-200 shrink-0" />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
-                    <h2 className="text-xs font-bold text-slate-900 truncate">{selectedCandidate.name}</h2>
+                    <h2 className="text-xs font-semibold text-slate-900 truncate">{selectedCandidate.name}</h2>
                     <span
-                      className={`whitespace-nowrap rounded-full border px-1.5 py-[1px] text-[7.5px] font-bold shrink-0 ${getAiResultBadge(
+                      className={`whitespace-nowrap rounded-full border px-1.5 py-[1px] text-[7.5px] font-semibold shrink-0 ${getAiResultBadge(
                         selectedCandidate.aiResult
                       )}`}
                     >
@@ -1098,7 +1097,7 @@ function ApplicationsAiResponse() {
                 <button
                   type="button"
                   onClick={() => handleForwardToHr(selectedCandidate)}
-                  className="flex-1 flex items-center justify-center gap-1 px-2.5 py-1 bg-[#4B1426] hover:bg-[#3a0f1d] text-white rounded text-[9px] font-bold transition active:scale-95"
+                  className="flex-1 flex items-center justify-center gap-1 px-2.5 py-1 bg-[#4B1426] hover:bg-[#3a0f1d] text-white rounded text-[9px] font-semibold transition active:scale-95"
                 >
                   <Send className="w-3 h-3" />
                   Forward to HR
@@ -1106,7 +1105,7 @@ function ApplicationsAiResponse() {
                 <button
                   type="button"
                   onClick={() => openCv(selectedCandidate)}
-                  className="flex items-center justify-center gap-1 px-2.5 py-1 bg-[#15803d] hover:bg-[#166534] text-white rounded text-[9px] font-bold transition active:scale-95 whitespace-nowrap"
+                  className="flex items-center justify-center gap-1 px-2.5 py-1 bg-[#15803d] hover:bg-[#166534] text-white rounded text-[9px] font-semibold transition active:scale-95 whitespace-nowrap"
                 >
                   <Download className="w-3 h-3 text-white" />
                   Download CV
@@ -1122,8 +1121,8 @@ function ApplicationsAiResponse() {
                   type="button"
                   onClick={() => setActiveDrawerTab(t)}
                   className={`py-2 px-2.5 border-b-2 transition whitespace-nowrap ${activeDrawerTab === t
-                      ? "border-[#0f766e] text-[#0f766e] font-bold bg-white"
-                      : "border-transparent text-slate-500 hover:text-slate-800"
+                    ? "border-[#0f766e] text-[#0f766e] font-semibold bg-white"
+                    : "border-transparent text-slate-500 hover:text-slate-800"
                     }`}
                 >
                   {t}
@@ -1138,8 +1137,8 @@ function ApplicationsAiResponse() {
                   selectedCandidate.aiResult === "Eligible"
                     ? { box: "bg-[#f0fdf4] border-[#bbf7d0]", ring: "border-[#16a34a]", score: "text-[#15803d]", title: "text-[#166534]", text: "text-[#3f6212]" }
                     : selectedCandidate.aiResult === "Partial Match"
-                    ? { box: "bg-[#fffbeb] border-[#fde68a]", ring: "border-[#d97706]", score: "text-[#b45309]", title: "text-[#92400e]", text: "text-[#78350f]" }
-                    : { box: "bg-[#fff1f2] border-[#fecdd3]", ring: "border-[#e11d48]", score: "text-[#be123c]", title: "text-[#9f1239]", text: "text-[#881337]" };
+                      ? { box: "bg-[#fffbeb] border-[#fde68a]", ring: "border-[#d97706]", score: "text-[#b45309]", title: "text-[#92400e]", text: "text-[#78350f]" }
+                      : { box: "bg-[#fff1f2] border-[#fecdd3]", ring: "border-[#e11d48]", score: "text-[#be123c]", title: "text-[#9f1239]", text: "text-[#881337]" };
                 const labelClass = "text-[#64748b] font-medium";
                 const keyInfo = [
                   { icon: Building2, iconColor: "text-[#0f766e]", label: "Current Company", value: selectedCandidate.currentCompany, valueColor: "text-[#0f766e]" },
@@ -1157,109 +1156,109 @@ function ApplicationsAiResponse() {
                 ];
 
                 return (
-                <>
-                  {/* Application Details */}
-                  <div>
-                    <h3 className="font-bold text-[#23471d] mb-1.5 text-[11px]">Application Details</h3>
-                    <div className="space-y-1.5 bg-[#f8fafc] p-2.5 rounded border border-[#e2e8f0]">
-                      <div className="flex justify-between">
-                        <span className={labelClass}>Applied On</span>
-                        <span className="font-semibold text-[#293681]">
-                          {selectedCandidate.appliedOn}, {selectedCandidate.appliedTime}
-                        </span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className={labelClass}>Application Stage</span>
-                        <span className={`${chipClass} ${getStageBadge(selectedCandidate.stage)}`}>
-                          {selectedCandidate.stage}
-                        </span>
-                      </div>
-                      <div className="flex justify-between items-start gap-2">
-                        <span className={`${labelClass} shrink-0`}>Job Position</span>
-                        <span className="font-semibold text-[#1d4ed8] text-right">
-                          {selectedCandidate.position}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className={labelClass}>Job Code</span>
-                        <span className="font-mono font-bold text-[#4B1426]">{selectedCandidate.jobCode}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* AI Analysis */}
-                  <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <h3 className="font-bold text-[#23471d] text-[11px]">AI Analysis</h3>
-                      <button
-                        type="button"
-                        onClick={() => setActiveDrawerTab("AI Analysis")}
-                        className="inline-flex items-center gap-0.5 rounded-[4px] border border-[#bfdbfe] bg-[#eff6ff] px-2 py-0.5 text-[8.5px] font-bold text-[#1d4ed8] transition hover:bg-[#dbeafe]"
-                      >
-                        View Full Analysis <ArrowUpRight className="w-3 h-3" />
-                      </button>
-                    </div>
-
-                    <div className={`border rounded-lg p-2.5 flex items-center gap-3 ${aiTone.box}`}>
-                      <div className={`relative w-11 h-11 rounded-full border-4 flex items-center justify-center bg-white shrink-0 ${aiTone.ring}`}>
-                        <span className={`text-[11px] font-extrabold ${aiTone.score}`}>
-                          {selectedCandidate.aiScore}%
-                        </span>
-                      </div>
-                      <div>
-                        <div className={`font-bold text-xs ${aiTone.title}`}>{selectedCandidate.aiResult}</div>
-                        <p className={`text-[10px] leading-snug mt-0.5 ${aiTone.text}`}>
-                          &ldquo;{selectedCandidate.aiAnalysisSummary}&rdquo;
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* HR Status */}
-                  <div>
-                    <h3 className="font-bold text-[#23471d] mb-1.5 text-[11px]">HR Status</h3>
-                    <div className="flex items-center justify-between bg-[#f8fafc] p-2.5 rounded border border-[#e2e8f0]">
-                      <span className={`${chipClass} ${getHrStatusBadge(selectedCandidate.hrStatus)}`}>
-                        {selectedCandidate.hrStatus}
-                      </span>
-                      <span className="text-[9px] text-[#64748b]">
-                        {selectedCandidate.updatedByHrOn ? (
-                          <>
-                            Updated by HR •{" "}
-                            <span className="font-semibold text-[#293681]">{selectedCandidate.updatedByHrOn}</span>
-                          </>
-                        ) : (
-                          "Not updated by HR yet"
-                        )}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Key Information */}
-                  <div>
-                    <h3 className="font-bold text-[#23471d] mb-1.5 text-[11px]">Key Information</h3>
-                    <div className="space-y-2">
-                      {keyInfo.map(({ icon: Icon, iconColor, label, value, valueColor }, i) => (
-                        <div
-                          key={label}
-                          className={`flex items-center justify-between ${i < keyInfo.length - 1 ? "border-b border-[#f1f5f9] pb-1" : ""}`}
-                        >
-                          <span className={`flex items-center gap-1.5 ${labelClass}`}>
-                            <Icon className={`w-3.5 h-3.5 ${iconColor}`} /> {label}
+                  <>
+                    {/* Application Details */}
+                    <div>
+                      <h3 className="font-semibold text-[#23471d] mb-1.5 text-[11px]">Application Details</h3>
+                      <div className="space-y-1.5 bg-[#f8fafc] p-2.5 rounded border border-[#e2e8f0]">
+                        <div className="flex justify-between">
+                          <span className={labelClass}>Applied On</span>
+                          <span className="font-semibold text-[#293681]">
+                            {selectedCandidate.appliedOn}, {selectedCandidate.appliedTime}
                           </span>
-                          <span className={`font-semibold ${valueColor}`}>{value || "—"}</span>
                         </div>
-                      ))}
+                        <div className="flex justify-between items-center">
+                          <span className={labelClass}>Application Stage</span>
+                          <span className={`${chipClass} ${getStageBadge(selectedCandidate.stage)}`}>
+                            {selectedCandidate.stage}
+                          </span>
+                        </div>
+                        <div className="flex justify-between items-start gap-2">
+                          <span className={`${labelClass} shrink-0`}>Job Position</span>
+                          <span className="font-semibold text-[#1d4ed8] text-right">
+                            {selectedCandidate.position}
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className={labelClass}>Job Code</span>
+                          <span className="font-mono font-semibold text-[#4B1426]">{selectedCandidate.jobCode}</span>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </>
+
+                    {/* AI Analysis */}
+                    <div>
+                      <div className="flex items-center justify-between mb-1.5">
+                        <h3 className="font-semibold text-[#23471d] text-[11px]">AI Analysis</h3>
+                        <button
+                          type="button"
+                          onClick={() => setActiveDrawerTab("AI Analysis")}
+                          className="inline-flex items-center gap-0.5 rounded-[4px] border border-[#bfdbfe] bg-[#eff6ff] px-2 py-0.5 text-[8.5px] font-semibold text-[#1d4ed8] transition hover:bg-[#dbeafe]"
+                        >
+                          View Full Analysis <ArrowUpRight className="w-3 h-3" />
+                        </button>
+                      </div>
+
+                      <div className={`border rounded-lg p-2.5 flex items-center gap-3 ${aiTone.box}`}>
+                        <div className={`relative w-11 h-11 rounded-full border-4 flex items-center justify-center bg-white shrink-0 ${aiTone.ring}`}>
+                          <span className={`text-[11px] font-extrabold ${aiTone.score}`}>
+                            {selectedCandidate.aiScore}%
+                          </span>
+                        </div>
+                        <div>
+                          <div className={`font-semibold text-xs ${aiTone.title}`}>{selectedCandidate.aiResult}</div>
+                          <p className={`text-[10px] leading-snug mt-0.5 ${aiTone.text}`}>
+                            &ldquo;{selectedCandidate.aiAnalysisSummary}&rdquo;
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* HR Status */}
+                    <div>
+                      <h3 className="font-semibold text-[#23471d] mb-1.5 text-[11px]">HR Status</h3>
+                      <div className="flex items-center justify-between bg-[#f8fafc] p-2.5 rounded border border-[#e2e8f0]">
+                        <span className={`${chipClass} ${getHrStatusBadge(selectedCandidate.hrStatus)}`}>
+                          {selectedCandidate.hrStatus}
+                        </span>
+                        <span className="text-[9px] text-[#64748b]">
+                          {selectedCandidate.updatedByHrOn ? (
+                            <>
+                              Updated by HR •{" "}
+                              <span className="font-semibold text-[#293681]">{selectedCandidate.updatedByHrOn}</span>
+                            </>
+                          ) : (
+                            "Not updated by HR yet"
+                          )}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Key Information */}
+                    <div>
+                      <h3 className="font-semibold text-[#23471d] mb-1.5 text-[11px]">Key Information</h3>
+                      <div className="space-y-2">
+                        {keyInfo.map(({ icon: Icon, iconColor, label, value, valueColor }, i) => (
+                          <div
+                            key={label}
+                            className={`flex items-center justify-between ${i < keyInfo.length - 1 ? "border-b border-[#f1f5f9] pb-1" : ""}`}
+                          >
+                            <span className={`flex items-center gap-1.5 ${labelClass}`}>
+                              <Icon className={`w-3.5 h-3.5 ${iconColor}`} /> {label}
+                            </span>
+                            <span className={`font-semibold ${valueColor}`}>{value || "—"}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </>
                 );
               })()}
 
               {activeDrawerTab === "Application" && (
                 <div className="space-y-2.5 text-slate-700">
                   <div className="p-2.5 bg-slate-50 rounded border border-slate-200">
-                    <p className="font-bold text-slate-900">Resume File</p>
+                    <p className="font-semibold text-slate-900">Resume File</p>
                     <p className="text-slate-500 text-[10px] mb-2 break-all">
                       {selectedCandidate.cvFileName || "CV"}
                       {selectedCandidate.cvFileSize ? ` (${formatBytes(selectedCandidate.cvFileSize)})` : ""}
@@ -1274,13 +1273,13 @@ function ApplicationsAiResponse() {
                   </div>
                   {selectedCandidate.whyInterested && (
                     <div className="p-2.5 bg-slate-50 rounded border border-slate-200">
-                      <p className="font-bold text-slate-900 mb-1">Why interested</p>
+                      <p className="font-semibold text-slate-900 mb-1">Why interested</p>
                       <p className="text-[10px] text-slate-600 whitespace-pre-line">{selectedCandidate.whyInterested}</p>
                     </div>
                   )}
                   {(selectedCandidate.screeningAnswers?.length ?? 0) > 0 && (
                     <div className="p-2.5 bg-slate-50 rounded border border-slate-200">
-                      <p className="font-bold text-slate-900 mb-1">Application questions</p>
+                      <p className="font-semibold text-slate-900 mb-1">Application questions</p>
                       <ol className="space-y-1.5 list-decimal pl-4">
                         {selectedCandidate.screeningAnswers!.map((qa, i) => (
                           <li key={i} className="text-[10px]">
@@ -1293,7 +1292,7 @@ function ApplicationsAiResponse() {
                   )}
                   {(selectedCandidate.skills?.length ?? 0) > 0 && (
                     <div className="p-2.5 bg-slate-50 rounded border border-slate-200">
-                      <p className="font-bold text-slate-900 mb-1">Skills</p>
+                      <p className="font-semibold text-slate-900 mb-1">Skills</p>
                       <div className="flex flex-wrap gap-1">
                         {selectedCandidate.skills!.map((sk) => (
                           <span key={sk} className="rounded border border-[#bae6fd] bg-[#e0f2fe] px-1.5 py-0.5 text-[9px] font-semibold text-[#0369a1]">
@@ -1305,7 +1304,7 @@ function ApplicationsAiResponse() {
                   )}
                   {selectedCandidate.notes && (
                     <div className="p-2.5 bg-amber-50 rounded border border-amber-200">
-                      <p className="font-bold text-amber-900 mb-1">Notes</p>
+                      <p className="font-semibold text-amber-900 mb-1">Notes</p>
                       <p className="text-[10px] text-amber-800 whitespace-pre-line">{selectedCandidate.notes}</p>
                     </div>
                   )}
@@ -1318,7 +1317,7 @@ function ApplicationsAiResponse() {
                     <p className="text-[10px] text-slate-700 leading-snug">{selectedCandidate.aiAnalysisSummary}</p>
                   )}
                   <div className="p-2.5 bg-emerald-50 rounded border border-emerald-200 text-emerald-900">
-                    <p className="font-bold">Key Strengths Detected:</p>
+                    <p className="font-semibold">Key Strengths Detected:</p>
                     {(selectedCandidate.strengths?.length ?? 0) > 0 ? (
                       <ul className="list-disc list-inside mt-1 space-y-1 text-emerald-800">
                         {selectedCandidate.strengths!.map((x, i) => (
@@ -1330,7 +1329,7 @@ function ApplicationsAiResponse() {
                     )}
                   </div>
                   <div className="p-2.5 bg-rose-50 rounded border border-rose-200 text-rose-900">
-                    <p className="font-bold">Gaps:</p>
+                    <p className="font-semibold">Gaps:</p>
                     {(selectedCandidate.gaps?.length ?? 0) > 0 ? (
                       <ul className="list-disc list-inside mt-1 space-y-1 text-rose-800">
                         {selectedCandidate.gaps!.map((x, i) => (
@@ -1346,7 +1345,7 @@ function ApplicationsAiResponse() {
 
               {activeDrawerTab === "HR Status" && (
                 <div className="space-y-2">
-                  <label className="font-bold text-slate-900 block">Update Status:</label>
+                  <label className="font-semibold text-slate-900 block">Update Status:</label>
                   {selectedCandidate.source === "cv" ? (
                     <p className="text-[10px] text-slate-500">
                       This candidate only checked their CV and hasn&apos;t applied yet, so there is no application to update.
@@ -1373,27 +1372,27 @@ function ApplicationsAiResponse() {
               {activeDrawerTab === "Activity" && (() => {
                 const events = eventsFor.id === selectedCandidate.id ? eventsFor.list : [];
                 return (
-                <div className="space-y-1 text-slate-600">
-                  {events.length === 0 && (
-                    <div className="border-l-2 border-blue-500 pl-2 py-1">
-                      <p className="font-semibold text-slate-800">
-                        {selectedCandidate.source === "cv" ? "CV checked by AI" : "Application received"}
-                      </p>
-                      <p className="text-[9.5px] text-slate-400">
-                        {selectedCandidate.appliedOn}, {selectedCandidate.appliedTime}
-                      </p>
-                    </div>
-                  )}
-                  {events.map((ev) => (
-                    <div key={ev._id} className="border-l-2 border-blue-500 pl-2 py-1">
-                      <p className="font-semibold text-slate-800">{ev.note || ev.newStatus}</p>
-                      <p className="text-[9.5px] text-slate-400">
-                        {new Date(ev.createdAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
-                        {ev.changedBy ? ` • ${ev.changedBy}` : ""}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                  <div className="space-y-1 text-slate-600">
+                    {events.length === 0 && (
+                      <div className="border-l-2 border-blue-500 pl-2 py-1">
+                        <p className="font-semibold text-slate-800">
+                          {selectedCandidate.source === "cv" ? "CV checked by AI" : "Application received"}
+                        </p>
+                        <p className="text-[9.5px] text-slate-400">
+                          {selectedCandidate.appliedOn}, {selectedCandidate.appliedTime}
+                        </p>
+                      </div>
+                    )}
+                    {events.map((ev) => (
+                      <div key={ev._id} className="border-l-2 border-blue-500 pl-2 py-1">
+                        <p className="font-semibold text-slate-800">{ev.note || ev.newStatus}</p>
+                        <p className="text-[9.5px] text-slate-400">
+                          {new Date(ev.createdAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
+                          {ev.changedBy ? ` • ${ev.changedBy}` : ""}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 );
               })()}
             </div>
@@ -1403,14 +1402,14 @@ function ApplicationsAiResponse() {
               <button
                 type="button"
                 onClick={() => setActiveDrawerTab("Application")}
-                className="flex-1 py-1.5 px-2 text-center text-[10px] font-bold text-white bg-[#233D4D] rounded hover:bg-[#1a2e3a] transition active:scale-95"
+                className="flex-1 py-1.5 px-2 text-center text-[10px] font-semibold text-white bg-[#233D4D] rounded hover:bg-[#1a2e3a] transition active:scale-95"
               >
                 View Full Application
               </button>
               <button
                 type="button"
                 onClick={() => handleAddNote(selectedCandidate)}
-                className="flex-1 py-1.5 px-2 text-center text-[10px] font-bold text-white bg-[#0f766e] rounded hover:bg-[#0d655e] transition active:scale-95"
+                className="flex-1 py-1.5 px-2 text-center text-[10px] font-semibold text-white bg-[#0f766e] rounded hover:bg-[#0d655e] transition active:scale-95"
               >
                 Add Note
               </button>
@@ -1430,11 +1429,11 @@ function ApplicationsAiResponse() {
         const activity =
           detailsApp && eventsFor.id === detailsApp.id
             ? eventsFor.list.map((ev) => ({
-                id: ev._id,
-                title: ev.note || ev.newStatus,
-                when: new Date(ev.createdAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }),
-                by: ev.changedBy,
-              }))
+              id: ev._id,
+              title: ev.note || ev.newStatus,
+              when: new Date(ev.createdAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }),
+              by: ev.changedBy,
+            }))
             : [];
         return (
           <CandidateDetailsModal

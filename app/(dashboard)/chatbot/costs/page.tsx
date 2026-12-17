@@ -114,7 +114,7 @@ function CostTooltip({
   if (!row) return null;
   return (
     <div className="min-w-[180px] rounded-[7px] border border-[#e5e6e2] bg-white px-[10px] py-[8px] text-[9px] shadow-[0_8px_20px_rgba(15,23,42,0.14)]">
-      <p className="mb-[5px] font-bold text-[#0A2B5E]">
+      <p className="mb-[5px] font-semibold text-[#0A2B5E]">
         {new Date(`${row.day}T00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" })}
       </p>
       {series.map((s) => (
@@ -126,7 +126,7 @@ function CostTooltip({
           <span className="tabular-nums text-[#0f172a]">{rupees(row[s.key])}</span>
         </p>
       ))}
-      <p className="mt-[4px] flex items-center justify-between border-t border-[#eef0f4] pt-[4px] font-bold text-[#0A2B5E]">
+      <p className="mt-[4px] flex items-center justify-between border-t border-[#eef0f4] pt-[4px] font-semibold text-[#0A2B5E]">
         <span>Total</span>
         <span className="tabular-nums">{rupees(row.total)}</span>
       </p>
@@ -261,10 +261,10 @@ export default function CostAnalyticsPage() {
   // A minute of a website voice call, roughly: listening + her voice + her replies
   const callMinute = r
     ? {
-        listen: r.deepgram.perMin,
-        voice: (CHARS_PER_CALL_MINUTE / 1000) * r.elevenlabs.ttsPer1KChars,
-        think: data?.perReply !== null && data?.perReply !== undefined ? REPLIES_PER_CALL_MINUTE * data.perReply : null,
-      }
+      listen: r.deepgram.perMin,
+      voice: (CHARS_PER_CALL_MINUTE / 1000) * r.elevenlabs.ttsPer1KChars,
+      think: data?.perReply !== null && data?.perReply !== undefined ? REPLIES_PER_CALL_MINUTE * data.perReply : null,
+    }
     : null;
 
   return (
@@ -276,9 +276,8 @@ export default function CostAnalyticsPage() {
               key={x.key}
               type="button"
               onClick={() => setRange(x.key)}
-              className={`whitespace-nowrap rounded-[5px] px-[9px] py-[4px] text-[8.5px] font-semibold transition ${
-                range === x.key ? "bg-[#0A2B5E] text-white shadow-[0_3px_8px_rgba(10,43,94,0.25)]" : "text-[#334155] hover:bg-white"
-              }`}
+              className={`whitespace-nowrap rounded-[5px] px-[9px] py-[4px] text-[8.5px] font-semibold transition ${range === x.key ? "bg-[#0A2B5E] text-white shadow-[0_3px_8px_rgba(10,43,94,0.25)]" : "text-[#334155] hover:bg-white"
+                }`}
             >
               {x.label}
             </button>
@@ -326,7 +325,7 @@ export default function CostAnalyticsPage() {
           ] as [string, number | undefined][]
         ).map(([label, inr]) => (
           <div key={label} className="flex items-center justify-between gap-[8px] rounded-[9px] border border-[#c9d6ec] bg-[#eef3fb] px-[12px] py-[8px]" style={ringShadow}>
-            <span className="flex items-center gap-[6px] text-[8.5px] font-bold uppercase tracking-wide text-[#0A2B5E]">
+            <span className="flex items-center gap-[6px] text-[8.5px] font-semibold uppercase tracking-wide text-[#0A2B5E]">
               <CalendarClock className="h-[12px] w-[12px]" /> {label}
             </span>
             <span className="text-[15px] font-semibold tabular-nums text-[#0A2B5E]">{inr === undefined ? (spin ? "…" : "—") : rupees(inr)}</span>
@@ -363,7 +362,7 @@ export default function CostAnalyticsPage() {
               role="tooltip"
               className="pointer-events-none invisible absolute inset-x-0 top-full z-30 mt-[6px] rounded-[9px] border border-[#e4e7eb] bg-white px-[10px] py-[8px] opacity-0 shadow-[0_8px_24px_rgba(15,23,42,0.16)] transition-opacity group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100"
             >
-              <p className="flex items-center gap-[5px] text-[9px] font-bold text-[#0f172a]">
+              <p className="flex items-center gap-[5px] text-[9px] font-semibold text-[#0f172a]">
                 <span className="h-[8px] w-[8px] shrink-0 rounded-[2px]" style={{ backgroundColor: s.color }} />
                 {s.name}
               </p>
@@ -420,7 +419,7 @@ export default function CostAnalyticsPage() {
           {compare && (
             <div className="border-t border-[#eef0f4] px-[14px] pb-[12px] pt-[10px]">
               <div className="mb-[8px] flex flex-wrap items-center justify-between gap-[8px]">
-                <p className="text-[8.5px] font-bold text-[#0A2B5E]">
+                <p className="text-[8.5px] font-semibold text-[#0A2B5E]">
                   Service by service · {dayLabel(compare.chosen.day)} vs {dayLabel(compare.other.day)}
                   {compare.other.day === today ? " (so far today)" : ""}
                 </p>
@@ -504,7 +503,7 @@ export default function CostAnalyticsPage() {
                 ] as [typeof Globe, string, number | undefined, string, CostSplitInr | undefined][]
               ).map(([Icon, label, inr, note, split]) => (
                 <div key={label} className="rounded-[8px] border border-[#e4e7eb] bg-[#f8fafc] px-[10px] py-[8px]">
-                  <p className="flex items-center gap-[4px] text-[7.5px] font-bold uppercase tracking-wide text-[#6c7587]">
+                  <p className="flex items-center gap-[4px] text-[7.5px] font-semibold uppercase tracking-wide text-[#6c7587]">
                     <Icon className="h-[10px] w-[10px]" /> {label}
                   </p>
                   <p className="mt-[3px] text-[15px] font-semibold tabular-nums text-[#0A2B5E]">{inr === undefined ? "—" : rupees(inr)}</p>
@@ -540,7 +539,7 @@ export default function CostAnalyticsPage() {
             <thead>
               <tr className="h-[30px] bg-[#0A2B5E]">
                 {["Service", "What it does", "Used in this period", "Rate (₹)", "Cost"].map((h, i) => (
-                  <th key={h} className={`whitespace-nowrap px-[12px] text-[7.5px] font-bold uppercase tracking-wide text-white ${i === 4 ? "text-right" : ""}`}>
+                  <th key={h} className={`whitespace-nowrap px-[12px] text-[7.5px] font-semibold uppercase tracking-wide text-white ${i === 4 ? "text-right" : ""}`}>
                     {h}
                   </th>
                 ))}
@@ -549,7 +548,7 @@ export default function CostAnalyticsPage() {
             <tbody className="divide-y divide-[#f0f0ec] text-[8.5px]">
               {series.map((s) => (
                 <tr key={s.key} className="align-top hover:bg-slate-50/80">
-                  <td className="whitespace-nowrap px-[12px] py-[8px] font-bold text-[#0A2B5E]">
+                  <td className="whitespace-nowrap px-[12px] py-[8px] font-semibold text-[#0A2B5E]">
                     <span className="flex items-center gap-[5px]">
                       <span className="h-[8px] w-[8px] rounded-[2px]" style={{ backgroundColor: s.color }} />
                       {s.name}
@@ -568,11 +567,11 @@ export default function CostAnalyticsPage() {
                     )}
                   </td>
                   <td className="max-w-[300px] px-[12px] py-[8px] text-[#334155]">{rateLine[s.key]}</td>
-                  <td className="whitespace-nowrap px-[12px] py-[8px] text-right font-bold tabular-nums text-[#0A2B5E]">{rupees(t?.[s.key] || 0)}</td>
+                  <td className="whitespace-nowrap px-[12px] py-[8px] text-right font-semibold tabular-nums text-[#0A2B5E]">{rupees(t?.[s.key] || 0)}</td>
                 </tr>
               ))}
               {t && (
-                <tr className="bg-[#f8fafc] font-bold">
+                <tr className="bg-[#f8fafc] font-semibold">
                   <td className="px-[12px] py-[8px] text-[#0A2B5E]" colSpan={4}>
                     Total
                   </td>
@@ -658,7 +657,7 @@ export default function CostAnalyticsPage() {
           {credits?.length === 0 && <p className={mutedText}>Couldn&apos;t read the services&apos; credits.</p>}
           {(credits || []).map((c) => (
             <div key={c.id} className={`rounded-[8px] border px-[10px] py-[8px] ${STATE_TONE[c.credits.state] || STATE_TONE.unknown}`}>
-              <p className="text-[8.5px] font-bold">{c.name}</p>
+              <p className="text-[8.5px] font-semibold">{c.name}</p>
               <p className="mt-[3px] text-[8px] font-medium leading-snug">{c.credits.text}</p>
             </div>
           ))}
@@ -673,7 +672,7 @@ export default function CostAnalyticsPage() {
             <thead className="sticky top-0">
               <tr className="h-[30px] bg-[#0A2B5E]">
                 {["Date", ...series.map((s) => s.name), "Total"].map((h, i) => (
-                  <th key={h} className={`whitespace-nowrap px-[12px] text-[7.5px] font-bold uppercase tracking-wide text-white ${i ? "text-right" : ""}`}>
+                  <th key={h} className={`whitespace-nowrap px-[12px] text-[7.5px] font-semibold uppercase tracking-wide text-white ${i ? "text-right" : ""}`}>
                     {h}
                   </th>
                 ))}
@@ -690,11 +689,11 @@ export default function CostAnalyticsPage() {
                       {d[s.key] ? rupees(d[s.key]) : "—"}
                     </td>
                   ))}
-                  <td className="px-[12px] text-right font-bold tabular-nums text-[#0A2B5E]">{rupees(d.total)}</td>
+                  <td className="px-[12px] text-right font-semibold tabular-nums text-[#0A2B5E]">{rupees(d.total)}</td>
                 </tr>
               ))}
               {t && (
-                <tr className="h-[30px] bg-[#f8fafc] font-bold">
+                <tr className="h-[30px] bg-[#f8fafc] font-semibold">
                   <td className="px-[12px] text-[#0A2B5E]">Total</td>
                   {series.map((s) => (
                     <td key={s.key} className="px-[12px] text-right tabular-nums text-[#0A2B5E]">
@@ -717,7 +716,7 @@ export default function CostAnalyticsPage() {
             <thead>
               <tr className="h-[30px] bg-[#0A2B5E]">
                 {["Visitor", "Where", "OpenAI", "Deepgram", "Sarvam", "Voice (ElevenLabs / Cartesia)", "Total", ""].map((h, i) => (
-                  <th key={`${h}${i}`} className={`whitespace-nowrap px-[12px] text-[7.5px] font-bold uppercase tracking-wide text-white ${i >= 2 ? "text-right" : ""}`}>
+                  <th key={`${h}${i}`} className={`whitespace-nowrap px-[12px] text-[7.5px] font-semibold uppercase tracking-wide text-white ${i >= 2 ? "text-right" : ""}`}>
                     {h}
                   </th>
                 ))}
@@ -734,7 +733,7 @@ export default function CostAnalyticsPage() {
               {(data?.top || []).map((c) => (
                 <tr key={c.sessionId} className="h-[32px] hover:bg-slate-50/80">
                   <td className="px-[12px]">
-                    <span className="block font-bold text-[#0A2B5E]">{c.name}</span>
+                    <span className="block font-semibold text-[#0A2B5E]">{c.name}</span>
                     <span className="block text-[7px] text-[#6c7587]">{c.phone || c.ip || "—"}</span>
                   </td>
                   <td className="whitespace-nowrap px-[12px] font-semibold text-[#334155]">{c.source === "phone" ? "Phone call" : "Website"}</td>
@@ -747,7 +746,7 @@ export default function CostAnalyticsPage() {
                       </td>
                     );
                   })}
-                  <td className="px-[12px] text-right font-bold tabular-nums text-[#0A2B5E]">{rupees(c.total)}</td>
+                  <td className="px-[12px] text-right font-semibold tabular-nums text-[#0A2B5E]">{rupees(c.total)}</td>
                   <td className="px-[12px] text-right">
                     {c.chatId && (
                       <Link

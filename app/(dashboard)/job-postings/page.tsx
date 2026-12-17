@@ -343,7 +343,7 @@ export default function JobPostingsPage() {
         ================================================= */}
         <div className="mb-[14px] flex flex-wrap items-start justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
           <div>
-            <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]">
+            <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]">
               Job Postings
             </h1>
             <p className="mt-0.5 text-[9px] font-medium text-[#6c7587]">
@@ -406,7 +406,7 @@ export default function JobPostingsPage() {
                         </span>
 
                         {item.suffix && (
-                          <span className="mb-0.5 text-[8px] font-bold text-[#64748b]">
+                          <span className="mb-0.5 text-[8px] font-semibold text-[#64748b]">
                             {item.suffix}
                           </span>
                         )}
@@ -414,7 +414,7 @@ export default function JobPostingsPage() {
 
                       {item.trend && (
                         <span
-                          className={`mb-0.5 text-[6.5px] font-bold flex items-center gap-0.5 ${item.trend.startsWith("↓") ? "text-[#dc2626]" : "text-[#16a34a]"
+                          className={`mb-0.5 text-[6.5px] font-semibold flex items-center gap-0.5 ${item.trend.startsWith("↓") ? "text-[#dc2626]" : "text-[#16a34a]"
                             }`}
                         >
                           {item.trend.split(" ")[0]} {item.trend.split(" ")[1]}
@@ -451,7 +451,7 @@ export default function JobPostingsPage() {
                   key={t.key}
                   type="button"
                   onClick={() => changeTab(t.key)}
-                  className={`relative pb-[9px] text-[10px] font-bold transition-colors ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"
+                  className={`relative pb-[9px] text-[10px] font-semibold transition-colors ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"
                     }`}
                 >
                   {t.label} ({counts[t.key]})
@@ -534,17 +534,17 @@ export default function JobPostingsPage() {
                     <th className="w-[26px] px-[8px] py-[5px]">
                       <input type="checkbox" className="h-[10px] w-[10px] cursor-pointer" />
                     </th>
-                    <th className="w-[26px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-bold text-white uppercase">#</th>
-                    <th className="w-[180px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-bold text-white uppercase">Job Title</th>
-                    <th className="w-[88px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-bold text-white uppercase">Dept.</th>
-                    <th className="w-[80px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-bold text-white uppercase">Location</th>
-                    <th className="w-[68px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-bold text-white uppercase">Type</th>
-                    <th className="w-[62px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-bold text-white uppercase">Open.</th>
-                    <th className="w-[56px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-bold text-white uppercase">Views</th>
-                    <th className="w-[76px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-bold text-white uppercase">Apps</th>
-                    <th className="w-[96px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-bold text-white uppercase">Status</th>
-                    <th className="w-[84px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-bold text-white uppercase">Closing</th>
-                    <th className="w-[104px] overflow-hidden truncate px-[6px] py-[5px] text-right text-[7px] font-bold text-white uppercase">Actions</th>
+                    <th className="w-[26px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-semibold text-white uppercase">#</th>
+                    <th className="w-[180px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-semibold text-white uppercase">Job Title</th>
+                    <th className="w-[88px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-semibold text-white uppercase">Dept.</th>
+                    <th className="w-[80px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-semibold text-white uppercase">Location</th>
+                    <th className="w-[68px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-semibold text-white uppercase">Type</th>
+                    <th className="w-[62px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-semibold text-white uppercase">Open.</th>
+                    <th className="w-[56px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-semibold text-white uppercase">Views</th>
+                    <th className="w-[76px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-semibold text-white uppercase">Apps</th>
+                    <th className="w-[96px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-semibold text-white uppercase">Status</th>
+                    <th className="w-[84px] overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-semibold text-white uppercase">Closing</th>
+                    <th className="w-[104px] overflow-hidden truncate px-[6px] py-[5px] text-right text-[7px] font-semibold text-white uppercase">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#f0f0ec]">
@@ -577,30 +577,30 @@ export default function JobPostingsPage() {
                           <Link
                             href={`/job-postings/create?id=${job.id}`}
                             title={`Edit "${job.title}"`}
-                            className="block w-full truncate text-left text-[7px] font-bold text-[#4B1426] hover:underline"
+                            className="block w-full truncate text-left text-[7px] font-semibold text-[#4B1426] hover:underline"
                           >
                             {job.title}
                           </Link>
                         </td>
                         <td className="px-[6px] py-[6px] truncate text-[7px] font-medium text-[#334155]">{job.department}</td>
-                        <td className="px-[6px] py-[6px] truncate text-[7px] font-bold text-[#166534]">{job.location}</td>
+                        <td className="px-[6px] py-[6px] truncate text-[7px] font-semibold text-[#166534]">{job.location}</td>
                         <td className="px-[6px] py-[6px] truncate text-[7px] font-medium text-[#334155]">{job.type}</td>
                         <td className="px-[6px] py-[6px] text-[7px] font-medium text-[#334155]">{job.openings}</td>
-                        <td className="px-[6px] py-[6px] text-[7px] font-bold text-[#2563eb]">{job.views.toLocaleString()}</td>
+                        <td className="px-[6px] py-[6px] text-[7px] font-semibold text-[#2563eb]">{job.views.toLocaleString()}</td>
                         <td className="px-[6px] py-[6px] text-[7px] font-medium text-[#334155]">{job.applications}</td>
                         <td className="px-[6px] py-[6px]">
                           <select
                             value={job.status}
                             onClick={(e) => e.stopPropagation()}
                             onChange={(e) => handleStatusChange(job.id, e.target.value as JobStatus)}
-                            className={`h-[22px] w-full cursor-pointer appearance-none rounded-[4px] px-[6px] pr-[16px] text-[7px] font-bold outline-none bg-no-repeat bg-[right_5px_center] shadow-xs transition ${STATUS_STYLES[job.status]}`}
+                            className={`h-[22px] w-full cursor-pointer appearance-none rounded-[4px] px-[6px] pr-[16px] text-[7px] font-semibold outline-none bg-no-repeat bg-[right_5px_center] shadow-xs transition ${STATUS_STYLES[job.status]}`}
                             style={{
                               backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                             }}
                           >
-                            <option value="Active" className="bg-white font-bold text-[#23714a]">Active</option>
-                            <option value="Draft" className="bg-white font-bold text-[#b78103]">Draft</option>
-                            <option value="Closed" className="bg-white font-bold text-[#c62828]">Closed</option>
+                            <option value="Active" className="bg-white font-semibold text-[#23714a]">Active</option>
+                            <option value="Draft" className="bg-white font-semibold text-[#b78103]">Draft</option>
+                            <option value="Closed" className="bg-white font-semibold text-[#c62828]">Closed</option>
                           </select>
                         </td>
                         <td className="px-[6px] py-[6px] truncate text-[7px] font-medium text-[#334155]">{job.closingDate || "—"}</td>
@@ -665,9 +665,9 @@ export default function JobPostingsPage() {
                         key={pageNum}
                         type="button"
                         onClick={() => setPage(pageNum)}
-                        className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-bold transition ${safePage === pageNum
-                            ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs"
-                            : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
+                        className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-semibold transition ${safePage === pageNum
+                          ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs"
+                          : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
                           }`}
                       >
                         {pageNum}
@@ -696,7 +696,7 @@ export default function JobPostingsPage() {
             {/* PREVIEW JOB PAGE */}
             <div className="border border-[#e7e7e3] bg-white p-[12px]">
               <div className="mb-[8px] flex items-center justify-between">
-                <h2 className="text-[11px] font-bold text-[#263148]">Preview Job Page</h2>
+                <h2 className="text-[11px] font-semibold text-[#263148]">Preview Job Page</h2>
                 <a href={CAREERS_PAGE} target="_blank" rel="noopener noreferrer" title="Open the careers page" className="text-[#293681] hover:text-[#4B1426]">
                   <ExternalLink className="h-[13px] w-[13px]" />
                 </a>
@@ -704,7 +704,7 @@ export default function JobPostingsPage() {
 
               <div className="relative flex h-[92px] flex-col items-center justify-center overflow-hidden rounded-[6px] bg-gradient-to-br from-[#1f6f4a] to-[#2f9e63] px-[10px] text-center">
                 <Sprout className="mb-1 h-[18px] w-[18px] text-white" />
-                <p className="text-[10px] font-bold leading-tight text-white">Join Our Team</p>
+                <p className="text-[10px] font-semibold leading-tight text-white">Join Our Team</p>
                 <p className="text-[8px] font-medium leading-tight text-white/90">Be a Part of a Greener Tomorrow</p>
               </div>
 
@@ -712,7 +712,7 @@ export default function JobPostingsPage() {
                 href={CAREERS_PAGE}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-[9px] flex h-[28px] w-full items-center justify-center rounded-[5px] border border-[#dedfdb] text-[9px] font-bold text-[#334155] hover:bg-slate-50"
+                className="mt-[9px] flex h-[28px] w-full items-center justify-center rounded-[5px] border border-[#dedfdb] text-[9px] font-semibold text-[#334155] hover:bg-slate-50"
               >
                 View Live Page
               </a>
@@ -720,7 +720,7 @@ export default function JobPostingsPage() {
 
             {/* QUICK ACTIONS */}
             <div className="border border-[#e7e7e3] bg-white p-[12px]">
-              <h2 className="mb-[8px] text-[11px] font-bold text-[#263148]">Quick Actions</h2>
+              <h2 className="mb-[8px] text-[11px] font-semibold text-[#263148]">Quick Actions</h2>
               <div className="flex flex-col gap-[2px]">
                 {QUICK_ACTIONS.map(({ label, icon: Icon, href }) => (
                   <Link
@@ -741,13 +741,13 @@ export default function JobPostingsPage() {
                 <Headphones className="h-[13px] w-[13px]" />
               </span>
               <div className="min-w-0">
-                <p className="text-[9.5px] font-bold text-[#23471d]">Need Help?</p>
+                <p className="text-[9.5px] font-semibold text-[#23471d]">Need Help?</p>
                 <p className="mt-0.5 text-[8px] font-medium leading-snug text-[#3f5a4a]">
                   For support, contact IT Team
                 </p>
                 <a
                   href="mailto:it.support@bharatorganicexpo.com"
-                  className="text-[8px] font-bold text-[#166b40] hover:underline"
+                  className="text-[8px] font-semibold text-[#166b40] hover:underline"
                 >
                   it.support@bharatorganicexpo.com
                 </a>

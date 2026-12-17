@@ -250,7 +250,7 @@ export default function AiTrainingPage() {
               <BrainCircuit className="h-[19px] w-[19px]" />
             </div>
             <div>
-              <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">AI Training</h1>
+              <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">AI Training</h1>
               <p className="mt-0.5 text-[9px] font-medium text-[#6c7587]">
                 Everything Vidya says and knows · click a node to change it · it uses changes from the next message
               </p>
@@ -258,7 +258,7 @@ export default function AiTrainingPage() {
           </div>
           <div className="flex items-center gap-[8px]">
             {data && (
-              <span className={`flex items-center gap-[5px] rounded-full px-[9px] py-[3px] text-[8.5px] font-bold ${data.aiReady ? "bg-[#e8f8ee] text-[#15803d]" : "bg-red-50 text-red-600"}`}>
+              <span className={`flex items-center gap-[5px] rounded-full px-[9px] py-[3px] text-[8.5px] font-semibold ${data.aiReady ? "bg-[#e8f8ee] text-[#15803d]" : "bg-red-50 text-red-600"}`}>
                 <span className={`h-[6px] w-[6px] rounded-full ${data.aiReady ? "bg-[#22c55e]" : "bg-red-500"}`} />
                 {data.aiReady ? "AI connected" : "No OpenAI key on the server"}
               </span>
@@ -266,7 +266,7 @@ export default function AiTrainingPage() {
             <button
               type="button"
               onClick={openTest}
-              className="flex h-[30px] items-center gap-[6px] rounded-full bg-[#fd6e15] px-[13px] text-[9.5px] font-bold text-white shadow-[0_4px_10px_rgba(253,110,21,0.35)] transition hover:bg-[#e85a05]"
+              className="flex h-[30px] items-center gap-[6px] rounded-full bg-[#fd6e15] px-[13px] text-[9.5px] font-semibold text-white shadow-[0_4px_10px_rgba(253,110,21,0.35)] transition hover:bg-[#e85a05]"
             >
               <MessageCircle className="h-[13px] w-[13px]" /> Test chat
             </button>
@@ -294,7 +294,7 @@ export default function AiTrainingPage() {
                 <Icon className="h-[13px] w-[13px]" />
                 {label}
                 {counts[key] !== null && (
-                  <span className={`grid h-[16px] min-w-[16px] place-items-center rounded-full px-[4px] text-[8px] font-bold ${panel === key ? "bg-white text-[#0A2B5E]" : "bg-[#fd6e15] text-white"}`}>
+                  <span className={`grid h-[16px] min-w-[16px] place-items-center rounded-full px-[4px] text-[8px] font-semibold ${panel === key ? "bg-white text-[#0A2B5E]" : "bg-[#fd6e15] text-white"}`}>
                     {counts[key]}
                   </span>
                 )}
@@ -799,7 +799,7 @@ function WorkflowCanvas({
                   <span className="relative grid shrink-0 place-items-center">{n.icon}</span>
                   {agent && (
                     <span className="min-w-0">
-                      <span className="block text-[14px] font-bold leading-[1.2]" style={{ color: C.text }}>
+                      <span className="block text-[14px] font-semibold leading-[1.2]" style={{ color: C.text }}>
                         {n.title}
                       </span>
                       <span className="mt-[2px] block text-[9.5px] leading-[1.3]" style={{ color: C.muted }}>
@@ -832,7 +832,7 @@ function WorkflowCanvas({
                 </div>
                 {!agent && (
                   <div className="pointer-events-none absolute left-1/2 top-full mt-[6px] -translate-x-1/2 text-center" style={{ width: LABEL_W }}>
-                    <span className="block text-[11px] font-bold leading-[1.2]" style={{ color: C.text }}>
+                    <span className="block text-[11px] font-semibold leading-[1.2]" style={{ color: C.text }}>
                       {n.title}
                     </span>
                     <span className="mt-[1px] block text-[8.5px] leading-[1.25]" style={{ color: C.muted }}>
@@ -884,7 +884,7 @@ function WorkflowCanvas({
                   {/* The connection point on top */}
                   <span className="absolute -top-[5px] left-1/2 h-[9px] w-[9px] -translate-x-1/2 rotate-45" style={{ background: on || ran ? C.done : C.edge }} />
                 </span>
-                <span className="mt-[6px] text-[10.5px] font-bold leading-[1.2]" style={{ color: isOpen ? "#fdba74" : C.text }}>
+                <span className="mt-[6px] text-[10.5px] font-semibold leading-[1.2]" style={{ color: isOpen ? "#fdba74" : C.text }}>
                   {n.title}
                 </span>
                 <span className="text-[8.5px] leading-[1.25]" style={{ color: C.muted }}>
@@ -904,8 +904,8 @@ function WorkflowCanvas({
       {/* Top: the workflow's name, like n8n */}
       <div className="pointer-events-none absolute left-[12px] top-[10px] flex items-center gap-[7px] rounded-[9px] bg-[#1f1f22]/90 px-[10px] py-[5px] ring-1 ring-white/10">
         <BrainCircuit className="h-[13px] w-[13px] text-[#fd6e15]" />
-        <span className="text-[10px] font-bold text-white">Vidya · Website chat</span>
-        <span className="flex items-center gap-[4px] rounded-full bg-[#22c55e]/15 px-[7px] py-[1px] text-[8px] font-bold text-[#4ade80]">
+        <span className="text-[10px] font-semibold text-white">Vidya · Website chat</span>
+        <span className="flex items-center gap-[4px] rounded-full bg-[#22c55e]/15 px-[7px] py-[1px] text-[8px] font-semibold text-[#4ade80]">
           <span className={`h-[5px] w-[5px] rounded-full bg-[#4ade80] ${flow.active || flow.thinking ? "animate-ping" : ""}`} /> {flow.active || flow.thinking ? "Running" : "Active"}
         </span>
       </div>
@@ -935,7 +935,7 @@ function WorkflowCanvas({
         type="button"
         onPointerDown={(e) => e.stopPropagation()}
         onClick={onTest}
-        className="absolute bottom-[12px] left-1/2 flex h-[30px] -translate-x-1/2 items-center gap-[5px] rounded-[8px] bg-[#fd6e15] px-[14px] text-[10px] font-bold text-white shadow-[0_4px_14px_rgba(253,110,21,0.45)] transition hover:bg-[#e85a05]"
+        className="absolute bottom-[12px] left-1/2 flex h-[30px] -translate-x-1/2 items-center gap-[5px] rounded-[8px] bg-[#fd6e15] px-[14px] text-[10px] font-semibold text-white shadow-[0_4px_14px_rgba(253,110,21,0.45)] transition hover:bg-[#e85a05]"
       >
         <MessageCircle className="h-[13px] w-[13px]" /> Chat
       </button>
@@ -1271,7 +1271,7 @@ function KnowledgePanel({ items, know, run, onWebsite }: { items: TrainingItem[]
         </div>
         <div className="mt-[10px] grid gap-[10px] lg:grid-cols-2">
           <div className="rounded-[12px] bg-[#f8fafc] p-[12px] ring-1 ring-[#e6ebf2]">
-            <p className="mb-[7px] text-[9.5px] font-bold text-[#0A2B5E]">Our services ({know.services.length})</p>
+            <p className="mb-[7px] text-[9.5px] font-semibold text-[#0A2B5E]">Our services ({know.services.length})</p>
             <div className="flex flex-wrap gap-[5px]">
               {know.services.map((s) => (
                 <span key={s} className="rounded-full bg-white px-[9px] py-[3px] text-[9px] font-semibold text-[#134698] ring-1 ring-[#dbe4f3]">
@@ -1281,7 +1281,7 @@ function KnowledgePanel({ items, know, run, onWebsite }: { items: TrainingItem[]
             </div>
           </div>
           <div className="rounded-[12px] bg-[#f8fafc] p-[12px] ring-1 ring-[#e6ebf2]">
-            <p className="mb-[7px] text-[9.5px] font-bold text-[#0A2B5E]">PDFs it can send ({know.documents.length})</p>
+            <p className="mb-[7px] text-[9.5px] font-semibold text-[#0A2B5E]">PDFs it can send ({know.documents.length})</p>
             {know.documents.length ? (
               <ul className="flex flex-col gap-[4px]">
                 {know.documents.map((d) => (
@@ -1295,7 +1295,7 @@ function KnowledgePanel({ items, know, run, onWebsite }: { items: TrainingItem[]
             ) : (
               <p className="text-[9px] text-[#94a3b8]">None yet (Content → Downloads)</p>
             )}
-            <button type="button" onClick={onWebsite} className="mt-[8px] flex items-center gap-[3px] text-[9px] font-bold text-[#e85a05] hover:underline">
+            <button type="button" onClick={onWebsite} className="mt-[8px] flex items-center gap-[3px] text-[9px] font-semibold text-[#e85a05] hover:underline">
               And {know.pages.length} website pages it has read <ChevronRight className="h-[11px] w-[11px]" />
             </button>
           </div>
@@ -1337,12 +1337,12 @@ function KnowledgePanel({ items, know, run, onWebsite }: { items: TrainingItem[]
               <FileUp className="h-[22px] w-[22px] text-[#134698]" />
               {file ? (
                 <>
-                  <span className="text-[10px] font-bold text-[#0A2B5E]">{file.name}</span>
+                  <span className="text-[10px] font-semibold text-[#0A2B5E]">{file.name}</span>
                   <span className="text-[8.5px] text-[#64748b]">{fileSize(file.size)} · click to choose another</span>
                 </>
               ) : (
                 <>
-                  <span className="text-[10px] font-bold text-[#0A2B5E]">Drop a file here, or click to choose</span>
+                  <span className="text-[10px] font-semibold text-[#0A2B5E]">Drop a file here, or click to choose</span>
                   <span className="text-[8.5px] text-[#64748b]">Company profile, price list, project details, policies…</span>
                 </>
               )}
@@ -1524,13 +1524,13 @@ function ItemCard({ item, run }: { item: TrainingItem; run: Run }) {
             <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} className={`${inputCls} h-[30px]`} placeholder="Title" />
           ) : (
             <div className="flex flex-wrap items-center gap-[6px]">
-              <p className="truncate text-[11px] font-bold text-[#0A2B5E]">{item.title || (item.kind === "instruction" ? "Instruction" : "Note")}</p>
+              <p className="truncate text-[11px] font-semibold text-[#0A2B5E]">{item.title || (item.kind === "instruction" ? "Instruction" : "Note")}</p>
               {item.kind !== "instruction" && (
-                <span className={`rounded-full px-[7px] py-[1px] text-[7.5px] font-bold uppercase tracking-wide ${item.always ? "bg-[#fff1e6] text-[#e85a05]" : "bg-[#eef3fb] text-[#134698]"}`}>
+                <span className={`rounded-full px-[7px] py-[1px] text-[7.5px] font-semibold uppercase tracking-wide ${item.always ? "bg-[#fff1e6] text-[#e85a05]" : "bg-[#eef3fb] text-[#134698]"}`}>
                   {item.always ? "Always remembered" : "Found by search"}
                 </span>
               )}
-              {!item.enabled && <span className="rounded-full bg-[#f1f5f9] px-[7px] py-[1px] text-[7.5px] font-bold uppercase tracking-wide text-[#64748b]">Off</span>}
+              {!item.enabled && <span className="rounded-full bg-[#f1f5f9] px-[7px] py-[1px] text-[7.5px] font-semibold uppercase tracking-wide text-[#64748b]">Off</span>}
             </div>
           )}
           <p className="mt-[2px] text-[8px] text-[#94a3b8]">{meta.join(" · ")}</p>
@@ -1855,7 +1855,7 @@ function TestChat({ settings, status, flowApi, onClose }: { settings: ChatbotSet
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex min-w-0 items-center gap-[6px]">
-              <p className="truncate text-[12.5px] font-bold">Test Vidya</p>
+              <p className="truncate text-[12.5px] font-semibold">Test Vidya</p>
               <span className="inline-flex shrink-0 items-center gap-[3px] rounded-full border border-[#e8b85a]/60 bg-white/10 px-[7px] py-px text-[7.5px] font-semibold text-[#f6d58a]">
                 <Sparkles className="h-[9px] w-[9px]" /> AI Assistant
               </span>
@@ -1882,7 +1882,7 @@ function TestChat({ settings, status, flowApi, onClose }: { settings: ChatbotSet
                 setMessages(greetingText ? [{ role: "assistant", content: greetingText, note: "Greeting" }] : []);
                 flowApi.greeting();
               }}
-              className="rounded-full bg-white/15 px-[9px] py-[3px] text-[8.5px] font-bold ring-1 ring-white/10 hover:bg-white/25"
+              className="rounded-full bg-white/15 px-[9px] py-[3px] text-[8.5px] font-semibold ring-1 ring-white/10 hover:bg-white/25"
             >
               Restart
             </button>
@@ -1936,7 +1936,7 @@ function TestChat({ settings, status, flowApi, onClose }: { settings: ChatbotSet
                     <img src="/saumya-avatar.png" alt="" className="h-full w-full object-cover" />
                   </span>
                   <div className="min-w-0">
-                    {m.note && <p className="mb-[2px] pl-[2px] text-[7.5px] font-bold uppercase tracking-wide text-[#8f2433]">{m.note}</p>}
+                    {m.note && <p className="mb-[2px] pl-[2px] text-[7.5px] font-semibold uppercase tracking-wide text-[#8f2433]">{m.note}</p>}
                     <div
                       className={`whitespace-pre-wrap rounded-[16px] rounded-tl-[5px] border px-[12px] py-[8px] text-[10.5px] font-medium leading-[1.55] shadow-[0_8px_18px_-12px_rgba(110,40,20,0.4)] ${m.error ? "border-red-200 bg-red-50 text-red-700" : "border-[#ecd3a6] bg-[#fffaf1]/95 text-[#4a2a1a]"
                         }`}
@@ -1999,7 +1999,7 @@ function TestChat({ settings, status, flowApi, onClose }: { settings: ChatbotSet
             {listening && <span className="absolute inset-0 animate-ping rounded-full bg-red-400/40" />}
             {transcribing ? <Loader2 className="h-[16px] w-[16px] animate-spin" /> : listening ? <MicOff className="relative h-[16px] w-[16px]" /> : <Mic className="h-[16px] w-[16px]" />}
           </button>
-          <span title="Speak in Hindi or English: it is found by itself" className="rounded-full border border-[#ecd3a6] bg-[#fffaf1] px-[6px] text-[7.5px] font-bold text-[#6b1420]">
+          <span title="Speak in Hindi or English: it is found by itself" className="rounded-full border border-[#ecd3a6] bg-[#fffaf1] px-[6px] text-[7.5px] font-semibold text-[#6b1420]">
             हिं / EN
           </span>
         </div>
@@ -2049,7 +2049,7 @@ function TestLotus({ className }: { className?: string }) {
 const inputCls =
   "h-[34px] w-full rounded-[8px] border border-[#e2e8f0] bg-white px-[10px] text-[10.5px] text-[#1e293b] outline-none transition placeholder:text-[#94a3b8] focus:border-[#134698]/40 focus:ring-2 focus:ring-[#134698]/10";
 const primaryBtn =
-  "flex h-[32px] items-center justify-center gap-[6px] rounded-[8px] bg-[#0A2B5E] px-[14px] text-[10px] font-bold text-white transition hover:bg-[#134698] disabled:cursor-not-allowed disabled:opacity-50";
+  "flex h-[32px] items-center justify-center gap-[6px] rounded-[8px] bg-[#0A2B5E] px-[14px] text-[10px] font-semibold text-white transition hover:bg-[#134698] disabled:cursor-not-allowed disabled:opacity-50";
 const ghostBtn =
   "flex h-[26px] items-center gap-[4px] rounded-[7px] border border-[#e2e8f0] bg-white px-[9px] text-[9px] font-semibold text-[#475569] transition hover:border-[#134698]/40 hover:text-[#0A2B5E] disabled:opacity-50";
 
@@ -2059,7 +2059,7 @@ function Card({ icon, title, hint, children }: { icon: ReactNode; title: string;
       <div className="mb-[10px] flex items-start gap-[8px]">
         <span className="grid h-[28px] w-[28px] shrink-0 place-items-center rounded-[8px] bg-[#fff1e6] text-[#e85a05]">{icon}</span>
         <div>
-          <p className="text-[11.5px] font-bold text-[#0A2B5E]">{title}</p>
+          <p className="text-[11.5px] font-semibold text-[#0A2B5E]">{title}</p>
           <p className="text-[9px] leading-[1.45] text-[#64748b]">{hint}</p>
         </div>
       </div>
@@ -2073,7 +2073,7 @@ function SectionTitle({ icon, title, hint }: { icon: ReactNode; title: string; h
     <div className="mb-[8px] flex items-start gap-[7px]">
       <span className="mt-[1px] grid h-[22px] w-[22px] shrink-0 place-items-center rounded-[6px] bg-[#0A2B5E] text-white">{icon}</span>
       <div>
-        <p className="text-[11.5px] font-bold text-[#0A2B5E]">{title}</p>
+        <p className="text-[11.5px] font-semibold text-[#0A2B5E]">{title}</p>
         {hint && <p className="text-[9px] text-[#64748b]">{hint}</p>}
       </div>
     </div>
@@ -2086,7 +2086,7 @@ function Expandable({ icon, title, meta, text }: { icon: ReactNode; title: strin
       <summary className="flex cursor-pointer list-none items-center gap-[9px]">
         <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[8px] bg-[#eef3fb] text-[#134698]">{icon}</span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[10.5px] font-bold text-[#0A2B5E]">{title}</span>
+          <span className="block truncate text-[10.5px] font-semibold text-[#0A2B5E]">{title}</span>
           <span className="block truncate text-[8px] text-[#94a3b8]">{meta}</span>
         </span>
         <ChevronRight className="h-[14px] w-[14px] shrink-0 text-[#94a3b8] transition group-open:rotate-90" />
@@ -2099,7 +2099,7 @@ function Expandable({ icon, title, meta, text }: { icon: ReactNode; title: strin
 function Field({ label, hint, children }: { label: string; hint: string; children: ReactNode }) {
   return (
     <div>
-      <p className="mb-[4px] text-[9.5px] font-bold text-[#0A2B5E]">
+      <p className="mb-[4px] text-[9.5px] font-semibold text-[#0A2B5E]">
         {label}
         {hint && <span className="ml-[6px] font-normal text-[#94a3b8]">{hint}</span>}
       </p>
@@ -2121,7 +2121,7 @@ function LangSwitch({ lang, onChange }: { lang: "en" | "hi"; onChange: (l: "en" 
   return (
     <div className="inline-flex rounded-full bg-[#f1f5f9] p-[3px]">
       {(["en", "hi"] as const).map((l) => (
-        <button key={l} type="button" onClick={() => onChange(l)} className={`rounded-full px-[12px] py-[4px] text-[9.5px] font-bold transition ${lang === l ? "bg-[#0A2B5E] text-white shadow" : "text-[#475569]"}`}>
+        <button key={l} type="button" onClick={() => onChange(l)} className={`rounded-full px-[12px] py-[4px] text-[9.5px] font-semibold transition ${lang === l ? "bg-[#0A2B5E] text-white shadow" : "text-[#475569]"}`}>
           {l === "en" ? "English" : "Hindi (Hinglish)"}
         </button>
       ))}
@@ -2157,7 +2157,7 @@ function SaveRow({ busy, changed, onSave, onReset }: { busy: boolean; changed: b
 function Preview({ title, lines }: { title: string; lines: { bold?: string; text: string }[] }) {
   return (
     <div className="h-fit rounded-[14px] p-[12px] ring-1 ring-[#e2e8f0]" style={{ backgroundColor: "#eaf0f8", backgroundImage: "url(/chat-doodle.svg)", backgroundSize: "360px 360px" }}>
-      <p className="mb-[8px] text-[8.5px] font-bold uppercase tracking-[0.08em] text-[#64748b]">{title}</p>
+      <p className="mb-[8px] text-[8.5px] font-semibold uppercase tracking-[0.08em] text-[#64748b]">{title}</p>
       <div className="flex flex-col gap-[8px]">
         {lines
           .filter((l) => l.text || l.bold)
@@ -2167,7 +2167,7 @@ function Preview({ title, lines }: { title: string; lines: { bold?: string; text
                 <BrainCircuit className="h-[13px] w-[13px]" />
               </span>
               <div className="max-w-[260px] rounded-[12px] rounded-tl-[3px] bg-white px-[10px] py-[7px] text-[10px] leading-[1.5] text-[#1e293b] shadow-sm ring-1 ring-black/5">
-                {l.bold && <p className="font-bold text-[#0A2B5E]">{l.bold}</p>}
+                {l.bold && <p className="font-semibold text-[#0A2B5E]">{l.bold}</p>}
                 <p className="whitespace-pre-wrap">{l.text}</p>
               </div>
             </div>
@@ -2181,7 +2181,7 @@ function Empty({ icon, text, hint }: { icon: ReactNode; text: string; hint: stri
   return (
     <div className="flex flex-col items-center justify-center gap-[6px] rounded-[12px] border border-dashed border-[#cbd5e1] bg-[#f8fafc] p-[24px] text-center text-[#94a3b8]">
       {icon}
-      <p className="text-[10.5px] font-bold text-[#475569]">{text}</p>
+      <p className="text-[10.5px] font-semibold text-[#475569]">{text}</p>
       <p className="max-w-[320px] text-[9px]">{hint}</p>
     </div>
   );
@@ -2191,7 +2191,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-[10px] bg-[#f8fafc] px-[11px] py-[8px] ring-1 ring-[#e6ebf2]">
       <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#94a3b8]">{label}</p>
-      <p className="mt-[2px] truncate text-[12px] font-bold text-[#0A2B5E]">{value}</p>
+      <p className="mt-[2px] truncate text-[12px] font-semibold text-[#0A2B5E]">{value}</p>
     </div>
   );
 }

@@ -61,12 +61,12 @@ const displayName = (c: Pick<Caller, "name" | "customer">) => c.name || `Caller 
 const initials = (c: Pick<Caller, "name">) =>
   c.name
     ? c.name
-        .split(/\s+/)
-        .filter(Boolean)
-        .map((w) => w[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => w[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase()
     : "C";
 const AVATARS = ["bg-[#0A2B5E]", "bg-[#fd6e15]", "bg-[#134698]", "bg-[#e85a05]"];
 const avatarOf = (key: string) => AVATARS[[...key].reduce((h, ch) => h + ch.charCodeAt(0), 0) % AVATARS.length];
@@ -92,12 +92,12 @@ const FILTER_OPTIONS: { value: CallerFilter; label: string }[] = [
 const DirectionPill = ({ c }: { c: Pick<Caller, "inbound" | "outbound"> }) => (
   <span className="flex flex-nowrap gap-[4px] whitespace-nowrap">
     {c.inbound > 0 && (
-      <span className="inline-flex h-[20px] shrink-0 items-center gap-[3px] whitespace-nowrap rounded-[4px] border border-[#a5d6a7] bg-[#e8f5e9] px-[6px] text-[7px] font-bold text-[#23714a] shadow-xs">
+      <span className="inline-flex h-[20px] shrink-0 items-center gap-[3px] whitespace-nowrap rounded-[4px] border border-[#a5d6a7] bg-[#e8f5e9] px-[6px] text-[7px] font-semibold text-[#23714a] shadow-xs">
         <PhoneIncoming className="h-[10px] w-[10px]" /> In {c.inbound}
       </span>
     )}
     {c.outbound > 0 && (
-      <span className="inline-flex h-[20px] shrink-0 items-center gap-[3px] whitespace-nowrap rounded-[4px] border border-[#b3cdf3] bg-[#eaf2fd] px-[6px] text-[7px] font-bold text-[#134698] shadow-xs">
+      <span className="inline-flex h-[20px] shrink-0 items-center gap-[3px] whitespace-nowrap rounded-[4px] border border-[#b3cdf3] bg-[#eaf2fd] px-[6px] text-[7px] font-semibold text-[#134698] shadow-xs">
         <PhoneOutgoing className="h-[10px] w-[10px]" /> Out {c.outbound}
       </span>
     )}
@@ -106,11 +106,11 @@ const DirectionPill = ({ c }: { c: Pick<Caller, "inbound" | "outbound"> }) => (
 
 const MemoryPill = ({ known }: { known: boolean }) =>
   known ? (
-    <span className="inline-flex h-[20px] items-center gap-[4px] rounded-[4px] border border-[#fdc89c] bg-[#fff4ea] px-[7px] text-[7px] font-bold text-[#e85a05] shadow-xs">
+    <span className="inline-flex h-[20px] items-center gap-[4px] rounded-[4px] border border-[#fdc89c] bg-[#fff4ea] px-[7px] text-[7px] font-semibold text-[#e85a05] shadow-xs">
       <BrainCircuit className="h-[10px] w-[10px]" /> Remembers
     </span>
   ) : (
-    <span className="inline-flex h-[20px] items-center rounded-[4px] border border-[#cbd5e1] bg-[#f1f5f9] px-[7px] text-[7px] font-bold text-[#475569] shadow-xs">Forgotten</span>
+    <span className="inline-flex h-[20px] items-center rounded-[4px] border border-[#cbd5e1] bg-[#f1f5f9] px-[7px] text-[7px] font-semibold text-[#475569] shadow-xs">Forgotten</span>
   );
 
 const iconBtn = "flex h-[25px] w-[25px] items-center justify-center rounded-[6px] border backdrop-blur-md transition-all disabled:cursor-not-allowed disabled:opacity-35";
@@ -244,10 +244,10 @@ export default function CallersPage() {
         `Deletes the calls of <b>${phoneOf(c.customer)}</b> and their conversations with Vidya. On their next call she asks their name again. This cannot be undone.` +
         (c.recordings
           ? `<br/><br/>They have <b>${c.recordings}</b> call recording${c.recordings === 1 ? "" : "s"}. Tick below to delete ${c.recordings === 1 ? "it" : "them"} too (from Plivo as well); left unticked, the calls with a recording stay, with ${c.recordings === 1 ? "it" : "them"}, in Call Recordings.` +
-            // Their recordings: deleted only when ticked (a plain checkbox in the dialog's own colours, above the buttons)
-            `<label style="display:flex;align-items:center;justify-content:center;gap:9px;margin-top:16px;cursor:pointer;font-size:14px;font-weight:700;color:inherit">` +
-            `<input id="caller-delete-recordings" type="checkbox" style="width:17px;height:17px;margin:0;cursor:pointer;accent-color:#c62828" />` +
-            `Also delete the call recording${c.recordings === 1 ? "" : "s"} (from Plivo too)</label>`
+          // Their recordings: deleted only when ticked (a plain checkbox in the dialog's own colours, above the buttons)
+          `<label style="display:flex;align-items:center;justify-content:center;gap:9px;margin-top:16px;cursor:pointer;font-size:14px;font-weight:700;color:inherit">` +
+          `<input id="caller-delete-recordings" type="checkbox" style="width:17px;height:17px;margin:0;cursor:pointer;accent-color:#c62828" />` +
+          `Also delete the call recording${c.recordings === 1 ? "" : "s"} (from Plivo too)</label>`
           : ""),
       icon: "warning",
       preConfirm: () => (document.getElementById("caller-delete-recordings") as HTMLInputElement | null)?.checked === true,
@@ -281,9 +281,9 @@ export default function CallersPage() {
         `Deletes the calls of the <b>${n}</b> ticked caller${n === 1 ? "" : "s"} and their conversations with Vidya. On their next call she asks their name again. This cannot be undone.` +
         (recordings
           ? `<br/><br/>They have <b>${recordings}</b> call recording${recordings === 1 ? "" : "s"} in all. Tick below to delete ${recordings === 1 ? "it" : "them"} too (from Plivo as well); left unticked, the calls with a recording stay, with ${recordings === 1 ? "it" : "them"}.` +
-            `<label style="display:flex;align-items:center;justify-content:center;gap:9px;margin-top:16px;cursor:pointer;font-size:14px;font-weight:700;color:inherit">` +
-            `<input id="callers-delete-recordings" type="checkbox" style="width:17px;height:17px;margin:0;cursor:pointer;accent-color:#c62828" />` +
-            `Also delete the call recordings (from Plivo too)</label>`
+          `<label style="display:flex;align-items:center;justify-content:center;gap:9px;margin-top:16px;cursor:pointer;font-size:14px;font-weight:700;color:inherit">` +
+          `<input id="callers-delete-recordings" type="checkbox" style="width:17px;height:17px;margin:0;cursor:pointer;accent-color:#c62828" />` +
+          `Also delete the call recordings (from Plivo too)</label>`
           : ""),
       icon: "warning",
       preConfirm: () => (document.getElementById("callers-delete-recordings") as HTMLInputElement | null)?.checked === true,
@@ -323,7 +323,7 @@ export default function CallersPage() {
         {/* ── Header ── */}
         <div className="mb-[14px] flex flex-wrap items-start justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
           <div>
-            <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">Caller History</h1>
+            <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">Caller History</h1>
             <p className="mt-0.5 text-[9px] font-medium text-[#6c7587]">
               Everyone Vidya has talked with on the phone — their calls in and out, what she remembers, and controls to make her forget a caller or delete their data.
             </p>
@@ -367,9 +367,8 @@ export default function CallersPage() {
                   setFilter(k.filter);
                   setPage(1);
                 }}
-                className={`group relative flex h-[82px] flex-col overflow-hidden rounded-[10px] border p-1.5 !pb-4.5 text-left transition-all hover:translate-y-[-1px] ${active ? "ring-2 ring-[#fd6e15]" : ""} ${
-                  k.filter ? "cursor-pointer" : "cursor-default"
-                }`}
+                className={`group relative flex h-[82px] flex-col overflow-hidden rounded-[10px] border p-1.5 !pb-4.5 text-left transition-all hover:translate-y-[-1px] ${active ? "ring-2 ring-[#fd6e15]" : ""} ${k.filter ? "cursor-pointer" : "cursor-default"
+                  }`}
                 style={{ background: `linear-gradient(135deg, #ffffff 0%, #ffffff 42%, ${k.tint} 100%)`, borderColor: k.border, boxShadow: RING_SHADOW }}
               >
                 <span className="flex items-start gap-1.5">
@@ -456,7 +455,7 @@ export default function CallersPage() {
                 <thead>
                   <tr className="h-[32px] border-b border-[#e8e5df] bg-[#0A2B5E]">
                     {["S.No", "Caller", "Number", "Calls", "Talked", "About", "Last Call", "Vidya", "Actions"].map((h, i, all) => (
-                      <th key={h} className={`whitespace-nowrap px-[12px] py-[6px] text-[7.5px] font-bold uppercase tracking-wide text-white ${i === all.length - 1 ? "text-right" : ""}`}>
+                      <th key={h} className={`whitespace-nowrap px-[12px] py-[6px] text-[7.5px] font-semibold uppercase tracking-wide text-white ${i === all.length - 1 ? "text-right" : ""}`}>
                         {i === 0 ? (
                           <label className="inline-flex cursor-pointer items-center gap-[6px]">
                             <input
@@ -513,9 +512,9 @@ export default function CallersPage() {
                           </td>
                           <td className="px-[12px] py-[8px]">
                             <span className="flex min-w-[160px] items-center gap-[9px]">
-                              <span className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full text-[7.5px] font-bold text-white ${avatarOf(c.customer)}`}>{initials(c)}</span>
+                              <span className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full text-[7.5px] font-semibold text-white ${avatarOf(c.customer)}`}>{initials(c)}</span>
                               <span className="min-w-0 leading-tight">
-                                <span className="block truncate text-[8px] font-bold text-[#0A2B5E]">{displayName(c)}</span>
+                                <span className="block truncate text-[8px] font-semibold text-[#0A2B5E]">{displayName(c)}</span>
                                 <span className="block truncate text-[7px] text-[#6c7587]">{c.callback ? "Asked for a call back" : c.name ? "Name known" : "Name not given"}</span>
                               </span>
                             </span>
@@ -526,7 +525,7 @@ export default function CallersPage() {
                           <td className="whitespace-nowrap px-[12px] py-[8px]">
                             <DirectionPill c={c} />
                           </td>
-                          <td className="whitespace-nowrap px-[12px] py-[8px] text-[8px] font-bold text-[#334155]">{duration(c.seconds)}</td>
+                          <td className="whitespace-nowrap px-[12px] py-[8px] text-[8px] font-semibold text-[#334155]">{duration(c.seconds)}</td>
                           <td className="max-w-[220px] px-[12px] py-[8px]" title={c.summary}>
                             <span className="block truncate text-[8px] font-medium text-[#334155]">{c.summary || "—"}</span>
                           </td>
@@ -601,9 +600,8 @@ export default function CallersPage() {
                     key={n}
                     type="button"
                     onClick={() => setPage(n)}
-                    className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-bold transition ${
-                      n === current ? "border-[#0A2B5E] bg-[#0A2B5E] text-white" : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-                    }`}
+                    className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-semibold transition ${n === current ? "border-[#0A2B5E] bg-[#0A2B5E] text-white" : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
+                      }`}
                   >
                     {n}
                   </button>
@@ -625,7 +623,7 @@ export default function CallersPage() {
           {/* ── Caller details ── */}
           <aside className="flex min-h-0 flex-col overflow-hidden rounded-[7px] border border-[#e8e5df] bg-white xl:sticky xl:top-2" style={{ boxShadow: RING_SHADOW }}>
             <div className="flex h-[38px] shrink-0 items-center justify-between border-b border-[#e8e5df] bg-[#fafafa] px-[14px]">
-              <h2 className="text-[10px] font-bold uppercase tracking-wide text-[#0A2B5E]">Caller Details</h2>
+              <h2 className="text-[10px] font-semibold uppercase tracking-wide text-[#0A2B5E]">Caller Details</h2>
               {detailLoading && <RefreshCw className="h-[12px] w-[12px] animate-spin text-[#6c7587]" />}
             </div>
 
@@ -634,9 +632,9 @@ export default function CallersPage() {
             ) : (
               <>
                 <div className="flex items-center gap-[10px] px-[14px] pt-[12px]">
-                  <span className={`grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full text-[9px] font-bold text-white ${avatarOf(selected.customer)}`}>{initials(selected)}</span>
+                  <span className={`grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full text-[9px] font-semibold text-white ${avatarOf(selected.customer)}`}>{initials(selected)}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[9.5px] font-bold text-[#0A2B5E]">{displayName(selected)}</p>
+                    <p className="truncate text-[9.5px] font-semibold text-[#0A2B5E]">{displayName(selected)}</p>
                     <button
                       type="button"
                       onClick={() => copyNumber(selected.customer)}
@@ -663,7 +661,7 @@ export default function CallersPage() {
                     ] as [LucideIcon, string, string][]
                   ).map(([Icon, label, value]) => (
                     <div key={label} className="min-w-0 rounded-[4px] border border-[#e4e7eb] bg-[#f8fafc] px-[8px] py-[5px]">
-                      <dt className="flex items-center gap-1 text-[7px] font-bold uppercase tracking-wide text-[#94a3b8]">
+                      <dt className="flex items-center gap-1 text-[7px] font-semibold uppercase tracking-wide text-[#94a3b8]">
                         <Icon className="h-2.5 w-2.5" /> {label}
                       </dt>
                       <dd className="mt-[1px] truncate text-[7.5px] font-semibold text-[#18233b]" title={value}>
@@ -679,7 +677,7 @@ export default function CallersPage() {
                 </dl>
 
                 {/* Calls */}
-                <p className="mx-[14px] mt-[12px] text-[7.5px] font-bold uppercase tracking-wide text-[#0A2B5E]">Calls</p>
+                <p className="mx-[14px] mt-[12px] text-[7.5px] font-semibold uppercase tracking-wide text-[#0A2B5E]">Calls</p>
                 <div className="mx-[14px] mt-[6px] max-h-[150px] overflow-y-auto rounded-[8px] border border-[#e3e9f3]">
                   {!detail || detail.customer !== selected.customer ? (
                     <p className="py-[14px] text-center text-[8px] text-[#6c7587]">{detailLoading ? "Loading calls…" : "No calls."}</p>
@@ -696,14 +694,14 @@ export default function CallersPage() {
                           {call.transfer ? ` · to the team (${call.transfer})` : ""}
                         </span>
                         {call.recorded && <Mic className="h-[10px] w-[10px] shrink-0 text-[#e85a05]" />}
-                        <span className="shrink-0 text-[7px] font-bold uppercase text-[#94a3b8]">{call.status}</span>
+                        <span className="shrink-0 text-[7px] font-semibold uppercase text-[#94a3b8]">{call.status}</span>
                       </Link>
                     ))
                   )}
                 </div>
 
                 {/* Conversations */}
-                <p className="mx-[14px] mt-[12px] text-[7.5px] font-bold uppercase tracking-wide text-[#0A2B5E]">Conversations</p>
+                <p className="mx-[14px] mt-[12px] text-[7.5px] font-semibold uppercase tracking-wide text-[#0A2B5E]">Conversations</p>
                 <div className="mx-[14px] mt-[6px] max-h-[300px] min-h-[100px] overflow-y-auto rounded-[8px] border border-[#e3e9f3] bg-[#f4f7fb] p-[8px]">
                   {!detail || detail.customer !== selected.customer ? (
                     <p className="py-[20px] text-center text-[8px] text-[#6c7587]">{detailLoading ? "Loading…" : "No conversations."}</p>

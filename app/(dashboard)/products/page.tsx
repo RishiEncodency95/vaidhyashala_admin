@@ -27,7 +27,7 @@ const Toast = Swal.mixin({
 const errorText = (err: unknown, fallback: string) =>
   err instanceof ApiRequestError || err instanceof Error ? err.message || fallback : fallback;
 
-const TH = "whitespace-nowrap px-[10px] py-[7px] text-[10.5px] font-bold uppercase tracking-wide text-white";
+const TH = "whitespace-nowrap px-[10px] py-[7px] text-[10.5px] font-semibold uppercase tracking-wide text-white";
 const TABS = [
   { key: "all", label: "All Products" },
   { key: "visible", label: "Visible" },
@@ -179,7 +179,7 @@ export default function ProductsPage() {
   };
 
   const headerButton =
-    "inline-flex h-[34px] items-center gap-1.5 rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-bold text-[#414b5e] transition hover:bg-slate-50";
+    "inline-flex h-[34px] items-center gap-1.5 rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-semibold text-[#414b5e] transition hover:bg-slate-50";
 
   return (
     <div className="min-h-[calc(100vh-100px)] w-full bg-white text-[#18233b]">
@@ -187,7 +187,7 @@ export default function ProductsPage() {
         {/* HEADER */}
         <div className="mb-[14px] flex flex-wrap items-start justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
           <div>
-            <h1 className="text-[22px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]">Products</h1>
+            <h1 className="text-[22px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]">Products</h1>
             <p className="mt-0.5 text-[12px] font-medium text-[#6c7587]">
               The product cards on the website&apos;s Products page and their product pages, with price and discount.
             </p>
@@ -207,7 +207,7 @@ export default function ProductsPage() {
             </a>
             <Link
               href="/products/new"
-              className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-bold text-white shadow-sm transition hover:bg-[#12593a]"
+              className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-semibold text-white shadow-sm transition hover:bg-[#12593a]"
             >
               <Plus className="h-3.5 w-3.5" /> Add Product
             </Link>
@@ -221,13 +221,13 @@ export default function ProductsPage() {
               No products have been saved yet, so the website is showing its built-in products (listed below). Click one to
               edit it, or import them all.
               <br />
-              <span className="font-bold">Note:</span> a built-in product is saved here when you save it, and only then can it be ordered online.
+              <span className="font-semibold">Note:</span> a built-in product is saved here when you save it, and only then can it be ordered online.
             </p>
             <button
               type="button"
               onClick={importDefaults}
               disabled={importing}
-              className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] bg-amber-600 px-4 text-[12px] font-bold text-white hover:bg-amber-700 disabled:opacity-60"
+              className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] bg-amber-600 px-4 text-[12px] font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
             >
               {importing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
               Import website products
@@ -244,7 +244,7 @@ export default function ProductsPage() {
                 key={t.key}
                 type="button"
                 onClick={() => setTab(t.key)}
-                className={`relative pb-[9px] text-[12.5px] font-bold transition-colors ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
+                className={`relative pb-[9px] text-[12.5px] font-semibold transition-colors ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
               >
                 {t.label} ({counts[t.key]})
                 {tab === t.key && <span className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#166b40]" />}
@@ -315,130 +315,130 @@ export default function ProductsPage() {
                   </tr>
                 ) : (
                   <>
-                  {rows.map((p) => {
-                    const imageCount = [p.image, p.galleryImage1, p.galleryImage2, p.galleryImage3].filter(Boolean).length;
-                    const categoryHidden = p.category?.isActive === false;
-                    return (
-                      <tr
-                        key={p._id}
-                        onClick={() => router.push(`/products/${p._id}`)}
-                        className={`cursor-pointer transition hover:bg-slate-50/80 ${p.isActive ? "" : "opacity-60"}`}
-                      >
-                        <td className="px-[10px] py-[8px] text-center text-[12px] font-semibold text-[#6c7587]">{p.order}</td>
-                        <td className="px-[10px] py-[8px]">
-                          <div className="h-[48px] w-[64px] overflow-hidden rounded-[5px] border border-[#e6dfd1]">
-                            <ProductImage src={p.image} alt={p.imageAlt || p.title} className="h-full w-full object-cover" />
-                          </div>
-                        </td>
-                        <td className="max-w-[320px] px-[10px] py-[8px]">
-                          <p className="truncate text-[13px] font-bold text-[#18233b]">{p.title}</p>
-                          <p className="truncate text-[11.5px] font-medium text-[#6c7587]" title={p.shortDescription}>
-                            {p.shortDescription || "—"}
-                          </p>
-                        </td>
-                        <td className="whitespace-nowrap px-[10px] py-[8px] text-[12px] font-medium text-[#334155]">
-                          {p.category?.name ?? "—"}
-                          {categoryHidden && <span className="ml-1 text-[10.5px] font-bold text-amber-700">(hidden)</span>}
-                        </td>
-                        <td className="whitespace-nowrap px-[10px] py-[8px] text-right text-[12px]">
-                          {p.price > 0 ? (
-                            <>
-                              <p className="font-bold text-[#18233b]">₹{p.price.toLocaleString("en-IN")}</p>
-                              {p.mrp > p.price && (
-                                <p className="text-[11px] text-[#6c7587]">
-                                  <span className="line-through">₹{p.mrp.toLocaleString("en-IN")}</span>{" "}
-                                  <span className="font-bold text-emerald-700">{Math.round(((p.mrp - p.price) / p.mrp) * 100)}% off</span>
-                                </p>
-                              )}
-                            </>
-                          ) : (
-                            <span className="font-medium text-amber-700">On request</span>
-                          )}
-                        </td>
-                        <td className="px-[10px] py-[8px] text-center text-[12px] font-semibold text-[#334155]">{imageCount} / 4</td>
-                        <td className="px-[10px] py-[8px]" onClick={(e) => e.stopPropagation()}>
-                          <div className="flex justify-center">
-                            {busyId === p._id ? (
-                              <Loader2 className="h-4 w-4 animate-spin text-[#6c7587]" />
+                    {rows.map((p) => {
+                      const imageCount = [p.image, p.galleryImage1, p.galleryImage2, p.galleryImage3].filter(Boolean).length;
+                      const categoryHidden = p.category?.isActive === false;
+                      return (
+                        <tr
+                          key={p._id}
+                          onClick={() => router.push(`/products/${p._id}`)}
+                          className={`cursor-pointer transition hover:bg-slate-50/80 ${p.isActive ? "" : "opacity-60"}`}
+                        >
+                          <td className="px-[10px] py-[8px] text-center text-[12px] font-semibold text-[#6c7587]">{p.order}</td>
+                          <td className="px-[10px] py-[8px]">
+                            <div className="h-[48px] w-[64px] overflow-hidden rounded-[5px] border border-[#e6dfd1]">
+                              <ProductImage src={p.image} alt={p.imageAlt || p.title} className="h-full w-full object-cover" />
+                            </div>
+                          </td>
+                          <td className="max-w-[320px] px-[10px] py-[8px]">
+                            <p className="truncate text-[13px] font-semibold text-[#18233b]">{p.title}</p>
+                            <p className="truncate text-[11.5px] font-medium text-[#6c7587]" title={p.shortDescription}>
+                              {p.shortDescription || "—"}
+                            </p>
+                          </td>
+                          <td className="whitespace-nowrap px-[10px] py-[8px] text-[12px] font-medium text-[#334155]">
+                            {p.category?.name ?? "—"}
+                            {categoryHidden && <span className="ml-1 text-[10.5px] font-semibold text-amber-700">(hidden)</span>}
+                          </td>
+                          <td className="whitespace-nowrap px-[10px] py-[8px] text-right text-[12px]">
+                            {p.price > 0 ? (
+                              <>
+                                <p className="font-semibold text-[#18233b]">₹{p.price.toLocaleString("en-IN")}</p>
+                                {p.mrp > p.price && (
+                                  <p className="text-[11px] text-[#6c7587]">
+                                    <span className="line-through">₹{p.mrp.toLocaleString("en-IN")}</span>{" "}
+                                    <span className="font-semibold text-emerald-700">{Math.round(((p.mrp - p.price) / p.mrp) * 100)}% off</span>
+                                  </p>
+                                )}
+                              </>
                             ) : (
-                              <Toggle checked={p.isActive} onChange={(v) => toggleVisible(p, v)} />
+                              <span className="font-medium text-amber-700">On request</span>
                             )}
-                          </div>
-                        </td>
-                        <td className="whitespace-nowrap px-[10px] py-[8px]" onClick={(e) => e.stopPropagation()}>
-                          <div className="flex items-center justify-end gap-1.5">
-                            <Link
-                              href={`/products/${p._id}`}
-                              title="Edit product"
-                              className="flex h-[26px] w-[26px] items-center justify-center rounded-[6px] border border-sky-300/50 bg-sky-500/10 text-sky-700 transition hover:bg-sky-500/20"
-                            >
-                              <Pencil className="h-3 w-3" />
-                            </Link>
-                            <button
-                              type="button"
-                              title="Delete product"
-                              disabled={busyId === p._id}
-                              onClick={() => remove(p)}
-                              className="flex h-[26px] w-[26px] items-center justify-center rounded-[6px] border border-red-400/30 bg-red-500/10 text-red-600 transition hover:bg-red-500/20 disabled:opacity-50"
-                            >
-                              <Trash2 className="h-3 w-3" />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                  {/* The website's built-in products not saved here: shown on the website as they are */}
-                  {defaultRows.map((d) => {
-                    const imageCount = [d.image, d.galleryImage1, d.galleryImage2, d.galleryImage3].filter(Boolean).length;
-                    const editHref = `/products/website/${d.slug}`;
-                    return (
-                      <tr
-                        key={`website-${d.slug}`}
-                        onClick={() => router.push(editHref)}
-                        className="cursor-pointer bg-amber-50/40 transition hover:bg-amber-50"
-                      >
-                        <td className="px-[10px] py-[8px] text-center text-[12px] font-semibold text-[#6c7587]">—</td>
-                        <td className="px-[10px] py-[8px]">
-                          <div className="h-[48px] w-[64px] overflow-hidden rounded-[5px] border border-[#e6dfd1]">
-                            <ProductImage src={d.image} alt={d.imageAlt || d.title} className="h-full w-full object-cover" />
-                          </div>
-                        </td>
-                        <td className="max-w-[320px] px-[10px] py-[8px]">
-                          <p className="truncate text-[13px] font-bold text-[#18233b]">
-                            {d.title}
-                            <span className="ml-1.5 rounded-[4px] bg-amber-100 px-1.5 py-[1px] align-middle text-[10px] font-bold text-amber-800">
-                              Website default
-                            </span>
-                          </p>
-                          <p className="truncate text-[11.5px] font-medium text-[#6c7587]" title="Shown on the website as it is. Save it here to edit it and to sell it online.">
-                            Not saved here yet · save it to edit it and to sell it online
-                          </p>
-                        </td>
-                        <td className="whitespace-nowrap px-[10px] py-[8px] text-[12px] font-medium text-[#334155]">{d.categoryName}</td>
-                        <td className="whitespace-nowrap px-[10px] py-[8px] text-right text-[12px]">
-                          {d.price > 0 ? (
-                            <p className="font-bold text-[#18233b]">₹{d.price.toLocaleString("en-IN")}</p>
-                          ) : (
-                            <span className="font-medium text-amber-700">On request</span>
-                          )}
-                        </td>
-                        <td className="px-[10px] py-[8px] text-center text-[12px] font-semibold text-[#334155]">{imageCount} / 4</td>
-                        <td className="px-[10px] py-[8px] text-center text-[11.5px] font-bold text-emerald-700">Shown</td>
-                        <td className="whitespace-nowrap px-[10px] py-[8px]" onClick={(e) => e.stopPropagation()}>
-                          <div className="flex items-center justify-end gap-1.5">
-                            <Link
-                              href={editHref}
-                              title="Edit product"
-                              className="flex h-[26px] w-[26px] items-center justify-center rounded-[6px] border border-sky-300/50 bg-sky-500/10 text-sky-700 transition hover:bg-sky-500/20"
-                            >
-                              <Pencil className="h-3 w-3" />
-                            </Link>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
+                          </td>
+                          <td className="px-[10px] py-[8px] text-center text-[12px] font-semibold text-[#334155]">{imageCount} / 4</td>
+                          <td className="px-[10px] py-[8px]" onClick={(e) => e.stopPropagation()}>
+                            <div className="flex justify-center">
+                              {busyId === p._id ? (
+                                <Loader2 className="h-4 w-4 animate-spin text-[#6c7587]" />
+                              ) : (
+                                <Toggle checked={p.isActive} onChange={(v) => toggleVisible(p, v)} />
+                              )}
+                            </div>
+                          </td>
+                          <td className="whitespace-nowrap px-[10px] py-[8px]" onClick={(e) => e.stopPropagation()}>
+                            <div className="flex items-center justify-end gap-1.5">
+                              <Link
+                                href={`/products/${p._id}`}
+                                title="Edit product"
+                                className="flex h-[26px] w-[26px] items-center justify-center rounded-[6px] border border-sky-300/50 bg-sky-500/10 text-sky-700 transition hover:bg-sky-500/20"
+                              >
+                                <Pencil className="h-3 w-3" />
+                              </Link>
+                              <button
+                                type="button"
+                                title="Delete product"
+                                disabled={busyId === p._id}
+                                onClick={() => remove(p)}
+                                className="flex h-[26px] w-[26px] items-center justify-center rounded-[6px] border border-red-400/30 bg-red-500/10 text-red-600 transition hover:bg-red-500/20 disabled:opacity-50"
+                              >
+                                <Trash2 className="h-3 w-3" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                    {/* The website's built-in products not saved here: shown on the website as they are */}
+                    {defaultRows.map((d) => {
+                      const imageCount = [d.image, d.galleryImage1, d.galleryImage2, d.galleryImage3].filter(Boolean).length;
+                      const editHref = `/products/website/${d.slug}`;
+                      return (
+                        <tr
+                          key={`website-${d.slug}`}
+                          onClick={() => router.push(editHref)}
+                          className="cursor-pointer bg-amber-50/40 transition hover:bg-amber-50"
+                        >
+                          <td className="px-[10px] py-[8px] text-center text-[12px] font-semibold text-[#6c7587]">—</td>
+                          <td className="px-[10px] py-[8px]">
+                            <div className="h-[48px] w-[64px] overflow-hidden rounded-[5px] border border-[#e6dfd1]">
+                              <ProductImage src={d.image} alt={d.imageAlt || d.title} className="h-full w-full object-cover" />
+                            </div>
+                          </td>
+                          <td className="max-w-[320px] px-[10px] py-[8px]">
+                            <p className="truncate text-[13px] font-semibold text-[#18233b]">
+                              {d.title}
+                              <span className="ml-1.5 rounded-[4px] bg-amber-100 px-1.5 py-[1px] align-middle text-[10px] font-semibold text-amber-800">
+                                Website default
+                              </span>
+                            </p>
+                            <p className="truncate text-[11.5px] font-medium text-[#6c7587]" title="Shown on the website as it is. Save it here to edit it and to sell it online.">
+                              Not saved here yet · save it to edit it and to sell it online
+                            </p>
+                          </td>
+                          <td className="whitespace-nowrap px-[10px] py-[8px] text-[12px] font-medium text-[#334155]">{d.categoryName}</td>
+                          <td className="whitespace-nowrap px-[10px] py-[8px] text-right text-[12px]">
+                            {d.price > 0 ? (
+                              <p className="font-semibold text-[#18233b]">₹{d.price.toLocaleString("en-IN")}</p>
+                            ) : (
+                              <span className="font-medium text-amber-700">On request</span>
+                            )}
+                          </td>
+                          <td className="px-[10px] py-[8px] text-center text-[12px] font-semibold text-[#334155]">{imageCount} / 4</td>
+                          <td className="px-[10px] py-[8px] text-center text-[11.5px] font-semibold text-emerald-700">Shown</td>
+                          <td className="whitespace-nowrap px-[10px] py-[8px]" onClick={(e) => e.stopPropagation()}>
+                            <div className="flex items-center justify-end gap-1.5">
+                              <Link
+                                href={editHref}
+                                title="Edit product"
+                                className="flex h-[26px] w-[26px] items-center justify-center rounded-[6px] border border-sky-300/50 bg-sky-500/10 text-sky-700 transition hover:bg-sky-500/20"
+                              >
+                                <Pencil className="h-3 w-3" />
+                              </Link>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </>
                 )}
               </tbody>

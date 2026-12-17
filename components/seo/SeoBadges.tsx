@@ -12,7 +12,7 @@ export function ScorePill({ score, size = "sm" }: { score: number | null; size?:
   const classes = size === "lg" ? "h-14 w-14 text-xl" : "h-7 w-9 text-[11px]";
   return (
     <span
-      className={`inline-flex items-center justify-center rounded-[6px] font-bold tabular-nums ${classes} ${scoreTone(score)}`}
+      className={`inline-flex items-center justify-center rounded-[6px] font-semibold tabular-nums ${classes} ${scoreTone(score)}`}
       title={score == null ? "Not scored" : `SEO score ${score}/100`}
     >
       {score ?? "—"}
@@ -29,14 +29,14 @@ const STATUS_TONES: Array<{ test: (status: number) => boolean; classes: string }
 export function HttpStatusBadge({ status }: { status: number | null }) {
   if (status == null) {
     return (
-      <span className="inline-flex rounded-full bg-[#fee2e2] px-2 py-0.5 text-[10px] font-bold text-[#991b1b]">
+      <span className="inline-flex rounded-full bg-[#fee2e2] px-2 py-0.5 text-[10px] font-semibold text-[#991b1b]">
         no response
       </span>
     );
   }
   const tone = STATUS_TONES.find((entry) => entry.test(status))?.classes ?? "bg-[#f3f4f6] text-[#374151]";
   return (
-    <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${tone}`}>{status}</span>
+    <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold tabular-nums ${tone}`}>{status}</span>
   );
 }
 
@@ -78,7 +78,7 @@ export function StatusChip({ value, title }: { value: string; title?: string }) 
   return (
     <span
       title={title ?? value}
-      className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold ${FIELD_TONES[value] ?? "bg-[#f3f4f6] text-[#374151]"}`}
+      className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${FIELD_TONES[value] ?? "bg-[#f3f4f6] text-[#374151]"}`}
     >
       {FIELD_LABELS[value] ?? value}
     </span>
@@ -93,7 +93,7 @@ const SEVERITY_TONES: Record<SeoSeverity, string> = {
 
 export function SeverityBadge({ severity }: { severity: SeoSeverity }) {
   return (
-    <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${SEVERITY_TONES[severity]}`}>
+    <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${SEVERITY_TONES[severity]}`}>
       {severity}
     </span>
   );

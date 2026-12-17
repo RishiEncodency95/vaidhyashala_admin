@@ -101,7 +101,7 @@ export default function Modal({ isOpen, onClose, title, children, footer, size =
             background: "#eef0f2",
           }}
         >
-          <h2 className="text-[13px] font-bold tracking-[-0.01em] text-[#18233b]">{title}</h2>
+          <h2 className="text-[13px] font-semibold tracking-[-0.01em] text-[#18233b]">{title}</h2>
           <button
             onClick={onClose}
             className="flex h-[26px] w-[26px] items-center justify-center transition-all hover:bg-red-50"

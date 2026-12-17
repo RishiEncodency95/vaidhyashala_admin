@@ -148,7 +148,7 @@ const selectClass =
 const LiveChip = () => (
   <span
     title="All figures are live: chats and the Inbox & Leads follow-up."
-    className="inline-flex shrink-0 items-center gap-[5px] whitespace-nowrap rounded-[4px] border border-[#c9d6ec] bg-[#eef3fb] px-[8px] py-[2px] text-[7.5px] font-bold text-[#0A2B5E] shadow-xs"
+    className="inline-flex shrink-0 items-center gap-[5px] whitespace-nowrap rounded-[4px] border border-[#c9d6ec] bg-[#eef3fb] px-[8px] py-[2px] text-[7.5px] font-semibold text-[#0A2B5E] shadow-xs"
   >
     <span className="h-[6px] w-[6px] rounded-full bg-[#fd6e15]" /> Live data <Info className="h-[11px] w-[11px]" />
   </span>
@@ -285,9 +285,8 @@ export default function ChatbotReportsPage() {
             key={t}
             type="button"
             onClick={() => setTab(t)}
-            className={`whitespace-nowrap rounded-[5px] px-[12px] py-[5px] text-[8.5px] font-semibold transition ${
-              tab === t ? "bg-[#0A2B5E] text-white shadow-[0_3px_8px_rgba(10,43,94,0.25)]" : "text-[#334155] hover:bg-white"
-            }`}
+            className={`whitespace-nowrap rounded-[5px] px-[12px] py-[5px] text-[8.5px] font-semibold transition ${tab === t ? "bg-[#0A2B5E] text-white shadow-[0_3px_8px_rgba(10,43,94,0.25)]" : "text-[#334155] hover:bg-white"
+              }`}
           >
             {t}
           </button>
@@ -331,11 +330,11 @@ export default function ChatbotReportsPage() {
                       </tr>
                     ))}
                     <tr className="bg-[#eef3fb]">
-                      <td className={`${td} !font-bold !text-[#0A2B5E]`}>Total</td>
-                      <td className={`${td} text-center !font-bold !text-[#0A2B5E]`}>{sum("leads")}</td>
-                      <td className={`${td} text-center !font-bold !text-[#0A2B5E]`}>{sum("contacted")}</td>
-                      <td className={`${td} text-center !font-bold !text-[#0A2B5E]`}>{sum("quotations")}</td>
-                      <td className={`${td} text-center !font-bold !text-[#0A2B5E]`}>{sum("bookings")}</td>
+                      <td className={`${td} !font-semibold !text-[#0A2B5E]`}>Total</td>
+                      <td className={`${td} text-center !font-semibold !text-[#0A2B5E]`}>{sum("leads")}</td>
+                      <td className={`${td} text-center !font-semibold !text-[#0A2B5E]`}>{sum("contacted")}</td>
+                      <td className={`${td} text-center !font-semibold !text-[#0A2B5E]`}>{sum("quotations")}</td>
+                      <td className={`${td} text-center !font-semibold !text-[#0A2B5E]`}>{sum("bookings")}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -354,7 +353,7 @@ export default function ChatbotReportsPage() {
                 <div>
                   <div className="flex items-center justify-between">
                     <span className={rowText}>Feedback Composition</span>
-                    <span className="text-[8.5px] font-bold text-[#23714a]">{helpfulPct}% Helpful</span>
+                    <span className="text-[8.5px] font-semibold text-[#23714a]">{helpfulPct}% Helpful</span>
                   </div>
                   <div className="mt-[4px] h-[7px] overflow-hidden rounded-full bg-[#edf2f8]">
                     <div className="h-full rounded-full bg-[#134698]" style={{ width: `${helpfulPct}%` }} />
@@ -369,7 +368,7 @@ export default function ChatbotReportsPage() {
                   </div>
                 </div>
                 <div className="border-t border-[#f0f0ec] pt-[6px]">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-[#0A2B5E]">Complaints</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-[#0A2B5E]">Complaints</p>
                   <p className={mutedText}>Visitor complaints received and resolution status</p>
                 </div>
                 <div className="grid grid-cols-3 gap-[8px]">
@@ -378,10 +377,10 @@ export default function ChatbotReportsPage() {
                   <MiniStat label="Open" value={complaints.filter((c) => !isResolved(c)).length} icon={<Clock3 className="h-[14px] w-[14px] text-[#e85a05]" />} iconClass="bg-[#fff4ea]" valueClass="text-[#e85a05]" />
                 </div>
                 <div className="mt-auto flex items-center justify-between pt-[2px]">
-                  <Link href="/chatbot/inbox" className="inline-flex items-center gap-1 text-[8.5px] font-bold text-[#e85a05] hover:underline">
+                  <Link href="/chatbot/inbox" className="inline-flex items-center gap-1 text-[8.5px] font-semibold text-[#e85a05] hover:underline">
                     Review Feedback <ArrowRight className="h-[11px] w-[11px]" />
                   </Link>
-                  <Link href="/chatbot/inbox" className="inline-flex items-center gap-1 text-[8.5px] font-bold text-[#e85a05] hover:underline">
+                  <Link href="/chatbot/inbox" className="inline-flex items-center gap-1 text-[8.5px] font-semibold text-[#e85a05] hover:underline">
                     Open Complaints <ArrowRight className="h-[11px] w-[11px]" />
                   </Link>
                 </div>

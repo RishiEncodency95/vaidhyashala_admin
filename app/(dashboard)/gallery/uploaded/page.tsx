@@ -177,7 +177,7 @@ export default function MediaSettingsPage() {
           <div className="flex items-center gap-[12px] pt-[1px]">
             <button
               type="button"
-              className="inline-flex h-[40px] items-center gap-[8px] rounded-[6px] border border-[#dfe3e7] bg-white px-[18px] text-[10.5px] font-bold text-[#273655]"
+              className="inline-flex h-[40px] items-center gap-[8px] rounded-[6px] border border-[#dfe3e7] bg-white px-[18px] text-[10.5px] font-semibold text-[#273655]"
             >
               <RotateCcw className="h-[15px] w-[15px]" strokeWidth={2} />
               Reset to Default
@@ -185,7 +185,7 @@ export default function MediaSettingsPage() {
 
             <button
               type="button"
-              className="inline-flex h-[40px] items-center gap-[8px] rounded-[6px] bg-[linear-gradient(180deg,#076636_0%,#03542c_100%)] px-[20px] text-[10.5px] font-bold text-white shadow-[0_7px_16px_rgba(5,94,49,.12)]"
+              className="inline-flex h-[40px] items-center gap-[8px] rounded-[6px] bg-[linear-gradient(180deg,#076636_0%,#03542c_100%)] px-[20px] text-[10.5px] font-semibold text-white shadow-[0_7px_16px_rgba(5,94,49,.12)]"
             >
               <Save className="h-[15px] w-[15px]" strokeWidth={2} />
               Save Changes
@@ -200,7 +200,7 @@ export default function MediaSettingsPage() {
               type="button"
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`relative h-[38px] px-[14px] text-[10px] font-bold transition ${activeTab === tab ? "text-[#0d6037]" : "text-[#29365d]"
+              className={`relative h-[38px] px-[14px] text-[10px] font-semibold transition ${activeTab === tab ? "text-[#0d6037]" : "text-[#29365d]"
                 }`}
             >
               {tab}
@@ -431,7 +431,7 @@ export default function MediaSettingsPage() {
                 <div className="grid h-[78px] w-[78px] place-items-center rounded-full bg-white text-center">
                   <div>
                     <p className="text-[16px] font-semibold leading-none text-[#1c2950]">3.24 GB</p>
-                    <p className="mt-[4px] text-[8px] font-bold text-[#53617a]">Used</p>
+                    <p className="mt-[4px] text-[8px] font-semibold text-[#53617a]">Used</p>
                   </div>
                 </div>
               </div>
@@ -445,14 +445,14 @@ export default function MediaSettingsPage() {
                 ].map(([label, value, color]) => (
                   <div key={label} className="grid grid-cols-[9px_1fr_auto] items-center gap-[8px]">
                     <span className="h-[9px] w-[9px] rounded-full" style={{ backgroundColor: color }} />
-                    <span className="text-[9px] font-bold text-[#30405d]">{label}</span>
+                    <span className="text-[9px] font-semibold text-[#30405d]">{label}</span>
                     <span className="text-[9px] font-semibold text-[#24345e]">{value}</span>
                   </div>
                 ))}
 
                 <button
                   type="button"
-                  className="mt-[4px] inline-flex h-[34px] items-center gap-[8px] rounded-[6px] border border-[#b9d8c6] bg-white px-[14px] text-[9.5px] font-bold text-[#14683d]"
+                  className="mt-[4px] inline-flex h-[34px] items-center gap-[8px] rounded-[6px] border border-[#b9d8c6] bg-white px-[14px] text-[9.5px] font-semibold text-[#14683d]"
                 >
                   <HardDrive className="h-[14px] w-[14px]" />
                   View Storage Details

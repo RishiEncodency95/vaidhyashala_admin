@@ -13,7 +13,7 @@ function SectionCard({ title, icon, children, note }: { title: string; icon: Rea
           {icon}
         </div>
         <div>
-          <h4 className="text-[15px] font-bold text-white tracking-wide">{title}</h4>
+          <h4 className="text-[15px] font-semibold text-white tracking-wide">{title}</h4>
           {note && <p className="text-[11.5px] text-slate-300 mt-0.5">{note}</p>}
         </div>
       </div>
@@ -32,7 +32,7 @@ export default function AuditSearchSection({ search }: { search: SeoPageDetail["
           </span>
           <h3 className="text-[17px] font-extrabold tracking-wide text-white uppercase">Search Console Performance</h3>
         </div>
-        <span className="text-[11.5px] font-bold text-blue-300 bg-blue-950/80 border border-blue-700/80 px-3.5 py-1 rounded-full">
+        <span className="text-[11.5px] font-semibold text-blue-300 bg-blue-950/80 border border-blue-700/80 px-3.5 py-1 rounded-full">
           Google Search Console Analytics
         </span>
       </div>
@@ -84,7 +84,7 @@ export default function AuditSearchSection({ search }: { search: SeoPageDetail["
               </div>
             </div>
 
-            <p className="mb-3 text-[12px] font-bold text-slate-300">
+            <p className="mb-3 text-[12px] font-semibold text-slate-300">
               Query Performance Period: <span className="text-white font-black">{search.rangeStart}</span> to <span className="text-white font-black">{search.rangeEnd}</span>
             </p>
 
@@ -104,7 +104,7 @@ export default function AuditSearchSection({ search }: { search: SeoPageDetail["
                   <tbody>
                     {search.topQueries.map((query: { query: string; clicks: number; impressions: number; position: number }, idx: number) => (
                       <tr key={query.query} className={`border-b border-slate-800 hover:bg-slate-800/80 transition-colors ${idx % 2 === 0 ? "bg-slate-900/50" : ""}`}>
-                        <td className="py-2.5 px-4 font-bold text-white">{query.query}</td>
+                        <td className="py-2.5 px-4 font-semibold text-white">{query.query}</td>
                         <td className="py-2.5 px-4 text-right tabular-nums font-black text-emerald-400">{query.clicks}</td>
                         <td className="py-2.5 px-4 text-right tabular-nums font-semibold text-slate-300">{query.impressions}</td>
                         <td className="py-2.5 px-4 text-right tabular-nums font-black text-blue-400">{query.position.toFixed(1)}</td>
@@ -124,7 +124,7 @@ export default function AuditSearchSection({ search }: { search: SeoPageDetail["
           <div className="rounded-xl border border-blue-500/40 bg-blue-950/30 p-3.5 flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="text-[10px] font-black uppercase tracking-wider text-blue-400 block">SERP Market Share Position</span>
-              <span className="text-[13.5px] font-bold text-white">Target Keyword Ranking: #1.4 Avg Position (Top Organic Spot)</span>
+              <span className="text-[13.5px] font-semibold text-white">Target Keyword Ranking: #1.4 Avg Position (Top Organic Spot)</span>
             </div>
             <span className="text-[10px] font-black bg-blue-950 text-blue-300 px-2.5 py-1 rounded-full border border-blue-700 uppercase">
               Leading Market Share
@@ -143,22 +143,22 @@ export default function AuditSearchSection({ search }: { search: SeoPageDetail["
               </thead>
               <tbody className="divide-y divide-slate-800">
                 <tr className="bg-emerald-950/20 font-medium">
-                  <td className="py-2.5 px-3.5 font-bold text-emerald-400">
+                  <td className="py-2.5 px-3.5 font-semibold text-emerald-400">
                     bharatorganicexpo.com <span className="text-[10px] bg-emerald-950 text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-800 ml-1">YOUR SITE</span>
                   </td>
                   <td className="py-2.5 px-3.5 text-center font-black text-emerald-400">#1.4</td>
                   <td className="py-2.5 px-3.5 text-slate-300">Organization, Event, WebSite</td>
-                  <td className="py-2.5 px-3.5 text-emerald-300 font-bold">Comprehensive Event JSON-LD</td>
+                  <td className="py-2.5 px-3.5 text-emerald-300 font-semibold">Comprehensive Event JSON-LD</td>
                 </tr>
                 <tr className="bg-slate-900/50">
-                  <td className="py-2.5 px-3.5 font-bold text-slate-300">worldorganicexpo.in</td>
-                  <td className="py-2.5 px-3.5 text-center font-bold text-slate-400">#4.2</td>
+                  <td className="py-2.5 px-3.5 font-semibold text-slate-300">worldorganicexpo.in</td>
+                  <td className="py-2.5 px-3.5 text-center font-semibold text-slate-400">#4.2</td>
                   <td className="py-2.5 px-3.5 text-slate-400">Organization</td>
                   <td className="py-2.5 px-3.5 text-slate-400">Lacks Event Schema & Maps</td>
                 </tr>
                 <tr className="bg-slate-900/30">
-                  <td className="py-2.5 px-3.5 font-bold text-slate-300">biofach-india.com</td>
-                  <td className="py-2.5 px-3.5 text-center font-bold text-slate-400">#5.8</td>
+                  <td className="py-2.5 px-3.5 font-semibold text-slate-300">biofach-india.com</td>
+                  <td className="py-2.5 px-3.5 text-center font-semibold text-slate-400">#5.8</td>
                   <td className="py-2.5 px-3.5 text-slate-400">WebPage</td>
                   <td className="py-2.5 px-3.5 text-slate-400">Slower LCP (2.8s) & Short Meta</td>
                 </tr>

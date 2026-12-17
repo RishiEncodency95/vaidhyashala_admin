@@ -376,7 +376,7 @@ export default function VoiceAgentPage() {
         <button
           type="button"
           onClick={() => setTestOpen(true)}
-          className="flex h-[30px] items-center gap-[6px] rounded-full bg-[#fd6e15] px-[13px] text-[9.5px] font-bold text-white shadow-[0_4px_10px_rgba(253,110,21,0.35)] transition hover:bg-[#e85a05]"
+          className="flex h-[30px] items-center gap-[6px] rounded-full bg-[#fd6e15] px-[13px] text-[9.5px] font-semibold text-white shadow-[0_4px_10px_rgba(253,110,21,0.35)] transition hover:bg-[#e85a05]"
         >
           <MessageCircle className="h-[13px] w-[13px]" /> Test Chat
         </button>
@@ -418,13 +418,12 @@ export default function VoiceAgentPage() {
               key={key}
               type="button"
               onClick={() => setPanel(key)}
-              className={`flex h-[32px] items-center gap-[6px] rounded-full border px-[13px] text-[10px] font-semibold transition ${
-                panel === key ? "border-[#0A2B5E] bg-[#0A2B5E] text-white" : "border-[#e2e8f0] bg-white text-[#475569] hover:border-[#134698]/40"
-              }`}
+              className={`flex h-[32px] items-center gap-[6px] rounded-full border px-[13px] text-[10px] font-semibold transition ${panel === key ? "border-[#0A2B5E] bg-[#0A2B5E] text-white" : "border-[#e2e8f0] bg-white text-[#475569] hover:border-[#134698]/40"
+                }`}
             >
               <Icon className="h-[13px] w-[13px]" /> {label}
               {key === "knowledge" && (chosenDocs > 0 || form.useAiTraining) && (
-                <span className={`grid h-[16px] min-w-[16px] place-items-center rounded-full px-[4px] text-[8px] font-bold ${panel === key ? "bg-white text-[#0A2B5E]" : "bg-[#fd6e15] text-white"}`}>
+                <span className={`grid h-[16px] min-w-[16px] place-items-center rounded-full px-[4px] text-[8px] font-semibold ${panel === key ? "bg-white text-[#0A2B5E]" : "bg-[#fd6e15] text-white"}`}>
                   {chosenDocs + (form.useAiTraining ? 1 : 0)}
                 </span>
               )}
@@ -461,9 +460,8 @@ export default function VoiceAgentPage() {
                       key={d}
                       type="button"
                       onClick={() => set("direction", d)}
-                      className={`whitespace-nowrap rounded-[5px] px-[10px] py-[5px] text-[8.5px] font-semibold transition ${
-                        form.direction === d ? "bg-[#0A2B5E] text-white shadow-[0_3px_8px_rgba(10,43,94,0.25)]" : "text-[#334155] hover:bg-white"
-                      }`}
+                      className={`whitespace-nowrap rounded-[5px] px-[10px] py-[5px] text-[8.5px] font-semibold transition ${form.direction === d ? "bg-[#0A2B5E] text-white shadow-[0_3px_8px_rgba(10,43,94,0.25)]" : "text-[#334155] hover:bg-white"
+                        }`}
                     >
                       {AGENT_DIRECTIONS[d]}
                     </button>
@@ -577,7 +575,7 @@ export default function VoiceAgentPage() {
                 {docs.length === 0 && (
                   <p className={mutedText}>
                     No files yet. Upload a PDF, Word (.docx), .txt or .md — e.g. a price list or a call script — or add them in{" "}
-                    <Link href="/calling/knowledge" className="font-bold text-[#134698] hover:underline">
+                    <Link href="/calling/knowledge" className="font-semibold text-[#134698] hover:underline">
                       Knowledge Base
                     </Link>
                     .
@@ -642,9 +640,8 @@ export default function VoiceAgentPage() {
                         speed: p.value === form.voice.provider ? form.voice.speed : null,
                       })
                     }
-                    className={`flex w-full items-start gap-[8px] rounded-[7px] border px-[10px] py-[7px] text-left transition disabled:opacity-50 ${
-                      form.voice.provider === p.value ? "border-[#0A2B5E] bg-[#eef3fb]" : "border-[#e8e5df] bg-white hover:border-[#134698]/40"
-                    }`}
+                    className={`flex w-full items-start gap-[8px] rounded-[7px] border px-[10px] py-[7px] text-left transition disabled:opacity-50 ${form.voice.provider === p.value ? "border-[#0A2B5E] bg-[#eef3fb]" : "border-[#e8e5df] bg-white hover:border-[#134698]/40"
+                      }`}
                   >
                     <span className={`mt-[2px] h-[11px] w-[11px] shrink-0 rounded-full border-[3px] ${form.voice.provider === p.value ? "border-[#0A2B5E] bg-white" : "border-[#cbd5e1]"}`} />
                     <span className="min-w-0">
@@ -734,7 +731,7 @@ export default function VoiceAgentPage() {
               ) : (
                 <p className={mutedText}>No number answers with this agent yet.</p>
               )}
-              <Link href="/calling/numbers" className="inline-flex text-[8.5px] font-bold text-[#e85a05] hover:underline">
+              <Link href="/calling/numbers" className="inline-flex text-[8.5px] font-semibold text-[#e85a05] hover:underline">
                 Choose agents on numbers →
               </Link>
             </div>
@@ -764,7 +761,7 @@ export default function VoiceAgentPage() {
                   <b>End call</b>: when they are done she says the ending line (AI Training → Ending message) and hangs up.
                 </li>
               </ul>
-              <Link href="/calling/settings" className="inline-flex text-[8.5px] font-bold text-[#e85a05] hover:underline">
+              <Link href="/calling/settings" className="inline-flex text-[8.5px] font-semibold text-[#e85a05] hover:underline">
                 Calling Settings (transfer number, recording) →
               </Link>
             </div>

@@ -43,7 +43,7 @@ function Node({ step }: { step: Step }) {
         <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-[7px] bg-white/80">
           <Icon className="h-[14px] w-[14px]" />
         </span>
-        <span className="text-[10px] font-bold">{step.title}</span>
+        <span className="text-[10px] font-semibold">{step.title}</span>
       </div>
       <p className="mt-[5px] text-[8.5px] leading-[1.5] opacity-90">{step.text}</p>
     </Link>
@@ -52,7 +52,7 @@ function Node({ step }: { step: Step }) {
 const Down = ({ label }: { label?: string }) => (
   <div className="flex flex-col items-center py-[4px] text-[#94a3b8]">
     <ArrowDown className="h-[16px] w-[16px]" />
-    {label && <span className="text-[8px] font-bold uppercase tracking-wide">{label}</span>}
+    {label && <span className="text-[8px] font-semibold uppercase tracking-wide">{label}</span>}
   </div>
 );
 
@@ -95,7 +95,7 @@ export default function BulkFlowPage() {
         </div>
         <div className="grid gap-[14px] md:grid-cols-2">
           <div>
-            <p className="mb-[6px] text-center text-[9px] font-bold uppercase tracking-wide text-[#166534]">Picked up</p>
+            <p className="mb-[6px] text-center text-[9px] font-semibold uppercase tracking-wide text-[#166534]">Picked up</p>
             {ANSWERED.map((s, i) => (
               <div key={s.title}>
                 <Node step={s} />
@@ -104,7 +104,7 @@ export default function BulkFlowPage() {
             ))}
           </div>
           <div>
-            <p className="mb-[6px] text-center text-[9px] font-bold uppercase tracking-wide text-[#92400e]">Not picked up</p>
+            <p className="mb-[6px] text-center text-[9px] font-semibold uppercase tracking-wide text-[#92400e]">Not picked up</p>
             {NOT_ANSWERED.map((s, i) => (
               <div key={s.title}>
                 <Node step={s} />

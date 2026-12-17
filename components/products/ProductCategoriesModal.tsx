@@ -83,7 +83,7 @@ function CategoryRow({ category, onSaved, onDeleted }: { category: ProductCatego
                   type="button"
                   onClick={() => save()}
                   title="Save"
-                  className="flex h-[26px] items-center gap-1 rounded-[5px] bg-[#166b40] px-2 text-[11px] font-bold text-white hover:bg-[#12593a]"
+                  className="flex h-[26px] items-center gap-1 rounded-[5px] bg-[#166b40] px-2 text-[11px] font-semibold text-white hover:bg-[#12593a]"
                 >
                   <Save className="h-3 w-3" /> Save
                 </button>
@@ -143,7 +143,7 @@ export default function ProductCategoriesModal({
         <button
           type="button"
           onClick={onClose}
-          className="h-[32px] rounded-[5px] border border-[#e5e6e2] bg-white px-4 text-[12px] font-bold text-[#414b5e] hover:bg-slate-50"
+          className="h-[32px] rounded-[5px] border border-[#e5e6e2] bg-white px-4 text-[12px] font-semibold text-[#414b5e] hover:bg-slate-50"
         >
           Done
         </button>
@@ -154,7 +154,7 @@ export default function ProductCategoriesModal({
       </p>
       <table className="w-full border-collapse text-left">
         <thead>
-          <tr className="border-b border-[#e8e5df] text-[10.5px] font-bold uppercase tracking-wide text-[#6c7587]">
+          <tr className="border-b border-[#e8e5df] text-[10.5px] font-semibold uppercase tracking-wide text-[#6c7587]">
             <th className="py-1.5 pr-2">Name</th>
             <th className="py-1.5 pr-2 text-center">Order</th>
             <th className="py-1.5 pr-2 text-center">Products</th>
@@ -189,7 +189,7 @@ export default function ProductCategoriesModal({
           type="button"
           onClick={add}
           disabled={adding || !newName.trim()}
-          className="inline-flex h-[32px] shrink-0 items-center gap-1 rounded-[5px] bg-[#166b40] px-3 text-[12px] font-bold text-white hover:bg-[#12593a] disabled:opacity-50"
+          className="inline-flex h-[32px] shrink-0 items-center gap-1 rounded-[5px] bg-[#166b40] px-3 text-[12px] font-semibold text-white hover:bg-[#12593a] disabled:opacity-50"
         >
           {adding ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
           Add

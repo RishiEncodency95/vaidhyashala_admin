@@ -38,7 +38,7 @@ export default function HRWorkflowTab() {
       {/* Top Section: Banner & Quick Tips */}
       <div className="flex items-stretch gap-[8px] mb-[6px]" style={{ height: '132.1px' }}>
         {/* Banner Card */}
-        <div 
+        <div
           className="flex-1 bg-white rounded-[6px] border border-[#E1E6EC] overflow-hidden relative bg-no-repeat"
           style={{
             backgroundImage: "url('/apli_f.png')",
@@ -53,19 +53,19 @@ export default function HRWorkflowTab() {
               </div>
             </div>
             <div className="flex-1 min-w-0 pr-[20px]">
-              <h2 className="text-[13px] font-bold text-[#172762] mb-[1px]">Next Message Settings</h2>
+              <h2 className="text-[13px] font-semibold text-[#172762] mb-[1px]">Next Message Settings</h2>
               <p className="text-[8px] font-semibold text-[#506083] whitespace-nowrap overflow-hidden text-ellipsis">Configure automated next step message to candidates based on HR status and workflow.</p>
             </div>
           </div>
         </div>
-        
+
         {/* Quick Tips sidebar */}
         <div className="w-[320px] bg-[#F8FAFC] border border-[#E1E6EC] rounded-[6px] py-[6px] px-[8px] flex-shrink-0">
           <div className="flex items-center gap-[4px] mb-[4px]">
             <div className="w-[14px] h-[14px] rounded-full bg-[#2563EB] flex items-center justify-center text-white">
               <Lightbulb size={8} />
             </div>
-            <h3 className="text-[9px] font-bold text-[#2563EB]">Quick Tips</h3>
+            <h3 className="text-[9px] font-semibold text-[#2563EB]">Quick Tips</h3>
           </div>
           <ul className="text-[7.5px] font-semibold text-[#506083] space-y-[1px] list-disc list-inside">
             <li>Use clear and friendly language</li>
@@ -87,17 +87,17 @@ export default function HRWorkflowTab() {
                 <FileText size={16} />
               </div>
               <div>
-                <h3 className="text-[10px] font-bold text-[#172762]">HR Status Based Next Message</h3>
+                <h3 className="text-[10px] font-semibold text-[#172762]">HR Status Based Next Message</h3>
                 <p className="text-[8px] font-semibold text-[#506083] mt-[1px]">Set the message that will be sent to candidates when HR updates the application status.</p>
               </div>
             </div>
 
             {/* Table Header */}
             <div className="grid grid-cols-[80px_1fr_40px_130px_30px] gap-[8px] items-end mb-[4px] px-[4px] pb-[4px] border-b border-[#E1E6EC]">
-              <div className="text-[9px] font-bold text-[#172762] pb-[2px]">HR Status</div>
-              <div className="text-[9px] font-bold text-[#172762] pb-[2px]">Send Next Message</div>
-              <div className="text-[9px] font-bold text-[#172762] pb-[2px] text-center">Active</div>
-              <div className="text-[9px] font-bold text-[#172762] pb-[2px]">Message Template</div>
+              <div className="text-[9px] font-semibold text-[#172762] pb-[2px]">HR Status</div>
+              <div className="text-[9px] font-semibold text-[#172762] pb-[2px]">Send Next Message</div>
+              <div className="text-[9px] font-semibold text-[#172762] pb-[2px] text-center">Active</div>
+              <div className="text-[9px] font-semibold text-[#172762] pb-[2px]">Message Template</div>
               <div></div>
             </div>
 
@@ -106,7 +106,7 @@ export default function HRWorkflowTab() {
               {hrStatuses.map((row, i) => (
                 <div key={i} className="grid grid-cols-[80px_1fr_40px_130px_30px] gap-[8px] items-center py-[2px] px-[4px]">
                   <div>
-                    <span className={`inline-block px-[8px] py-[2px] rounded-[12px] text-[8.5px] font-bold ${row.bg} ${row.color}`}>
+                    <span className={`inline-block px-[8px] py-[2px] rounded-[12px] text-[8.5px] font-semibold ${row.bg} ${row.color}`}>
                       {row.status}
                     </span>
                   </div>
@@ -119,7 +119,7 @@ export default function HRWorkflowTab() {
                     <ChevronDown size={10} className="absolute right-[4px] top-1/2 -translate-y-1/2 text-[#506083]" />
                   </div>
                   <div className="flex justify-center">
-                    <button className="text-[#2563EB] border border-[#D5E6FA] rounded-[4px] px-[6px] py-[2px] bg-white hover:bg-[#EEF4FF] transition-colors text-[8.5px] font-bold">
+                    <button className="text-[#2563EB] border border-[#D5E6FA] rounded-[4px] px-[6px] py-[2px] bg-white hover:bg-[#EEF4FF] transition-colors text-[8.5px] font-semibold">
                       Edit
                     </button>
                   </div>
@@ -134,7 +134,7 @@ export default function HRWorkflowTab() {
               <div className="w-[24px] h-[24px] rounded-[4px] bg-[#E8F1FF] text-[#2563EB] flex items-center justify-center border border-[#D5E6FA]">
                 <Settings size={12} />
               </div>
-              <h3 className="text-[10px] font-bold text-[#172762]">Additional Settings</h3>
+              <h3 className="text-[10px] font-semibold text-[#172762]">Additional Settings</h3>
             </div>
 
             <div className="space-y-[8px]">
@@ -174,13 +174,13 @@ export default function HRWorkflowTab() {
                 <FileText size={12} />
               </div>
               <div>
-                <h3 className="text-[10px] font-bold text-[#172762]">Message Template Editor</h3>
+                <h3 className="text-[10px] font-semibold text-[#172762]">Message Template Editor</h3>
                 <p className="text-[7.5px] font-semibold text-[#506083] mt-[1px]">Customize the message content for selected status.</p>
               </div>
             </div>
 
             <div className="flex items-center gap-[8px] mb-[12px]">
-              <label className="text-[9px] font-bold text-[#172762]">Select Status</label>
+              <label className="text-[9px] font-semibold text-[#172762]">Select Status</label>
               <div className="relative flex-1">
                 <select className="w-full border border-[#E1E6EC] rounded-[4px] px-[8px] py-[4px] text-[9px] font-semibold text-[#172762] appearance-none outline-none bg-white">
                   <option>Shortlisted</option>
@@ -194,9 +194,8 @@ export default function HRWorkflowTab() {
                 <button
                   key={tab}
                   onClick={() => setEditorTab(tab)}
-                  className={`flex-1 text-center pb-[4px] text-[8.5px] font-bold transition-colors relative ${
-                    editorTab === tab ? 'text-[#172762]' : 'text-[#506083] hover:text-[#172762]'
-                  }`}
+                  className={`flex-1 text-center pb-[4px] text-[8.5px] font-semibold transition-colors relative ${editorTab === tab ? 'text-[#172762]' : 'text-[#506083] hover:text-[#172762]'
+                    }`}
                 >
                   {tab}
                   {editorTab === tab && (
@@ -226,7 +225,7 @@ export default function HRWorkflowTab() {
                 <p>Dear {"{{candidate_name}}"},</p>
                 <p>Congratulations! You have been shortlisted for the position of &quot;{"{{job_title}}"}&quot; at Vaidhyashala.</p>
                 <p>Our HR team will shortly share the next steps and interview details with you.</p>
-                <p className="pt-[4px]">Best regards,<br/>Vaidhyashala Team</p>
+                <p className="pt-[4px]">Best regards,<br />Vaidhyashala Team</p>
               </div>
             </div>
           </div>
@@ -238,7 +237,7 @@ export default function HRWorkflowTab() {
                 <Eye size={12} />
               </div>
               <div>
-                <h3 className="text-[10px] font-bold text-[#172762]">Live Preview</h3>
+                <h3 className="text-[10px] font-semibold text-[#172762]">Live Preview</h3>
                 <p className="text-[7.5px] font-semibold text-[#506083] mt-[1px]">See how the message will look to candidates.</p>
               </div>
             </div>
@@ -248,9 +247,8 @@ export default function HRWorkflowTab() {
                 <button
                   key={tab}
                   onClick={() => setPreviewTab(tab)}
-                  className={`flex-1 text-center pb-[4px] text-[8.5px] font-bold transition-colors relative ${
-                    previewTab === tab ? 'text-[#172762]' : 'text-[#506083] hover:text-[#172762]'
-                  }`}
+                  className={`flex-1 text-center pb-[4px] text-[8.5px] font-semibold transition-colors relative ${previewTab === tab ? 'text-[#172762]' : 'text-[#506083] hover:text-[#172762]'
+                    }`}
                 >
                   {tab}
                   {previewTab === tab && (
@@ -266,10 +264,10 @@ export default function HRWorkflowTab() {
               </div>
               <div className="flex-1 flex flex-col justify-center">
                 <h3 className="text-[12px] font-black text-[#148943] mb-[4px]">Great News!</h3>
-                <p className="text-[8.5px] font-medium text-[#172762] leading-tight mb-[4px]">You have been shortlisted for the position of <span className="font-bold">&quot;Business Development Executive&quot;</span> at <span className="font-bold">Vaidhyashala</span>.</p>
+                <p className="text-[8.5px] font-medium text-[#172762] leading-tight mb-[4px]">You have been shortlisted for the position of <span className="font-semibold">&quot;Business Development Executive&quot;</span> at <span className="font-semibold">Vaidhyashala</span>.</p>
                 <p className="text-[8.5px] font-medium text-[#506083] leading-tight mb-[8px]">Our HR team will shortly share the next steps and interview details with you.</p>
                 <div>
-                  <button className="bg-[#148943] text-white px-[12px] py-[6px] rounded-[4px] text-[9px] font-bold flex items-center gap-[4px]">
+                  <button className="bg-[#148943] text-white px-[12px] py-[6px] rounded-[4px] text-[9px] font-semibold flex items-center gap-[4px]">
                     ← Back to Career Page
                   </button>
                 </div>

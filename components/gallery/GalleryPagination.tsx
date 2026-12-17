@@ -31,7 +31,7 @@ export default function GalleryPagination({
     <div className="mt-[12px] flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[6px] text-[8px]">
       <div className="flex items-center gap-2">
         <span className="font-semibold text-[#2563eb]">
-          Total Photos: <strong className="font-bold text-[#1d4ed8]">{totalCount}</strong>
+          Total Photos: <strong className="font-semibold text-[#1d4ed8]">{totalCount}</strong>
         </span>
         <span className="text-[7.5px] text-[#8a92a0]">
           (Showing {totalCount === 0 ? 0 : (currentPage - 1) * pageSize + 1}–
@@ -55,11 +55,10 @@ export default function GalleryPagination({
             key={pageNum}
             type="button"
             onClick={() => onPageChange(pageNum)}
-            className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-bold transition ${
-              currentPage === pageNum
+            className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-semibold transition ${currentPage === pageNum
                 ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs"
                 : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-            }`}
+              }`}
           >
             {pageNum}
           </button>

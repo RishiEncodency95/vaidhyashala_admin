@@ -499,575 +499,571 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
 
   return (
     <ManagerStoreContext.Provider value={store}>
-    <div className="min-h-[calc(100vh-100px)] w-full bg-white">
-      <div className="flex min-w-0 flex-col px-[18px] pb-[16px] pt-[14px] text-[#0f172a]">
-        {/* ── Header: title and subtitle over a navy rule, as in the Design House admin ── */}
-        <div className="mb-[12px] flex flex-wrap items-end justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
-          <div className="flex min-w-0 items-center gap-[10px]">
-            <div className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[10px] bg-gradient-to-br from-[#0A2B5E] to-[#134698] text-white shadow-[0_6px_14px_-4px_rgba(10,43,94,0.45)] ring-2 ring-[#fd6e15]/40">
-              <Bot className="h-[19px] w-[19px]" />
-            </div>
-            <div className="min-w-0">
-              <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">Chatbot Manager</h1>
-              <p className="mt-0.5 min-w-0 truncate text-[12.2px] font-medium text-[#6c7587]">
-                {tab === "AI Knowledge & Answers" ? "Control Vidya’s knowledge and responses" : "Control buttons, answers and the visitor journey"}
-              </p>
-            </div>
-            <span
-              title={initial.ai.configured ? `Replies come from OpenAI (${initial.ai.model}); the key is set in the backend .env` : "OPENAI_API_KEY is missing in the backend .env — the chatbot cannot reply"}
-              className={`inline-flex shrink-0 items-center gap-[6px] whitespace-nowrap rounded-[5px] border px-[9px] py-[3px] text-[11.2px] font-bold shadow-xs ${
-                initial.ai.configured ? "border-[#cfe9d6] bg-[#eefaf1] text-[#15803d]" : "border-[#f3c2c2] bg-[#fdf2f2] text-[#dc2626]"
-              }`}
-            >
-              <Eye className="h-[13px] w-[13px]" /> {initial.ai.configured ? `AI connected • ${initial.ai.model}` : "AI key missing"}
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-[8px]">
-            {published.pending && (
-              <span className="inline-flex h-[30px] items-center gap-[7px] whitespace-nowrap rounded-[6px] border border-[#fde68a] bg-[#fef3c7] px-[10px] text-[11.2px] font-bold text-[#b45309]">
-                <span className="h-[8px] w-[8px] rounded-full bg-[#f59e0b]" /> Draft changes
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={() => setPreviewOpen(true)}
-              className={outlineBtn}
-            >
-              <Eye className="h-[13px] w-[13px]" /> Preview
-            </button>
-            <button
-              type="button"
-              onClick={saveAll}
-              className={outlineBtn}
-            >
-              <Save className="h-[13px] w-[13px]" /> Save Draft
-            </button>
-            <button
-              type="button"
-              onClick={() => setPublishTab("publish")}
-              className={navyBtn}
-            >
-              <CloudUpload className="h-[13px] w-[13px]" /> Publish Changes
-            </button>
-          </div>
-        </div>
-
-        <DeleteButtonModal button={deleteTarget} onClose={closeDelete} onConfirm={deleteButton} />
-        {previewOpen && <PreviewChatModal open buttons={buttons.map((b) => (b.id === draft.id ? draft : b))} hindi={HINDI} onClose={closePreview} />}
-        <ConfirmDialog confirm={confirm} onClose={closeConfirm} />
-        <ToastBar key={toast?.id} toast={toast} onDone={closeToast} />
-
-        <PublishModal
-          tab={publishTab}
-          onTabChange={setPublishTab}
-          onClose={() => setPublishTab(null)}
-          versions={versions}
-          hasDraft={published.pending}
-          changes={changes}
-          publishing={publishing}
-          onPublish={publish}
-          onRestore={(version) =>
-            chatbotManagerApi
-              .restore(version.minor)
-              .then(() => {
-                notify(`v1.${version.minor} restored as the draft`);
-                // Every tab starts again from the restored draft
-                onReload();
-              })
-              .catch((e: Error) => notify(e.message || "Could not restore this version.", { tone: "error" }))
-          }
-        />
-
-        {/* ── Tabs ── */}
-        <div className="flex flex-wrap items-end gap-[4px] border-b border-[#e8e5df]">
-          {TABS.map(({ label: name, icon: Icon }) => (
-            <button
-              key={name}
-              type="button"
-              onClick={() => setTab(name)}
-              className={`-mb-px flex items-center gap-[7px] border-b-[2px] px-[12px] pb-[8px] pt-[4px] text-[12.2px] font-semibold transition ${
-                tab === name ? "border-[#fd6e15] text-[#0A2B5E]" : "border-transparent text-[#68758d] hover:text-[#0A2B5E]"
-              }`}
-            >
-              <Icon className="h-[15px] w-[15px]" /> {name}
-            </button>
-          ))}
-        </div>
-
-        {/* Tab panels: only the open one is shown (the others stay mounted, keeping their edits) */}
-        <div className="mt-[12px] grid">
-          <div {...panelProps("Buttons & Flows")} className={`${panelClass("Buttons & Flows")} grid grid-cols-1 gap-[14px] xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]`}>
-            {/* ── Left: menu + editor ── */}
-            <div className="rounded-[7px] border border-[#e8e5df] bg-white px-[16px] pb-[10px] pt-[8px] shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(27,31,35,0.15)]">
-              <div className={`${cardHead} -mx-[16px] -mt-[8px]`}>
-                <CardTitle icon={Workflow} title="Welcome Menu" sub={`${activeButtons.length} active button${activeButtons.length === 1 ? "" : "s"}`} />
-                <button
-                  type="button"
-                  onClick={addButton}
-                  className="inline-flex h-[32px] items-center gap-[9px] rounded-[7px] border border-[#9db4d6] bg-white px-[18px] text-[12.2px] font-medium text-[#0A2B5E] transition hover:bg-[#f4f7fb]"
-                >
-                  <Plus className="h-[18px] w-[18px]" /> Add Button
-                </button>
+      <div className="min-h-[calc(100vh-100px)] w-full bg-white">
+        <div className="flex min-w-0 flex-col px-[18px] pb-[16px] pt-[14px] text-[#0f172a]">
+          {/* ── Header: title and subtitle over a navy rule, as in the Design House admin ── */}
+          <div className="mb-[12px] flex flex-wrap items-end justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
+            <div className="flex min-w-0 items-center gap-[10px]">
+              <div className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[10px] bg-gradient-to-br from-[#0A2B5E] to-[#134698] text-white shadow-[0_6px_14px_-4px_rgba(10,43,94,0.45)] ring-2 ring-[#fd6e15]/40">
+                <Bot className="h-[19px] w-[19px]" />
               </div>
-
-              {/* Buttons table */}
-              <div className="mt-[10px] overflow-hidden rounded-[8px] border border-[#eef0f2]">
-                <div className="grid h-[34px] grid-cols-[37px_50px_180px_152px_145px_120px_1fr] items-center bg-[#0A2B5E] px-[8px] text-[11.2px] font-bold uppercase tracking-wide text-white">
-                  <span />
-                  <span>Order</span>
-                  <span>Button Label</span>
-                  <span>Action</span>
-                  <span>Next Step</span>
-                  <span>Status</span>
-                  <span className="text-center">Actions</span>
-                </div>
-                {buttons.map((b, i) => (
-                  <div
-                    key={b.id}
-                    {...drag.row(b.id)}
-                    onClick={() => select(b)}
-                    className={`${drag.rowClass(b.id)} grid h-[45px] cursor-pointer grid-cols-[37px_50px_180px_152px_145px_120px_1fr] items-center border-t border-[#eef0f2] px-[8px] text-[12.2px] transition ${
-                      selectedId === b.id ? "bg-[#eef3fb]" : "hover:bg-[#f8faf9]"
-                    }`}
-                  >
-                    <DragHandle props={drag.handle(b.id, b.label)} className="h-[28px] w-[22px]" />
-                    <span className="text-[#0f172a]">{i + 1}</span>
-                    <span className="truncate pr-[10px] text-[#0f172a]">{b.label}</span>
-                    <span onClick={(e) => e.stopPropagation()} className="pr-[18px]">
-                      <ActionSelect
-                        value={b.action}
-                        onChange={(action) => {
-                          const next = withAction(b.id === draft.id ? draft : b, action);
-                          update(b.id, { action, target: next.target, options: next.options });
-                        }}
-                      />
-                    </span>
-                    {/* Next Step: click to rename (Enter / Esc / click away to finish) */}
-                    {editingStep === b.id ? (
-                      <input
-                        autoFocus
-                        defaultValue={b.nextStep}
-                        onClick={(e) => e.stopPropagation()}
-                        onBlur={(e) => {
-                          const v = e.target.value.trim();
-                          if (v && v !== b.nextStep) update(b.id, { nextStep: v });
-                          setEditingStep(null);
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") e.currentTarget.blur();
-                          if (e.key === "Escape") setEditingStep(null);
-                        }}
-                        maxLength={30}
-                        aria-label={`Next step for ${b.label}`}
-                        className="mr-[10px] h-[30px] min-w-0 rounded-[6px] border border-[#9db4d6] px-[8px] text-[12.2px] outline-none"
-                      />
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setEditingStep(b.id);
-                        }}
-                        title="Click to rename this step"
-                        className="truncate pr-[10px] text-left text-[12.2px] text-[#0f172a] decoration-dotted underline-offset-4 hover:underline"
-                      >
-                        {b.nextStep}
-                      </button>
-                    )}
-                    <span onClick={(e) => e.stopPropagation()}>
-                      <Toggle on={b.active} onChange={() => update(b.id, { active: !b.active })} label={`${b.label} status`} />
-                    </span>
-                    <span className="flex justify-center gap-[6px]">
-                      <button
-                        type="button"
-                        onClick={() => select(b)}
-                        aria-label={`Edit ${b.label}`}
-                        title="Edit"
-                        className="grid h-[32px] w-[34px] place-items-center rounded-[7px] border border-[#dfe3e8] bg-white text-[#0f172a] transition hover:border-[#0A2B5E] hover:text-[#0A2B5E]"
-                      >
-                        <Pencil className="h-[16px] w-[16px]" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setDeleteId(b.id);
-                        }}
-                        disabled={buttons.length === 1}
-                        aria-label={`Delete ${b.label}`}
-                        title={buttons.length === 1 ? "The menu needs at least one button" : "Delete"}
-                        className="grid h-[32px] w-[34px] place-items-center rounded-[7px] border border-[#dfe3e8] bg-white text-[#dc2626] transition hover:border-[#dc2626] hover:bg-[#fdf2f2] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#dfe3e8] disabled:hover:bg-white"
-                      >
-                        <Trash2 className="h-[16px] w-[16px]" />
-                      </button>
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Editor */}
-              <div className="mt-[8px] rounded-[10px] border border-[#eef0f2] px-[14px] pb-[6px] pt-[7px]">
-                <p className="text-[13.2px] font-bold leading-tight text-[#0A2B5E]">Edit Button: {draft.label || "Untitled"}</p>
-                <div className="mt-[5px] grid grid-cols-2 gap-x-[24px] gap-y-[5px]">
-                  <label>
-                    <span className={editLabel}>
-                      Button Label <span className="text-[#dc2626]">*</span>
-                    </span>
-                    <input value={draft.label} onChange={(e) => setDraft({ ...draft, label: e.target.value })} maxLength={30} aria-invalid={showErrors && !draft.label.trim()} className={`${editInput} ${showErrors && !draft.label.trim() ? "!border-[#dc2626]" : ""}`} />
-                  </label>
-                  <label>
-                    <span className={editLabel}>Hindi Label</span>
-                    <input value={draft.hindi} onChange={(e) => setDraft({ ...draft, hindi: e.target.value })} maxLength={30} className={editInput} />
-                  </label>
-                  <div>
-                    <span className={editLabel}>
-                      Action <span className="text-[#dc2626]">*</span>
-                    </span>
-                    <ActionSelect value={draft.action} onChange={(action) => setDraft(withAction(draft, action))} className="[&_select]:h-[32px] [&_select]:text-[12.2px]" />
-                  </div>
-                  <label className="row-span-1">
-                    <span className={editLabel}>
-                      Reply Message <span className="text-[#dc2626]">*</span>
-                    </span>
-                    <textarea
-                      value={draft.reply}
-                      onChange={(e) => setDraft({ ...draft, reply: e.target.value })}
-                      rows={2}
-                      maxLength={300}
-                      aria-invalid={showErrors && !draft.reply.trim()}
-                      className={`h-[40px] w-full resize-y rounded-[7px] border ${showErrors && !draft.reply.trim() ? "border-[#dc2626]" : "border-[#dfe3e8]"} bg-white px-[12px] py-[4px] text-[12.2px] leading-snug text-[#0f172a] outline-none transition focus:border-[#0A2B5E] focus:ring-2 focus:ring-[#0A2B5E]/15`}
-                    />
-                  </label>
-                </div>
-
-                <p className="mt-[5px] text-[12.2px] font-medium text-[#0f172a]">
-                  {draft.action === "Open Link" ? "Link URL" : draft.action === "Open Form" ? "Form to Open" : draft.action === "Talk to Team" ? "Hand Over To" : "Next Options"}
+              <div className="min-w-0">
+                <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">Chatbot Manager</h1>
+                <p className="mt-0.5 min-w-0 truncate text-[12.2px] font-medium text-[#6c7587]">
+                  {tab === "AI Knowledge & Answers" ? "Control Vidya’s knowledge and responses" : "Control buttons, answers and the visitor journey"}
                 </p>
-                <div className="mt-[3px] flex h-[30px] items-center gap-[16px]">
-                  {draft.action === "Open Link" ? (
-                    <input
-                      value={draft.target}
-                      onChange={(e) => setDraft({ ...draft, target: e.target.value })}
-                      maxLength={200}
-                      placeholder="e.g. vaidhyashala.com/book-consultation"
-                      aria-label="Link URL"
-                      aria-invalid={showErrors && !!problem && problem.includes("link")}
-                      className={`${editInput} !h-[30px] ${showErrors && problem.includes("link") ? "!border-[#dc2626]" : ""}`}
-                    />
-                  ) : draft.action === "Open Form" || draft.action === "Talk to Team" ? (
-                    <label className="relative block w-[300px]">
-                      <select
-                        value={draft.target}
-                        onChange={(e) => setDraft({ ...draft, target: e.target.value })}
-                        aria-label={draft.action === "Open Form" ? "Form to open" : "Team"}
-                        className={`${selectClass} !h-[30px] !text-[12.2px]`}
-                      >
-                        {(draft.action === "Open Form" ? FORM_TARGETS : TEAM_TARGETS).map((o) => (
-                          <option key={o} value={o}>
-                            {o}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-[13px] top-1/2 h-[16px] w-[16px] -translate-y-1/2 text-[#0f172a]" />
-                    </label>
-                  ) : draft.action === "Show Answer" ? (
-                    <span className="text-[12.2px] text-[#64748b]">No options — this button shows an answer.</span>
-                  ) : draft.options.length === 0 ? (
-                    <span className={`text-[12.2px] ${showErrors ? "text-[#dc2626]" : "text-[#64748b]"}`}>No options yet — add at least one for visitors to choose.</span>
-                  ) : (
-                    draft.options.map((o, idx) => (
-                      <span
-                        key={idx}
-                        className={`flex h-[30px] min-w-0 flex-1 items-center rounded-[7px] border bg-white ${showErrors && !o.trim() ? "border-[#dc2626]" : "border-[#dfe3e8]"}`}
-                      >
-                        <input
-                          value={o}
-                          onChange={(e) => setDraft({ ...draft, options: draft.options.map((x, j) => (j === idx ? e.target.value : x)) })}
-                          maxLength={30}
-                          aria-label={`Option ${idx + 1}`}
-                          className="h-full min-w-0 flex-1 rounded-l-[7px] bg-transparent px-[12px] text-[12.2px] text-[#0f172a] outline-none"
+              </div>
+              <span
+                title={initial.ai.configured ? `Replies come from OpenAI (${initial.ai.model}); the key is set in the backend .env` : "OPENAI_API_KEY is missing in the backend .env — the chatbot cannot reply"}
+                className={`inline-flex shrink-0 items-center gap-[6px] whitespace-nowrap rounded-[5px] border px-[9px] py-[3px] text-[11.2px] font-semibold shadow-xs ${initial.ai.configured ? "border-[#cfe9d6] bg-[#eefaf1] text-[#15803d]" : "border-[#f3c2c2] bg-[#fdf2f2] text-[#dc2626]"
+                  }`}
+              >
+                <Eye className="h-[13px] w-[13px]" /> {initial.ai.configured ? `AI connected • ${initial.ai.model}` : "AI key missing"}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-[8px]">
+              {published.pending && (
+                <span className="inline-flex h-[30px] items-center gap-[7px] whitespace-nowrap rounded-[6px] border border-[#fde68a] bg-[#fef3c7] px-[10px] text-[11.2px] font-semibold text-[#b45309]">
+                  <span className="h-[8px] w-[8px] rounded-full bg-[#f59e0b]" /> Draft changes
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => setPreviewOpen(true)}
+                className={outlineBtn}
+              >
+                <Eye className="h-[13px] w-[13px]" /> Preview
+              </button>
+              <button
+                type="button"
+                onClick={saveAll}
+                className={outlineBtn}
+              >
+                <Save className="h-[13px] w-[13px]" /> Save Draft
+              </button>
+              <button
+                type="button"
+                onClick={() => setPublishTab("publish")}
+                className={navyBtn}
+              >
+                <CloudUpload className="h-[13px] w-[13px]" /> Publish Changes
+              </button>
+            </div>
+          </div>
+
+          <DeleteButtonModal button={deleteTarget} onClose={closeDelete} onConfirm={deleteButton} />
+          {previewOpen && <PreviewChatModal open buttons={buttons.map((b) => (b.id === draft.id ? draft : b))} hindi={HINDI} onClose={closePreview} />}
+          <ConfirmDialog confirm={confirm} onClose={closeConfirm} />
+          <ToastBar key={toast?.id} toast={toast} onDone={closeToast} />
+
+          <PublishModal
+            tab={publishTab}
+            onTabChange={setPublishTab}
+            onClose={() => setPublishTab(null)}
+            versions={versions}
+            hasDraft={published.pending}
+            changes={changes}
+            publishing={publishing}
+            onPublish={publish}
+            onRestore={(version) =>
+              chatbotManagerApi
+                .restore(version.minor)
+                .then(() => {
+                  notify(`v1.${version.minor} restored as the draft`);
+                  // Every tab starts again from the restored draft
+                  onReload();
+                })
+                .catch((e: Error) => notify(e.message || "Could not restore this version.", { tone: "error" }))
+            }
+          />
+
+          {/* ── Tabs ── */}
+          <div className="flex flex-wrap items-end gap-[4px] border-b border-[#e8e5df]">
+            {TABS.map(({ label: name, icon: Icon }) => (
+              <button
+                key={name}
+                type="button"
+                onClick={() => setTab(name)}
+                className={`-mb-px flex items-center gap-[7px] border-b-[2px] px-[12px] pb-[8px] pt-[4px] text-[12.2px] font-semibold transition ${tab === name ? "border-[#fd6e15] text-[#0A2B5E]" : "border-transparent text-[#68758d] hover:text-[#0A2B5E]"
+                  }`}
+              >
+                <Icon className="h-[15px] w-[15px]" /> {name}
+              </button>
+            ))}
+          </div>
+
+          {/* Tab panels: only the open one is shown (the others stay mounted, keeping their edits) */}
+          <div className="mt-[12px] grid">
+            <div {...panelProps("Buttons & Flows")} className={`${panelClass("Buttons & Flows")} grid grid-cols-1 gap-[14px] xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]`}>
+              {/* ── Left: menu + editor ── */}
+              <div className="rounded-[7px] border border-[#e8e5df] bg-white px-[16px] pb-[10px] pt-[8px] shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(27,31,35,0.15)]">
+                <div className={`${cardHead} -mx-[16px] -mt-[8px]`}>
+                  <CardTitle icon={Workflow} title="Welcome Menu" sub={`${activeButtons.length} active button${activeButtons.length === 1 ? "" : "s"}`} />
+                  <button
+                    type="button"
+                    onClick={addButton}
+                    className="inline-flex h-[32px] items-center gap-[9px] rounded-[7px] border border-[#9db4d6] bg-white px-[18px] text-[12.2px] font-medium text-[#0A2B5E] transition hover:bg-[#f4f7fb]"
+                  >
+                    <Plus className="h-[18px] w-[18px]" /> Add Button
+                  </button>
+                </div>
+
+                {/* Buttons table */}
+                <div className="mt-[10px] overflow-hidden rounded-[8px] border border-[#eef0f2]">
+                  <div className="grid h-[34px] grid-cols-[37px_50px_180px_152px_145px_120px_1fr] items-center bg-[#0A2B5E] px-[8px] text-[11.2px] font-semibold uppercase tracking-wide text-white">
+                    <span />
+                    <span>Order</span>
+                    <span>Button Label</span>
+                    <span>Action</span>
+                    <span>Next Step</span>
+                    <span>Status</span>
+                    <span className="text-center">Actions</span>
+                  </div>
+                  {buttons.map((b, i) => (
+                    <div
+                      key={b.id}
+                      {...drag.row(b.id)}
+                      onClick={() => select(b)}
+                      className={`${drag.rowClass(b.id)} grid h-[45px] cursor-pointer grid-cols-[37px_50px_180px_152px_145px_120px_1fr] items-center border-t border-[#eef0f2] px-[8px] text-[12.2px] transition ${selectedId === b.id ? "bg-[#eef3fb]" : "hover:bg-[#f8faf9]"
+                        }`}
+                    >
+                      <DragHandle props={drag.handle(b.id, b.label)} className="h-[28px] w-[22px]" />
+                      <span className="text-[#0f172a]">{i + 1}</span>
+                      <span className="truncate pr-[10px] text-[#0f172a]">{b.label}</span>
+                      <span onClick={(e) => e.stopPropagation()} className="pr-[18px]">
+                        <ActionSelect
+                          value={b.action}
+                          onChange={(action) => {
+                            const next = withAction(b.id === draft.id ? draft : b, action);
+                            update(b.id, { action, target: next.target, options: next.options });
+                          }}
                         />
+                      </span>
+                      {/* Next Step: click to rename (Enter / Esc / click away to finish) */}
+                      {editingStep === b.id ? (
+                        <input
+                          autoFocus
+                          defaultValue={b.nextStep}
+                          onClick={(e) => e.stopPropagation()}
+                          onBlur={(e) => {
+                            const v = e.target.value.trim();
+                            if (v && v !== b.nextStep) update(b.id, { nextStep: v });
+                            setEditingStep(null);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") e.currentTarget.blur();
+                            if (e.key === "Escape") setEditingStep(null);
+                          }}
+                          maxLength={30}
+                          aria-label={`Next step for ${b.label}`}
+                          className="mr-[10px] h-[30px] min-w-0 rounded-[6px] border border-[#9db4d6] px-[8px] text-[12.2px] outline-none"
+                        />
+                      ) : (
                         <button
                           type="button"
-                          onClick={(e) => e.currentTarget.parentElement?.querySelector("input")?.select()}
-                          aria-label={`Edit option ${idx + 1}`}
-                          className="grid h-full w-[30px] shrink-0 place-items-center border-l border-[#dfe3e8] text-[#0f172a] hover:text-[#0A2B5E]"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setEditingStep(b.id);
+                          }}
+                          title="Click to rename this step"
+                          className="truncate pr-[10px] text-left text-[12.2px] text-[#0f172a] decoration-dotted underline-offset-4 hover:underline"
                         >
-                          <Pencil className="h-[14px] w-[14px]" />
+                          {b.nextStep}
+                        </button>
+                      )}
+                      <span onClick={(e) => e.stopPropagation()}>
+                        <Toggle on={b.active} onChange={() => update(b.id, { active: !b.active })} label={`${b.label} status`} />
+                      </span>
+                      <span className="flex justify-center gap-[6px]">
+                        <button
+                          type="button"
+                          onClick={() => select(b)}
+                          aria-label={`Edit ${b.label}`}
+                          title="Edit"
+                          className="grid h-[32px] w-[34px] place-items-center rounded-[7px] border border-[#dfe3e8] bg-white text-[#0f172a] transition hover:border-[#0A2B5E] hover:text-[#0A2B5E]"
+                        >
+                          <Pencil className="h-[16px] w-[16px]" />
                         </button>
                         <button
                           type="button"
-                          onClick={() => setDraft({ ...draft, options: draft.options.filter((_, j) => j !== idx) })}
-                          aria-label={`Remove option ${idx + 1}`}
-                          title="Remove option"
-                          className="grid h-full w-[28px] shrink-0 place-items-center rounded-r-[7px] border-l border-[#dfe3e8] text-[#64748b] hover:bg-[#fdf2f2] hover:text-[#dc2626]"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setDeleteId(b.id);
+                          }}
+                          disabled={buttons.length === 1}
+                          aria-label={`Delete ${b.label}`}
+                          title={buttons.length === 1 ? "The menu needs at least one button" : "Delete"}
+                          className="grid h-[32px] w-[34px] place-items-center rounded-[7px] border border-[#dfe3e8] bg-white text-[#dc2626] transition hover:border-[#dc2626] hover:bg-[#fdf2f2] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#dfe3e8] disabled:hover:bg-white"
                         >
-                          <X className="h-[14px] w-[14px]" />
+                          <Trash2 className="h-[16px] w-[16px]" />
                         </button>
                       </span>
-                    ))
-                  )}
-                </div>
-
-                <div className="mt-[6px] flex items-end justify-between">
-                  <div>
-                    <button
-                      type="button"
-                      onClick={() => setDraft({ ...draft, options: [...draft.options, "New Option"] })}
-                      disabled={draft.action !== "Show Options" || draft.options.length >= 4}
-                      title={draft.action !== "Show Options" ? "Options are used with the “Show Options” action" : draft.options.length >= 4 ? "Up to 4 options" : undefined}
-                      className="inline-flex h-[31px] items-center gap-[8px] rounded-[7px] border border-[#9db4d6] bg-white px-[14px] text-[12.2px] font-medium text-[#0A2B5E] transition hover:bg-[#f4f7fb] disabled:opacity-50"
-                    >
-                      <Plus className="h-[16px] w-[16px]" /> Add Option
-                    </button>
-                    <p className="mt-[4px] flex items-center gap-[10px] text-[11.2px] text-[#64748b]">
-                      <Info className="h-[16px] w-[16px]" /> Button changes go live only after publishing.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-[12px] pb-[4px]">
-                    <button
-                      type="button"
-                      onClick={() => setDeleteId(draft.id)}
-                      disabled={buttons.length === 1}
-                      title={buttons.length === 1 ? "The menu needs at least one button" : undefined}
-                      className="inline-flex h-[32px] items-center gap-[7px] rounded-[7px] border border-[#f3a5a5] bg-white px-[14px] text-[12.2px] font-medium text-[#dc2626] transition hover:bg-[#fdf2f2] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white"
-                    >
-                      <Trash2 className="h-[15px] w-[15px]" /> Delete
-                    </button>
-                    <button
-                      type="button"
-                      onClick={cancelDraft}
-                      className="h-[32px] rounded-[7px] border border-[#d6dae0] bg-white px-[20px] text-[12.2px] font-medium text-[#0f172a] transition hover:border-[#0A2B5E]"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="button"
-                      onClick={saveDraft}
-                      className="h-[32px] rounded-[7px] bg-[#0A2B5E] px-[26px] text-[12.2px] font-medium text-white shadow-sm transition hover:bg-[#081f45] disabled:opacity-60"
-                    >
-                      Save Button
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* ── Right: visitor preview ──
-                h-0 + min-h-full: as tall as the row (set by the editor on the left), never taller —
-                a long conversation scrolls inside the chat instead of stretching the page */}
-            <div className="flex h-0 min-h-full flex-col rounded-[7px] border border-[#e8e5df] bg-white px-[16px] pb-[10px] pt-[10px] shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(27,31,35,0.15)]">
-              <div className={`${cardHead} -mx-[16px] -mt-[10px]`}>
-                <CardTitle icon={Eye} title="Visitor Preview" sub="Preview of draft changes" />
-                <div className="flex overflow-hidden rounded-[7px] border border-[#dfe3e8]">
-                  {(["en", "hi"] as const).map((l) => (
-                    <button
-                      key={l}
-                      type="button"
-                      onClick={() => {
-                        setLang(l);
-                        setPreview(null);
-                      }}
-                      aria-pressed={lang === l}
-                      className={`h-[32px] px-[16px] text-[12.2px] transition ${
-                        lang === l ? "border border-[#9db4d6] bg-[#eef3fb] font-medium text-[#0A2B5E]" : "text-[#334155] hover:bg-[#f8faf9]"
-                      }`}
-                    >
-                      {l === "en" ? "English" : "हिंदी"}
-                    </button>
+                    </div>
                   ))}
                 </div>
-              </div>
 
-              <div className="mt-[10px] flex min-h-0 flex-1 flex-col overflow-hidden rounded-[20px] border border-[#e3e9f3] bg-[#f4f7fb] shadow-[0_18px_50px_rgba(10,30,74,0.16)]">
-                {/* Chat header (as on the website: navy with a gold line) */}
-                <div className="flex h-[66px] shrink-0 items-center gap-[12px] bg-gradient-to-r from-[#0A2050] via-[#0F2F6B] to-[#134698] border-b-[3px] border-[#fd6e15] px-[16px] text-white">
-                  <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full bg-white p-[6px] ring-2 ring-[#fd6e15]/70">
-                    <Image src={LOGO} alt="Vidya" width={64} height={64} className="h-[32px] w-[36px] object-contain" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[15.2px] font-semibold leading-tight">Vidya</p>
-                    <p className="mt-[2px] text-[12.2px] text-white/90">Vaidhyashala Assistant</p>
-                  </div>
-                  <Minus className="h-[22px] w-[22px]" />
-                  <button type="button" onClick={() => setPreview(null)} aria-label="Restart preview" title="Restart preview" className="ml-[16px] rounded-full transition hover:bg-white/10">
-                    <X className="h-[22px] w-[22px]" />
-                  </button>
-                </div>
-
-                {/* Messages: the opening view until the visitor clicks or types, then the conversation */}
-                <div ref={previewListRef} className="flex min-h-0 flex-1 flex-col gap-[4px] overflow-y-auto px-[12px] pb-[8px] pt-[12px]">
-                  {preview === null ? (
-                  <>
-                  <div className="flex items-start gap-[12px]">
-                    <BotAvatar />
+                {/* Editor */}
+                <div className="mt-[8px] rounded-[10px] border border-[#eef0f2] px-[14px] pb-[6px] pt-[7px]">
+                  <p className="text-[13.2px] font-semibold leading-tight text-[#0A2B5E]">Edit Button: {draft.label || "Untitled"}</p>
+                  <div className="mt-[5px] grid grid-cols-2 gap-x-[24px] gap-y-[5px]">
+                    <label>
+                      <span className={editLabel}>
+                        Button Label <span className="text-[#dc2626]">*</span>
+                      </span>
+                      <input value={draft.label} onChange={(e) => setDraft({ ...draft, label: e.target.value })} maxLength={30} aria-invalid={showErrors && !draft.label.trim()} className={`${editInput} ${showErrors && !draft.label.trim() ? "!border-[#dc2626]" : ""}`} />
+                    </label>
+                    <label>
+                      <span className={editLabel}>Hindi Label</span>
+                      <input value={draft.hindi} onChange={(e) => setDraft({ ...draft, hindi: e.target.value })} maxLength={30} className={editInput} />
+                    </label>
                     <div>
-                      <div className="rounded-[16px] rounded-tl-[6px] bg-white text-[#1f2d44] shadow-[0_1px_3px_rgba(10,30,74,0.10)] px-[13px] py-[8px] text-[12.2px] leading-snug">
-                        {lang === "hi" ? "नमस्ते 🙏" : "Namaste 🙏"}
-                        <br />
-                        {lang === "hi" ? "मैं विद्या हूँ। बताइए, मैं आपकी क्या मदद कर सकती हूँ?" : "I’m Vidya, Vaidhyashala’s assistant. How can I help you today?"}
-                      </div>
-                      <p className="mt-[4px] text-[11.2px] text-[#64748b]">11:30 AM</p>
+                      <span className={editLabel}>
+                        Action <span className="text-[#dc2626]">*</span>
+                      </span>
+                      <ActionSelect value={draft.action} onChange={(action) => setDraft(withAction(draft, action))} className="[&_select]:h-[32px] [&_select]:text-[12.2px]" />
+                    </div>
+                    <label className="row-span-1">
+                      <span className={editLabel}>
+                        Reply Message <span className="text-[#dc2626]">*</span>
+                      </span>
+                      <textarea
+                        value={draft.reply}
+                        onChange={(e) => setDraft({ ...draft, reply: e.target.value })}
+                        rows={2}
+                        maxLength={300}
+                        aria-invalid={showErrors && !draft.reply.trim()}
+                        className={`h-[40px] w-full resize-y rounded-[7px] border ${showErrors && !draft.reply.trim() ? "border-[#dc2626]" : "border-[#dfe3e8]"} bg-white px-[12px] py-[4px] text-[12.2px] leading-snug text-[#0f172a] outline-none transition focus:border-[#0A2B5E] focus:ring-2 focus:ring-[#0A2B5E]/15`}
+                      />
+                    </label>
+                  </div>
+
+                  <p className="mt-[5px] text-[12.2px] font-medium text-[#0f172a]">
+                    {draft.action === "Open Link" ? "Link URL" : draft.action === "Open Form" ? "Form to Open" : draft.action === "Talk to Team" ? "Hand Over To" : "Next Options"}
+                  </p>
+                  <div className="mt-[3px] flex h-[30px] items-center gap-[16px]">
+                    {draft.action === "Open Link" ? (
+                      <input
+                        value={draft.target}
+                        onChange={(e) => setDraft({ ...draft, target: e.target.value })}
+                        maxLength={200}
+                        placeholder="e.g. vaidhyashala.com/book-consultation"
+                        aria-label="Link URL"
+                        aria-invalid={showErrors && !!problem && problem.includes("link")}
+                        className={`${editInput} !h-[30px] ${showErrors && problem.includes("link") ? "!border-[#dc2626]" : ""}`}
+                      />
+                    ) : draft.action === "Open Form" || draft.action === "Talk to Team" ? (
+                      <label className="relative block w-[300px]">
+                        <select
+                          value={draft.target}
+                          onChange={(e) => setDraft({ ...draft, target: e.target.value })}
+                          aria-label={draft.action === "Open Form" ? "Form to open" : "Team"}
+                          className={`${selectClass} !h-[30px] !text-[12.2px]`}
+                        >
+                          {(draft.action === "Open Form" ? FORM_TARGETS : TEAM_TARGETS).map((o) => (
+                            <option key={o} value={o}>
+                              {o}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown className="pointer-events-none absolute right-[13px] top-1/2 h-[16px] w-[16px] -translate-y-1/2 text-[#0f172a]" />
+                      </label>
+                    ) : draft.action === "Show Answer" ? (
+                      <span className="text-[12.2px] text-[#64748b]">No options — this button shows an answer.</span>
+                    ) : draft.options.length === 0 ? (
+                      <span className={`text-[12.2px] ${showErrors ? "text-[#dc2626]" : "text-[#64748b]"}`}>No options yet — add at least one for visitors to choose.</span>
+                    ) : (
+                      draft.options.map((o, idx) => (
+                        <span
+                          key={idx}
+                          className={`flex h-[30px] min-w-0 flex-1 items-center rounded-[7px] border bg-white ${showErrors && !o.trim() ? "border-[#dc2626]" : "border-[#dfe3e8]"}`}
+                        >
+                          <input
+                            value={o}
+                            onChange={(e) => setDraft({ ...draft, options: draft.options.map((x, j) => (j === idx ? e.target.value : x)) })}
+                            maxLength={30}
+                            aria-label={`Option ${idx + 1}`}
+                            className="h-full min-w-0 flex-1 rounded-l-[7px] bg-transparent px-[12px] text-[12.2px] text-[#0f172a] outline-none"
+                          />
+                          <button
+                            type="button"
+                            onClick={(e) => e.currentTarget.parentElement?.querySelector("input")?.select()}
+                            aria-label={`Edit option ${idx + 1}`}
+                            className="grid h-full w-[30px] shrink-0 place-items-center border-l border-[#dfe3e8] text-[#0f172a] hover:text-[#0A2B5E]"
+                          >
+                            <Pencil className="h-[14px] w-[14px]" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDraft({ ...draft, options: draft.options.filter((_, j) => j !== idx) })}
+                            aria-label={`Remove option ${idx + 1}`}
+                            title="Remove option"
+                            className="grid h-full w-[28px] shrink-0 place-items-center rounded-r-[7px] border-l border-[#dfe3e8] text-[#64748b] hover:bg-[#fdf2f2] hover:text-[#dc2626]"
+                          >
+                            <X className="h-[14px] w-[14px]" />
+                          </button>
+                        </span>
+                      ))
+                    )}
+                  </div>
+
+                  <div className="mt-[6px] flex items-end justify-between">
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => setDraft({ ...draft, options: [...draft.options, "New Option"] })}
+                        disabled={draft.action !== "Show Options" || draft.options.length >= 4}
+                        title={draft.action !== "Show Options" ? "Options are used with the “Show Options” action" : draft.options.length >= 4 ? "Up to 4 options" : undefined}
+                        className="inline-flex h-[31px] items-center gap-[8px] rounded-[7px] border border-[#9db4d6] bg-white px-[14px] text-[12.2px] font-medium text-[#0A2B5E] transition hover:bg-[#f4f7fb] disabled:opacity-50"
+                      >
+                        <Plus className="h-[16px] w-[16px]" /> Add Option
+                      </button>
+                      <p className="mt-[4px] flex items-center gap-[10px] text-[11.2px] text-[#64748b]">
+                        <Info className="h-[16px] w-[16px]" /> Button changes go live only after publishing.
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-[12px] pb-[4px]">
+                      <button
+                        type="button"
+                        onClick={() => setDeleteId(draft.id)}
+                        disabled={buttons.length === 1}
+                        title={buttons.length === 1 ? "The menu needs at least one button" : undefined}
+                        className="inline-flex h-[32px] items-center gap-[7px] rounded-[7px] border border-[#f3a5a5] bg-white px-[14px] text-[12.2px] font-medium text-[#dc2626] transition hover:bg-[#fdf2f2] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white"
+                      >
+                        <Trash2 className="h-[15px] w-[15px]" /> Delete
+                      </button>
+                      <button
+                        type="button"
+                        onClick={cancelDraft}
+                        className="h-[32px] rounded-[7px] border border-[#d6dae0] bg-white px-[20px] text-[12.2px] font-medium text-[#0f172a] transition hover:border-[#0A2B5E]"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        onClick={saveDraft}
+                        className="h-[32px] rounded-[7px] bg-[#0A2B5E] px-[26px] text-[12.2px] font-medium text-white shadow-sm transition hover:bg-[#081f45] disabled:opacity-60"
+                      >
+                        Save Button
+                      </button>
                     </div>
                   </div>
-                  <div className="ml-[46px] mt-[4px] flex flex-wrap gap-[6px]">
-                    {activeButtons.map((b) => (
-                      <Pill key={b.id} onClick={() => pressPreview(b)}>
-                        {label(b)}
-                      </Pill>
+                </div>
+              </div>
+
+              {/* ── Right: visitor preview ──
+                h-0 + min-h-full: as tall as the row (set by the editor on the left), never taller —
+                a long conversation scrolls inside the chat instead of stretching the page */}
+              <div className="flex h-0 min-h-full flex-col rounded-[7px] border border-[#e8e5df] bg-white px-[16px] pb-[10px] pt-[10px] shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(27,31,35,0.15)]">
+                <div className={`${cardHead} -mx-[16px] -mt-[10px]`}>
+                  <CardTitle icon={Eye} title="Visitor Preview" sub="Preview of draft changes" />
+                  <div className="flex overflow-hidden rounded-[7px] border border-[#dfe3e8]">
+                    {(["en", "hi"] as const).map((l) => (
+                      <button
+                        key={l}
+                        type="button"
+                        onClick={() => {
+                          setLang(l);
+                          setPreview(null);
+                        }}
+                        aria-pressed={lang === l}
+                        className={`h-[32px] px-[16px] text-[12.2px] transition ${lang === l ? "border border-[#9db4d6] bg-[#eef3fb] font-medium text-[#0A2B5E]" : "text-[#334155] hover:bg-[#f8faf9]"
+                          }`}
+                      >
+                        {l === "en" ? "English" : "हिंदी"}
+                      </button>
                     ))}
                   </div>
+                </div>
 
-                  <div className="mt-[8px] flex flex-col items-end">
-                    <span className="rounded-[16px] rounded-tr-[6px] bg-gradient-to-br from-[#134698] to-[#0A2B5E] text-white shadow-[0_2px_6px_rgba(10,43,94,0.25)] px-[16px] py-[8px] text-[12.2px]">{label(draft)}</span>
-                    <span className="mt-[4px] flex items-center gap-[6px] pr-[18px] text-[11.2px] text-[#64748b]">
-                      11:31 AM
-                      <svg viewBox="0 0 24 24" fill="none" stroke="#0b2a6b" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" className="h-[15px] w-[15px]" aria-hidden="true">
-                        <path d="M2 12.5l4.5 4.5L15 8.5M10 16l1 1 8.5-8.5" />
-                      </svg>
+                <div className="mt-[10px] flex min-h-0 flex-1 flex-col overflow-hidden rounded-[20px] border border-[#e3e9f3] bg-[#f4f7fb] shadow-[0_18px_50px_rgba(10,30,74,0.16)]">
+                  {/* Chat header (as on the website: navy with a gold line) */}
+                  <div className="flex h-[66px] shrink-0 items-center gap-[12px] bg-gradient-to-r from-[#0A2050] via-[#0F2F6B] to-[#134698] border-b-[3px] border-[#fd6e15] px-[16px] text-white">
+                    <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full bg-white p-[6px] ring-2 ring-[#fd6e15]/70">
+                      <Image src={LOGO} alt="Vidya" width={64} height={64} className="h-[32px] w-[36px] object-contain" />
                     </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[15.2px] font-semibold leading-tight">Vidya</p>
+                      <p className="mt-[2px] text-[12.2px] text-white/90">Vaidhyashala Assistant</p>
+                    </div>
+                    <Minus className="h-[22px] w-[22px]" />
+                    <button type="button" onClick={() => setPreview(null)} aria-label="Restart preview" title="Restart preview" className="ml-[16px] rounded-full transition hover:bg-white/10">
+                      <X className="h-[22px] w-[22px]" />
+                    </button>
                   </div>
 
-                  <div className="mt-[4px] flex items-start gap-[12px]">
-                    <BotAvatar />
-                    <div className="max-w-[290px]">
-                      <div className="rounded-[16px] rounded-tl-[6px] bg-white text-[#1f2d44] shadow-[0_1px_3px_rgba(10,30,74,0.10)] px-[13px] py-[8px] text-[12.2px] leading-snug">{t(draft.reply) || "…"}</div>
-                      <p className="mt-[4px] text-[11.2px] text-[#64748b]">11:31 AM</p>
-                    </div>
-                  </div>
-                  {draft.options.length > 0 && (
-                    <div className="ml-[46px] mt-[4px] flex flex-wrap gap-[6px]">
-                      {draft.options.map((o, idx) => (
-                        <Pill
-                          key={idx}
-                          disabled={previewBusy}
-                          onClick={() => {
-                            // Continue from the shown exchange, then ask the bot
-                            setPreview([
-                              { from: "bot", text: welcomeText, at: timeNow() },
-                              { from: "user", text: label(draft), at: timeNow() },
-                              { from: "bot", text: t(draft.reply) || "…", at: timeNow() },
-                            ]);
-                            askPreview(t(o));
-                          }}
-                        >
-                          {t(o)}
-                        </Pill>
-                      ))}
-                    </div>
-                  )}
-                  </>
-                  ) : (
-                    preview.map((m, idx) =>
-                      m.from === "user" ? (
-                        <div key={idx} className="mt-[8px] flex flex-col items-end">
-                          <span className="max-w-[85%] rounded-[16px] rounded-tr-[6px] bg-gradient-to-br from-[#134698] to-[#0A2B5E] text-white shadow-[0_2px_6px_rgba(10,43,94,0.25)] px-[16px] py-[8px] text-[12.2px]">{m.text}</span>
-                          <span className="mt-[4px] pr-[18px] text-[11.2px] text-[#64748b]">{m.at}</span>
-                        </div>
-                      ) : (
-                        <div key={idx} className="mt-[4px]">
-                          <div className="flex items-start gap-[12px]">
-                            <BotAvatar />
-                            <div className="max-w-[290px]">
-                              <div className="whitespace-pre-line rounded-[16px] rounded-tl-[6px] bg-white text-[#1f2d44] shadow-[0_1px_3px_rgba(10,30,74,0.10)] px-[13px] py-[8px] text-[12.2px] leading-snug">
-                                {m.text === "…" ? <span className="animate-pulse">{lang === "hi" ? "लिख रहा है…" : "Typing…"}</span> : m.text}
-                              </div>
-                              {m.link && (
-                                <a
-                                  href={/^https?:\/\//.test(m.link) ? m.link : `https://${m.link}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="mt-[6px] inline-flex max-w-full items-center rounded-[7px] px-[10px] py-[4px] text-[12.2px] border border-[#fd6e15]/40 bg-[#fff6ef] font-semibold text-[#b84a08] transition hover:bg-[#ffecdf]"
-                                >
-                                  <span className="truncate">{m.link}</span>
-                                </a>
-                              )}
-                              {m.note && <p className="mt-[4px] text-[11.2px] italic text-[#64748b]">{m.note}</p>}
-                              <p className="mt-[4px] text-[11.2px] text-[#64748b]">{m.at}</p>
+                  {/* Messages: the opening view until the visitor clicks or types, then the conversation */}
+                  <div ref={previewListRef} className="flex min-h-0 flex-1 flex-col gap-[4px] overflow-y-auto px-[12px] pb-[8px] pt-[12px]">
+                    {preview === null ? (
+                      <>
+                        <div className="flex items-start gap-[12px]">
+                          <BotAvatar />
+                          <div>
+                            <div className="rounded-[16px] rounded-tl-[6px] bg-white text-[#1f2d44] shadow-[0_1px_3px_rgba(10,30,74,0.10)] px-[13px] py-[8px] text-[12.2px] leading-snug">
+                              {lang === "hi" ? "नमस्ते 🙏" : "Namaste 🙏"}
+                              <br />
+                              {lang === "hi" ? "मैं विद्या हूँ। बताइए, मैं आपकी क्या मदद कर सकती हूँ?" : "I’m Vidya, Vaidhyashala’s assistant. How can I help you today?"}
                             </div>
+                            <p className="mt-[4px] text-[11.2px] text-[#64748b]">11:30 AM</p>
                           </div>
-                          {m.pills && m.pills.length > 0 && (
-                            <div className="ml-[46px] mt-[4px] flex flex-wrap gap-[6px]">
-                              {m.pills.map((pill) => (
-                                <Pill key={pill.label} onClick={pill.run} disabled={previewBusy}>
-                                  {pill.label}
-                                </Pill>
-                              ))}
-                            </div>
-                          )}
                         </div>
+                        <div className="ml-[46px] mt-[4px] flex flex-wrap gap-[6px]">
+                          {activeButtons.map((b) => (
+                            <Pill key={b.id} onClick={() => pressPreview(b)}>
+                              {label(b)}
+                            </Pill>
+                          ))}
+                        </div>
+
+                        <div className="mt-[8px] flex flex-col items-end">
+                          <span className="rounded-[16px] rounded-tr-[6px] bg-gradient-to-br from-[#134698] to-[#0A2B5E] text-white shadow-[0_2px_6px_rgba(10,43,94,0.25)] px-[16px] py-[8px] text-[12.2px]">{label(draft)}</span>
+                          <span className="mt-[4px] flex items-center gap-[6px] pr-[18px] text-[11.2px] text-[#64748b]">
+                            11:31 AM
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#0b2a6b" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" className="h-[15px] w-[15px]" aria-hidden="true">
+                              <path d="M2 12.5l4.5 4.5L15 8.5M10 16l1 1 8.5-8.5" />
+                            </svg>
+                          </span>
+                        </div>
+
+                        <div className="mt-[4px] flex items-start gap-[12px]">
+                          <BotAvatar />
+                          <div className="max-w-[290px]">
+                            <div className="rounded-[16px] rounded-tl-[6px] bg-white text-[#1f2d44] shadow-[0_1px_3px_rgba(10,30,74,0.10)] px-[13px] py-[8px] text-[12.2px] leading-snug">{t(draft.reply) || "…"}</div>
+                            <p className="mt-[4px] text-[11.2px] text-[#64748b]">11:31 AM</p>
+                          </div>
+                        </div>
+                        {draft.options.length > 0 && (
+                          <div className="ml-[46px] mt-[4px] flex flex-wrap gap-[6px]">
+                            {draft.options.map((o, idx) => (
+                              <Pill
+                                key={idx}
+                                disabled={previewBusy}
+                                onClick={() => {
+                                  // Continue from the shown exchange, then ask the bot
+                                  setPreview([
+                                    { from: "bot", text: welcomeText, at: timeNow() },
+                                    { from: "user", text: label(draft), at: timeNow() },
+                                    { from: "bot", text: t(draft.reply) || "…", at: timeNow() },
+                                  ]);
+                                  askPreview(t(o));
+                                }}
+                              >
+                                {t(o)}
+                              </Pill>
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      preview.map((m, idx) =>
+                        m.from === "user" ? (
+                          <div key={idx} className="mt-[8px] flex flex-col items-end">
+                            <span className="max-w-[85%] rounded-[16px] rounded-tr-[6px] bg-gradient-to-br from-[#134698] to-[#0A2B5E] text-white shadow-[0_2px_6px_rgba(10,43,94,0.25)] px-[16px] py-[8px] text-[12.2px]">{m.text}</span>
+                            <span className="mt-[4px] pr-[18px] text-[11.2px] text-[#64748b]">{m.at}</span>
+                          </div>
+                        ) : (
+                          <div key={idx} className="mt-[4px]">
+                            <div className="flex items-start gap-[12px]">
+                              <BotAvatar />
+                              <div className="max-w-[290px]">
+                                <div className="whitespace-pre-line rounded-[16px] rounded-tl-[6px] bg-white text-[#1f2d44] shadow-[0_1px_3px_rgba(10,30,74,0.10)] px-[13px] py-[8px] text-[12.2px] leading-snug">
+                                  {m.text === "…" ? <span className="animate-pulse">{lang === "hi" ? "लिख रहा है…" : "Typing…"}</span> : m.text}
+                                </div>
+                                {m.link && (
+                                  <a
+                                    href={/^https?:\/\//.test(m.link) ? m.link : `https://${m.link}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="mt-[6px] inline-flex max-w-full items-center rounded-[7px] px-[10px] py-[4px] text-[12.2px] border border-[#fd6e15]/40 bg-[#fff6ef] font-semibold text-[#b84a08] transition hover:bg-[#ffecdf]"
+                                  >
+                                    <span className="truncate">{m.link}</span>
+                                  </a>
+                                )}
+                                {m.note && <p className="mt-[4px] text-[11.2px] italic text-[#64748b]">{m.note}</p>}
+                                <p className="mt-[4px] text-[11.2px] text-[#64748b]">{m.at}</p>
+                              </div>
+                            </div>
+                            {m.pills && m.pills.length > 0 && (
+                              <div className="ml-[46px] mt-[4px] flex flex-wrap gap-[6px]">
+                                {m.pills.map((pill) => (
+                                  <Pill key={pill.label} onClick={pill.run} disabled={previewBusy}>
+                                    {pill.label}
+                                  </Pill>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        )
                       )
-                    )
-                  )}
-                </div>
+                    )}
+                  </div>
 
-                {/* Input: typed questions go to the real bot (draft knowledge) */}
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    askPreview(previewInput);
-                  }}
-                  className="flex shrink-0 items-center gap-[12px] border-t border-[#e3e9f3] bg-white px-[14px] py-[8px]"
-                >
-                  <Paperclip className="h-[19px] w-[19px] text-[#64748b]" />
-                  <input
-                    value={previewInput}
-                    onChange={(e) => setPreviewInput(e.target.value)}
-                    maxLength={500}
-                    placeholder={lang === "hi" ? "अपना सवाल लिखें..." : "Type your question..."}
-                    aria-label="Preview question"
-                    className="h-[32px] min-w-0 flex-1 rounded-full border border-[#d5deee] px-[16px] text-[12.2px] text-[#1f2d44] shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(27,31,35,0.15)] outline-none placeholder:text-[#8a97ad] focus:border-[#134698]"
-                  />
-                  <button
-                    type="submit"
-                    disabled={!previewInput.trim() || previewBusy}
-                    aria-label="Send"
-                    className="grid h-[32px] w-[36px] place-items-center rounded-full bg-gradient-to-br from-[#fd6e15] to-[#e85a05] text-white transition hover:brightness-110 disabled:opacity-50"
+                  {/* Input: typed questions go to the real bot (draft knowledge) */}
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      askPreview(previewInput);
+                    }}
+                    className="flex shrink-0 items-center gap-[12px] border-t border-[#e3e9f3] bg-white px-[14px] py-[8px]"
                   >
-                    <Send className="h-[18px] w-[18px]" />
-                  </button>
-                </form>
-              </div>
-
-              <div className="mt-[10px] flex items-center justify-between text-[12.2px]">
-                <div className="flex items-center gap-[12px]">
-                  <span className="text-[#64748b]">Published version: v1.{published.version}</span>
-                  <span className="h-[14px] w-px bg-[#cbd5e1]" />
-                  {published.pending ? (
-                    <span className="flex items-center gap-[7px] text-[#d97706]">
-                      <span className="h-[9px] w-[9px] rounded-full bg-[#f59e0b]" /> Draft not published
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-[7px] text-[#15803d]">
-                      <span className="h-[9px] w-[9px] rounded-full bg-[#16a34a]" /> All changes published
-                    </span>
-                  )}
+                    <Paperclip className="h-[19px] w-[19px] text-[#64748b]" />
+                    <input
+                      value={previewInput}
+                      onChange={(e) => setPreviewInput(e.target.value)}
+                      maxLength={500}
+                      placeholder={lang === "hi" ? "अपना सवाल लिखें..." : "Type your question..."}
+                      aria-label="Preview question"
+                      className="h-[32px] min-w-0 flex-1 rounded-full border border-[#d5deee] px-[16px] text-[12.2px] text-[#1f2d44] shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(27,31,35,0.15)] outline-none placeholder:text-[#8a97ad] focus:border-[#134698]"
+                    />
+                    <button
+                      type="submit"
+                      disabled={!previewInput.trim() || previewBusy}
+                      aria-label="Send"
+                      className="grid h-[32px] w-[36px] place-items-center rounded-full bg-gradient-to-br from-[#fd6e15] to-[#e85a05] text-white transition hover:brightness-110 disabled:opacity-50"
+                    >
+                      <Send className="h-[18px] w-[18px]" />
+                    </button>
+                  </form>
                 </div>
-                <button type="button" onClick={() => setPublishTab("history")} className="flex items-center gap-[7px] text-[#1d4ed8] hover:underline">
-                  <History className="h-[17px] w-[17px]" /> Version History
-                </button>
+
+                <div className="mt-[10px] flex items-center justify-between text-[12.2px]">
+                  <div className="flex items-center gap-[12px]">
+                    <span className="text-[#64748b]">Published version: v1.{published.version}</span>
+                    <span className="h-[14px] w-px bg-[#cbd5e1]" />
+                    {published.pending ? (
+                      <span className="flex items-center gap-[7px] text-[#d97706]">
+                        <span className="h-[9px] w-[9px] rounded-full bg-[#f59e0b]" /> Draft not published
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-[7px] text-[#15803d]">
+                        <span className="h-[9px] w-[9px] rounded-full bg-[#16a34a]" /> All changes published
+                      </span>
+                    )}
+                  </div>
+                  <button type="button" onClick={() => setPublishTab("history")} className="flex items-center gap-[7px] text-[#1d4ed8] hover:underline">
+                    <History className="h-[17px] w-[17px]" /> Version History
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div {...panelProps("Questions & Answers")} className={panelClass("Questions & Answers")}>
-            <QuestionsAnswersTab ref={qaRef} onChange={markDraft} onOpenHistory={() => setPublishTab("history")} notify={notify} />
-          </div>
+            <div {...panelProps("Questions & Answers")} className={panelClass("Questions & Answers")}>
+              <QuestionsAnswersTab ref={qaRef} onChange={markDraft} onOpenHistory={() => setPublishTab("history")} notify={notify} />
+            </div>
 
-          <div {...panelProps("AI Knowledge & Answers")} className={panelClass("AI Knowledge & Answers")}>
-            <AIKnowledgeTab onChange={markDraft} onGoToTab={setTab} notify={notify} />
-          </div>
+            <div {...panelProps("AI Knowledge & Answers")} className={panelClass("AI Knowledge & Answers")}>
+              <AIKnowledgeTab onChange={markDraft} onGoToTab={setTab} notify={notify} />
+            </div>
 
-          <div {...panelProps("Forms & Routing")} className={panelClass("Forms & Routing")}>
-            <FormsRoutingTab ref={formsRef} onChange={markDraft} onOpenHistory={() => setPublishTab("history")} notify={notify} />
-          </div>
+            <div {...panelProps("Forms & Routing")} className={panelClass("Forms & Routing")}>
+              <FormsRoutingTab ref={formsRef} onChange={markDraft} onOpenHistory={() => setPublishTab("history")} notify={notify} />
+            </div>
 
-          <div {...panelProps("Settings")} className={panelClass("Settings")}>
-            <SettingsTab ref={settingsRef} onChange={markDraft} onOpenHistory={() => setPublishTab("history")} notify={notify} />
+            <div {...panelProps("Settings")} className={panelClass("Settings")}>
+              <SettingsTab ref={settingsRef} onChange={markDraft} onOpenHistory={() => setPublishTab("history")} notify={notify} />
+            </div>
           </div>
         </div>
       </div>
-    </div>
     </ManagerStoreContext.Provider>
   );
 }

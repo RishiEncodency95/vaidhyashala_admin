@@ -127,9 +127,8 @@ export default function KnowledgeBasePage() {
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
         onClick={() => fileInput.current?.click()}
-        className={`mb-[12px] flex cursor-pointer flex-col items-center justify-center gap-[4px] rounded-[9px] border-2 border-dashed px-[12px] py-[18px] text-center transition ${
-          dragging ? "border-[#fd6e15] bg-[#fff8f1]" : "border-[#d7dde8] bg-[#fafbfd] hover:border-[#134698]/40"
-        }`}
+        className={`mb-[12px] flex cursor-pointer flex-col items-center justify-center gap-[4px] rounded-[9px] border-2 border-dashed px-[12px] py-[18px] text-center transition ${dragging ? "border-[#fd6e15] bg-[#fff8f1]" : "border-[#d7dde8] bg-[#fafbfd] hover:border-[#134698]/40"
+          }`}
       >
         {uploading ? <Loader2 className="h-[20px] w-[20px] animate-spin text-[#134698]" /> : <Upload className="h-[20px] w-[20px] text-[#134698]" />}
         <p className={rowText}>{uploading ? `Uploading ${uploading}…` : "Drop files here, or click to choose"}</p>
@@ -207,11 +206,11 @@ export default function KnowledgeBasePage() {
 
       <p className={`mb-[16px] ${mutedText}`}>
         Choose an agent&apos;s files on its page in{" "}
-        <Link href="/calling/agents" className="font-bold text-[#134698] hover:underline">
+        <Link href="/calling/agents" className="font-semibold text-[#134698] hover:underline">
           Voice Agents
         </Link>
         . Agents with &quot;Use AI Training&quot; on also know everything in{" "}
-        <Link href="/chatbot/training" className="font-bold text-[#134698] hover:underline">
+        <Link href="/chatbot/training" className="font-semibold text-[#134698] hover:underline">
           AI Training
         </Link>{" "}
         (the website chatbot&apos;s knowledge).

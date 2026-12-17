@@ -106,7 +106,7 @@ export default function StaffPage() {
     const interval = setInterval(() => {
       staffApi.list().then((s) => {
         if (Array.isArray(s)) setStaff(s);
-      }).catch(() => {});
+      }).catch(() => { });
     }, 10000);
     return () => clearInterval(interval);
   }, []);
@@ -288,7 +288,7 @@ export default function StaffPage() {
         <div className="mb-[20px] flex shrink-0 items-center justify-between border-b-[2px] border-[#293681] pb-[8px]">
           <div>
             <h1
-              className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
+              className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
               style={{ color: "#23471d" }}
             >
               Staff &amp; Team Members
@@ -321,31 +321,31 @@ export default function StaffPage() {
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="h-[32px] border-b border-[#e8e5df] bg-[#233D4D]">
-                  <th className="rounded-tl-[6px] px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="rounded-tl-[6px] px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Photo
                   </th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Name
                   </th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Email
                   </th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Phone
                   </th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Employee ID
                   </th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Role
                   </th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Status
                   </th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Last Login
                   </th>
-                  <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Actions
                   </th>
                 </tr>
@@ -446,24 +446,23 @@ export default function StaffPage() {
                               key={`${s._id}-${s.status}`}
                               value={s.status}
                               onChange={(e) => handleStatusChange(s, e.target.value as StaffStatus)}
-                              className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-bold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${
-                                s.status === "ACTIVE"
+                              className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-semibold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${s.status === "ACTIVE"
                                   ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                                   : s.status === "LOCKED"
-                                  ? "bg-[#fff3e0] text-[#e65100] border border-[#ffb74d]"
-                                  : "bg-[#fee2e2] text-[#dc2626] border border-[#fca5a5]"
-                              }`}
+                                    ? "bg-[#fff3e0] text-[#e65100] border border-[#ffb74d]"
+                                    : "bg-[#fee2e2] text-[#dc2626] border border-[#fca5a5]"
+                                }`}
                               style={{
                                 backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                               }}
                             >
-                              <option value="ACTIVE" className="bg-white text-[#23714a] font-bold">
+                              <option value="ACTIVE" className="bg-white text-[#23714a] font-semibold">
                                 ACTIVE
                               </option>
-                              <option value="INACTIVE" className="bg-white text-[#dc2626] font-bold">
+                              <option value="INACTIVE" className="bg-white text-[#dc2626] font-semibold">
                                 INACTIVE
                               </option>
-                              <option value="LOCKED" className="bg-white text-[#e65100] font-bold">
+                              <option value="LOCKED" className="bg-white text-[#e65100] font-semibold">
                                 DEACTIVATED
                               </option>
                             </select>
@@ -548,7 +547,7 @@ export default function StaffPage() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[6px] text-[8px]">
               <div className="flex items-center gap-2">
                 <span className="font-semibold text-[#2563eb]">
-                  Total Staff Accounts: <strong className="font-bold text-[#1d4ed8]">{staff.length}</strong>
+                  Total Staff Accounts: <strong className="font-semibold text-[#1d4ed8]">{staff.length}</strong>
                 </span>
                 <span className="text-[7.5px] text-[#8a92a0]">
                   (Showing {startIndex + 1}–{endIndex} of {staff.length})
@@ -571,11 +570,10 @@ export default function StaffPage() {
                     key={pageNum}
                     type="button"
                     onClick={() => setCurrentPage(pageNum)}
-                    className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-bold transition ${
-                      safePage === pageNum
+                    className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-semibold transition ${safePage === pageNum
                         ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs"
                         : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-                    }`}
+                      }`}
                   >
                     {pageNum}
                   </button>

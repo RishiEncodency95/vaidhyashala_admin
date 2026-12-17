@@ -1,6 +1,6 @@
 import React from "react";
-import { 
-  Mail, Lightbulb, Plus, MoreVertical, Edit, Search, 
+import {
+  Mail, Lightbulb, Plus, MoreVertical, Edit, Search,
   Settings, Bold, Italic, Underline, List, ListOrdered, Link as LinkIcon, ChevronDown, Send
 } from "lucide-react";
 
@@ -16,7 +16,7 @@ export default function EmailTemplatesTab() {
       {/* Top Section: Banner & Quick Tips */}
       <div className="flex items-stretch gap-[8px] mb-[6px]" style={{ height: '132.1px' }}>
         {/* Banner Card */}
-        <div 
+        <div
           className="flex-1 bg-white rounded-[6px] border border-[#E1E6EC] overflow-hidden relative bg-no-repeat"
           style={{
             backgroundImage: "url('/apli_f.png')",
@@ -31,19 +31,19 @@ export default function EmailTemplatesTab() {
               </div>
             </div>
             <div className="flex-1 min-w-0 pr-[20px]">
-              <h2 className="text-[13px] font-bold text-[#172762] mb-[1px]">Email Templates</h2>
-              <p className="text-[8px] font-semibold text-[#506083] whitespace-nowrap overflow-hidden text-ellipsis">Create and manage email templates for different stages of the application process.<br/>Use variables to personalize emails.</p>
+              <h2 className="text-[13px] font-semibold text-[#172762] mb-[1px]">Email Templates</h2>
+              <p className="text-[8px] font-semibold text-[#506083] whitespace-nowrap overflow-hidden text-ellipsis">Create and manage email templates for different stages of the application process.<br />Use variables to personalize emails.</p>
             </div>
           </div>
         </div>
-        
+
         {/* Quick Tips sidebar */}
         <div className="w-[280px] bg-[#F8FAFC] border border-[#E1E6EC] rounded-[6px] py-[6px] px-[8px] flex-shrink-0">
           <div className="flex items-center gap-[4px] mb-[4px]">
             <div className="w-[14px] h-[14px] rounded-full bg-[#2563EB] flex items-center justify-center text-white">
               <Lightbulb size={8} />
             </div>
-            <h3 className="text-[9px] font-bold text-[#2563EB]">Quick Tips</h3>
+            <h3 className="text-[9px] font-semibold text-[#2563EB]">Quick Tips</h3>
           </div>
           <ul className="text-[7.5px] font-semibold text-[#506083] space-y-[1px] list-disc list-inside">
             <li>Use variables like {"{{candidate_name}}"}</li>
@@ -66,23 +66,23 @@ export default function EmailTemplatesTab() {
                   <FileTextIcon />
                 </div>
                 <div>
-                  <h3 className="text-[10px] font-bold text-[#172762]">Email Template List</h3>
+                  <h3 className="text-[10px] font-semibold text-[#172762]">Email Template List</h3>
                   <p className="text-[8px] font-semibold text-[#506083] mt-[1px]">Manage all email templates used in the career application workflow.</p>
                 </div>
               </div>
-              <button className="bg-[#148943] text-white px-[10px] py-[4px] rounded-[4px] text-[9px] font-bold flex items-center gap-[4px] shadow-sm hover:bg-[#117639] transition-colors">
+              <button className="bg-[#148943] text-white px-[10px] py-[4px] rounded-[4px] text-[9px] font-semibold flex items-center gap-[4px] shadow-sm hover:bg-[#117639] transition-colors">
                 <Plus size={10} /> Add New Template
               </button>
             </div>
 
             {/* Table Header */}
             <div className="grid grid-cols-[20px_1.5fr_1.8fr_60px_60px_60px] gap-[8px] items-center mb-[4px] px-[4px] pb-[4px] border-b border-[#E1E6EC]">
-              <div className="text-[9px] font-bold text-[#172762]">#</div>
-              <div className="text-[9px] font-bold text-[#172762]">Template Name</div>
-              <div className="text-[9px] font-bold text-[#172762]">Trigger / Purpose</div>
-              <div className="text-[9px] font-bold text-[#172762]">Channel</div>
-              <div className="text-[9px] font-bold text-[#172762] text-center">Status</div>
-              <div className="text-[9px] font-bold text-[#172762] text-center">Actions</div>
+              <div className="text-[9px] font-semibold text-[#172762]">#</div>
+              <div className="text-[9px] font-semibold text-[#172762]">Template Name</div>
+              <div className="text-[9px] font-semibold text-[#172762]">Trigger / Purpose</div>
+              <div className="text-[9px] font-semibold text-[#172762]">Channel</div>
+              <div className="text-[9px] font-semibold text-[#172762] text-center">Status</div>
+              <div className="text-[9px] font-semibold text-[#172762] text-center">Actions</div>
             </div>
 
             {/* Table Rows */}
@@ -103,7 +103,7 @@ export default function EmailTemplatesTab() {
                   <div className="text-[9px] font-semibold text-[#506083]">{row.id}</div>
                   <div className="flex items-center gap-[6px] overflow-hidden">
                     <RowIcon type={row.icon} />
-                    <span className="text-[9px] font-bold text-[#172762] truncate">{row.name}</span>
+                    <span className="text-[9px] font-semibold text-[#172762] truncate">{row.name}</span>
                   </div>
                   <div className="text-[8.5px] font-semibold text-[#506083] truncate">{row.trigger}</div>
                   <div className="flex items-center gap-[4px] text-[8.5px] font-semibold text-[#172762]">
@@ -114,7 +114,7 @@ export default function EmailTemplatesTab() {
                     <span className="text-[8.5px] font-semibold text-[#148943]">Active</span>
                   </div>
                   <div className="flex justify-center items-center gap-[4px]">
-                    <button className="text-[8px] font-bold text-[#2563EB] border border-[#D5E6FA] rounded-[4px] px-[6px] py-[2px] bg-white hover:bg-[#EEF4FF] transition-colors">Edit</button>
+                    <button className="text-[8px] font-semibold text-[#2563EB] border border-[#D5E6FA] rounded-[4px] px-[6px] py-[2px] bg-white hover:bg-[#EEF4FF] transition-colors">Edit</button>
                     <button className="text-[#94A3B8] hover:text-[#506083]"><MoreVertical size={12} /></button>
                   </div>
                 </div>
@@ -129,7 +129,7 @@ export default function EmailTemplatesTab() {
                 <VariableIcon />
               </div>
               <div>
-                <h3 className="text-[10px] font-bold text-[#172762]">Available Variables</h3>
+                <h3 className="text-[10px] font-semibold text-[#172762]">Available Variables</h3>
                 <p className="text-[8px] font-semibold text-[#506083] mt-[1px]">Use these variables to personalize your email templates.</p>
               </div>
             </div>
@@ -150,7 +150,7 @@ export default function EmailTemplatesTab() {
                 { var: "{{hr_email}}", desc: "HR email address" },
               ].map((v, i) => (
                 <div key={i} className="bg-white border border-[#D5E6FA] rounded-[4px] p-[6px] shadow-sm flex flex-col justify-center">
-                  <span className="text-[9px] font-bold text-[#172762] mb-[2px]">{v.var}</span>
+                  <span className="text-[9px] font-semibold text-[#172762] mb-[2px]">{v.var}</span>
                   <span className="text-[8px] font-semibold text-[#506083] leading-tight">{v.desc}</span>
                 </div>
               ))}
@@ -167,13 +167,13 @@ export default function EmailTemplatesTab() {
                 <Settings size={16} />
               </div>
               <div>
-                <h3 className="text-[10px] font-bold text-[#172762]">Template Editor</h3>
+                <h3 className="text-[10px] font-semibold text-[#172762]">Template Editor</h3>
                 <p className="text-[8px] font-semibold text-[#506083] mt-[1px]">Create or edit email template content.</p>
               </div>
             </div>
 
             <div className="flex items-center gap-[8px] mb-[8px]">
-              <label className="text-[9px] font-bold text-[#172762] w-[80px]">Select Template</label>
+              <label className="text-[9px] font-semibold text-[#172762] w-[80px]">Select Template</label>
               <div className="relative flex-1">
                 <select className="w-full border border-[#E1E6EC] rounded-[4px] px-[8px] py-[4px] text-[9px] font-semibold text-[#172762] appearance-none outline-none">
                   <option>Interview Invitation</option>
@@ -183,11 +183,11 @@ export default function EmailTemplatesTab() {
             </div>
 
             <div className="flex items-center gap-[8px] mb-[8px]">
-              <label className="text-[9px] font-bold text-[#172762] w-[80px]">Subject <span className="text-red-500">*</span></label>
-              <input 
-                type="text" 
-                defaultValue="Interview Invitation - {{job_title}} | Vaidhyashala" 
-                className="flex-1 border border-[#E1E6EC] rounded-[4px] px-[8px] py-[4px] text-[9px] font-semibold text-[#172762] outline-none" 
+              <label className="text-[9px] font-semibold text-[#172762] w-[80px]">Subject <span className="text-red-500">*</span></label>
+              <input
+                type="text"
+                defaultValue="Interview Invitation - {{job_title}} | Vaidhyashala"
+                className="flex-1 border border-[#E1E6EC] rounded-[4px] px-[8px] py-[4px] text-[9px] font-semibold text-[#172762] outline-none"
               />
             </div>
 
@@ -203,11 +203,11 @@ export default function EmailTemplatesTab() {
                   <div className="w-[1px] h-[12px] bg-[#CBD5E1] mx-[2px]"></div>
                   <button className="p-[4px] hover:bg-[#E1E6EC] rounded-[2px] text-[#172762]"><LinkIcon size={12} /></button>
                 </div>
-                <div className="flex items-center gap-[4px] text-[8.5px] font-bold text-[#2563EB] cursor-pointer hover:underline">
+                <div className="flex items-center gap-[4px] text-[8.5px] font-semibold text-[#2563EB] cursor-pointer hover:underline">
                   Insert Variable <ChevronDown size={10} />
                 </div>
               </div>
-              <textarea 
+              <textarea
                 className="flex-1 p-[8px] text-[9.5px] font-medium text-[#172762] outline-none resize-none leading-[1.6] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
                 defaultValue={`Dear {{candidate_name}},
 
@@ -238,16 +238,16 @@ Vaidhyashala`}
                 <Send size={12} className="ml-[-2px] mt-[1px] -rotate-45" />
               </div>
               <div>
-                <h3 className="text-[10px] font-bold text-[#172762]">Send Test Email</h3>
+                <h3 className="text-[10px] font-semibold text-[#172762]">Send Test Email</h3>
                 <p className="text-[8px] font-semibold text-[#506083] mt-[1px]">Send a test email to verify the template.</p>
               </div>
             </div>
-            
+
             <div className="flex items-center gap-[8px]">
-              <span className="text-[9px] font-bold text-[#172762]">Send Test To</span>
+              <span className="text-[9px] font-semibold text-[#172762]">Send Test To</span>
               <div className="flex-1 flex gap-[4px]">
                 <input type="text" placeholder="Enter email address" className="flex-1 border border-[#E1E6EC] rounded-[4px] px-[8px] py-[4px] text-[9px] font-semibold placeholder-[#94A3B8] outline-none" />
-                <button className="flex items-center gap-[4px] bg-white border border-[#D5E6FA] text-[#2563EB] px-[10px] py-[4px] rounded-[4px] text-[9px] font-bold hover:bg-[#EEF4FF] transition-colors shadow-sm whitespace-nowrap">
+                <button className="flex items-center gap-[4px] bg-white border border-[#D5E6FA] text-[#2563EB] px-[10px] py-[4px] rounded-[4px] text-[9px] font-semibold hover:bg-[#EEF4FF] transition-colors shadow-sm whitespace-nowrap">
                   <Send size={10} className="-mt-[1px] -rotate-45" /> Send Test Email
                 </button>
               </div>
@@ -261,8 +261,8 @@ Vaidhyashala`}
 
 const FileTextIcon = () => (
   <svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M9.33333 1.33334H2.66667C1.93029 1.33334 1.33333 1.9303 1.33333 2.66668V13.3333C1.33333 14.0697 1.93029 14.6667 2.66667 14.6667H11.3333C12.0697 14.6667 12.6667 14.0697 12.6667 13.3333V4.66668L9.33333 1.33334Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    <path d="M9.33333 1.33334V4.66668H12.6667" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M9.33333 1.33334H2.66667C1.93029 1.33334 1.33333 1.9303 1.33333 2.66668V13.3333C1.33333 14.0697 1.93029 14.6667 2.66667 14.6667H11.3333C12.0697 14.6667 12.6667 14.0697 12.6667 13.3333V4.66668L9.33333 1.33334Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M9.33333 1.33334V4.66668H12.6667" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 

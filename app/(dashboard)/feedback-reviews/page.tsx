@@ -559,7 +559,7 @@ function InitialsBadge({
 
   return (
     <div
-      className="relative shrink-0 flex items-center justify-center rounded-full font-bold uppercase tracking-wider font-poppins border-[2px] border-white shadow-sm transition-transform"
+      className="relative shrink-0 flex items-center justify-center rounded-full font-semibold uppercase tracking-wider font-poppins border-[2px] border-white shadow-sm transition-transform"
       style={{
         width: size,
         height: size,
@@ -1053,17 +1053,17 @@ export default function FeedbackReviewsPage() {
       prev.map((item) =>
         item.id === activeItem.id
           ? {
-              ...item,
-              name: formData.name || item.name,
-              organisation: formData.organisation || item.organisation,
-              email: formData.email || item.email,
-              type: (formData.type as FeedbackType) || item.type,
-              rating: formData.rating || item.rating,
-              title: formData.title || item.title,
-              comment: formData.comment || item.comment,
-              status: (formData.status as FeedbackStatus) || item.status,
-              source: (formData.source as FeedbackSource) || item.source,
-            }
+            ...item,
+            name: formData.name || item.name,
+            organisation: formData.organisation || item.organisation,
+            email: formData.email || item.email,
+            type: (formData.type as FeedbackType) || item.type,
+            rating: formData.rating || item.rating,
+            title: formData.title || item.title,
+            comment: formData.comment || item.comment,
+            status: (formData.status as FeedbackStatus) || item.status,
+            source: (formData.source as FeedbackSource) || item.source,
+          }
           : item
       )
     );
@@ -1160,11 +1160,10 @@ export default function FeedbackReviewsPage() {
           <Star
             key={star}
             style={{ width: `${size}px`, height: `${size}px` }}
-            className={`${
-              star <= rating
+            className={`${star <= rating
                 ? "text-[#f59e0b] fill-[#f59e0b]"
                 : "text-[#e2e8f0] fill-[#f1f5f9]"
-            }`}
+              }`}
           />
         ))}
       </div>
@@ -1190,7 +1189,7 @@ export default function FeedbackReviewsPage() {
         <div className="mb-[16px] flex shrink-0 items-center justify-between border-b-[2px] border-[#293681] pb-[8px]">
           <div>
             <h1
-              className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
+              className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
               style={{ color: "#23471d" }}
             >
               Feedback & Reviews
@@ -1244,9 +1243,8 @@ export default function FeedbackReviewsPage() {
               setActiveTab("all");
               setCurrentPage(1);
             }}
-            className={`relative pb-[9px] text-[10.5px] font-bold transition-all cursor-pointer ${
-              activeTab === "all" ? "text-[#075b33]" : "text-[#64748b] hover:text-[#1e293b]"
-            }`}
+            className={`relative pb-[9px] text-[10.5px] font-semibold transition-all cursor-pointer ${activeTab === "all" ? "text-[#075b33]" : "text-[#64748b] hover:text-[#1e293b]"
+              }`}
           >
             All Feedback
             {activeTab === "all" && (
@@ -1260,9 +1258,8 @@ export default function FeedbackReviewsPage() {
               setActiveTab("testimonials");
               setCurrentPage(1);
             }}
-            className={`relative pb-[9px] text-[10.5px] font-bold transition-all cursor-pointer ${
-              activeTab === "testimonials" ? "text-[#075b33]" : "text-[#64748b] hover:text-[#1e293b]"
-            }`}
+            className={`relative pb-[9px] text-[10.5px] font-semibold transition-all cursor-pointer ${activeTab === "testimonials" ? "text-[#075b33]" : "text-[#64748b] hover:text-[#1e293b]"
+              }`}
           >
             Testimonials
             {activeTab === "testimonials" && (
@@ -1276,9 +1273,8 @@ export default function FeedbackReviewsPage() {
               setActiveTab("videos");
               setCurrentPage(1);
             }}
-            className={`relative pb-[9px] text-[10.5px] font-bold transition-all cursor-pointer ${
-              activeTab === "videos" ? "text-[#075b33]" : "text-[#64748b] hover:text-[#1e293b]"
-            }`}
+            className={`relative pb-[9px] text-[10.5px] font-semibold transition-all cursor-pointer ${activeTab === "videos" ? "text-[#075b33]" : "text-[#64748b] hover:text-[#1e293b]"
+              }`}
           >
             Video Stories
             {activeTab === "videos" && (
@@ -1292,9 +1288,8 @@ export default function FeedbackReviewsPage() {
               setActiveTab("google");
               setCurrentPage(1);
             }}
-            className={`relative pb-[9px] text-[10.5px] font-bold transition-all cursor-pointer ${
-              activeTab === "google" ? "text-[#075b33]" : "text-[#64748b] hover:text-[#1e293b]"
-            }`}
+            className={`relative pb-[9px] text-[10.5px] font-semibold transition-all cursor-pointer ${activeTab === "google" ? "text-[#075b33]" : "text-[#64748b] hover:text-[#1e293b]"
+              }`}
           >
             Google Reviews
             {activeTab === "google" && (
@@ -1320,9 +1315,8 @@ export default function FeedbackReviewsPage() {
               >
                 <div className="flex items-start gap-1.5">
                   <div
-                    className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${
-                      toneClass[item.tone as keyof typeof toneClass]
-                    }`}
+                    className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${toneClass[item.tone as keyof typeof toneClass]
+                      }`}
                   >
                     <Icon className="h-4 w-4" />
                   </div>
@@ -1351,7 +1345,7 @@ export default function FeedbackReviewsPage() {
                         </span>
 
                         {item.suffix && (
-                          <span className="mb-0.5 text-[9.5px] font-bold text-[#64748b]">
+                          <span className="mb-0.5 text-[9.5px] font-semibold text-[#64748b]">
                             {item.suffix}
                           </span>
                         )}
@@ -1359,11 +1353,10 @@ export default function FeedbackReviewsPage() {
 
                       {/* Micro trend indicator */}
                       <span
-                        className={`mb-0.5 text-[7.5px] font-bold flex items-center gap-0.5 ${
-                          item.trend.startsWith("↓")
+                        className={`mb-0.5 text-[7.5px] font-semibold flex items-center gap-0.5 ${item.trend.startsWith("↓")
                             ? "text-[#dc2626]"
                             : "text-[#16a34a]"
-                        }`}
+                          }`}
                       >
                         {item.trend.split(" ")[0]} {item.trend.split(" ")[1]}
                       </span>
@@ -1469,16 +1462,14 @@ export default function FeedbackReviewsPage() {
             <button
               type="button"
               onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
-              className={`flex h-[36px] items-center gap-2 rounded-[6px] border px-[12px] text-[9.5px] font-semibold transition cursor-pointer ${
-                customDate || datePreset
+              className={`flex h-[36px] items-center gap-2 rounded-[6px] border px-[12px] text-[9.5px] font-semibold transition cursor-pointer ${customDate || datePreset
                   ? "border-[#075b33] bg-[#f0fdf4] text-[#075b33] shadow-xs"
                   : "border-[#dfe4e8] bg-white text-[#2a3855] hover:border-slate-300"
-              }`}
+                }`}
             >
               <Calendar
-                className={`h-[13px] w-[13px] shrink-0 ${
-                  customDate || datePreset ? "text-[#075b33]" : "text-[#64748b]"
-                }`}
+                className={`h-[13px] w-[13px] shrink-0 ${customDate || datePreset ? "text-[#075b33]" : "text-[#64748b]"
+                  }`}
               />
               <span className="whitespace-nowrap">{getDateFilterLabel()}</span>
               {customDate || datePreset ? (
@@ -1501,7 +1492,7 @@ export default function FeedbackReviewsPage() {
             {isDatePickerOpen && (
               <div className="absolute left-0 top-[calc(100%+4px)] z-50 w-[240px] rounded-[8px] border border-[#d1d5db] bg-white p-3 shadow-xl animate-in fade-in zoom-in-95 duration-150">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                  <span className="text-[10px] font-bold text-[#19274a]">Choose Date</span>
+                  <span className="text-[10px] font-semibold text-[#19274a]">Choose Date</span>
                   {(customDate || datePreset) && (
                     <button
                       type="button"
@@ -1531,11 +1522,10 @@ export default function FeedbackReviewsPage() {
                         setIsDatePickerOpen(false);
                         setCurrentPage(1);
                       }}
-                      className={`flex w-full items-center justify-between rounded-[4px] px-2 py-1.5 text-[9px] font-semibold transition cursor-pointer ${
-                        datePreset === preset.value && !customDate
+                      className={`flex w-full items-center justify-between rounded-[4px] px-2 py-1.5 text-[9px] font-semibold transition cursor-pointer ${datePreset === preset.value && !customDate
                           ? "bg-[#075b33] text-white"
                           : "text-slate-700 hover:bg-slate-100"
-                      }`}
+                        }`}
                     >
                       <span>{preset.label}</span>
                       {datePreset === preset.value && !customDate && <Check className="h-3 w-3" />}
@@ -1545,7 +1535,7 @@ export default function FeedbackReviewsPage() {
 
                 {/* CUSTOM DATE PICKER */}
                 <div className="mt-3 border-t border-slate-100 pt-2.5">
-                  <label className="block text-[8px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  <label className="block text-[8px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
                     Select Custom Date
                   </label>
                   <input
@@ -1564,7 +1554,7 @@ export default function FeedbackReviewsPage() {
                   <button
                     type="button"
                     onClick={() => setIsDatePickerOpen(false)}
-                    className="rounded-[4px] bg-[#075b33] px-3 py-1 text-[8.5px] font-bold text-white shadow-xs hover:bg-[#064e2b] cursor-pointer"
+                    className="rounded-[4px] bg-[#075b33] px-3 py-1 text-[8.5px] font-semibold text-white shadow-xs hover:bg-[#064e2b] cursor-pointer"
                   >
                     Apply Filter
                   </button>
@@ -1601,28 +1591,28 @@ export default function FeedbackReviewsPage() {
                           onChange={toggleSelectAll}
                         />
                       </th>
-                      <th className="w-[50px] px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-bold text-white uppercase tracking-wider">
+                      <th className="w-[50px] px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-semibold text-white uppercase tracking-wider">
                         S.No.
                       </th>
-                      <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                      <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                         Name / Organisation
                       </th>
-                      <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                      <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                         Location
                       </th>
-                      <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                      <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                         Rating
                       </th>
-                      <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                      <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                         Feedback
                       </th>
-                      <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-bold text-white uppercase tracking-wider">
+                      <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-semibold text-white uppercase tracking-wider">
                         Updated By
                       </th>
-                      <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                      <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                         Status
                       </th>
-                      <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-bold text-white uppercase tracking-wider">
+                      <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-semibold text-white uppercase tracking-wider">
                         Actions
                       </th>
                     </tr>
@@ -1648,9 +1638,8 @@ export default function FeedbackReviewsPage() {
                               setActiveItem(item);
                               setIsDrawerOpen(true);
                             }}
-                            className={`transition hover:bg-slate-50/80 cursor-pointer ${
-                              isCurrent ? "bg-[#f4faf6]" : ""
-                            }`}
+                            className={`transition hover:bg-slate-50/80 cursor-pointer ${isCurrent ? "bg-[#f4faf6]" : ""
+                              }`}
                           >
                             <td className="px-[12px] py-[8px] text-center">
                               <input
@@ -1687,7 +1676,7 @@ export default function FeedbackReviewsPage() {
                                 />
                                 <div className="min-w-0 flex-1">
                                   <p
-                                    className="text-[10.5px] font-bold truncate group-hover:underline group-hover:text-[#006199] transition-colors"
+                                    className="text-[10.5px] font-semibold truncate group-hover:underline group-hover:text-[#006199] transition-colors"
                                     style={{ color: item.color || "#19274a" }}
                                   >
                                     {item.name}
@@ -1702,7 +1691,7 @@ export default function FeedbackReviewsPage() {
                             {/* LOCATION COLUMN */}
                             <td className="px-[12px] py-[8px] whitespace-nowrap">
                               <div className="flex flex-col">
-                                <div className="flex items-center gap-1 text-[9px] font-bold text-[#0f766e]">
+                                <div className="flex items-center gap-1 text-[9px] font-semibold text-[#0f766e]">
                                   <MapPin className="h-3 w-3 text-[#d26019] shrink-0" />
                                   <span>{item.location || "Haridwar"}</span>
                                 </div>
@@ -1716,7 +1705,7 @@ export default function FeedbackReviewsPage() {
                             <td className="px-[12px] py-[8px] whitespace-nowrap">
                               <div className="flex items-center gap-[6px]">
                                 <RatingStars value={item.rating} size={11} />
-                                <span className="text-[8.5px] font-bold text-[#b45309]">
+                                <span className="text-[8.5px] font-semibold text-[#b45309]">
                                   {item.rating.toFixed(1)}
                                 </span>
                               </div>
@@ -1732,7 +1721,7 @@ export default function FeedbackReviewsPage() {
                             {/* UPDATED BY COLUMN */}
                             <td className="px-[12px] py-[8px] whitespace-nowrap">
                               <div className="flex flex-col items-start leading-tight">
-                                <span className="text-[9px] font-bold text-[#dc2626] whitespace-nowrap">
+                                <span className="text-[9px] font-semibold text-[#dc2626] whitespace-nowrap">
                                   {item.author || "Vansh Chaudhary"}
                                 </span>
                                 <span className="text-[8px] font-medium mt-0.5 whitespace-nowrap">
@@ -1751,29 +1740,28 @@ export default function FeedbackReviewsPage() {
                                 onChange={(e) => {
                                   handleStatusChange(item.id, e.target.value as FeedbackStatus);
                                 }}
-                                className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-bold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${
-                                  item.status === "Published"
+                                className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-semibold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${item.status === "Published"
                                     ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                                     : item.status === "Pending"
-                                    ? "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
-                                    : item.status === "Follow Up"
-                                    ? "bg-[#fff1f2] text-[#c62828] border border-[#fecdd3]"
-                                    : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                                }`}
+                                      ? "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
+                                      : item.status === "Follow Up"
+                                        ? "bg-[#fff1f2] text-[#c62828] border border-[#fecdd3]"
+                                        : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
+                                  }`}
                                 style={{
                                   backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                                 }}
                               >
-                                <option value="Published" className="bg-white text-[#23714a] font-bold">
+                                <option value="Published" className="bg-white text-[#23714a] font-semibold">
                                   Published
                                 </option>
-                                <option value="Pending" className="bg-white text-[#b78103] font-bold">
+                                <option value="Pending" className="bg-white text-[#b78103] font-semibold">
                                   Pending
                                 </option>
-                                <option value="Follow Up" className="bg-white text-[#c62828] font-bold">
+                                <option value="Follow Up" className="bg-white text-[#c62828] font-semibold">
                                   Follow Up
                                 </option>
-                                <option value="Draft" className="bg-white text-[#64748b] font-bold">
+                                <option value="Draft" className="bg-white text-[#64748b] font-semibold">
                                   Draft
                                 </option>
                               </select>
@@ -1836,7 +1824,7 @@ export default function FeedbackReviewsPage() {
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[6px] text-[8px]">
                 <div className="flex items-center gap-2">
                   <span className="font-semibold text-[#2563eb]">
-                    Total Feedback: <strong className="font-bold text-[#1d4ed8]">{filteredRows.length}</strong>
+                    Total Feedback: <strong className="font-semibold text-[#1d4ed8]">{filteredRows.length}</strong>
                   </span>
                   <span className="text-[7.5px] text-[#8a92a0]">
                     (Showing {(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filteredRows.length)} of {filteredRows.length})
@@ -1859,11 +1847,10 @@ export default function FeedbackReviewsPage() {
                       key={pageNum}
                       type="button"
                       onClick={() => setCurrentPage(pageNum)}
-                      className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-bold transition cursor-pointer ${
-                        currentPage === pageNum
+                      className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-semibold transition cursor-pointer ${currentPage === pageNum
                           ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs"
                           : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-                      }`}
+                        }`}
                     >
                       {pageNum}
                     </button>
@@ -1905,7 +1892,7 @@ export default function FeedbackReviewsPage() {
               style={exhibitorCardShadow}
             >
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-[11px] font-bold text-[#0f172a]">
+                <h3 className="text-[11px] font-semibold text-[#0f172a]">
                   Rating Distribution
                 </h3>
                 <button
@@ -1990,7 +1977,7 @@ export default function FeedbackReviewsPage() {
               className="rounded-[6px] bg-white p-[14px]"
               style={exhibitorCardShadow}
             >
-              <h3 className="mb-3 text-[11px] font-bold text-[#0f172a]">
+              <h3 className="mb-3 text-[11px] font-semibold text-[#0f172a]">
                 Feedback Sources
               </h3>
 
@@ -2110,7 +2097,7 @@ export default function FeedbackReviewsPage() {
               className="rounded-[6px] bg-white p-[14px]"
               style={exhibitorCardShadow}
             >
-              <h3 className="mb-2 text-[11px] font-bold text-[#0f172a]">
+              <h3 className="mb-2 text-[11px] font-semibold text-[#0f172a]">
                 Quick Actions
               </h3>
 
@@ -2199,7 +2186,7 @@ export default function FeedbackReviewsPage() {
                   <Headphones className="h-[16px] w-[16px]" />
                 </div>
                 <div>
-                  <h4 className="text-[10.5px] font-bold text-[#14532d]">
+                  <h4 className="text-[10.5px] font-semibold text-[#14532d]">
                     Need Help?
                   </h4>
                   <p className="text-[8px] font-medium text-[#166534]">
@@ -2231,7 +2218,7 @@ export default function FeedbackReviewsPage() {
         {/* BOTTOM FOOTER CREDITS MATCHING THE SCREENSHOT */}
         <footer className="mt-8 flex flex-wrap items-center justify-between border-t border-[#e2e8f0] pt-4 text-[8px] text-[#64748b]">
           <div className="flex items-center gap-2">
-            <span className="text-[#ea580c] font-bold">⊙</span>
+            <span className="text-[#ea580c] font-semibold">⊙</span>
             <span>Together, we bring dignity to every final journey.</span>
             <span className="font-semibold text-slate-700">© 2026 Vaidhyashala. All rights reserved.</span>
           </div>
@@ -2488,21 +2475,19 @@ export default function FeedbackReviewsPage() {
       {/* ============================================================ */}
       {/* Backdrop overlay */}
       <div
-        className={`fixed inset-0 z-50 bg-black/35 backdrop-blur-[1px] transition-opacity duration-300 ${
-          isDrawerOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
+        className={`fixed inset-0 z-50 bg-black/35 backdrop-blur-[1px] transition-opacity duration-300 ${isDrawerOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          }`}
         onClick={() => setIsDrawerOpen(false)}
       />
 
       {/* Side Drawer Panel */}
       <aside
-        className={`fixed top-0 right-0 z-50 h-full w-full max-w-[400px] sm:max-w-[420px] bg-white shadow-[-12px_0px_40px_rgba(0,0,0,0.18)] border-l border-slate-200 flex flex-col transition-transform duration-300 ease-in-out ${
-          isDrawerOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed top-0 right-0 z-50 h-full w-full max-w-[400px] sm:max-w-[420px] bg-white shadow-[-12px_0px_40px_rgba(0,0,0,0.18)] border-l border-slate-200 flex flex-col transition-transform duration-300 ease-in-out ${isDrawerOpen ? "translate-x-0" : "translate-x-full"
+          }`}
       >
         {/* Top Header Bar */}
         <div className="flex h-[50px] items-center justify-between px-4 sm:px-5 border-b border-[#cbd5e1] shrink-0 bg-white">
-          <h2 className="text-[14px] font-bold text-[#1e293b] tracking-[-0.01em]">
+          <h2 className="text-[14px] font-semibold text-[#1e293b] tracking-[-0.01em]">
             Feedback Details
           </h2>
           <button
@@ -2520,17 +2505,16 @@ export default function FeedbackReviewsPage() {
           {/* 1. Meta status bar */}
           <div className="flex items-center justify-between px-4 sm:px-5 py-2.5 bg-slate-50/80 text-[8.5px] border-b border-slate-100">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-slate-800 tracking-tight">
+              <span className="font-semibold text-slate-800 tracking-tight">
                 {drawerItem.code}
               </span>
               <span
-                className={`inline-flex items-center rounded-[3px] px-1.5 py-0.5 font-semibold text-[8px] ${
-                  drawerItem.status === "Published"
+                className={`inline-flex items-center rounded-[3px] px-1.5 py-0.5 font-semibold text-[8px] ${drawerItem.status === "Published"
                     ? "bg-[#ecfdf5] text-[#059669] border border-[#a7f3d0]"
                     : drawerItem.status === "Pending"
-                    ? "bg-[#fffbeb] text-[#d97706] border border-[#fde68a]"
-                    : "bg-[#fff1f2] text-[#e11d48] border border-[#fecdd3]"
-                }`}
+                      ? "bg-[#fffbeb] text-[#d97706] border border-[#fde68a]"
+                      : "bg-[#fff1f2] text-[#e11d48] border border-[#fecdd3]"
+                  }`}
               >
                 {drawerItem.status}
               </span>
@@ -2544,7 +2528,7 @@ export default function FeedbackReviewsPage() {
           <div className="px-4 sm:px-5 pt-3.5 pb-2.5 space-y-1.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-[#f1f5f9] text-[10px] font-bold text-[#475569] shadow-xs">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-[#f1f5f9] text-[10px] font-semibold text-[#475569] shadow-xs">
                   {drawerItem.name
                     .split(" ")
                     .map((n) => n[0])
@@ -2554,7 +2538,7 @@ export default function FeedbackReviewsPage() {
                     .toUpperCase() || "FB"}
                 </span>
                 <div className="min-w-0">
-                  <h3 className="text-[11px] font-bold text-slate-900 leading-tight truncate">
+                  <h3 className="text-[11px] font-semibold text-slate-900 leading-tight truncate">
                     {drawerItem.name}
                   </h3>
                   <p className="text-[8.5px] text-slate-500 truncate leading-none mt-0.5">
@@ -2595,7 +2579,7 @@ export default function FeedbackReviewsPage() {
           <div className="px-4 sm:px-5 py-2.5 space-y-1">
             <div className="flex items-center gap-1.5">
               <Notebook className="h-3 w-3 text-[#22396F]" />
-              <h4 className="text-[8.5px] font-bold uppercase tracking-wider text-[#22396F]">
+              <h4 className="text-[8.5px] font-semibold uppercase tracking-wider text-[#22396F]">
                 Ratings
               </h4>
             </div>
@@ -2624,7 +2608,7 @@ export default function FeedbackReviewsPage() {
           <div className="px-4 sm:px-5 py-2.5 space-y-1">
             <div className="flex items-center gap-1.5">
               <Quote className="h-2.5 w-2.5 text-[#22396F] fill-[#22396F]" />
-              <h4 className="text-[8.5px] font-bold uppercase tracking-wider text-[#22396F]">
+              <h4 className="text-[8.5px] font-semibold uppercase tracking-wider text-[#22396F]">
                 Your Feedback
               </h4>
             </div>
@@ -2637,7 +2621,7 @@ export default function FeedbackReviewsPage() {
           <div className="px-4 sm:px-5 py-2.5 space-y-1">
             <div className="flex items-center gap-1.5">
               <Lightbulb className="h-2.5 w-2.5 text-[#22396F]" />
-              <h4 className="text-[8.5px] font-bold uppercase tracking-wider text-[#22396F]">
+              <h4 className="text-[8.5px] font-semibold uppercase tracking-wider text-[#22396F]">
                 Improvement Suggestions
               </h4>
             </div>
@@ -2651,7 +2635,7 @@ export default function FeedbackReviewsPage() {
           <div className="px-4 sm:px-5 py-2.5 space-y-1">
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="h-2.5 w-2.5 text-[#22396F]" />
-              <h4 className="text-[8.5px] font-bold uppercase tracking-wider text-[#22396F]">
+              <h4 className="text-[8.5px] font-semibold uppercase tracking-wider text-[#22396F]">
                 Media Consent
               </h4>
             </div>
@@ -2665,7 +2649,7 @@ export default function FeedbackReviewsPage() {
           <div className="px-4 sm:px-5 py-2.5 space-y-1.5">
             <div className="flex items-center gap-1.5">
               <Paperclip className="h-2.5 w-2.5 text-[#123F36]" />
-              <h4 className="text-[8.5px] font-bold uppercase tracking-wider text-[#123F36]">
+              <h4 className="text-[8.5px] font-semibold uppercase tracking-wider text-[#123F36]">
                 Attachments
               </h4>
             </div>
@@ -2695,7 +2679,7 @@ export default function FeedbackReviewsPage() {
               <div className="rounded-[4px] border border-slate-200 bg-white p-1 shadow-2xs hover:border-slate-300 transition">
                 <div className="relative flex h-8 w-full items-center justify-center rounded bg-[#f8fafc] border border-slate-100">
                   <div className="flex flex-col items-center leading-none">
-                    <span className="text-[8px] font-bold text-[#075b33] tracking-wide">
+                    <span className="text-[8px] font-semibold text-[#075b33] tracking-wide">
                       Aarogya
                     </span>
                     <span className="text-[5.5px] text-slate-400 font-medium">
@@ -2717,7 +2701,7 @@ export default function FeedbackReviewsPage() {
           <div className="px-3.5 py-1.5 space-y-0.5">
             <div className="flex items-center gap-1">
               <FileText className="h-2.5 w-2.5 text-[#16a34a]" />
-              <h4 className="text-[8.5px] font-bold uppercase tracking-wider text-slate-700">
+              <h4 className="text-[8.5px] font-semibold uppercase tracking-wider text-slate-700">
                 Internal Notes
               </h4>
             </div>

@@ -128,11 +128,11 @@ export default function EnquiryDetailModal({ enquiry, activity, initialMode = "r
   const opening: Message[] = enquiry.manual
     ? [{ from: "visitor", text: enquiry.detail || enquiry.topic, time: timeLabel(enquiry.createdAt), at: stamp(enquiry.createdAt) }]
     : (transcript && transcript.id === chatId ? transcript.messages : []).map((m): Message => ({
-        from: m.role === "user" ? "visitor" : "bot",
-        text: m.content,
-        time: timeLabel(m.createdAt),
-        at: stamp(m.createdAt),
-      }));
+      from: m.role === "user" ? "visitor" : "bot",
+      text: m.content,
+      time: timeLabel(m.createdAt),
+      at: stamp(m.createdAt),
+    }));
   const thread: Message[] = [
     ...opening,
     ...activity.map((a): Message => ({
@@ -171,7 +171,7 @@ export default function EnquiryDetailModal({ enquiry, activity, initialMode = "r
           {/* Header */}
           <div className="flex items-start justify-between">
             <div>
-              <h2 id="detail-title" className="text-[18.5px] font-bold leading-tight text-[#0b1b3f]">
+              <h2 id="detail-title" className="text-[18.5px] font-semibold leading-tight text-[#0b1b3f]">
                 {enquiry.review ? `Review ${enquiry.type}` : `${enquiry.type} Details`}
               </h2>
               <p className="text-[13px] text-[#475569]">{enquiry.review ? "Needs attention — reply to the visitor or take action." : "Chat history, contact details and status."}</p>
@@ -183,7 +183,7 @@ export default function EnquiryDetailModal({ enquiry, activity, initialMode = "r
 
           {/* Enquiry */}
           <div className="mt-[7px] rounded-[9px] border border-[#d9ecdf] bg-[#eef7f0] px-[14px] py-[5px]">
-            <p className="flex items-center gap-[12px] text-[14.5px] font-bold text-[#0f172a]">
+            <p className="flex items-center gap-[12px] text-[14.5px] font-semibold text-[#0f172a]">
               #OM-{1047 + enquiry.id} • {enquiry.name}
               <span className="rounded-[5px] bg-white px-[7px] py-[1px] text-[11px] font-medium text-[#15803d]">{enquiry.tag}</span>
               <span className="rounded-[5px] bg-white px-[7px] py-[1px] text-[11px] font-medium text-[#475569]">{enquiry.channel}</span>
@@ -270,9 +270,8 @@ export default function EnquiryDetailModal({ enquiry, activity, initialMode = "r
                     {m.from === "visitor" ? enquiry.name : m.from === "bot" ? "Vidya" : m.by || "You"} • {m.time}
                   </span>
                   <span
-                    className={`whitespace-pre-wrap rounded-[10px] px-[11px] py-[5px] text-[13.5px] leading-snug ${
-                      m.from === "agent" ? "bg-[#15803d] text-white" : m.from === "bot" ? "border border-[#d9ecdf] bg-[#eef7f0] text-[#0f172a]" : "border border-[#e5e7eb] bg-white text-[#0f172a]"
-                    }`}
+                    className={`whitespace-pre-wrap rounded-[10px] px-[11px] py-[5px] text-[13.5px] leading-snug ${m.from === "agent" ? "bg-[#15803d] text-white" : m.from === "bot" ? "border border-[#d9ecdf] bg-[#eef7f0] text-[#0f172a]" : "border border-[#e5e7eb] bg-white text-[#0f172a]"
+                      }`}
                   >
                     {m.text}
                   </span>
@@ -293,9 +292,8 @@ export default function EnquiryDetailModal({ enquiry, activity, initialMode = "r
                   setMode(m);
                   draftRef.current?.focus();
                 }}
-                className={`rounded-[6px] px-[10px] py-[3px] text-[12.5px] font-medium transition ${
-                  mode === m ? (m === "reply" ? "bg-[#dcf3e1] text-[#15803d]" : "bg-[#fdf0dc] text-[#b45309]") : "text-[#475569] hover:bg-slate-100"
-                }`}
+                className={`rounded-[6px] px-[10px] py-[3px] text-[12.5px] font-medium transition ${mode === m ? (m === "reply" ? "bg-[#dcf3e1] text-[#15803d]" : "bg-[#fdf0dc] text-[#b45309]") : "text-[#475569] hover:bg-slate-100"
+                  }`}
               >
                 {m === "reply" ? (whatsappTo ? "Reply on WhatsApp" : "Log a reply") : "Internal note"}
               </button>

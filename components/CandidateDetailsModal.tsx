@@ -61,14 +61,14 @@ type Tab = "Overview" | "Application Form" | "AI Analysis" | "CV Preview" | "HR 
 const TABS: Tab[] = ["Overview", "Application Form", "AI Analysis", "CV Preview", "HR Status", "Activity Log"];
 
 const CARD = "bg-white border border-[#e2e8f0] rounded-[4px] shadow-[0_1px_3px_rgba(15,23,42,0.06)] p-[10px]";
-const HEADING = "text-[8.5px] font-bold text-[#23471d] mb-[6px]";
+const HEADING = "text-[8.5px] font-semibold text-[#23471d] mb-[6px]";
 
 const resultTone = (result: string) =>
   result === "Eligible"
     ? { ring: "border-[#15803d]", text: "text-[#15803d]", chip: "bg-[#E4F4E7] text-[#23714a] border-[#CDEBD4]" }
     : result === "Partial Match"
-    ? { ring: "border-[#d97706]", text: "text-[#b45309]", chip: "bg-[#FEF3C7] text-[#b45309] border-[#FDE68A]" }
-    : { ring: "border-[#dc2626]", text: "text-[#dc2626]", chip: "bg-[#FEE2E2] text-[#c62828] border-[#FECACA]" };
+      ? { ring: "border-[#d97706]", text: "text-[#b45309]", chip: "bg-[#FEF3C7] text-[#b45309] border-[#FDE68A]" }
+      : { ring: "border-[#dc2626]", text: "text-[#dc2626]", chip: "bg-[#FEE2E2] text-[#c62828] border-[#FECACA]" };
 
 const dash = (v?: string) => (v && v.trim() ? v : "—");
 
@@ -77,9 +77,9 @@ function InfoRow({ icon: Icon, label, value, iconClass = "" }: { icon: React.Ele
     <div className="grid grid-cols-[130px_1fr] items-center">
       <div className="flex items-center gap-[6px] text-[#64748b]">
         <Icon size={12} className={iconClass} />
-        <span className="text-[8.5px] font-bold">{label}</span>
+        <span className="text-[8.5px] font-semibold">{label}</span>
       </div>
-      <span className="text-[8.5px] font-bold text-[#19274a] truncate">{value === undefined || value === "" ? "—" : value}</span>
+      <span className="text-[8.5px] font-semibold text-[#19274a] truncate">{value === undefined || value === "" ? "—" : value}</span>
     </div>
   );
 }
@@ -122,7 +122,7 @@ export default function CandidateDetailsModal({
           <button onClick={close} className="absolute top-[10px] right-[10px] text-[#19274a] hover:bg-gray-100 p-[4px] rounded-full">
             <X size={16} strokeWidth={2.5} />
           </button>
-          <h2 className="text-[13px] font-bold text-[#19274a] mb-[6px]">Candidate Details</h2>
+          <h2 className="text-[13px] font-semibold text-[#19274a] mb-[6px]">Candidate Details</h2>
           <p className="text-[9.5px] font-semibold text-[#64748b]">
             Open a candidate from Applications &amp; AI Response (eye icon in the Actions column) to see their details here.
           </p>
@@ -140,7 +140,7 @@ export default function CandidateDetailsModal({
   const initials = c.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("") || "?";
 
   const avatar = (size: string, rounded: string) => (
-    <div className={`${size} ${rounded} overflow-hidden border-2 border-[#e2e8f0] flex-shrink-0 bg-[#e8f5e9] flex items-center justify-center text-[#1b5e20] font-bold text-[12px]`}>
+    <div className={`${size} ${rounded} overflow-hidden border-2 border-[#e2e8f0] flex-shrink-0 bg-[#e8f5e9] flex items-center justify-center text-[#1b5e20] font-semibold text-[12px]`}>
       {showAvatar ? (
         <img src={c.avatarUrl} alt={c.name} onError={() => setFailedAvatar(c.avatarUrl || "")} className="w-full h-full object-cover" />
       ) : (
@@ -149,7 +149,7 @@ export default function CandidateDetailsModal({
     </div>
   );
 
-  const actionBtn = "flex items-center justify-center gap-[6px] w-[118px] h-[28px] rounded-[4px] text-[8.5px] font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
+  const actionBtn = "flex items-center justify-center gap-[6px] w-[118px] h-[28px] rounded-[4px] text-[8.5px] font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
   const outlineBtn = `${actionBtn} bg-white border border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#EEF4FF]`;
 
   return (
@@ -159,7 +159,7 @@ export default function CandidateDetailsModal({
 
         {/* Header */}
         <div className="px-[20px] py-[10px] flex items-center justify-between border-b border-[#e2e8f0] bg-white z-20">
-          <h2 className="text-[13px] font-bold text-[#19274a] tracking-[-0.4px]">Candidate Details</h2>
+          <h2 className="text-[13px] font-semibold text-[#19274a] tracking-[-0.4px]">Candidate Details</h2>
 
           <div className="flex items-center gap-[12px]">
             <div className="flex items-center gap-[4px]">
@@ -202,12 +202,12 @@ export default function CandidateDetailsModal({
 
                 <div className="mt-[2px] min-w-0">
                   <div className="flex items-center gap-[8px]">
-                    <h3 className="text-[13px] font-bold text-[#19274a] leading-tight truncate">{c.name}</h3>
-                    <div className={`px-[8px] py-[3px] rounded-[4px] text-[8.5px] font-bold border leading-none whitespace-nowrap ${tone.chip}`}>
+                    <h3 className="text-[13px] font-semibold text-[#19274a] leading-tight truncate">{c.name}</h3>
+                    <div className={`px-[8px] py-[3px] rounded-[4px] text-[8.5px] font-semibold border leading-none whitespace-nowrap ${tone.chip}`}>
                       {c.aiResult} ({c.aiScore}%)
                     </div>
                   </div>
-                  <p className="text-[9.5px] font-bold text-[#19274a] leading-tight">
+                  <p className="text-[9.5px] font-semibold text-[#19274a] leading-tight">
                     {c.position}
                     {c.department ? ` · ${c.department}` : ""}
                   </p>
@@ -215,25 +215,25 @@ export default function CandidateDetailsModal({
                   <div className="grid grid-cols-2 gap-x-[24px] gap-y-[2px] mt-[4px]">
                     <div className="flex items-center gap-[6px] text-[8.5px] font-semibold">
                       <Briefcase size={12} className="text-[#293681]" strokeWidth={2.5} />
-                      <span className="text-[#293681] font-bold">{dash(c.jobCode)}</span>
+                      <span className="text-[#293681] font-semibold">{dash(c.jobCode)}</span>
                     </div>
                     <div className="flex items-center gap-[6px] text-[8.5px] font-semibold">
                       <Calendar size={12} className="text-[#293681]" strokeWidth={2.5} />
-                      <span className="text-[#293681] font-bold">{c.appliedOn ? `Applied on ${c.appliedOn}` : "—"}</span>
+                      <span className="text-[#293681] font-semibold">{c.appliedOn ? `Applied on ${c.appliedOn}` : "—"}</span>
                     </div>
                     <div className="flex items-center gap-[6px] text-[8.5px] font-semibold">
                       <Phone size={12} className="text-[#1d4ed8]" strokeWidth={2.5} />
-                      <span className="text-[#1d4ed8] font-bold">{dash(c.phone)}</span>
+                      <span className="text-[#1d4ed8] font-semibold">{dash(c.phone)}</span>
                     </div>
                     <div className="flex items-center gap-[24px] min-w-0">
                       <div className="flex items-center gap-[6px] text-[8.5px] font-semibold min-w-0">
                         <Mail size={12} className="text-[#1d4ed8] shrink-0" strokeWidth={2.5} />
-                        <span className="text-[#1d4ed8] font-bold truncate">{dash(c.email)}</span>
+                        <span className="text-[#1d4ed8] font-semibold truncate">{dash(c.email)}</span>
                       </div>
                       {c.location && (
                         <div className="flex items-center gap-[6px] text-[8.5px] font-semibold whitespace-nowrap">
                           <MapPin size={12} className="text-[#293681]" strokeWidth={2.5} />
-                          <span className="text-[#293681] font-bold">{c.location}</span>
+                          <span className="text-[#293681] font-semibold">{c.location}</span>
                         </div>
                       )}
                     </div>
@@ -297,7 +297,7 @@ export default function CandidateDetailsModal({
                     ) : (
                       <div className="w-[16px] h-[16px] bg-white border-[3px] border-[#CBD5E1] rounded-full mb-[4px] shadow-[0_0_0_4px_#FAFAFA]"></div>
                     )}
-                    <div className={`text-[8.5px] font-bold leading-tight whitespace-nowrap ${step.tone || (step.done ? "text-[#19274a]" : "text-[#64748b]")}`}>
+                    <div className={`text-[8.5px] font-semibold leading-tight whitespace-nowrap ${step.tone || (step.done ? "text-[#19274a]" : "text-[#64748b]")}`}>
                       {step.label}
                     </div>
                     <div className={`text-[7.5px] font-semibold mt-[2px] leading-tight whitespace-nowrap ${step.tone || (step.done ? "text-[#64748b]" : "text-[#94A3B8]")}`}>
@@ -314,9 +314,8 @@ export default function CandidateDetailsModal({
                 <button
                   key={t}
                   onClick={() => setTab(t)}
-                  className={`text-[9px] font-bold pb-[8px] px-[4px] transition-colors ${
-                    tab === t ? "text-[#1d4ed8] border-b-2 border-[#1d4ed8]" : "text-[#64748b] hover:text-[#19274a]"
-                  }`}
+                  className={`text-[9px] font-semibold pb-[8px] px-[4px] transition-colors ${tab === t ? "text-[#1d4ed8] border-b-2 border-[#1d4ed8]" : "text-[#64748b] hover:text-[#19274a]"
+                    }`}
                 >
                   {t}
                 </button>
@@ -338,7 +337,7 @@ export default function CandidateDetailsModal({
                       icon={Clock}
                       label="Application Stage"
                       value={
-                        <span className="inline-block bg-[#E9F2FF] text-[#1d4ed8] px-[8px] py-[3px] rounded-[4px] text-[7.5px] font-bold border border-[#D5E6FA]">
+                        <span className="inline-block bg-[#E9F2FF] text-[#1d4ed8] px-[8px] py-[3px] rounded-[4px] text-[7.5px] font-semibold border border-[#D5E6FA]">
                           {c.stage}
                         </span>
                       }
@@ -348,7 +347,7 @@ export default function CandidateDetailsModal({
                       icon={Check}
                       label="Current Status (AI)"
                       value={
-                        <span className={`inline-block px-[8px] py-[3px] rounded-[4px] text-[7.5px] font-bold border ${tone.chip}`}>
+                        <span className={`inline-block px-[8px] py-[3px] rounded-[4px] text-[7.5px] font-semibold border ${tone.chip}`}>
                           {c.aiResult} ({c.aiScore}%)
                         </span>
                       }
@@ -377,13 +376,13 @@ export default function CandidateDetailsModal({
                       <span className={`text-[11px] font-extrabold ${tone.text}`}>{c.aiScore}%</span>
                     </div>
                     <div className="min-w-0">
-                      <h5 className={`text-[9.5px] font-bold ${tone.text}`}>{c.aiResult} Match</h5>
+                      <h5 className={`text-[9.5px] font-semibold ${tone.text}`}>{c.aiResult} Match</h5>
                       <p className="text-[8.5px] font-semibold text-[#64748b] mt-[2px] leading-tight line-clamp-4">
                         {c.aiSummary || "No AI summary recorded."}
                       </p>
                       <button
                         onClick={() => setTab("AI Analysis")}
-                        className="mt-[4px] px-[8px] py-[3px] border border-[#1d4ed8] text-[#1d4ed8] rounded-[4px] text-[8.5px] font-bold flex items-center gap-[4px] hover:bg-[#EEF4FF] transition-colors"
+                        className="mt-[4px] px-[8px] py-[3px] border border-[#1d4ed8] text-[#1d4ed8] rounded-[4px] text-[8.5px] font-semibold flex items-center gap-[4px] hover:bg-[#EEF4FF] transition-colors"
                       >
                         View Detailed Analysis
                         <ArrowRight size={10} strokeWidth={2.5} />
@@ -424,7 +423,7 @@ export default function CandidateDetailsModal({
                   <div className="flex items-center gap-[8px]">
                     {avatar("w-[36px] h-[36px]", "rounded-[4px]")}
                     {showAvatar ? (
-                      <a href={c.avatarUrl} download={`${c.name}-photo`} className="flex items-center gap-[4px] text-[#1d4ed8] text-[8.5px] font-bold hover:underline">
+                      <a href={c.avatarUrl} download={`${c.name}-photo`} className="flex items-center gap-[4px] text-[#1d4ed8] text-[8.5px] font-semibold hover:underline">
                         <Download size={12} />
                         Download Photo
                       </a>
@@ -517,7 +516,7 @@ export default function CandidateDetailsModal({
               <div className={`${CARD} flex items-center justify-between`}>
                 <div className="flex items-center gap-[8px] min-w-0">
                   <FileText size={18} className="text-[#1d4ed8] shrink-0" />
-                  <span className="text-[9px] font-bold text-[#19274a] truncate">{c.cvFileName || "Candidate CV"}</span>
+                  <span className="text-[9px] font-semibold text-[#19274a] truncate">{c.cvFileName || "Candidate CV"}</span>
                 </div>
                 <button onClick={onDownloadCv} disabled={!onDownloadCv} className={outlineBtn}>
                   <Download size={12} strokeWidth={2.5} />
@@ -550,7 +549,7 @@ export default function CandidateDetailsModal({
                 <h4 className={HEADING}>Activity Log</h4>
                 {activity.length === 0 ? (
                   <div className="border-l-2 border-[#1d4ed8] pl-[8px] py-[2px]">
-                    <p className="text-[8.5px] font-bold text-[#19274a]">{applied ? "Application received" : "CV checked by AI"}</p>
+                    <p className="text-[8.5px] font-semibold text-[#19274a]">{applied ? "Application received" : "CV checked by AI"}</p>
                     <p className="text-[7.5px] font-semibold text-[#94A3B8]">{c.appliedOn}</p>
                   </div>
                 ) : (
@@ -559,7 +558,7 @@ export default function CandidateDetailsModal({
                       <div key={a.id} className="border-l-2 border-[#1d4ed8] pl-[8px] py-[2px] flex items-start gap-[6px]">
                         <MessageSquareText size={11} className="text-[#1d4ed8] mt-[1px] shrink-0" />
                         <div>
-                          <p className="text-[8.5px] font-bold text-[#19274a]">{a.title}</p>
+                          <p className="text-[8.5px] font-semibold text-[#19274a]">{a.title}</p>
                           <p className="text-[7.5px] font-semibold text-[#94A3B8]">
                             {a.when}
                             {a.by ? ` • ${a.by}` : ""}

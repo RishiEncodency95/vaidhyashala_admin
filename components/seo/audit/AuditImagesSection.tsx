@@ -11,7 +11,7 @@ function SectionCard({ title, icon, children }: { title: string; icon: React.Rea
         <div className="p-2 rounded-xl bg-gradient-to-br from-orange-500/20 to-red-600/10 text-orange-400 border border-orange-500/30">
           {icon}
         </div>
-        <h4 className="text-[15px] font-bold text-white tracking-wide">{title}</h4>
+        <h4 className="text-[15px] font-semibold text-white tracking-wide">{title}</h4>
       </div>
       {children}
     </div>
@@ -37,30 +37,28 @@ export default function AuditImagesSection({ page }: { page: SeoPageDetail["page
 
       <SectionCard title={`Image Optimization Summary (${page?.imageCount ?? 0} Images)`} icon={<ImageIcon className="w-5 h-5" />}>
         <div className="mb-4 flex flex-wrap gap-2 text-[11.5px]">
-          <span className="rounded-lg bg-slate-800 border border-slate-700/60 px-3 py-1 font-bold text-slate-200">
+          <span className="rounded-lg bg-slate-800 border border-slate-700/60 px-3 py-1 font-semibold text-slate-200">
             Total: {page?.imageCount ?? 0}
           </span>
           <span
-            className={`rounded-lg px-3 py-1 font-bold ${
-              (page?.imagesMissingAlt ?? 0) > 0
+            className={`rounded-lg px-3 py-1 font-semibold ${(page?.imagesMissingAlt ?? 0) > 0
                 ? "bg-red-950/80 text-red-300 border border-red-800/80"
                 : "bg-slate-800 border border-slate-700/60 text-slate-200"
-            }`}
+              }`}
           >
             Missing Alt: {page?.imagesMissingAlt ?? 0}
           </span>
-          <span className="rounded-lg bg-slate-800 border border-slate-700/60 px-3 py-1 font-bold text-slate-200">
+          <span className="rounded-lg bg-slate-800 border border-slate-700/60 px-3 py-1 font-semibold text-slate-200">
             Decorative: {page?.imagesEmptyAlt ?? 0}
           </span>
-          <span className="rounded-lg bg-slate-800 border border-slate-700/60 px-3 py-1 font-bold text-slate-200">
+          <span className="rounded-lg bg-slate-800 border border-slate-700/60 px-3 py-1 font-semibold text-slate-200">
             Lazy Loaded: {page?.imagesLazyLoaded ?? 0}
           </span>
           <span
-            className={`rounded-lg px-3 py-1 font-bold ${
-              (page?.imagesWithoutDimensions ?? 0) > 0
+            className={`rounded-lg px-3 py-1 font-semibold ${(page?.imagesWithoutDimensions ?? 0) > 0
                 ? "bg-amber-950/80 text-amber-300 border border-amber-800/80"
                 : "bg-slate-800 border border-slate-700/60 text-slate-200"
-            }`}
+              }`}
           >
             No Dimensions: {page?.imagesWithoutDimensions ?? 0}
           </span>
@@ -77,15 +75,15 @@ export default function AuditImagesSection({ page }: { page: SeoPageDetail["page
               >
                 <ImageIcon className="mt-0.5 h-4 w-4 shrink-0 text-orange-400" />
                 <div className="min-w-0 flex-1">
-                  <span className="block truncate font-mono text-slate-100 font-bold" title={image.src}>
+                  <span className="block truncate font-mono text-slate-100 font-semibold" title={image.src}>
                     {image.src}
                   </span>
-                  <span className={image.hasAlt ? "text-slate-400 font-medium" : "text-red-400 font-bold"}>
+                  <span className={image.hasAlt ? "text-slate-400 font-medium" : "text-red-400 font-semibold"}>
                     {image.hasAlt
                       ? `alt: "${image.alt}"`
                       : image.isDecorative
-                      ? "decorative (empty alt)"
-                      : "Missing alt attribute"}
+                        ? "decorative (empty alt)"
+                        : "Missing alt attribute"}
                     {image.width && image.height ? ` · ${image.width}×${image.height}` : " · no dimensions"}
                     {image.loading ? ` · ${image.loading}` : ""}
                   </span>

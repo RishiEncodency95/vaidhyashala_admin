@@ -357,7 +357,7 @@ export default function BlogUpdatesPage() {
               type="button"
               onClick={() => void load()}
               disabled={loading}
-              className="inline-flex h-[34px] items-center gap-[6px] rounded-[6px] border border-[#dfe4e8] bg-white px-[12px] text-[10px] font-bold text-[#35445f] transition hover:bg-slate-50 disabled:opacity-60"
+              className="inline-flex h-[34px] items-center gap-[6px] rounded-[6px] border border-[#dfe4e8] bg-white px-[12px] text-[10px] font-semibold text-[#35445f] transition hover:bg-slate-50 disabled:opacity-60"
             >
               <RefreshCw className={`h-[13px] w-[13px] ${loading ? "animate-spin" : ""}`} />
               Refresh
@@ -365,7 +365,7 @@ export default function BlogUpdatesPage() {
             <button
               type="button"
               onClick={openAdd}
-              className="inline-flex h-[34px] items-center gap-[6px] rounded-[6px] bg-[linear-gradient(180deg,#076636_0%,#03542c_100%)] px-[16px] text-[10px] font-bold text-white shadow-[0_4px_10px_rgba(5,94,49,.12)] transition hover:opacity-95"
+              className="inline-flex h-[34px] items-center gap-[6px] rounded-[6px] bg-[linear-gradient(180deg,#076636_0%,#03542c_100%)] px-[16px] text-[10px] font-semibold text-white shadow-[0_4px_10px_rgba(5,94,49,.12)] transition hover:opacity-95"
             >
               <Plus className="h-[14px] w-[14px]" />
               Add New Update
@@ -376,9 +376,8 @@ export default function BlogUpdatesPage() {
         {notice && (
           <p
             role="status"
-            className={`mt-[10px] rounded-[6px] border px-[12px] py-[8px] text-[10.5px] font-semibold ${
-              notice.tone === "ok" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-red-200 bg-red-50 text-red-700"
-            }`}
+            className={`mt-[10px] rounded-[6px] border px-[12px] py-[8px] text-[10.5px] font-semibold ${notice.tone === "ok" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-red-200 bg-red-50 text-red-700"
+              }`}
           >
             {notice.text}
           </p>
@@ -428,7 +427,7 @@ export default function BlogUpdatesPage() {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="h-[40px] rounded-[6px] border border-[#dfe4e8] bg-white px-[12px] text-[10px] font-bold text-[#2a3855] outline-none"
+              className="h-[40px] rounded-[6px] border border-[#dfe4e8] bg-white px-[12px] text-[10px] font-semibold text-[#2a3855] outline-none"
             >
               <option>All Status</option>
               <option>Published</option>
@@ -453,7 +452,7 @@ export default function BlogUpdatesPage() {
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as (typeof SORTS)[number])}
-              className="h-[40px] rounded-[6px] border border-[#dfe4e8] bg-white px-[12px] text-[10px] font-bold text-[#35445f] outline-none"
+              className="h-[40px] rounded-[6px] border border-[#dfe4e8] bg-white px-[12px] text-[10px] font-semibold text-[#35445f] outline-none"
             >
               {SORTS.map((s) => (
                 <option key={s}>{s}</option>
@@ -499,14 +498,14 @@ export default function BlogUpdatesPage() {
                           <div className="flex min-w-[340px] items-center gap-[12px]">
                             <Thumb image={item.image} />
                             <div className="min-w-0">
-                              <span className="inline-block rounded-[4px] bg-[#1b5e20] px-[6px] py-[2px] text-[8px] font-bold uppercase tracking-wider text-white">{item.tag}</span>
+                              <span className="inline-block rounded-[4px] bg-[#1b5e20] px-[6px] py-[2px] text-[8px] font-semibold uppercase tracking-wider text-white">{item.tag}</span>
                               <p className="mt-[4px] max-w-[420px] truncate text-[11px] font-extrabold text-[#19274a]" title={item.title}>{item.title}</p>
                               <p className="mt-[2px] max-w-[420px] truncate text-[9.5px] font-semibold text-[#68758d]" title={item.description}>{item.description}</p>
                             </div>
                           </div>
                         </td>
                         <td className="px-[12px] whitespace-nowrap">
-                          <p className="text-[10px] font-bold text-[#34425e]">{formatDate(item.date)}</p>
+                          <p className="text-[10px] font-semibold text-[#34425e]">{formatDate(item.date)}</p>
                           <p className="mt-[3px] text-[9px] font-semibold text-[#68758d]">{item.readMinutes} min read</p>
                         </td>
                         <td className="px-[12px]">
@@ -524,15 +523,14 @@ export default function BlogUpdatesPage() {
                             type="button"
                             onClick={() => void toggleStatus(item)}
                             title={item.status === "published" ? "Click to hide from the website" : "Click to show on the website"}
-                            className={`inline-flex whitespace-nowrap rounded-[5px] border px-[10px] py-[5px] text-[9px] font-bold transition hover:opacity-80 ${
-                              item.status === "published" ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-700"
-                            }`}
+                            className={`inline-flex whitespace-nowrap rounded-[5px] border px-[10px] py-[5px] text-[9px] font-semibold transition hover:opacity-80 ${item.status === "published" ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-700"
+                              }`}
                           >
                             {item.status === "published" ? "Published" : "Hidden"}
                           </button>
                         </td>
                         <td className="px-[12px] text-center">
-                          <span className="text-[10px] font-bold text-[#34425e]">{item.order}</span>
+                          <span className="text-[10px] font-semibold text-[#34425e]">{item.order}</span>
                         </td>
                         <td className="px-[12px]">
                           <div className="flex items-center justify-center gap-[18px]">
@@ -573,8 +571,8 @@ export default function BlogUpdatesPage() {
                       onClick={() => setPage(n)}
                       className={
                         n === currentPage
-                          ? "grid h-[34px] min-w-[34px] place-items-center rounded-[5px] bg-[#075b33] px-[6px] text-[9px] font-bold text-white"
-                          : "grid h-[34px] min-w-[34px] place-items-center rounded-[5px] border border-[#dfe3e7] bg-white px-[6px] text-[9px] font-bold text-[#35445f]"
+                          ? "grid h-[34px] min-w-[34px] place-items-center rounded-[5px] bg-[#075b33] px-[6px] text-[9px] font-semibold text-white"
+                          : "grid h-[34px] min-w-[34px] place-items-center rounded-[5px] border border-[#dfe3e7] bg-white px-[6px] text-[9px] font-semibold text-[#35445f]"
                       }
                     >
                       {n}
@@ -596,7 +594,7 @@ export default function BlogUpdatesPage() {
                     setPageSize(Number(e.target.value));
                     setPage(1);
                   }}
-                  className="h-[34px] rounded-[5px] border border-[#dfe3e7] bg-white px-[10px] text-[9px] font-bold text-[#35445f]"
+                  className="h-[34px] rounded-[5px] border border-[#dfe3e7] bg-white px-[10px] text-[9px] font-semibold text-[#35445f]"
                 >
                   {PAGE_SIZES.map((n) => (
                     <option key={n} value={n}>

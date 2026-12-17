@@ -131,7 +131,7 @@ export default function AnswerPopup({ answer, isNew = false, topics, nextActions
           {/* Header */}
           <div className="flex items-start gap-[12px]">
             <div className="min-w-0 flex-1">
-              <h2 id="answer-popup-title" className="text-[15.2px] font-bold leading-tight text-[#0f2a52]">
+              <h2 id="answer-popup-title" className="text-[15.2px] font-semibold leading-tight text-[#0f2a52]">
                 {isNew ? "New Question & Answer" : "Question & Answer"}
               </h2>
               <p className="mt-[2px] text-[12.2px] text-[#475569]">
@@ -262,9 +262,8 @@ export default function AnswerPopup({ answer, isNew = false, topics, nextActions
           {note && (
             <p
               role={note.tone === "error" ? "alert" : "status"}
-              className={`mt-[6px] rounded-[7px] px-[12px] py-[6px] text-[11.2px] ${
-                note.tone === "ok" ? "bg-[#eefaf1] text-[#166534]" : note.tone === "warn" ? "bg-[#fdf3e1] text-[#92400e]" : "bg-[#fdf2f2] text-[#b91c1c]"
-              }`}
+              className={`mt-[6px] rounded-[7px] px-[12px] py-[6px] text-[11.2px] ${note.tone === "ok" ? "bg-[#eefaf1] text-[#166534]" : note.tone === "warn" ? "bg-[#fdf3e1] text-[#92400e]" : "bg-[#fdf2f2] text-[#b91c1c]"
+                }`}
             >
               {note.text}
             </p>

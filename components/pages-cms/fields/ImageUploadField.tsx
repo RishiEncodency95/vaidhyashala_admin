@@ -64,7 +64,7 @@ export function ImageUploadField({
             hideLimit={true}
           />
         </div>
-        <label className="flex shrink-0 cursor-pointer items-center gap-1 rounded border border-[#0f766e] bg-[#f0fdf4] px-2.5 py-1.5 text-[9px] font-bold text-[#0f766e] hover:bg-[#dcfce7] transition-colors shadow-2xs">
+        <label className="flex shrink-0 cursor-pointer items-center gap-1 rounded border border-[#0f766e] bg-[#f0fdf4] px-2.5 py-1.5 text-[9px] font-semibold text-[#0f766e] hover:bg-[#dcfce7] transition-colors shadow-2xs">
           <Upload className="h-3 w-3" />
           {uploading ? "Uploading..." : "Upload Image"}
           <input
@@ -80,7 +80,7 @@ export function ImageUploadField({
             type="button"
             onClick={handleRemove}
             title="Remove/Delete image"
-            className="flex shrink-0 items-center gap-1 rounded border border-[#fca5a5] bg-[#fef2f2] px-2 py-1.5 text-[9px] font-bold text-[#dc2626] hover:bg-[#fee2e2] transition-colors shadow-2xs cursor-pointer"
+            className="flex shrink-0 items-center gap-1 rounded border border-[#fca5a5] bg-[#fef2f2] px-2 py-1.5 text-[9px] font-semibold text-[#dc2626] hover:bg-[#fee2e2] transition-colors shadow-2xs cursor-pointer"
           >
             <Trash2 className="h-3 w-3" />
             Delete Image
@@ -91,7 +91,7 @@ export function ImageUploadField({
             type="button"
             onClick={handleReset}
             title="Reset to default original image"
-            className="flex shrink-0 items-center gap-1 rounded border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-[9px] font-bold text-amber-800 hover:bg-amber-100 transition-colors shadow-2xs cursor-pointer"
+            className="flex shrink-0 items-center gap-1 rounded border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-[9px] font-semibold text-amber-800 hover:bg-amber-100 transition-colors shadow-2xs cursor-pointer"
           >
             <RotateCcw className="h-3 w-3 text-amber-700" />
             Reset Image
@@ -138,7 +138,7 @@ export function ImageUploadField({
 
             <div className="flex flex-col gap-1 min-w-0 flex-1">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[9px] font-bold text-[#0f766e] bg-[#ccfbf1] px-1.5 py-0.5 rounded">
+                <span className="text-[9px] font-semibold text-[#0f766e] bg-[#ccfbf1] px-1.5 py-0.5 rounded">
                   Active Image
                 </span>
                 <a
@@ -154,7 +154,7 @@ export function ImageUploadField({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="flex items-center gap-1 text-[8.5px] font-bold text-amber-700 hover:text-amber-900 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 cursor-pointer transition-colors ml-auto"
+                    className="flex items-center gap-1 text-[8.5px] font-semibold text-amber-700 hover:text-amber-900 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 cursor-pointer transition-colors ml-auto"
                     title="Reset to default image"
                   >
                     <RotateCcw className="h-2.5 w-2.5" />
@@ -178,7 +178,7 @@ export function ImageUploadField({
             <button
               type="button"
               onClick={handleReset}
-              className="flex items-center gap-1 text-[9px] font-bold text-amber-700 hover:underline cursor-pointer not-italic"
+              className="flex items-center gap-1 text-[9px] font-semibold text-amber-700 hover:underline cursor-pointer not-italic"
             >
               <RotateCcw className="h-3 w-3" />
               Restore Default Image

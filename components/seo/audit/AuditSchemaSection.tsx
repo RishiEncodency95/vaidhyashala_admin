@@ -12,7 +12,7 @@ function SectionCard({ title, icon, children }: { title: string; icon: React.Rea
         <div className="p-2 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-600/10 text-indigo-400 border border-indigo-500/30">
           {icon}
         </div>
-        <h4 className="text-[15px] font-bold text-white tracking-wide">{title}</h4>
+        <h4 className="text-[15px] font-semibold text-white tracking-wide">{title}</h4>
       </div>
       {children}
     </div>
@@ -43,7 +43,7 @@ export default function AuditSchemaSection({ page }: { page: SeoPageDetail["page
           (page?.schemas ?? []).map((block, index) => (
             <div key={index} className="mb-3 rounded-xl border border-slate-700/60 bg-[#0f172a]/70 p-4 last:mb-0">
               <div className="mb-2 flex items-center justify-between gap-2">
-                <span className="text-[13px] font-bold text-white">
+                <span className="text-[13px] font-semibold text-white">
                   {(block.types ?? []).join(", ") || "Unknown Schema Type"}
                 </span>
                 <StatusChip value={block.valid ? "valid" : "invalid"} />
@@ -64,7 +64,7 @@ export default function AuditSchemaSection({ page }: { page: SeoPageDetail["page
 
         {(page?.breadcrumbIssues ?? []).length > 0 && (
           <div className="mt-4 border-t border-slate-700/60 pt-3">
-            <span className="text-[13px] font-bold text-white block mb-1">Breadcrumb Issues</span>
+            <span className="text-[13px] font-semibold text-white block mb-1">Breadcrumb Issues</span>
             {(page?.breadcrumbIssues ?? []).map((issue: string) => (
               <p key={issue} className="text-[11.5px] text-red-400 font-semibold">
                 • {issue}

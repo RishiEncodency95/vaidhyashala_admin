@@ -52,7 +52,7 @@ export default function DeleteButtonModal({ button, onClose, onConfirm }: Props)
             <Trash2 className="h-[19px] w-[19px]" />
           </span>
           <div className="min-w-0 flex-1">
-            <h2 id="delete-button-title" className="text-[13.2px] font-bold leading-tight text-[#0b1b3f]">
+            <h2 id="delete-button-title" className="text-[13.2px] font-semibold leading-tight text-[#0b1b3f]">
               Delete “{button.label || "Untitled"}”?
             </h2>
             <p id="delete-button-body" className="mt-[4px] text-[12.2px] text-[#475569]">

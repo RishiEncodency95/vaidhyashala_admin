@@ -115,7 +115,7 @@ export default function PreviewServiceView() {
             <button
               type="button"
               onClick={() => router.push("/services/new")}
-              className="inline-flex h-[40px] items-center gap-[8px] rounded-[6px] border border-[#dfe3e7] bg-white px-[18px] text-[10.5px] font-bold text-[#273655] hover:bg-slate-50 transition"
+              className="inline-flex h-[40px] items-center gap-[8px] rounded-[6px] border border-[#dfe3e7] bg-white px-[18px] text-[10.5px] font-semibold text-[#273655] hover:bg-slate-50 transition"
             >
               <ArrowLeft className="h-[15px] w-[15px]" />
               Back to Edit
@@ -124,7 +124,7 @@ export default function PreviewServiceView() {
             <button
               type="button"
               onClick={() => { alert("Service published successfully!"); router.push("/services"); }}
-              className="inline-flex h-[40px] items-center gap-[8px] rounded-[6px] bg-[linear-gradient(180deg,#076636_0%,#03542c_100%)] px-[20px] text-[10.5px] font-bold text-white shadow-[0_7px_16px_rgba(5,94,49,.12)] hover:opacity-95 transition"
+              className="inline-flex h-[40px] items-center gap-[8px] rounded-[6px] bg-[linear-gradient(180deg,#076636_0%,#03542c_100%)] px-[20px] text-[10.5px] font-semibold text-white shadow-[0_7px_16px_rgba(5,94,49,.12)] hover:opacity-95 transition"
             >
               <Send className="h-[15px] w-[15px]" />
               Publish Service
@@ -151,8 +151,8 @@ export default function PreviewServiceView() {
                     type="button"
                     onClick={() => setActiveImage(image)}
                     className={`overflow-hidden rounded-[7px] border-2 ${activeImage.id === image.id
-                        ? "border-[#246f48]"
-                        : "border-transparent"
+                      ? "border-[#246f48]"
+                      : "border-transparent"
                       }`}
                   >
                     <img

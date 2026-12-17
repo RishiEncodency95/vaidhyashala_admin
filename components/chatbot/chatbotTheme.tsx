@@ -17,11 +17,11 @@ export const rowText = "text-[8.5px] font-semibold text-[#19274a]";
 export const mutedText = "text-[7.5px] font-medium text-[#68758d]";
 /** <thead><tr className={theadRow}> … <th className={th}> */
 export const theadRow = "h-[32px] border-b border-[#e8e5df] bg-[#0A2B5E]";
-export const th = "whitespace-nowrap px-[12px] py-[6px] text-[8.5px] font-bold uppercase tracking-wider text-white";
+export const th = "whitespace-nowrap px-[12px] py-[6px] text-[8.5px] font-semibold uppercase tracking-wider text-white";
 export const tbody = "divide-y divide-[#f0f0ec]";
 export const tr = "transition hover:bg-slate-50/80";
 /** Small status badge: rounded-[4px] with a border, as in the Design House tables */
-export const badge = "inline-flex items-center gap-[4px] whitespace-nowrap rounded-[4px] border px-[8px] py-[2px] text-[7.5px] font-bold shadow-xs";
+export const badge = "inline-flex items-center gap-[4px] whitespace-nowrap rounded-[4px] border px-[8px] py-[2px] text-[7.5px] font-semibold shadow-xs";
 export const BADGE = {
   navy: "border-[#c9d6ec] bg-[#eef3fb] text-[#0A2B5E]",
   orange: "border-[#fdc89c] bg-[#fff4ea] text-[#e85a05]",
@@ -42,12 +42,11 @@ export const iconBtn =
   "grid h-[28px] w-[28px] place-items-center rounded-[6px] border border-[#e8e5df] bg-white text-[#334155] shadow-sm transition hover:border-[#fd6e15] hover:text-[#e85a05]";
 /** Row action: View (blue) / Review (red) */
 export const actionBtn = (tone: "blue" | "red" | "green" = "blue") =>
-  `inline-flex h-[25px] min-w-[30px] items-center justify-center gap-[4px] rounded-[6px] border px-[8px] text-[8.5px] font-semibold shadow-[0_2px_6px_rgba(15,23,42,0.06)] transition ${
-    tone === "red"
-      ? "border-red-400/30 bg-red-500/10 text-red-600 hover:bg-red-500/15"
-      : tone === "green"
-        ? "border-[#16a34a]/30 bg-[#16a34a]/10 text-[#15803d] hover:bg-[#16a34a]/15"
-        : "border-[#134698]/30 bg-[#134698]/10 text-[#134698] hover:bg-[#134698]/15"
+  `inline-flex h-[25px] min-w-[30px] items-center justify-center gap-[4px] rounded-[6px] border px-[8px] text-[8.5px] font-semibold shadow-[0_2px_6px_rgba(15,23,42,0.06)] transition ${tone === "red"
+    ? "border-red-400/30 bg-red-500/10 text-red-600 hover:bg-red-500/15"
+    : tone === "green"
+      ? "border-[#16a34a]/30 bg-[#16a34a]/10 text-[#15803d] hover:bg-[#16a34a]/15"
+      : "border-[#134698]/30 bg-[#134698]/10 text-[#134698] hover:bg-[#134698]/15"
   }`;
 export const searchInput =
   "h-[32px] w-full rounded-[6px] border border-[#e8e5df] bg-white pl-[28px] pr-[10px] text-[8.5px] font-medium text-[#1e293b] outline-none transition placeholder:text-[#94a3b8] focus:border-[#134698]/40 focus:ring-2 focus:ring-[#134698]/10";
@@ -61,7 +60,7 @@ export function PageHeader({ icon: Icon, title, sub, children }: { icon: LucideI
           <Icon className="h-[19px] w-[19px]" />
         </div>
         <div className="min-w-0">
-          <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">{title}</h1>
+          <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">{title}</h1>
           {sub && <p className="mt-0.5 truncate text-[9px] font-medium text-[#6c7587]">{sub}</p>}
         </div>
       </div>
@@ -131,9 +130,8 @@ export function KpiCard({
       )}
     </>
   );
-  const className = `group relative flex ${footer ? (sm ? "h-[72px] !pb-4.5" : "h-[98px] !pb-5.5") : sm ? "h-[56px]" : "h-[74px]"} min-w-0 flex-col overflow-hidden rounded-[11px] border p-2 transition-all hover:translate-y-[-1px] hover:shadow-md ${
-    active ? "outline-2 outline-offset-1 outline-[#fd6e15]" : ""
-  }`;
+  const className = `group relative flex ${footer ? (sm ? "h-[72px] !pb-4.5" : "h-[98px] !pb-5.5") : sm ? "h-[56px]" : "h-[74px]"} min-w-0 flex-col overflow-hidden rounded-[11px] border p-2 transition-all hover:translate-y-[-1px] hover:shadow-md ${active ? "outline-2 outline-offset-1 outline-[#fd6e15]" : ""
+    }`;
   const style: CSSProperties = { background: `linear-gradient(135deg, #ffffff 0%, #ffffff 42%, ${t.tint} 100%)`, borderColor: t.border, boxShadow: RING_SHADOW };
   const card = href ? (
     <Link href={href} className={className} style={style}>
@@ -185,12 +183,12 @@ export function PanelHeader({
         <span className={`grid h-[22px] w-[22px] shrink-0 place-items-center rounded-[4px] text-white ${iconBg}`}>
           <Icon className="h-[12px] w-[12px]" />
         </span>
-        <h2 className="shrink-0 text-[10px] font-bold uppercase tracking-wide text-[#0A2B5E]">{title}</h2>
+        <h2 className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-[#0A2B5E]">{title}</h2>
         {sub && <span className={`min-w-0 truncate ${mutedText}`}>· {sub}</span>}
       </div>
       {children}
       {link && (
-        <Link href={link.href} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[8.5px] font-bold text-[#e85a05] hover:underline">
+        <Link href={link.href} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[8.5px] font-semibold text-[#e85a05] hover:underline">
           {link.label} <ArrowRight className="h-[11px] w-[11px]" />
         </Link>
       )}

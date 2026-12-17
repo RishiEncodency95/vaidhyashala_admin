@@ -70,7 +70,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
         if (rawVal) {
           formatBlockValue = rawVal.toLowerCase().replace(/<|>/g, "");
         }
-      } catch {}
+      } catch { }
 
       setActiveFormats({
         bold: document.queryCommandState("bold"),
@@ -98,7 +98,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
       } catch {
         try {
           document.execCommand(command, false, val ?? undefined);
-        } catch {}
+        } catch { }
       }
       handleInput();
       updateActiveFormats();
@@ -155,26 +155,26 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
     const text = e.clipboardData.getData("text/plain");
     const html = e.clipboardData.getData("text/html");
 
-      // 1. If user pasted raw HTML markup string (e.g. <h2>...</h2>)
-      if (text && /<[a-z][\s\S]*>/i.test(text)) {
-        const decoded = decodeHtmlEntities(text);
-        document.execCommand("insertHTML", false, decoded);
-      } else if (html) {
-        const cleanedHtml = cleanHTML(html);
-        document.execCommand("insertHTML", false, cleanedHtml);
+    // 1. If user pasted raw HTML markup string (e.g. <h2>...</h2>)
+    if (text && /<[a-z][\s\S]*>/i.test(text)) {
+      const decoded = decodeHtmlEntities(text);
+      document.execCommand("insertHTML", false, decoded);
+    } else if (html) {
+      const cleanedHtml = cleanHTML(html);
+      document.execCommand("insertHTML", false, cleanedHtml);
+    } else {
+      // Plain text paste - preserve paragraphs if multiline
+      if (text && text.includes("\n")) {
+        const formatted = text
+          .split(/\n{2,}/)
+          .map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`)
+          .join("");
+        document.execCommand("insertHTML", false, formatted);
       } else {
-        // Plain text paste - preserve paragraphs if multiline
-        if (text && text.includes("\n")) {
-          const formatted = text
-            .split(/\n{2,}/)
-            .map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`)
-            .join("");
-          document.execCommand("insertHTML", false, formatted);
-        } else {
-          document.execCommand("insertText", false, text);
-        }
+        document.execCommand("insertText", false, text);
       }
-      handleInput();
+    }
+    handleInput();
   };
 
   // Helper to convert raw typed/pasted HTML tags into rendered rich visual elements
@@ -251,7 +251,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
           <button
             type="button"
             onMouseDown={(e) => handleAction(e, "bold")}
-            className={`w-9 h-9 flex items-center justify-center hover:bg-white rounded font-bold border-2 text-sm shadow-sm transition-colors cursor-pointer ${getActiveStyle(
+            className={`w-9 h-9 flex items-center justify-center hover:bg-white rounded font-semibold border-2 text-sm shadow-sm transition-colors cursor-pointer ${getActiveStyle(
               activeFormats.bold
             )}`}
             title="Bold"
@@ -317,7 +317,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
           <button
             type="button"
             onMouseDown={(e) => handleAction(e, "insertUnorderedList")}
-            className={`px-3 h-9 flex items-center justify-center hover:bg-white rounded border-2 text-[11px] font-bold shadow-sm gap-1 transition-colors cursor-pointer ${getActiveStyle(
+            className={`px-3 h-9 flex items-center justify-center hover:bg-white rounded border-2 text-[11px] font-semibold shadow-sm gap-1 transition-colors cursor-pointer ${getActiveStyle(
               activeFormats.insertUnorderedList
             )}`}
             title="Bullet List"
@@ -327,7 +327,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
           <button
             type="button"
             onMouseDown={(e) => handleAction(e, "insertOrderedList")}
-            className={`px-3 h-9 flex items-center justify-center hover:bg-white rounded border-2 text-[11px] font-bold shadow-sm gap-1 transition-colors cursor-pointer ${getActiveStyle(
+            className={`px-3 h-9 flex items-center justify-center hover:bg-white rounded border-2 text-[11px] font-semibold shadow-sm gap-1 transition-colors cursor-pointer ${getActiveStyle(
               activeFormats.insertOrderedList
             )}`}
             title="Numbered List"
@@ -340,9 +340,8 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
           <select
             onChange={(e) => execCommand("formatBlock", e.target.value)}
             value={activeFormats.formatBlock}
-            className={`h-9 border-2 text-[11px] font-bold px-2 rounded shadow-sm focus:outline-none min-w-[100px] transition-colors cursor-pointer ${
-              activeFormats.formatBlock !== "p" ? "bg-blue-50 border-blue-300" : "bg-white border-gray-300"
-            }`}
+            className={`h-9 border-2 text-[11px] font-semibold px-2 rounded shadow-sm focus:outline-none min-w-[100px] transition-colors cursor-pointer ${activeFormats.formatBlock !== "p" ? "bg-blue-50 border-blue-300" : "bg-white border-gray-300"
+              }`}
           >
             <option value="p">Body Text</option>
             <option value="h1">Heading 1</option>
@@ -377,12 +376,12 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
             </div>
             <div className="w-px h-4 bg-gray-300"></div>
             <div className="flex items-center gap-1 group-hover:opacity-100 transition-opacity">
-              <span className="text-[10px] text-gray-400 font-mono font-bold">#</span>
+              <span className="text-[10px] text-gray-400 font-mono font-semibold">#</span>
               <input
                 type="text"
                 placeholder="Color Code"
                 maxLength={7}
-                className="w-16 h-6 text-[10px] bg-transparent focus:outline-none uppercase font-mono font-bold text-gray-700"
+                className="w-16 h-6 text-[10px] bg-transparent focus:outline-none uppercase font-mono font-semibold text-gray-700"
                 onChange={(e) => {
                   const val = e.target.value.replace("#", "");
                   if (val.length === 3 || val.length === 6) {
@@ -407,7 +406,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
           <button
             type="button"
             onMouseDown={handleRenderRawHtml}
-            className="flex items-center gap-1 px-2.5 h-9 bg-[#f0fdf4] hover:bg-[#dcfce7] border-2 border-[#bbf7d0] text-[#166534] rounded text-[10px] font-bold shadow-sm transition-colors cursor-pointer"
+            className="flex items-center gap-1 px-2.5 h-9 bg-[#f0fdf4] hover:bg-[#dcfce7] border-2 border-[#bbf7d0] text-[#166534] rounded text-[10px] font-semibold shadow-sm transition-colors cursor-pointer"
             title="Convert and render raw HTML tags into formatted text"
           >
             <Code2 size={13} />

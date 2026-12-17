@@ -67,7 +67,7 @@ function DetailTable({ children }: { children: ReactNode }) {
 }
 
 function Th({ children }: { children: ReactNode }) {
-  return <th className="w-1/4 border border-[#e2e7ef] bg-[#f4f7fc] px-[12px] py-[9px] text-left align-middle text-[10px] font-bold text-[#475569]">{children}</th>;
+  return <th className="w-1/4 border border-[#e2e7ef] bg-[#f4f7fc] px-[12px] py-[9px] text-left align-middle text-[10px] font-semibold text-[#475569]">{children}</th>;
 }
 
 function Td({ children, colSpan, className = "", style }: { children?: ReactNode; colSpan?: number; className?: string; style?: CSSProperties }) {
@@ -84,7 +84,7 @@ function SectionHeading({ children, action, id }: { children: ReactNode; action?
     <div id={id} className="mb-[12px] flex scroll-mt-[80px] flex-col justify-between gap-[10px] sm:flex-row sm:items-center">
       <div className="flex items-center gap-[10px]">
         <div className="h-[18px] w-[4px] rounded-full bg-[#fd6e15]" />
-        <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#0A2B5E]">{children}</h2>
+        <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#0A2B5E]">{children}</h2>
       </div>
       {action}
     </div>
@@ -138,12 +138,12 @@ const stepsOf = (d: CallDetail): Step[] => {
     c.direction === "inbound"
       ? { at: c.createdAt, title: "Call came in", note: `${callerName(c)} (${phone(c.customer)}) called ${phone(lineOf(c))}`, icon: PhoneIncoming, tone: "navy" }
       : {
-          at: c.createdAt,
-          title: "Call placed",
-          note: `${agent} called ${callerName(c)} (${phone(c.customer)})${c.placedBy ? ` — placed by ${c.placedBy}` : ""}${c.purpose ? ` · ${c.purpose}` : ""}`,
-          icon: PhoneOutgoing,
-          tone: "orange",
-        }
+        at: c.createdAt,
+        title: "Call placed",
+        note: `${agent} called ${callerName(c)} (${phone(c.customer)})${c.placedBy ? ` — placed by ${c.placedBy}` : ""}${c.purpose ? ` · ${c.purpose}` : ""}`,
+        icon: PhoneOutgoing,
+        tone: "orange",
+      }
   );
   if (c.answeredAt) steps.push({ at: c.answeredAt, title: `Answered — ${agent} (AI) talking`, icon: Bot, tone: "navy" });
   const cb = d.callback;
@@ -197,7 +197,7 @@ function Timeline({ steps }: { steps: Step[] }) {
             </span>
             <div className={`border px-[12px] py-[8px] ${tone.card}`}>
               <div className="flex flex-wrap items-center justify-between gap-[8px]">
-                <p className="text-[10px] font-bold text-[#1e293b]">{s.title}</p>
+                <p className="text-[10px] font-semibold text-[#1e293b]">{s.title}</p>
                 <p className="text-[9px] font-semibold text-[#64748b]">{dateTime(s.at)}</p>
               </div>
               {s.note && <p className="mt-[3px] text-[10px] leading-relaxed text-[#334155]">{s.note}</p>}
@@ -295,15 +295,15 @@ export default function CallOverview({
           </span>
         </div>
         <div className="flex items-center gap-[8px]">
-          <button type="button" onClick={() => window.print()} className="flex items-center gap-[6px] bg-white px-[14px] py-[6px] text-[10px] font-bold text-[#1e293b] shadow-sm transition-colors hover:bg-[#f1f5f9]">
+          <button type="button" onClick={() => window.print()} className="flex items-center gap-[6px] bg-white px-[14px] py-[6px] text-[10px] font-semibold text-[#1e293b] shadow-sm transition-colors hover:bg-[#f1f5f9]">
             <Printer className="h-[13px] w-[13px]" /> Print
           </button>
           {c.customer && (
-            <button type="button" onClick={() => setCalling(true)} className="flex items-center gap-[6px] bg-[#fd6e15] px-[14px] py-[6px] text-[10px] font-bold text-white shadow-sm transition-colors hover:bg-[#e85a05]">
+            <button type="button" onClick={() => setCalling(true)} className="flex items-center gap-[6px] bg-[#fd6e15] px-[14px] py-[6px] text-[10px] font-semibold text-white shadow-sm transition-colors hover:bg-[#e85a05]">
               <PhoneCall className="h-[13px] w-[13px]" /> Call back
             </button>
           )}
-          <button type="button" onClick={() => router.push(listPath)} className="flex items-center gap-[6px] bg-[#c62828] px-[14px] py-[6px] text-[10px] font-bold text-white shadow-sm transition-colors hover:bg-[#b71c1c]">
+          <button type="button" onClick={() => router.push(listPath)} className="flex items-center gap-[6px] bg-[#c62828] px-[14px] py-[6px] text-[10px] font-semibold text-white shadow-sm transition-colors hover:bg-[#b71c1c]">
             <ArrowLeft className="h-[13px] w-[13px]" /> Back
           </button>
         </div>
@@ -315,7 +315,7 @@ export default function CallOverview({
             <div className="flex flex-wrap items-center gap-[8px]">
               <DirectionBadge direction={c.direction} />
               <StatusBadge status={c.status} />
-              <span className="border border-[#0A2B5E]/25 bg-[#0A2B5E]/[0.07] px-[10px] py-[3px] text-[9px] font-bold uppercase tracking-wider text-[#0A2B5E]">AI Calling</span>
+              <span className="border border-[#0A2B5E]/25 bg-[#0A2B5E]/[0.07] px-[10px] py-[3px] text-[9px] font-semibold uppercase tracking-wider text-[#0A2B5E]">AI Calling</span>
             </div>
           }
         >
@@ -331,7 +331,7 @@ export default function CallOverview({
             <div>
               <div className="mb-[4px] flex flex-wrap items-center gap-[8px]">
                 <UserRound className="h-[14px] w-[14px] text-[#134698]" />
-                <h3 className="text-[12px] font-bold uppercase tracking-wide text-[#0A2B5E]">{callerName(c)}</h3>
+                <h3 className="text-[12px] font-semibold uppercase tracking-wide text-[#0A2B5E]">{callerName(c)}</h3>
                 <span className="text-[11px] font-semibold text-[#334155]">{phone(c.customer)}</span>
               </div>
               <p className="mb-[6px] flex items-center gap-[6px] text-[10px] font-medium text-[#134698]">
@@ -339,7 +339,7 @@ export default function CallOverview({
                 {dateTime(c.answeredAt || c.createdAt)} · talk time {duration(c.durationSec)}
               </p>
               <div className="flex items-center gap-[8px]">
-                <span className="text-[9.5px] font-bold text-[#475569]">Call ID:</span>
+                <span className="text-[9.5px] font-semibold text-[#475569]">Call ID:</span>
                 <span className="border border-[#c9d6ec] bg-white px-[8px] py-[2px] font-mono text-[10px] font-extrabold tracking-wider text-[#0A2B5E] shadow-xs">{c._id.slice(-8).toUpperCase()}</span>
               </div>
             </div>
@@ -348,7 +348,7 @@ export default function CallOverview({
             <div className="flex items-center gap-[8px] border-2 border-dashed border-[#fd6e15]/50 bg-white px-[14px] py-[8px]">
               <span className="text-[16px] font-extrabold text-[#e85a05]">₹</span>
               <div>
-                <p className="text-[8.5px] font-bold uppercase tracking-wide text-[#64748b]">Call cost</p>
+                <p className="text-[8.5px] font-semibold uppercase tracking-wide text-[#64748b]">Call cost</p>
                 <p className="font-mono text-[13px] font-extrabold tracking-wider text-[#e85a05]">{callCost(c)}</p>
                 {c.cost?.amount ? (
                   <p className="text-[8px] font-semibold text-[#94a3b8]">
@@ -361,7 +361,7 @@ export default function CallOverview({
             <div className="flex items-center gap-[8px] border-2 border-dashed border-[#134698]/40 bg-white px-[14px] py-[8px]">
               <Headset className="h-[18px] w-[18px] text-[#134698]" />
               <div>
-                <p className="text-[8.5px] font-bold uppercase tracking-wide text-[#64748b]">Handled by</p>
+                <p className="text-[8.5px] font-semibold uppercase tracking-wide text-[#64748b]">Handled by</p>
                 <p className="text-[11px] font-extrabold text-[#0A2B5E]">
                   {agent} (AI){c.transfer?.to ? ` → ${c.transferName || "Team"}` : ""}
                 </p>
@@ -451,7 +451,7 @@ export default function CallOverview({
                 type="button"
                 onClick={writeSummary}
                 disabled={busy !== "" || !detail.transcript.length}
-                className="flex items-center gap-[6px] border border-[#c9d6ec] bg-white px-[12px] py-[5px] text-[9.5px] font-bold text-[#0A2B5E] transition-colors hover:bg-[#eef3fb] disabled:opacity-50 print:hidden"
+                className="flex items-center gap-[6px] border border-[#c9d6ec] bg-white px-[12px] py-[5px] text-[9.5px] font-semibold text-[#0A2B5E] transition-colors hover:bg-[#eef3fb] disabled:opacity-50 print:hidden"
               >
                 {busy === "summary" ? <Loader2 className="h-[12px] w-[12px] animate-spin" /> : <Sparkles className="h-[12px] w-[12px]" />}
                 {r?.summary ? "Write again" : "Write summary"}
@@ -565,7 +565,7 @@ export default function CallOverview({
                 type="button"
                 onClick={sendAgain}
                 disabled={busy !== "" || c.status !== "completed"}
-                className="flex items-center gap-[6px] bg-[#23714a] px-[12px] py-[5px] text-[9.5px] font-bold text-white transition-colors hover:bg-[#1b5e3c] disabled:opacity-50 print:hidden"
+                className="flex items-center gap-[6px] bg-[#23714a] px-[12px] py-[5px] text-[9.5px] font-semibold text-white transition-colors hover:bg-[#1b5e3c] disabled:opacity-50 print:hidden"
               >
                 {busy === "whatsapp" ? <Loader2 className="h-[12px] w-[12px] animate-spin" /> : <Send className="h-[12px] w-[12px]" />}
                 {c.whatsapp ? "Send again" : "Send now"}
@@ -608,7 +608,7 @@ export default function CallOverview({
           </DetailTable>
           <p className="mt-[6px] text-[9px] text-[#64748b] print:hidden">
             The messages&apos; wording, the team&apos;s number(s) and on / off:{" "}
-            <Link href="/message-templates" className="font-bold text-[#e85a05] hover:underline">
+            <Link href="/message-templates" className="font-semibold text-[#e85a05] hover:underline">
               Message Templates → WhatsApp → AI Calling
             </Link>
             .
@@ -654,11 +654,11 @@ export default function CallOverview({
         <div className="mt-[18px] flex items-center gap-[6px] text-[9px] text-[#94a3b8] print:hidden">
           <ClipboardList className="h-[12px] w-[12px]" />
           The whole conversation with this caller (chats and calls) is in{" "}
-          <Link href="/chatbot/conversations" className="font-bold text-[#e85a05] hover:underline">
+          <Link href="/chatbot/conversations" className="font-semibold text-[#e85a05] hover:underline">
             Chat Conversations
           </Link>
           .
-          <button type="button" onClick={onRefresh} className="ml-[8px] flex items-center gap-[4px] font-bold text-[#134698] hover:underline">
+          <button type="button" onClick={onRefresh} className="ml-[8px] flex items-center gap-[4px] font-semibold text-[#134698] hover:underline">
             <RefreshCw className={`h-[11px] w-[11px] ${refreshing ? "animate-spin" : ""}`} /> Refresh
           </button>
         </div>

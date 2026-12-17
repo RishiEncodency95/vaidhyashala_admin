@@ -112,7 +112,7 @@ const extractYouTubeId = (url: string): string | null => {
     const parts = parsed.pathname.split("/").filter(Boolean);
     const last = parts[parts.length - 1];
     if (last && last.length === 11) return last;
-  } catch {}
+  } catch { }
   return null;
 };
 
@@ -209,7 +209,7 @@ export default function TestimonialVideosManagementPage() {
             return parsed.admin.name.trim();
           }
         }
-      } catch {}
+      } catch { }
     }
     return "Vansh Chaudhary";
   };
@@ -489,7 +489,7 @@ export default function TestimonialVideosManagementPage() {
           return;
         }
       }
-    } catch {}
+    } catch { }
 
     // Fallback: local blob or reader
     const localUrl = URL.createObjectURL(file);
@@ -532,18 +532,18 @@ export default function TestimonialVideosManagementPage() {
       updatedList = videos.map((v) =>
         v.id === editingId
           ? {
-              ...v,
-              title: formTitle.trim(),
-              location: formLocation.trim(),
-              videoType: formVideoType,
-              videoUrl: formVideoUrl.trim(),
-              thumbnail: finalThumbnail,
-              showOverlay: formShowOverlay,
-              overlayGradient: formOverlayGradient,
-              status: formStatus,
-              author: adminName,
-              date: nowFormatted,
-            }
+            ...v,
+            title: formTitle.trim(),
+            location: formLocation.trim(),
+            videoType: formVideoType,
+            videoUrl: formVideoUrl.trim(),
+            thumbnail: finalThumbnail,
+            showOverlay: formShowOverlay,
+            overlayGradient: formOverlayGradient,
+            status: formStatus,
+            author: adminName,
+            date: nowFormatted,
+          }
           : v
       );
       setVideos(updatedList);
@@ -702,7 +702,7 @@ export default function TestimonialVideosManagementPage() {
         <div className="mb-[18px] flex shrink-0 items-center justify-between border-b-[2px] border-[#293681] pb-[8px]">
           <div>
             <h1
-              className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
+              className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
               style={{ color: "#23471d" }}
             >
               Testimonial Videos Management
@@ -895,7 +895,7 @@ export default function TestimonialVideosManagementPage() {
                       setOverlayFilter("All Overlays");
                       setCurrentPage(1);
                     }}
-                    className="flex h-[25px] items-center gap-1 rounded-[4px] border border-[#d8dce2] bg-white px-2 text-[8px] font-bold text-rose-600 hover:bg-rose-50 cursor-pointer"
+                    className="flex h-[25px] items-center gap-1 rounded-[4px] border border-[#d8dce2] bg-white px-2 text-[8px] font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer"
                   >
                     <RotateCcw className="h-2.5 w-2.5" />
                     Clear
@@ -908,18 +908,16 @@ export default function TestimonialVideosManagementPage() {
                 <button
                   type="button"
                   onClick={() => setViewMode("table")}
-                  className={`flex h-[24px] items-center gap-1 rounded-[4px] px-2 text-[8px] font-bold transition cursor-pointer ${
-                    viewMode === "table" ? "bg-[#4B1426] text-white" : "bg-white text-slate-600 hover:bg-slate-100"
-                  }`}
+                  className={`flex h-[24px] items-center gap-1 rounded-[4px] px-2 text-[8px] font-semibold transition cursor-pointer ${viewMode === "table" ? "bg-[#4B1426] text-white" : "bg-white text-slate-600 hover:bg-slate-100"
+                    }`}
                 >
                   Table
                 </button>
                 <button
                   type="button"
                   onClick={() => setViewMode("grid")}
-                  className={`flex h-[24px] items-center gap-1 rounded-[4px] px-2 text-[8px] font-bold transition cursor-pointer ${
-                    viewMode === "grid" ? "bg-[#4B1426] text-white" : "bg-white text-slate-600 hover:bg-slate-100"
-                  }`}
+                  className={`flex h-[24px] items-center gap-1 rounded-[4px] px-2 text-[8px] font-semibold transition cursor-pointer ${viewMode === "grid" ? "bg-[#4B1426] text-white" : "bg-white text-slate-600 hover:bg-slate-100"
+                    }`}
                 >
                   Grid
                 </button>
@@ -950,22 +948,22 @@ export default function TestimonialVideosManagementPage() {
                             onChange={(e) => handleSelectAll(e.target.checked)}
                           />
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Order
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Video Preview
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Platform
                         </th>
-                        <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Updated By
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Status
                         </th>
-                        <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Actions
                         </th>
                       </tr>
@@ -985,9 +983,8 @@ export default function TestimonialVideosManagementPage() {
                             <tr
                               key={item.id}
                               onClick={() => setSelectedId(item.id)}
-                              className={`transition hover:bg-slate-50/80 cursor-pointer ${
-                                isCurrent ? "bg-[#f4faf6]" : ""
-                              }`}
+                              className={`transition hover:bg-slate-50/80 cursor-pointer ${isCurrent ? "bg-[#f4faf6]" : ""
+                                }`}
                             >
                               <td className="px-[12px] py-[8px] text-center">
                                 <input
@@ -1032,7 +1029,7 @@ export default function TestimonialVideosManagementPage() {
                                   </div>
 
                                   <div className="min-w-0 flex-1">
-                                    <p className="text-[10px] font-bold text-[#19274a] line-clamp-1 leading-snug">
+                                    <p className="text-[10px] font-semibold text-[#19274a] line-clamp-1 leading-snug">
                                       {item.title}
                                     </p>
                                   </div>
@@ -1042,13 +1039,12 @@ export default function TestimonialVideosManagementPage() {
                               {/* PLATFORM */}
                               <td className="px-[12px] py-[8px] whitespace-nowrap">
                                 <span
-                                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[8px] font-bold uppercase ${
-                                    item.videoType === "youtube"
+                                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[8px] font-semibold uppercase ${item.videoType === "youtube"
                                       ? "bg-rose-50 text-rose-700 border border-rose-200"
                                       : item.videoType === "instagram"
-                                      ? "bg-pink-50 text-pink-700 border border-pink-200"
-                                      : "bg-sky-50 text-sky-700 border border-sky-200"
-                                  }`}
+                                        ? "bg-pink-50 text-pink-700 border border-pink-200"
+                                        : "bg-sky-50 text-sky-700 border border-sky-200"
+                                    }`}
                                 >
                                   {item.videoType === "youtube" && <YoutubeIcon className="h-3 w-3 text-red-600" />}
                                   {item.videoType === "instagram" && <InstagramIcon className="h-3 w-3 text-pink-600" />}
@@ -1060,7 +1056,7 @@ export default function TestimonialVideosManagementPage() {
                               {/* UPDATED BY */}
                               <td className="px-[12px] py-[8px] whitespace-nowrap">
                                 <div className="flex flex-col items-start leading-tight">
-                                  <span className="text-[9px] font-bold text-[#4B1426] whitespace-nowrap">
+                                  <span className="text-[9px] font-semibold text-[#4B1426] whitespace-nowrap">
                                     {item.author || getAdminDisplayName()}
                                   </span>
                                   <span className="text-[8px] font-medium text-[#64748b] mt-0.5 whitespace-nowrap">
@@ -1076,13 +1072,12 @@ export default function TestimonialVideosManagementPage() {
                                   value={item.status}
                                   onClick={(e) => e.stopPropagation()}
                                   onChange={(e) => handleStatusChange(item.id, e.target.value as VideoStatus)}
-                                  className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-bold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${
-                                    item.status === "Published"
+                                  className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-semibold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${item.status === "Published"
                                       ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                                       : item.status === "Pending Review"
-                                      ? "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
-                                      : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                                  }`}
+                                        ? "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
+                                        : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
+                                    }`}
                                   style={{
                                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                                   }}
@@ -1145,7 +1140,7 @@ export default function TestimonialVideosManagementPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[6px] text-[8px]">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-[#2563eb]">
-                      Total Videos: <strong className="font-bold text-[#1d4ed8]">{filteredRows.length}</strong>
+                      Total Videos: <strong className="font-semibold text-[#1d4ed8]">{filteredRows.length}</strong>
                     </span>
                     <span className="text-[7.5px] text-[#8a92a0]">
                       (Showing {(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filteredRows.length)} of {filteredRows.length})
@@ -1161,7 +1156,7 @@ export default function TestimonialVideosManagementPage() {
                     >
                       <ChevronRight className="h-3 w-3 rotate-180" />
                     </button>
-                    <span className="px-1 font-bold text-[#19274a]">
+                    <span className="px-1 font-semibold text-[#19274a]">
                       {currentPage} / {totalPages}
                     </span>
                     <button
@@ -1195,9 +1190,8 @@ export default function TestimonialVideosManagementPage() {
                   <div
                     key={item.id}
                     onClick={() => setSelectedId(item.id)}
-                    className={`group relative flex flex-col rounded-[12px] border bg-white p-3 shadow-sm transition-all cursor-pointer ${
-                      selectedId === item.id ? "border-[#4B1426] ring-2 ring-[#4B1426]/20 shadow-md" : "border-[#e4e7eb] hover:border-slate-300"
-                    }`}
+                    className={`group relative flex flex-col rounded-[12px] border bg-white p-3 shadow-sm transition-all cursor-pointer ${selectedId === item.id ? "border-[#4B1426] ring-2 ring-[#4B1426]/20 shadow-md" : "border-[#e4e7eb] hover:border-slate-300"
+                      }`}
                   >
                     <div className="relative aspect-video rounded-[8px] overflow-hidden bg-slate-900 border border-slate-200">
                       <img src={item.thumbnail} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
@@ -1209,13 +1203,13 @@ export default function TestimonialVideosManagementPage() {
                           <Play className="w-4 h-4 fill-[#1b5e20] text-[#1b5e20] ml-0.5" />
                         </div>
                       </div>
-                      <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/70 text-[7.5px] font-bold text-white uppercase tracking-wider">
+                      <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/70 text-[7.5px] font-semibold text-white uppercase tracking-wider">
                         {item.videoType}
                       </span>
                     </div>
 
                     <div className="mt-2.5">
-                      <p className="text-[11px] font-bold text-[#19274a] line-clamp-2">{item.title}</p>
+                      <p className="text-[11px] font-semibold text-[#19274a] line-clamp-2">{item.title}</p>
                       <div className="flex items-center gap-1 text-[8.5px] font-semibold text-[#d26019] mt-1">
                         <MapPin className="h-2.5 w-2.5" />
                         <span>{item.location}</span>
@@ -1224,7 +1218,7 @@ export default function TestimonialVideosManagementPage() {
 
                     <div className="mt-2.5 flex items-center justify-between border-t border-slate-100 pt-2 text-[8px]">
                       <span className="font-semibold text-[#4B1426]">{item.author}</span>
-                      <span className="font-bold text-slate-500">{item.status}</span>
+                      <span className="font-semibold text-slate-500">{item.status}</span>
                     </div>
                   </div>
                 ))}
@@ -1242,7 +1236,7 @@ export default function TestimonialVideosManagementPage() {
               }}
             >
               <div className="flex items-center justify-between">
-                <h2 className="text-[12px] font-bold text-[#19274a]">Video Details & Preview</h2>
+                <h2 className="text-[12px] font-semibold text-[#19274a]">Video Details & Preview</h2>
                 <Video className="h-[14px] w-[14px] text-[#59657a]" />
               </div>
 
@@ -1269,7 +1263,7 @@ export default function TestimonialVideosManagementPage() {
                         <Play className="w-5 h-5 fill-[#1b5e20] text-[#1b5e20] ml-0.5" />
                       </div>
                     </div>
-                    <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[8px] text-white font-bold bg-black/50 backdrop-blur-xs px-2 py-1 rounded">
+                    <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[8px] text-white font-semibold bg-black/50 backdrop-blur-xs px-2 py-1 rounded">
                       <span className="truncate max-w-[170px]">{selected.videoType.toUpperCase()}</span>
                       <span className="flex items-center gap-0.5">Click to Play</span>
                     </div>
@@ -1277,11 +1271,11 @@ export default function TestimonialVideosManagementPage() {
 
                   {/* TITLE */}
                   <div>
-                    <h3 className="text-[11.5px] font-bold text-[#19274a] leading-snug">
+                    <h3 className="text-[11.5px] font-semibold text-[#19274a] leading-snug">
                       {selected.title}
                     </h3>
                     {selected.location ? (
-                      <div className="mt-1 flex items-center gap-1 text-[9px] font-bold text-[#d26019]">
+                      <div className="mt-1 flex items-center gap-1 text-[9px] font-semibold text-[#d26019]">
                         <MapPin className="h-3 w-3 shrink-0" />
                         <span>{selected.location}</span>
                       </div>
@@ -1290,13 +1284,12 @@ export default function TestimonialVideosManagementPage() {
 
                   {/* METRICS & PILLS */}
                   <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-slate-100 text-[8.5px]">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 font-bold text-slate-700">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 font-semibold text-slate-700">
                       Platform: <strong className="uppercase">{selected.videoType}</strong>
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded font-bold ${
-                        selected.showOverlay ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-amber-50 text-amber-800 border border-amber-200"
-                      }`}
+                      className={`px-2 py-0.5 rounded font-semibold ${selected.showOverlay ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-amber-50 text-amber-800 border border-amber-200"
+                        }`}
                     >
                       {selected.showOverlay ? "Overlay Active" : "Overlay Disabled"}
                     </span>
@@ -1304,7 +1297,7 @@ export default function TestimonialVideosManagementPage() {
 
                   {/* URL SNIPPET */}
                   <div className="rounded-[6px] border border-slate-200 bg-slate-50 p-2 text-[8px]">
-                    <div className="flex items-center justify-between text-slate-500 font-bold mb-1">
+                    <div className="flex items-center justify-between text-slate-500 font-semibold mb-1">
                       <span>Video Target:</span>
                       <a
                         href={selected.videoUrl}
@@ -1322,15 +1315,15 @@ export default function TestimonialVideosManagementPage() {
                   <div className="space-y-1 text-[8.5px] text-[#69758c] pt-2 border-t border-slate-100">
                     <p className="flex justify-between">
                       <span className="font-semibold">Added on:</span>
-                      <span className="font-bold text-slate-800">{selected.date}</span>
+                      <span className="font-semibold text-slate-800">{selected.date}</span>
                     </p>
                     <p className="flex justify-between">
                       <span className="font-semibold">Added by:</span>
-                      <span className="font-bold text-[#4B1426]">{selected.author}</span>
+                      <span className="font-semibold text-[#4B1426]">{selected.author}</span>
                     </p>
                     <p className="flex justify-between">
                       <span className="font-semibold">Status:</span>
-                      <span className="font-bold text-emerald-700">{selected.status}</span>
+                      <span className="font-semibold text-emerald-700">{selected.status}</span>
                     </p>
                   </div>
 
@@ -1339,7 +1332,7 @@ export default function TestimonialVideosManagementPage() {
                     <button
                       type="button"
                       onClick={() => setPreviewVideoItem(selected)}
-                      className="flex-1 inline-flex items-center justify-center gap-1 rounded-[4px] border border-emerald-300 bg-emerald-50 py-1.5 text-[8.5px] font-bold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-1 rounded-[4px] border border-emerald-300 bg-emerald-50 py-1.5 text-[8.5px] font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
                     >
                       <Play className="h-3 w-3 fill-emerald-800" />
                       Play
@@ -1347,7 +1340,7 @@ export default function TestimonialVideosManagementPage() {
                     <button
                       type="button"
                       onClick={() => handleOpenEditModal(selected)}
-                      className="flex-1 inline-flex items-center justify-center gap-1 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-bold text-[#334155] hover:bg-slate-50 cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-1 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-semibold text-[#334155] hover:bg-slate-50 cursor-pointer"
                     >
                       <Pencil className="h-3 w-3 text-blue-600" />
                       Edit
@@ -1358,7 +1351,7 @@ export default function TestimonialVideosManagementPage() {
                         const next: VideoStatus = selected.status === "Published" ? "Hidden" : "Published";
                         handleStatusChange(selected.id, next);
                       }}
-                      className="flex-1 inline-flex items-center justify-center gap-1 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-bold text-[#334155] hover:bg-slate-50 cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-1 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-semibold text-[#334155] hover:bg-slate-50 cursor-pointer"
                     >
                       {selected.status === "Published" ? "Hide" : "Publish"}
                     </button>
@@ -1374,7 +1367,7 @@ export default function TestimonialVideosManagementPage() {
               ) : (
                 <div className="mt-[12px] flex flex-col items-center justify-center py-12 text-center text-slate-400">
                   <Video className="h-8 w-8 mb-2 opacity-50" />
-                  <p className="text-[11px] font-bold text-slate-700">No Video Selected</p>
+                  <p className="text-[11px] font-semibold text-slate-700">No Video Selected</p>
                   <p className="text-[8.5px] text-slate-500 mt-1 max-w-[200px]">
                     Select a video from the table or add a new video to view details.
                   </p>
@@ -1430,7 +1423,7 @@ export default function TestimonialVideosManagementPage() {
           <div className="space-y-4 font-inter text-slate-800">
             {/* 1. PLATFORM SELECTOR TABS */}
             <div>
-              <label className="block text-[9.5px] font-bold text-[#334155] uppercase tracking-wider mb-1.5">
+              <label className="block text-[9.5px] font-semibold text-[#334155] uppercase tracking-wider mb-1.5">
                 Video Platform / Source*
               </label>
               <div className="grid grid-cols-3 gap-2">
@@ -1441,11 +1434,10 @@ export default function TestimonialVideosManagementPage() {
                     const ytThumb = getYouTubeThumbnail(formVideoUrl);
                     if (ytThumb) setFormThumbnail(ytThumb);
                   }}
-                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-[8px] border text-[9.5px] font-bold transition cursor-pointer ${
-                    formVideoType === "youtube"
+                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-[8px] border text-[9.5px] font-semibold transition cursor-pointer ${formVideoType === "youtube"
                       ? "border-red-500 bg-red-50 text-red-700 ring-2 ring-red-500/20 shadow-xs"
                       : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-                  }`}
+                    }`}
                 >
                   <YoutubeIcon className="h-4 w-4 text-red-600" />
                   YouTube
@@ -1460,11 +1452,10 @@ export default function TestimonialVideosManagementPage() {
                       setFormThumbnail(generateInstagramCover(formTitle, igId));
                     }
                   }}
-                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-[8px] border text-[9.5px] font-bold transition cursor-pointer ${
-                    formVideoType === "instagram"
+                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-[8px] border text-[9.5px] font-semibold transition cursor-pointer ${formVideoType === "instagram"
                       ? "border-pink-500 bg-pink-50 text-pink-700 ring-2 ring-pink-500/20 shadow-xs"
                       : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-                  }`}
+                    }`}
                 >
                   <InstagramIcon className="h-4 w-4 text-pink-600" />
                   Instagram
@@ -1473,11 +1464,10 @@ export default function TestimonialVideosManagementPage() {
                 <button
                   type="button"
                   onClick={() => setFormVideoType("upload")}
-                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-[8px] border text-[9.5px] font-bold transition cursor-pointer ${
-                    formVideoType === "upload"
+                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-[8px] border text-[9.5px] font-semibold transition cursor-pointer ${formVideoType === "upload"
                       ? "border-blue-500 bg-blue-50 text-blue-700 ring-2 ring-blue-500/20 shadow-xs"
                       : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-                  }`}
+                    }`}
                 >
                   <UploadCloud className="h-4 w-4 text-blue-600" />
                   Upload Video
@@ -1487,12 +1477,12 @@ export default function TestimonialVideosManagementPage() {
 
             {/* 2. VIDEO URL / FILE INPUT */}
             <div>
-              <label className="block text-[9.5px] font-bold text-[#334155] uppercase tracking-wider mb-1">
+              <label className="block text-[9.5px] font-semibold text-[#334155] uppercase tracking-wider mb-1">
                 {formVideoType === "youtube"
                   ? "YouTube Video URL*"
                   : formVideoType === "instagram"
-                  ? "Instagram Reel / Post URL*"
-                  : "Video File or Direct URL*"}
+                    ? "Instagram Reel / Post URL*"
+                    : "Video File or Direct URL*"}
               </label>
               <div className="flex gap-2">
                 <input
@@ -1517,8 +1507,8 @@ export default function TestimonialVideosManagementPage() {
                     formVideoType === "youtube"
                       ? "https://www.youtube.com/shorts/... or watch?v=... or youtu.be/..."
                       : formVideoType === "instagram"
-                      ? "https://www.instagram.com/reel/... or /p/..."
-                      : "Upload video file below or paste direct mp4 link..."
+                        ? "https://www.instagram.com/reel/... or /p/..."
+                        : "Upload video file below or paste direct mp4 link..."
                   }
                   className="h-[32px] flex-1 rounded-[6px] border border-slate-300 bg-white px-3 text-[10px] font-medium text-slate-800 placeholder-slate-400 outline-none focus:border-[#4B1426]"
                 />
@@ -1535,7 +1525,7 @@ export default function TestimonialVideosManagementPage() {
                     <button
                       type="button"
                       onClick={() => videoFileInputRef.current?.click()}
-                      className="h-[32px] px-3 rounded-[6px] bg-[#006199] text-white text-[9px] font-bold flex items-center gap-1 hover:bg-[#004e7a] transition cursor-pointer shrink-0"
+                      className="h-[32px] px-3 rounded-[6px] bg-[#006199] text-white text-[9px] font-semibold flex items-center gap-1 hover:bg-[#004e7a] transition cursor-pointer shrink-0"
                     >
                       <UploadCloud className="h-3.5 w-3.5" />
                       Browse File
@@ -1547,14 +1537,14 @@ export default function TestimonialVideosManagementPage() {
                 {formVideoType === "youtube"
                   ? "Auto-detects YouTube Shorts, Watch, Live, Embed URLs and automatically pulls HD thumbnail."
                   : formVideoType === "instagram"
-                  ? "Direct link to attendee reel or interview post on Instagram."
-                  : "Supports MP4, WebM, MOV formats up to 50MB."}
+                    ? "Direct link to attendee reel or interview post on Instagram."
+                    : "Supports MP4, WebM, MOV formats up to 50MB."}
               </p>
             </div>
 
             {/* 3. VIDEO TITLE */}
             <div>
-              <label className="block text-[9.5px] font-bold text-[#334155] uppercase tracking-wider mb-1">
+              <label className="block text-[9.5px] font-semibold text-[#334155] uppercase tracking-wider mb-1">
                 Video Title / Headline*
               </label>
               <input
@@ -1576,7 +1566,7 @@ export default function TestimonialVideosManagementPage() {
             {/* 4. CUSTOM THUMBNAIL */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-[9.5px] font-bold text-[#334155] uppercase tracking-wider">
+                <label className="block text-[9.5px] font-semibold text-[#334155] uppercase tracking-wider">
                   Video Thumbnail Cover
                 </label>
                 <span className="text-[8px] text-slate-500">
@@ -1601,7 +1591,7 @@ export default function TestimonialVideosManagementPage() {
                 <button
                   type="button"
                   onClick={() => thumbnailFileInputRef.current?.click()}
-                  className="h-[32px] px-3 rounded-[6px] border border-slate-300 bg-slate-100 text-slate-700 text-[9px] font-bold flex items-center gap-1 hover:bg-slate-200 transition cursor-pointer shrink-0"
+                  className="h-[32px] px-3 rounded-[6px] border border-slate-300 bg-slate-100 text-slate-700 text-[9px] font-semibold flex items-center gap-1 hover:bg-slate-200 transition cursor-pointer shrink-0"
                 >
                   <UploadCloud className="h-3.5 w-3.5" />
                   Upload Image
@@ -1615,8 +1605,8 @@ export default function TestimonialVideosManagementPage() {
                   (formVideoType === "youtube" && extractYouTubeId(formVideoUrl)
                     ? getYouTubeThumbnail(formVideoUrl)
                     : formVideoType === "instagram"
-                    ? generateInstagramCover(formTitle, extractInstagramId(formVideoUrl))
-                    : "");
+                      ? generateInstagramCover(formTitle, extractInstagramId(formVideoUrl))
+                      : "");
 
                 return (
                   <div className="mt-2.5 rounded-[8px] border border-slate-200 bg-slate-50/80 p-2.5 flex items-center gap-3">
@@ -1642,17 +1632,17 @@ export default function TestimonialVideosManagementPage() {
 
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[9px] font-bold text-slate-700">Preview:</span>
+                        <span className="text-[9px] font-semibold text-slate-700">Preview:</span>
                         {activeThumb && activeThumb.includes("img.youtube.com") ? (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-100 text-red-700 text-[7.5px] font-bold">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-100 text-red-700 text-[7.5px] font-semibold">
                             <YoutubeIcon className="h-2.5 w-2.5" /> YouTube HD Auto
                           </span>
                         ) : activeThumb && activeThumb.startsWith("data:image/svg+xml") ? (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-pink-100 text-pink-700 text-[7.5px] font-bold">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-pink-100 text-pink-700 text-[7.5px] font-semibold">
                             <InstagramIcon className="h-2.5 w-2.5" /> Instagram Reel Cover
                           </span>
                         ) : activeThumb ? (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[7.5px] font-bold">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[7.5px] font-semibold">
                             <CheckCircle2 className="h-2.5 w-2.5" /> Custom Image Uploaded
                           </span>
                         ) : (
@@ -1664,8 +1654,8 @@ export default function TestimonialVideosManagementPage() {
                         {formVideoType === "youtube"
                           ? "Auto-extracted from YouTube. You can also override with a custom image above."
                           : formVideoType === "instagram"
-                          ? "Instagram Reel cover is generated automatically, or you can upload a screenshot / custom cover photo."
-                          : "Custom image for direct uploaded video file."}
+                            ? "Instagram Reel cover is generated automatically, or you can upload a screenshot / custom cover photo."
+                            : "Custom image for direct uploaded video file."}
                       </p>
 
                       {formThumbnail && (
@@ -1681,7 +1671,7 @@ export default function TestimonialVideosManagementPage() {
                               setFormThumbnail("");
                             }
                           }}
-                          className="text-[8px] font-bold text-red-600 hover:underline cursor-pointer inline-flex items-center gap-1 pt-0.5"
+                          className="text-[8px] font-semibold text-red-600 hover:underline cursor-pointer inline-flex items-center gap-1 pt-0.5"
                         >
                           <RotateCcw className="h-2.5 w-2.5" />
                           Reset to Auto Thumbnail
@@ -1697,7 +1687,7 @@ export default function TestimonialVideosManagementPage() {
             <div className="rounded-[8px] border border-slate-200 bg-slate-50/70 p-3.5 space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-[10.5px] font-bold text-[#19274a] flex items-center gap-1.5">
+                  <h4 className="text-[10.5px] font-semibold text-[#19274a] flex items-center gap-1.5">
                     <Layers className="h-3.5 w-3.5 text-[#4B1426]" />
                     Video Dark Overlay Control
                   </h4>
@@ -1715,7 +1705,7 @@ export default function TestimonialVideosManagementPage() {
                     className="sr-only peer"
                   />
                   <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#4B1426]" />
-                  <span className="ml-2 text-[9px] font-bold text-slate-700">
+                  <span className="ml-2 text-[9px] font-semibold text-slate-700">
                     {formShowOverlay ? "ON" : "OFF"}
                   </span>
                 </label>
@@ -1723,7 +1713,7 @@ export default function TestimonialVideosManagementPage() {
 
               {formShowOverlay && (
                 <div className="pt-2 border-t border-slate-200">
-                  <label className="block text-[8.5px] font-bold text-slate-600 mb-1.5">
+                  <label className="block text-[8.5px] font-semibold text-slate-600 mb-1.5">
                     Select Overlay Gradient Theme:
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -1732,11 +1722,10 @@ export default function TestimonialVideosManagementPage() {
                         key={p.value}
                         type="button"
                         onClick={() => setFormOverlayGradient(p.value)}
-                        className={`flex items-center gap-2 p-1.5 rounded-[6px] border text-left text-[8px] font-semibold transition cursor-pointer ${
-                          formOverlayGradient === p.value
+                        className={`flex items-center gap-2 p-1.5 rounded-[6px] border text-left text-[8px] font-semibold transition cursor-pointer ${formOverlayGradient === p.value
                             ? "border-[#4B1426] bg-white ring-1 ring-[#4B1426]"
                             : "border-slate-200 bg-white hover:bg-slate-100"
-                        }`}
+                          }`}
                       >
                         <span
                           className="h-4 w-4 rounded-[4px] border border-black/10 shrink-0"
@@ -1752,19 +1741,18 @@ export default function TestimonialVideosManagementPage() {
 
             {/* 5. STATUS */}
             <div>
-              <label className="block text-[10px] font-bold text-[#334155] mb-1">
+              <label className="block text-[10px] font-semibold text-[#334155] mb-1">
                 Status<span className="text-red-500 ml-0.5">*</span>
               </label>
               <select
                 value={formStatus}
                 onChange={(e) => setFormStatus(e.target.value as VideoStatus)}
-                className={`h-[38px] w-full cursor-pointer appearance-none rounded-[4px] px-[12px] pr-[28px] text-[11px] font-bold outline-none bg-no-repeat bg-[right_10px_center] shadow-xs transition ${
-                  formStatus === "Published"
+                className={`h-[38px] w-full cursor-pointer appearance-none rounded-[4px] px-[12px] pr-[28px] text-[11px] font-semibold outline-none bg-no-repeat bg-[right_10px_center] shadow-xs transition ${formStatus === "Published"
                     ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                     : formStatus === "Pending Review"
-                    ? "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
-                    : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                }`}
+                      ? "bg-[#fff8e1] text-[#b78103] border border-[#ffe082]"
+                      : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
+                  }`}
                 style={{
                   backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                 }}
@@ -1794,7 +1782,7 @@ export default function TestimonialVideosManagementPage() {
                   <span className="px-1.5 py-0.5 rounded bg-red-600 text-[8px] font-black uppercase">
                     {previewVideoItem.videoType}
                   </span>
-                  <p className="text-[11px] font-bold truncate text-slate-200">{previewVideoItem.title}</p>
+                  <p className="text-[11px] font-semibold truncate text-slate-200">{previewVideoItem.title}</p>
                 </div>
                 <button
                   type="button"
@@ -1825,13 +1813,13 @@ export default function TestimonialVideosManagementPage() {
                 ) : (
                   <div className="p-8 text-center text-slate-300">
                     <Play className="h-10 w-10 mx-auto mb-2 text-[#4f8519]" />
-                    <p className="text-[12px] font-bold">{previewVideoItem.title}</p>
+                    <p className="text-[12px] font-semibold">{previewVideoItem.title}</p>
                     <p className="text-[10px] text-slate-400 mt-1">{previewVideoItem.location}</p>
                     <a
                       href={previewVideoItem.videoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 mt-4 px-4 py-1.5 rounded-full bg-[#4B1426] text-white text-[9.5px] font-bold hover:bg-[#3a0f1d]"
+                      className="inline-flex items-center gap-1 mt-4 px-4 py-1.5 rounded-full bg-[#4B1426] text-white text-[9.5px] font-semibold hover:bg-[#3a0f1d]"
                     >
                       Open in External Tab <ExternalLink className="h-3 w-3" />
                     </a>
@@ -1873,7 +1861,7 @@ export default function TestimonialVideosManagementPage() {
                   showSuccess("Settings saved successfully!");
                   setIsSettingsModalOpen(false);
                 }}
-                className="rounded-[4px] bg-[#006199] px-4 py-1.5 text-[9px] font-bold text-white hover:bg-[#004e7a]"
+                className="rounded-[4px] bg-[#006199] px-4 py-1.5 text-[9px] font-semibold text-white hover:bg-[#004e7a]"
               >
                 Save Preferences
               </button>
@@ -1883,7 +1871,7 @@ export default function TestimonialVideosManagementPage() {
           <div className="p-1 space-y-3 text-[9.5px] font-inter text-slate-800">
             <div className="flex items-center justify-between p-2 rounded bg-slate-50 border border-slate-200">
               <div>
-                <p className="font-bold text-slate-800">Auto-Extract YouTube Thumbnails</p>
+                <p className="font-semibold text-slate-800">Auto-Extract YouTube Thumbnails</p>
                 <p className="text-[8px] text-slate-500">Automatically grab HD cover images for YouTube links</p>
               </div>
               <input type="checkbox" defaultChecked className="accent-[#4B1426] cursor-pointer" />
@@ -1891,7 +1879,7 @@ export default function TestimonialVideosManagementPage() {
 
             <div className="flex items-center justify-between p-2 rounded bg-slate-50 border border-slate-200">
               <div>
-                <p className="font-bold text-slate-800">Smooth Marquee Animation</p>
+                <p className="font-semibold text-slate-800">Smooth Marquee Animation</p>
                 <p className="text-[8px] text-slate-500">Continuous horizontal scrolling on website</p>
               </div>
               <input type="checkbox" defaultChecked className="accent-[#4B1426] cursor-pointer" />

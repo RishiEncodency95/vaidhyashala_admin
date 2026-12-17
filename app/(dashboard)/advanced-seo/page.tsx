@@ -436,7 +436,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div className="mb-[18px] flex shrink-0 items-center justify-between border-b-[2px] border-[#293681] pb-[8px]">
           <div>
             <h1
-              className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
+              className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
               style={{ color: "#23471d" }}
             >
               Advanced SEO Settings
@@ -538,7 +538,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div className="grid grid-cols-1 gap-4">
                 {/* Dynamic Tracking & Verification Keys */}
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded space-y-3">
-                  <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                  <h3 className="text-xs font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                     Dynamic Analytics & Verification Keys
                   </h3>
@@ -618,7 +618,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 {/* Header Scripts Editor */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-bold text-gray-800">
+                    <label className="block text-xs font-semibold text-gray-800">
                       Header Scripts (Inside &lt;head&gt;) <span className="text-red-500">*</span>
                     </label>
                     <div className="flex items-center gap-3">
@@ -666,7 +666,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 {/* Footer Scripts Editor */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-bold text-gray-800">
+                    <label className="block text-xs font-semibold text-gray-800">
                       Footer Scripts (Before &lt;/body&gt;) <span className="text-red-500">*</span>
                     </label>
                     <div className="flex items-center gap-3">
@@ -753,7 +753,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     type="button"
                     onClick={handleSaveScripts}
                     disabled={isLoading}
-                    className="px-6 py-2.5 bg-[#4B1426] hover:bg-[#3a0f1d] text-white font-bold text-xs rounded transition-all shadow-sm hover:shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50 uppercase tracking-wider"
+                    className="px-6 py-2.5 bg-[#4B1426] hover:bg-[#3a0f1d] text-white font-semibold text-xs rounded transition-all shadow-sm hover:shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50 uppercase tracking-wider"
                   >
                     {isLoading ? (
                       <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -787,7 +787,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   </div>
                 </div>
 
-                <span className="text-[11px] font-bold px-2.5 py-1 bg-green-50 text-green-700 border border-green-200 rounded-full flex items-center gap-1.5">
+                <span className="text-[11px] font-semibold px-2.5 py-1 bg-green-50 text-green-700 border border-green-200 rounded-full flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
                   Active on Live Site
                 </span>
@@ -795,7 +795,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
               {/* Upload Drag & Drop Area matching OG Image Upload style */}
               <div className="mb-5">
-                <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
                   Upload Static Files (.xml, .html, .txt)
                 </label>
                 <div
@@ -811,11 +811,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     if (file) handleFileUpload(file);
                   }}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`border-2 border-dashed rounded p-6 text-center relative transition-all cursor-pointer ${
-                    isDragging
+                  className={`border-2 border-dashed rounded p-6 text-center relative transition-all cursor-pointer ${isDragging
                       ? "border-[#134698] bg-blue-50/50 scale-[0.99]"
                       : "border-gray-300 hover:border-blue-400 hover:bg-gray-50"
-                  }`}
+                    }`}
                 >
                   <input
                     ref={fileInputRef}
@@ -833,7 +832,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                       <Upload className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-xs font-bold text-gray-800">
+                      <span className="text-xs font-semibold text-gray-800">
                         Click to upload
                       </span>{" "}
                       <span className="text-xs text-gray-500">or drag and drop</span>
@@ -855,7 +854,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               {/* sitemap.xml / robots.txt: automatic unless a file with that name is uploaded */}
               <div className="mb-5 space-y-2">
                 <div className="flex items-center justify-between border-b pb-2">
-                  <h3 className="text-[11px] font-bold text-[#134698] uppercase tracking-wider">Sitemap & Robots</h3>
+                  <h3 className="text-[11px] font-semibold text-[#134698] uppercase tracking-wider">Sitemap & Robots</h3>
                   <span className="text-[10px] text-gray-400 font-semibold">Auto-generated unless uploaded</span>
                 </div>
                 {["sitemap.xml", "robots.txt"].map((name) => {
@@ -867,7 +866,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                           <FileCode className="w-4 h-4 text-[#0284c7]" />
                         </div>
                         <div className="overflow-hidden">
-                          <p className="text-xs font-bold text-gray-900">/{name}</p>
+                          <p className="text-xs font-semibold text-gray-900">/{name}</p>
                           <p className="mt-0.5 text-[10px] text-gray-500">
                             {uploaded ? (
                               <span className="text-blue-800 bg-blue-50 px-1.5 rounded font-semibold border border-blue-200">
@@ -903,7 +902,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               {/* Active Files List */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between border-b pb-2">
-                  <h3 className="text-[11px] font-bold text-[#134698] uppercase tracking-wider">
+                  <h3 className="text-[11px] font-semibold text-[#134698] uppercase tracking-wider">
                     Active Files ({seoFiles.length})
                   </h3>
                   <span className="text-[10px] text-gray-400 font-semibold">Direct Root Access</span>
@@ -912,7 +911,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 {seoFiles.length === 0 ? (
                   <div className="py-8 text-center bg-gray-50 rounded border-2 border-dashed border-gray-200">
                     <Globe className="w-8 h-8 text-gray-300 mx-auto mb-2" />
-                    <p className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">
+                    <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">
                       No files uploaded yet
                     </p>
                     <p className="text-[10px] text-gray-400 mt-1">
@@ -931,7 +930,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             <FileText className="w-4 h-4 text-[#0284c7]" />
                           </div>
                           <div className="overflow-hidden">
-                            <p className="text-xs font-bold text-gray-900 truncate">
+                            <p className="text-xs font-semibold text-gray-900 truncate">
                               {file.originalName}
                             </p>
                             <div className="flex items-center gap-2 mt-0.5">
@@ -972,7 +971,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
               {/* Notice Callout matching Page Edit */}
               <div className="mt-5 p-3.5 bg-orange-50 border-l-4 border-orange-500 rounded-none">
-                <div className="flex items-center gap-1.5 text-orange-900 text-xs font-bold uppercase tracking-tight mb-1">
+                <div className="flex items-center gap-1.5 text-orange-900 text-xs font-semibold uppercase tracking-tight mb-1">
                   <AlertTriangle className="w-3.5 h-3.5 text-orange-600" />
                   <span>Notice</span>
                 </div>
@@ -1010,7 +1009,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   type="button"
                   onClick={handleSaveSocialLinks}
                   disabled={savingSocial}
-                  className="px-3.5 py-1.5 bg-[#134698] hover:bg-[#0f3777] text-white text-xs font-bold rounded flex items-center gap-1.5 transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                  className="px-3.5 py-1.5 bg-[#134698] hover:bg-[#0f3777] text-white text-xs font-semibold rounded flex items-center gap-1.5 transition-all shadow-sm cursor-pointer disabled:opacity-50"
                 >
                   <Save className="w-3.5 h-3.5" />
                   {savingSocial ? "Saving..." : "Save Links"}
@@ -1020,7 +1019,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div className="space-y-4">
                 {/* Facebook */}
                 <div>
-                  <label className="flex items-center gap-2 text-xs font-bold text-gray-700 mb-1">
+                  <label className="flex items-center gap-2 text-xs font-semibold text-gray-700 mb-1">
                     <span className="w-5 h-5 rounded-full bg-[#1877F2]/10 flex items-center justify-center text-[#1877F2]">
                       <FacebookIcon size={12} color="#1877F2" />
                     </span>
@@ -1052,7 +1051,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                 {/* Instagram */}
                 <div>
-                  <label className="flex items-center gap-2 text-xs font-bold text-gray-700 mb-1">
+                  <label className="flex items-center gap-2 text-xs font-semibold text-gray-700 mb-1">
                     <span className="w-5 h-5 rounded-full bg-[#E4405F]/10 flex items-center justify-center text-[#E4405F]">
                       <InstagramIcon size={12} color="#E4405F" />
                     </span>
@@ -1084,7 +1083,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                 {/* Twitter / X */}
                 <div>
-                  <label className="flex items-center gap-2 text-xs font-bold text-gray-700 mb-1">
+                  <label className="flex items-center gap-2 text-xs font-semibold text-gray-700 mb-1">
                     <span className="w-5 h-5 rounded-full bg-gray-100 flex items-center justify-center text-gray-900">
                       <TwitterIcon size={12} color="#000000" />
                     </span>
@@ -1116,7 +1115,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                 {/* YouTube */}
                 <div>
-                  <label className="flex items-center gap-2 text-xs font-bold text-gray-700 mb-1">
+                  <label className="flex items-center gap-2 text-xs font-semibold text-gray-700 mb-1">
                     <span className="w-5 h-5 rounded-full bg-[#FF0000]/10 flex items-center justify-center text-[#FF0000]">
                       <YoutubeIcon size={12} color="#FF0000" />
                     </span>
@@ -1148,7 +1147,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                 {/* LinkedIn */}
                 <div>
-                  <label className="flex items-center gap-2 text-xs font-bold text-gray-700 mb-1">
+                  <label className="flex items-center gap-2 text-xs font-semibold text-gray-700 mb-1">
                     <span className="w-5 h-5 rounded-full bg-[#0A66C2]/10 flex items-center justify-center text-[#0A66C2]">
                       <LinkedinIcon size={12} color="#0A66C2" />
                     </span>
@@ -1184,7 +1183,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   type="button"
                   onClick={handleSaveSocialLinks}
                   disabled={savingSocial}
-                  className="w-full py-2 bg-[#134698] hover:bg-[#0f3777] text-white text-xs font-bold rounded flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                  className="w-full py-2 bg-[#134698] hover:bg-[#0f3777] text-white text-xs font-semibold rounded flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer disabled:opacity-50"
                 >
                   <Save className="w-4 h-4" />
                   {savingSocial ? "Saving Changes..." : "Save Social Media Links"}

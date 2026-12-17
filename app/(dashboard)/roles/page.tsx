@@ -270,7 +270,7 @@ export default function RolesPage() {
         <div className="mb-[20px] flex shrink-0 items-center justify-between border-b-[2px] border-[#293681] pb-[8px]">
           <div>
             <h1
-              className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
+              className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
               style={{ color: "#23471d" }}
             >
               Roles & Permissions
@@ -300,22 +300,22 @@ export default function RolesPage() {
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="h-[32px] border-b border-[#e8e5df] bg-[#233D4D]">
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Role Name
                   </th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Role Slug
                   </th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Description
                   </th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Permissions
                   </th>
-                  <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Status
                   </th>
-                  <th className="px-[12px] py-[6px] text-right text-[8.5px] font-bold text-white uppercase tracking-wider">
+                  <th className="px-[12px] py-[6px] text-right text-[8.5px] font-semibold text-white uppercase tracking-wider">
                     Actions
                   </th>
                 </tr>
@@ -357,7 +357,7 @@ export default function RolesPage() {
                               {r.name}
                             </span>
                             {isSystemRole && (
-                              <span className="rounded-[3px] bg-amber-50 px-1 py-0.5 text-[6.5px] font-bold text-amber-700 border border-amber-200">
+                              <span className="rounded-[3px] bg-amber-50 px-1 py-0.5 text-[6.5px] font-semibold text-amber-700 border border-amber-200">
                                 SYSTEM
                               </span>
                             )}
@@ -380,7 +380,7 @@ export default function RolesPage() {
 
                         {/* PERMISSIONS BADGE — Ultra-light red shade & Red text */}
                         <td className="px-[12px] py-[8px]">
-                          <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#fef2f2] px-[6px] py-[2px] text-[7.5px] font-bold text-[#dc2626] border border-[#fecdd3]">
+                          <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#fef2f2] px-[6px] py-[2px] text-[7.5px] font-semibold text-[#dc2626] border border-[#fecdd3]">
                             {isSystemRole || r.permissionIds?.includes("*")
                               ? "Full Access (All Modules)"
                               : `${permCount} Permissions`}
@@ -394,19 +394,18 @@ export default function RolesPage() {
                             value={r.status}
                             disabled={isSystemRole}
                             onChange={(e) => handleStatusChange(r, e.target.value as "ACTIVE" | "INACTIVE")}
-                            className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-bold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition disabled:cursor-not-allowed ${
-                              r.status === "ACTIVE"
+                            className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-semibold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition disabled:cursor-not-allowed ${r.status === "ACTIVE"
                                 ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                                 : "bg-[#fee2e2] text-[#dc2626] border border-[#fca5a5]"
-                            }`}
+                              }`}
                             style={{
                               backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                             }}
                           >
-                            <option value="ACTIVE" className="bg-white text-[#23714a] font-bold">
+                            <option value="ACTIVE" className="bg-white text-[#23714a] font-semibold">
                               ACTIVE
                             </option>
-                            <option value="INACTIVE" className="bg-white text-[#dc2626] font-bold">
+                            <option value="INACTIVE" className="bg-white text-[#dc2626] font-semibold">
                               INACTIVE
                             </option>
                           </select>
@@ -458,7 +457,7 @@ export default function RolesPage() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[6px] text-[8px]">
               <div className="flex items-center gap-2">
                 <span className="font-semibold text-[#2563eb]">
-                  Total Roles: <strong className="font-bold text-[#1d4ed8]">{roles.length}</strong>
+                  Total Roles: <strong className="font-semibold text-[#1d4ed8]">{roles.length}</strong>
                 </span>
                 <span className="text-[7.5px] text-[#8a92a0]">
                   (Showing {startIndex + 1}–{endIndex} of {roles.length})
@@ -481,11 +480,10 @@ export default function RolesPage() {
                     key={pageNum}
                     type="button"
                     onClick={() => setCurrentPage(pageNum)}
-                    className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-bold transition ${
-                      safePage === pageNum
+                    className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-semibold transition ${safePage === pageNum
                         ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs"
                         : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-                    }`}
+                      }`}
                   >
                     {pageNum}
                   </button>
@@ -643,15 +641,14 @@ export default function RolesPage() {
                         <span className="flex h-5 w-5 items-center justify-center rounded-[4px] bg-[#f0f4f8] text-[#233D4D]">
                           <IconComponent className="h-3 w-3" />
                         </span>
-                        <span className="text-[10px] font-bold text-[#233D4D]">
+                        <span className="text-[10px] font-semibold text-[#233D4D]">
                           {moduleName}
                         </span>
                         <span
-                          className={`rounded-full px-1.5 py-0.5 text-[7px] font-bold ${
-                            selectedInModule > 0
+                          className={`rounded-full px-1.5 py-0.5 text-[7px] font-semibold ${selectedInModule > 0
                               ? "bg-blue-100 text-blue-800"
                               : "bg-slate-100 text-slate-500"
-                          }`}
+                            }`}
                         >
                           {selectedInModule}/{modulePermissions.length}
                         </span>
@@ -675,18 +672,16 @@ export default function RolesPage() {
                             type="button"
                             onClick={() => togglePermission(p._id)}
                             title={p.label}
-                            className={`group inline-flex items-center gap-1.5 rounded-[5px] border px-2.5 py-1 text-[8.5px] transition active:scale-95 ${
-                              isChecked
-                                ? "border-[#2563eb] bg-[#eff6ff] text-[#1d4ed8] font-bold shadow-xs"
+                            className={`group inline-flex items-center gap-1.5 rounded-[5px] border px-2.5 py-1 text-[8.5px] transition active:scale-95 ${isChecked
+                                ? "border-[#2563eb] bg-[#eff6ff] text-[#1d4ed8] font-semibold shadow-xs"
                                 : "border-[#e2e8f0] bg-white text-[#475569] font-medium hover:border-[#cbd5e1] hover:bg-slate-50"
-                            }`}
+                              }`}
                           >
                             <span
-                              className={`flex h-3.5 w-3.5 items-center justify-center rounded-[3px] border ${
-                                isChecked
+                              className={`flex h-3.5 w-3.5 items-center justify-center rounded-[3px] border ${isChecked
                                   ? "border-[#2563eb] bg-[#2563eb] text-white"
                                   : "border-slate-300 bg-white group-hover:border-slate-400"
-                              }`}
+                                }`}
                             >
                               {isChecked && <Check className="h-2.5 w-2.5 stroke-[3]" />}
                             </span>

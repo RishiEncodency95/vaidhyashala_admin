@@ -31,7 +31,7 @@ function IncomingNumbers() {
   const numbers = data.list.configs.flatMap((c) => c.numbers.map((n) => ({ ...n, config: c.name })));
   return (
     <div className={`${panel} !flex-row flex-wrap items-center gap-[6px] px-[9px] py-[5px]`} style={ringShadow}>
-      <span className={`${mutedText} !font-bold uppercase tracking-wide`}>Incoming numbers</span>
+      <span className={`${mutedText} !font-semibold uppercase tracking-wide`}>Incoming numbers</span>
       {numbers.length === 0 && (
         <span className={mutedText}>
           {data.list.server?.number ? `${phone(data.list.server.number)} (the server's) — add it in Telephony to choose its agent` : "None yet — add one in Telephony"}
@@ -52,7 +52,7 @@ function IncomingNumbers() {
       >
         <Info className="h-[12px] w-[12px]" />
       </Link>
-      <Link href="/calling/telephony" className="inline-flex items-center gap-1 text-[8px] font-bold text-[#e85a05] hover:underline">
+      <Link href="/calling/telephony" className="inline-flex items-center gap-1 text-[8px] font-semibold text-[#e85a05] hover:underline">
         Manage <ArrowRight className="h-[10px] w-[10px]" />
       </Link>
     </div>

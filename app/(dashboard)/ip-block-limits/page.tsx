@@ -24,7 +24,7 @@ type BlockTab = "Blocked" | "all";
 
 const inputClass =
   "h-[28px] w-full rounded-[5px] border border-[#e5e6e2] bg-white px-[8px] text-[9.5px] font-medium text-[#414b5e] outline-none placeholder:text-[#9aa0aa] focus:border-[#8fa98e]";
-const th = "overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-bold uppercase text-white";
+const th = "overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-semibold uppercase text-white";
 
 const errorText = (err: unknown, fallback: string) => (err instanceof ApiRequestError ? err.message : fallback);
 const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
@@ -175,8 +175,8 @@ export default function IpBlockLimitsPage() {
       setTab("all");
       setPage(1);
     }),
-    card("Attempts Today", stats?.attemptsToday, Zap, "blue", ["#bae6fd", "#0284c7"], "On protected APIs", () => {}),
-    card("IPs (7 days)", stats?.ips7d, Globe2, "emerald", ["#bbf7d0", "#15803d"], stats ? `${stats.protectedOn}/${stats.protectedTotal} APIs protected` : "", () => {}),
+    card("Attempts Today", stats?.attemptsToday, Zap, "blue", ["#bae6fd", "#0284c7"], "On protected APIs", () => { }),
+    card("IPs (7 days)", stats?.ips7d, Globe2, "emerald", ["#bbf7d0", "#15803d"], stats ? `${stats.protectedOn}/${stats.protectedTotal} APIs protected` : "", () => { }),
   ];
 
   return (
@@ -199,7 +199,7 @@ export default function IpBlockLimitsPage() {
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[10.2px] font-semibold leading-tight text-[#0f172a]">{item.title}</span>
                 <span className="mt-[2px] flex items-baseline gap-[6px]">
-                  <span className="text-[15px] font-bold leading-none tracking-[-0.03em]" style={{ color: item.numColor }}>
+                  <span className="text-[15px] font-semibold leading-none tracking-[-0.03em]" style={{ color: item.numColor }}>
                     {stats ? item.value : "–"}
                   </span>
                   <span className="truncate text-[9.8px] font-medium leading-none text-[#64748b]">{item.footer}</span>
@@ -214,7 +214,7 @@ export default function IpBlockLimitsPage() {
       <div className="mb-[10px] flex min-w-0 flex-col overflow-hidden border border-[#e8e5df] bg-white">
         <div className="flex flex-wrap items-center gap-[10px] border-b border-[#f0f0ec] px-[16px] py-[10px]">
           <div className="min-w-[240px] flex-1">
-            <h2 className="text-[11.5px] font-bold text-[#263148]">Limits per API</h2>
+            <h2 className="text-[11.5px] font-semibold text-[#263148]">Limits per API</h2>
             <p className="mt-[2px] text-[9px] font-medium leading-snug text-[#6c7587]">
               After the set number of attempts from one IP, that IP is blocked on that API for the set hours. Only accepted requests count.
             </p>
@@ -268,7 +268,7 @@ export default function IpBlockLimitsPage() {
                   return (
                     <tr key={r.key} className={`align-middle ${f.enabled ? "" : "bg-slate-50/60"}`}>
                       <td className="py-[7px] pl-[14px] pr-[6px]">
-                        <span className="block truncate text-[8.5px] font-bold text-[#4B1426]">{r.label}</span>
+                        <span className="block truncate text-[8.5px] font-semibold text-[#4B1426]">{r.label}</span>
                         <span className="block truncate font-mono text-[7px] text-[#9aa0aa]" title={r.path}>
                           {r.path}
                         </span>
@@ -313,9 +313,8 @@ export default function IpBlockLimitsPage() {
                               type="button"
                               disabled={!f.enabled}
                               onClick={() => setRule(r.key, { blockHours: String(h) })}
-                              className={`h-[22px] rounded-[4px] border px-[6px] text-[7.5px] font-bold transition disabled:opacity-40 ${
-                                Number(f.blockHours) === h ? "border-[#166b40] bg-[#166b40] text-white" : "border-[#e5e6e2] bg-white text-[#414b5e] hover:bg-slate-50"
-                              }`}
+                              className={`h-[22px] rounded-[4px] border px-[6px] text-[7.5px] font-semibold transition disabled:opacity-40 ${Number(f.blockHours) === h ? "border-[#166b40] bg-[#166b40] text-white" : "border-[#e5e6e2] bg-white text-[#414b5e] hover:bg-slate-50"
+                                }`}
                             >
                               {h < 24 ? `${h}h` : `${h / 24}d`}
                             </button>
@@ -332,7 +331,7 @@ export default function IpBlockLimitsPage() {
                               setApiFilter(r.key);
                               setPage(1);
                             }}
-                            className="inline-flex h-[20px] items-center rounded-[4px] bg-rose-50 px-[6px] text-[7px] font-bold text-rose-700 hover:underline"
+                            className="inline-flex h-[20px] items-center rounded-[4px] bg-rose-50 px-[6px] text-[7px] font-semibold text-rose-700 hover:underline"
                           >
                             {r.blockedNow} blocked
                           </button>
@@ -376,7 +375,7 @@ export default function IpBlockLimitsPage() {
                 setTab(key);
                 setPage(1);
               }}
-              className={`relative pb-[9px] text-[10px] font-bold transition-colors ${tab === key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
+              className={`relative pb-[9px] text-[10px] font-semibold transition-colors ${tab === key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
             >
               {label}
               {tab === key && <span className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#166b40]" />}
@@ -454,7 +453,7 @@ export default function IpBlockLimitsPage() {
                   <tr key={b.id} className={`align-middle transition hover:bg-slate-50/80 ${loading ? "opacity-60" : ""}`}>
                     <td className="truncate py-[8px] pl-[14px] pr-[6px] font-mono text-[8px] font-semibold text-[#334155]">{b.ip}</td>
                     <td className="px-[6px] py-[8px]">
-                      <span className="block truncate text-[8.5px] font-bold text-[#4B1426]">{b.apiLabel}</span>
+                      <span className="block truncate text-[8.5px] font-semibold text-[#4B1426]">{b.apiLabel}</span>
                       <span className="block truncate font-mono text-[7px] text-[#9aa0aa]">{b.path}</span>
                     </td>
                     <td className="px-[6px] py-[8px] text-[8px] font-semibold text-[#334155]">{b.attempts}</td>
@@ -467,7 +466,7 @@ export default function IpBlockLimitsPage() {
                       <span className="block truncate text-[7px] font-medium text-[#9aa0aa]">{formatTime(b.blockedUntil)}</span>
                     </td>
                     <td className="px-[6px] py-[8px]">
-                      <span className={`inline-flex h-[20px] items-center rounded-[4px] px-[6px] text-[7px] font-bold ${STATUS_TONE[b.status]}`}>{b.status}</span>
+                      <span className={`inline-flex h-[20px] items-center rounded-[4px] px-[6px] text-[7px] font-semibold ${STATUS_TONE[b.status]}`}>{b.status}</span>
                       <span className="mt-[2px] block truncate text-[7px] font-medium text-[#9aa0aa]">
                         {b.status === "Blocked" ? timeLeft(b.blockedUntil) : b.status === "Unblocked" ? `by ${b.liftedBy ?? "Admin"}` : "Block ended"}
                       </span>
@@ -478,7 +477,7 @@ export default function IpBlockLimitsPage() {
                           <button
                             type="button"
                             onClick={() => setPendingUnblock(b)}
-                            className="flex h-[25px] items-center rounded-[6px] border border-rose-400/30 bg-rose-500/10 px-[8px] text-[8px] font-bold text-rose-600 transition-all hover:bg-rose-500/20 active:scale-95"
+                            className="flex h-[25px] items-center rounded-[6px] border border-rose-400/30 bg-rose-500/10 px-[8px] text-[8px] font-semibold text-rose-600 transition-all hover:bg-rose-500/20 active:scale-95"
                           >
                             Unblock
                           </button>

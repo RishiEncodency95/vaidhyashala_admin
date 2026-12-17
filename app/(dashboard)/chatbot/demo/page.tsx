@@ -346,8 +346,8 @@ export default function DemoBotPage() {
       {/* Header */}
       <div className="mb-[12px] flex flex-wrap items-start justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
         <div>
-          <h1 className="flex items-center gap-[8px] text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">
-            Demo Bot <span className="rounded-full bg-[#7c3aed] px-[8px] py-[1px] text-[9px] font-bold uppercase tracking-wide text-white">Developer test</span>
+          <h1 className="flex items-center gap-[8px] text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#0A2B5E]">
+            Demo Bot <span className="rounded-full bg-[#7c3aed] px-[8px] py-[1px] text-[9px] font-semibold uppercase tracking-wide text-white">Developer test</span>
           </h1>
           <p className="mt-0.5 max-w-[760px] text-[9px] font-medium text-[#6c7587]">
             Only for developers. Vidya&apos;s architecture, live: chat with her right here (type or talk) or have her call a phone — each service lights up green as it works, the
@@ -355,7 +355,7 @@ export default function DemoBotPage() {
           </p>
         </div>
         <div className="flex items-center gap-[6px]">
-          <span className={`inline-flex items-center gap-[5px] rounded-full px-[10px] py-[4px] text-[9px] font-bold ${watching ? "bg-[#dcfce7] text-[#15803d]" : "bg-[#f1f5f9] text-[#64748b]"}`}>
+          <span className={`inline-flex items-center gap-[5px] rounded-full px-[10px] py-[4px] text-[9px] font-semibold ${watching ? "bg-[#dcfce7] text-[#15803d]" : "bg-[#f1f5f9] text-[#64748b]"}`}>
             <span className={`h-[7px] w-[7px] rounded-full ${watching ? "animate-pulse bg-[#22c55e]" : "bg-[#94a3b8]"}`} /> {watching ? "Watching live" : "Not watching"}
           </span>
           {watching ? (
@@ -397,9 +397,8 @@ export default function DemoBotPage() {
                 setTab(key);
                 clear();
               }}
-              className={`flex h-[32px] items-center gap-[6px] rounded-full border px-[13px] text-[10px] font-semibold transition ${
-                tab === key ? "border-[#0A2B5E] bg-[#0A2B5E] text-white" : "border-[#e2e8f0] bg-white text-[#475569] hover:border-[#134698]/40"
-              }`}
+              className={`flex h-[32px] items-center gap-[6px] rounded-full border px-[13px] text-[10px] font-semibold transition ${tab === key ? "border-[#0A2B5E] bg-[#0A2B5E] text-white" : "border-[#e2e8f0] bg-white text-[#475569] hover:border-[#134698]/40"
+                }`}
             >
               <Icon className="h-[13px] w-[13px]" /> {label}
             </button>
@@ -411,7 +410,7 @@ export default function DemoBotPage() {
       <p className="mb-[8px] flex flex-wrap items-center gap-[6px] text-[9px] text-[#64748b]">
         Watching the server <span className="font-mono font-semibold text-[#0A2B5E]">{getApiBaseUrl().replace(/^https?:\/\//, "").replace(/\/api.*$/, "")}</span>
         {watching && link && (
-          <span className={`rounded-full px-[7px] py-[1px] text-[8px] font-bold ${link.ok ? "bg-[#dcfce7] text-[#15803d]" : "bg-[#fef2f2] text-[#b91c1c]"}`}>
+          <span className={`rounded-full px-[7px] py-[1px] text-[8px] font-semibold ${link.ok ? "bg-[#dcfce7] text-[#15803d]" : "bg-[#fef2f2] text-[#b91c1c]"}`}>
             {link.ok ? "connected" : link.text}
           </span>
         )}
@@ -428,7 +427,7 @@ export default function DemoBotPage() {
           className="relative w-full overflow-hidden rounded-[14px] border border-[#3a3b40]"
           style={{ height: 430, background: "#2b2b2e", backgroundImage: "radial-gradient(#47474e 1px, transparent 1px)", backgroundSize: "18px 18px" }}
         >
-          <div className="absolute left-[12px] top-[10px] z-10 flex items-center gap-[6px] rounded-[8px] border border-[#47474e] bg-[#2b2b2e]/90 px-[10px] py-[5px] text-[10px] font-bold text-[#f1f1f3]">
+          <div className="absolute left-[12px] top-[10px] z-10 flex items-center gap-[6px] rounded-[8px] border border-[#47474e] bg-[#2b2b2e]/90 px-[10px] py-[5px] text-[10px] font-semibold text-[#f1f1f3]">
             <Wrench className="h-[12px] w-[12px] text-[#fd6e15]" /> Vidya · {tab === "chatbot" ? "Website chat & voice call" : "Phone call (Plivo)"}
             <span className={`ml-[4px] rounded-full px-[6px] text-[8px] ${watching ? "bg-[#14532d] text-[#4ade80]" : "bg-[#3a3b40] text-[#a3a3ab]"}`}>{watching ? "LIVE" : "idle"}</span>
           </div>
@@ -466,14 +465,13 @@ export default function DemoBotPage() {
                 style={{ left: `${n.x}%`, top: `${n.y}%` }}
               >
                 <div
-                  className={`grid h-[56px] w-[56px] place-items-center rounded-[14px] border-2 bg-[#3a3b40] transition-all duration-200 ${
-                    hot ? "scale-110 border-[#4ade80]" : warm ? "border-[#22c55e]/70" : "border-[#6c6d74]"
-                  }`}
+                  className={`grid h-[56px] w-[56px] place-items-center rounded-[14px] border-2 bg-[#3a3b40] transition-all duration-200 ${hot ? "scale-110 border-[#4ade80]" : warm ? "border-[#22c55e]/70" : "border-[#6c6d74]"
+                    }`}
                   style={hot ? { boxShadow: "0 0 0 6px rgba(74,222,128,0.22), 0 0 26px rgba(74,222,128,0.65)" } : undefined}
                 >
                   <Icon className="h-[24px] w-[24px]" style={{ color: n.color }} />
                 </div>
-                <p className={`mt-[5px] text-center text-[9px] font-bold ${hot ? "text-[#4ade80]" : "text-[#f1f1f3]"}`}>{n.title}</p>
+                <p className={`mt-[5px] text-center text-[9px] font-semibold ${hot ? "text-[#4ade80]" : "text-[#f1f1f3]"}`}>{n.title}</p>
                 <p className="line-clamp-2 text-center text-[7.5px] leading-[1.3] text-[#a3a3ab]">{detail[n.id] || n.sub}</p>
               </div>
             );
@@ -498,7 +496,7 @@ export default function DemoBotPage() {
       {/* The steps, as they came */}
       <div className="mt-[12px] overflow-hidden rounded-[12px] border border-[#e2e8f0]">
         <div className="flex items-center justify-between bg-[#0A2B5E] px-[12px] py-[7px]">
-          <p className="text-[9px] font-bold uppercase tracking-wide text-white">Steps (newest first)</p>
+          <p className="text-[9px] font-semibold uppercase tracking-wide text-white">Steps (newest first)</p>
           <p className="text-[8.5px] text-white/70">{kinds.join(" · ")}</p>
         </div>
         {log.length === 0 ? (
@@ -509,7 +507,7 @@ export default function DemoBotPage() {
               {log.map((e, i) => (
                 <tr key={`${e.at}-${i}`}>
                   <td className="whitespace-nowrap px-[10px] py-[5px] font-mono text-[8.5px] text-[#64748b]">{clock(e.at)}</td>
-                  <td className="whitespace-nowrap px-[10px] py-[5px] text-[9px] font-bold text-[#0A2B5E]">{STEP_TEXT[e.step] || e.step}</td>
+                  <td className="whitespace-nowrap px-[10px] py-[5px] text-[9px] font-semibold text-[#0A2B5E]">{STEP_TEXT[e.step] || e.step}</td>
                   <td className="px-[10px] py-[5px] text-[9px] text-[#334155]">{e.label || ""}</td>
                   <td className="whitespace-nowrap px-[10px] py-[5px] text-right text-[8.5px] font-semibold text-[#15803d]">{e.ms !== undefined ? `${(e.ms / 1000).toFixed(2)} s` : ""}</td>
                   <td className="whitespace-nowrap px-[10px] py-[5px] text-right text-[8px] uppercase text-[#94a3b8]">{e.kind}</td>

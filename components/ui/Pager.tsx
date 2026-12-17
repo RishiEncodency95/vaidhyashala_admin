@@ -20,7 +20,7 @@ export function pageItems(page: number, pages: number): (number | null)[] {
 
 /** Compact ‹ 1 2 … 9 10 11 … 19 20 › pager used under the admin list tables. */
 export default function Pager({ page, pages, onPage }: { page: number; pages: number; onPage: (p: number) => void }) {
-  const box = "flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-bold transition";
+  const box = "flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-semibold transition";
   return (
     <div className="flex items-center gap-[4px]">
       <button type="button" disabled={page <= 1} onClick={() => onPage(page - 1)} aria-label="Previous page" className={`${box} border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50 disabled:opacity-30`}>
@@ -28,7 +28,7 @@ export default function Pager({ page, pages, onPage }: { page: number; pages: nu
       </button>
       {pageItems(page, pages).map((n, i) =>
         n === null ? (
-          <span key={`gap-${i}`} className="px-[2px] text-[8px] font-bold text-[#94a3b8]">
+          <span key={`gap-${i}`} className="px-[2px] text-[8px] font-semibold text-[#94a3b8]">
             …
           </span>
         ) : (

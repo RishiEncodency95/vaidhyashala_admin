@@ -349,17 +349,17 @@ export default function HRNotificationTemplate({
             HR NOTIFICATION
           </span>
 
-          <h1 className={`${HEADING}  absolute left-[51px] top-[204px] flex items-center gap-[14px] text-[39.5px] font-bold leading-none tracking-[-0.01em] whitespace-nowrap`}>
+          <h1 className={`${HEADING}  absolute left-[51px] top-[204px] flex items-center gap-[14px] text-[39.5px] font-semibold leading-none tracking-[-0.01em] whitespace-nowrap`}>
             New Application Received
             <Image src="/email-assets/career/leaf.webp" alt="" width={40} height={40} unoptimized className="w-[44px] h-[44px] -rotate-[8deg]" />
           </h1>
           <p className="absolute left-[52px] top-[256px] text-[22px] leading-none text-[#183649] whitespace-nowrap">
             Candidate Details, AI Screening Result &amp; Recommendation
           </p>
-          <p className={`absolute left-[52px] top-[293px] text-[17.5px] font-bold leading-none ${NAVY}`}>Dear HR Team,</p>
+          <p className={`absolute left-[52px] top-[293px] text-[17.5px] font-semibold leading-none ${NAVY}`}>Dear HR Team,</p>
           <p className={`absolute left-[52px] top-[318px] w-[720px] text-[15.5px] leading-[19.6px] ${NAVY}`}>
-            We have received a new application for the position of <strong className="font-bold">{roleTitle}</strong> at{" "}
-            <strong className="font-bold">Vaidhyashala</strong>.
+            We have received a new application for the position of <strong className="font-semibold">{roleTitle}</strong> at{" "}
+            <strong className="font-semibold">Vaidhyashala</strong>.
             <br />
             Please find below the candidate&apos;s profile, AI screening result and analysis. Kindly review the details
             <br />
@@ -372,13 +372,13 @@ export default function HRNotificationTemplate({
               <DocBadge>
                 <User className="w-[19px] h-[19px] text-white fill-white" />
               </DocBadge>
-              <h2 className={`${HEADING}   text-[20.3px] font-bold`}>Candidate Profile</h2>
+              <h2 className={`${HEADING}   text-[20.3px] font-semibold`}>Candidate Profile</h2>
             </div>
             <div className="absolute left-[10px] right-[6px] top-[42px] bottom-[8px] rounded-[8px] bg-white/80">
               <div className="absolute left-[7px] top-[4px] w-[165px] h-[184px] rounded-[7px] overflow-hidden bg-[#EDF2EE]">
                 <Image src="/email-assets/hr/avatar.webp" alt={candidateName} fill unoptimized className="object-cover" />
               </div>
-              <h3 className={`${HEADING}   absolute left-[198px] top-[6px] text-[22px] font-bold leading-none whitespace-nowrap`}>
+              <h3 className={`${HEADING}   absolute left-[198px] top-[6px] text-[22px] font-semibold leading-none whitespace-nowrap`}>
                 {candidateName}
               </h3>
               <ul className={`absolute left-[198px] top-[36px] text-[15px] ${NAVY}`}>
@@ -418,7 +418,7 @@ export default function HRNotificationTemplate({
               <DocBadge>
                 <DocLines className="w-[14px] h-[17px]" />
               </DocBadge>
-              <h2 className={`${HEADING}   text-[18px] font-bold`}>Application Details</h2>
+              <h2 className={`${HEADING}   text-[18px] font-semibold`}>Application Details</h2>
             </div>
             <div className="absolute left-[10px] right-[8px] top-[42px] bottom-[8px] rounded-[8px] bg-white/80 pl-[23px] pr-[10px]">
               {appDetails.map(({ icon, label, value }) => (
@@ -426,7 +426,7 @@ export default function HRNotificationTemplate({
                   <span className="w-[24px] flex justify-center">{icon}</span>
                   <span className="absolute left-[46px] right-0 bottom-0 h-px bg-[#E8ECE9]" />
                   <span className="ml-[22px] w-[150px] text-[14px] text-[#3B4C78]">{label}</span>
-                  <span className={`text-[14.5px] font-bold ${NAVY}`}>{value}</span>
+                  <span className={`text-[14.5px] font-semibold ${NAVY}`}>{value}</span>
                 </div>
               ))}
               <div className="h-[44px] flex items-center">
@@ -448,7 +448,7 @@ export default function HRNotificationTemplate({
                 <ChartColumn className="w-[19px] h-[19px] text-white stroke-[3]" />
               </CircleBadge>
               <div className="pt-[6px]">
-                <h2 className={`${HEADING}   text-[20.4px] font-bold leading-none`}>AI Screening Result</h2>
+                <h2 className={`${HEADING}   text-[20.4px] font-semibold leading-none`}>AI Screening Result</h2>
                 <p className="mt-[8px] text-[10.6px] leading-none text-[#22307A] whitespace-nowrap">
                   Here is the candidate&apos;s profile match and analysis based on the job requirements.
                 </p>
@@ -458,7 +458,7 @@ export default function HRNotificationTemplate({
             <div className="absolute left-[24px] top-[64px] w-[148px] h-[148px]">
               <MatchDonut score={matchScore} />
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className={`text-[40px] font-bold leading-none ${NAVY}`}>{matchScore}%</span>
+                <span className={`text-[40px] font-semibold leading-none ${NAVY}`}>{matchScore}%</span>
                 <span className={`mt-[6px] text-[14.5px] leading-none ${NAVY}`}>Match Score</span>
               </div>
             </div>
@@ -467,7 +467,7 @@ export default function HRNotificationTemplate({
               <span className="absolute left-[14px] top-[14px] w-[34px] h-[34px] rounded-full bg-[#0B8A4F] flex items-center justify-center">
                 <Check className="w-[22px] h-[22px] text-white stroke-[3.2]" />
               </span>
-              <h3 className={`${HEADING}   absolute left-[57px] top-[19px] text-[19px] font-bold leading-none whitespace-nowrap`}>
+              <h3 className={`${HEADING}   absolute left-[57px] top-[19px] text-[19px] font-semibold leading-none whitespace-nowrap`}>
                 Eligible to Apply
               </h3>
               <p className="absolute left-[57px] right-[8px] top-[55px] text-[14px] leading-[17.6px] text-[#55626A]">
@@ -483,7 +483,7 @@ export default function HRNotificationTemplate({
                 <MatchCrown className="w-[25px] h-[21px]" />
               </span>
               <div>
-                <h2 className="font-serif text-[21.5px] font-bold text-[#0D3226] leading-none tracking-[-0.01em]">
+                <h2 className="font-serif text-[21.5px] font-semibold text-[#0D3226] leading-none tracking-[-0.01em]">
                   Match Breakdown
                 </h2>
                 <p className="font-sans mt-[5px] text-[12px] font-medium text-[#486382] leading-none whitespace-nowrap">
@@ -513,7 +513,7 @@ export default function HRNotificationTemplate({
                           style={{ width: `${value}%` }}
                         />
                       </div>
-                      <span className="w-[36px] text-right text-[13.5px] font-bold text-[#0B6B44] leading-none shrink-0">
+                      <span className="w-[36px] text-right text-[13.5px] font-semibold text-[#0B6B44] leading-none shrink-0">
                         {value}%
                       </span>
                     </div>
@@ -529,7 +529,7 @@ export default function HRNotificationTemplate({
               <DocBadge>
                 <DocLines className="w-[14px] h-[17px]" />
               </DocBadge>
-              <h2 className={`${HEADING}   text-[18.3px] font-bold whitespace-nowrap`}>
+              <h2 className={`${HEADING}   text-[18.3px] font-semibold whitespace-nowrap`}>
                 Key Highlights <span className="font-normal text-[14.3px]">(from CV &amp; AI Analysis)</span>
               </h2>
             </div>
@@ -549,12 +549,12 @@ export default function HRNotificationTemplate({
               <DocBadge>
                 <DocLines className="w-[14px] h-[17px]" />
               </DocBadge>
-              <h2 className={`${HEADING}   text-[17px] font-bold`}>Resume &amp; Documents</h2>
+              <h2 className={`${HEADING}   text-[17px] font-semibold`}>Resume &amp; Documents</h2>
             </div>
 
             <div className="absolute left-[16px] right-[9px] top-[43px] h-[58px] rounded-[8px] bg-white">
               <PdfIcon className="absolute left-[25px] top-[9px] w-[31px] h-[37px]" />
-              <p className={`absolute left-[78px] top-[12px] text-[14.5px] font-bold leading-none ${NAVY}`}>{cvFileName}</p>
+              <p className={`absolute left-[78px] top-[12px] text-[14.5px] font-semibold leading-none ${NAVY}`}>{cvFileName}</p>
               <p className="absolute left-[78px] top-[33px] text-[11.5px] leading-none text-[#3B4C78]">
                 {cvFileSize}
                 <span className="px-[9px]">|</span>
@@ -572,14 +572,14 @@ export default function HRNotificationTemplate({
 
             <div className="absolute left-[17px] top-[107px] flex items-center gap-[14px]">
               <Star className="w-[24px] h-[24px] text-[#F7A21B] fill-[#F7A21B]" />
-              <h3 className={`${HEADING}   text-[17.2px] font-bold`}>AI Recommendation</h3>
+              <h3 className={`${HEADING}   text-[17.2px] font-semibold`}>AI Recommendation</h3>
             </div>
 
             <div className="absolute left-[16px] right-[9px] top-[140px] bottom-[7px] rounded-[8px] bg-[#EEF5EC]">
               <span className="absolute left-[10px] top-[11px] w-[60px] h-[60px] rounded-full bg-white/90 flex items-center justify-center">
                 <PeopleFilled color={GREEN} className="w-[38px] h-[29px]" />
               </span>
-              <h4 className={`${HEADING}   absolute left-[86px] top-[7px] text-[17px] font-bold`}>Strong Match</h4>
+              <h4 className={`${HEADING}   absolute left-[86px] top-[7px] text-[17px] font-semibold`}>Strong Match</h4>
               <p className="absolute left-[86px] right-[12px] top-[30px] text-[12.8px] leading-[16px] text-[#3B4C78]">
                 The candidate is recommended to move to the next stage of evaluation based on skills, experience and qualifications.
                 Final decision to be taken by HR after detailed review.
@@ -591,17 +591,17 @@ export default function HRNotificationTemplate({
           <section className={cardClass} style={{ left: 35, top: 1115, width: 960, height: 172 }}>
             <div className="absolute left-[12px] top-[3px] flex items-center gap-[13px]">
               <Settings className="w-[26px] h-[26px] text-[#0A3D2B] fill-[#0A3D2B] stroke-[2] [&>circle]:fill-white" />
-              <h2 className={`${HEADING}   text-[18.3px] font-bold`}>Suggested Next Steps for HR</h2>
+              <h2 className={`${HEADING}   text-[18.3px] font-semibold`}>Suggested Next Steps for HR</h2>
             </div>
 
             {nextSteps.map(({ icon, title, desc, left, width, descWidth }, idx) => (
               <React.Fragment key={title}>
                 <div className="absolute top-[38px] h-[127px] rounded-[8px] bg-[#F0F5EE]" style={{ left, width }}>
-                  <span className="absolute left-[13px] top-[8px] w-[28px] h-[28px] rounded-full bg-[#0B8A4F] flex items-center justify-center text-white text-[15px] font-bold">
+                  <span className="absolute left-[13px] top-[8px] w-[28px] h-[28px] rounded-full bg-[#0B8A4F] flex items-center justify-center text-white text-[15px] font-semibold">
                     {idx + 1}
                   </span>
                   <span className="absolute left-[56px] top-[6px] w-[32px] h-[32px] flex items-center justify-center">{icon}</span>
-                  <h3 className={`${HEADING}   absolute left-[21px] top-[47px] text-[15px] font-bold leading-none whitespace-nowrap`}>
+                  <h3 className={`${HEADING}   absolute left-[21px] top-[47px] text-[15px] font-semibold leading-none whitespace-nowrap`}>
                     {title}
                   </h3>
                   <p className="absolute left-[21px] top-[67px] text-[14px] leading-[17px] text-[#55626A]" style={{ width: descWidth }}>{desc}</p>
@@ -618,10 +618,10 @@ export default function HRNotificationTemplate({
 
           {/* ============ IMPORTANT NOTE ============ */}
           <section className="absolute rounded-[10px] border border-[#E1EAF6] bg-[#EDF5FE]" style={{ left: 35, top: 1293, width: 566, height: 126 }}>
-            <span className={`absolute left-[12px] top-[6px] w-[22px] h-[22px] rounded-full bg-[#1F7BEA] flex items-center justify-center text-white font-bold text-[14px]`}>
+            <span className={`absolute left-[12px] top-[6px] w-[22px] h-[22px] rounded-full bg-[#1F7BEA] flex items-center justify-center text-white font-semibold text-[14px]`}>
               i
             </span>
-            <h2 className={`absolute left-[48px] top-[7px] text-[16.3px] font-bold leading-none ${NAVY}`}>Important Note</h2>
+            <h2 className={`absolute left-[48px] top-[7px] text-[16.3px] font-semibold leading-none ${NAVY}`}>Important Note</h2>
             <ul className="absolute left-[47px] top-[28px]">
               {notes.map((note) => (
                 <li key={note} className="h-[22.5px] flex items-center gap-[9px] text-[11.5px] text-[#22307A] whitespace-nowrap">
@@ -637,7 +637,7 @@ export default function HRNotificationTemplate({
             <span className="absolute left-[10px] top-[8px] w-[42px] h-[42px] rounded-full bg-[#0B5A3A] flex items-center justify-center">
               <Headset className="w-[22px] h-[22px] text-white stroke-[2]" />
             </span>
-            <h2 className={`${HEADING}   absolute left-[75px] top-[7px] text-[15.5px] font-bold leading-none`}>Need Any Assistance?</h2>
+            <h2 className={`${HEADING}   absolute left-[75px] top-[7px] text-[15.5px] font-semibold leading-none`}>Need Any Assistance?</h2>
             <p className="absolute left-[75px] right-[28px] top-[27px] text-[12.5px] leading-[15px] text-[#3B4C78]">
               If you need any further information or have queries regarding this application, please feel free to reach out to the
               recruitment team.

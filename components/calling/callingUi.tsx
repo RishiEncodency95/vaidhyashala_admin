@@ -496,7 +496,7 @@ export function CallDetailModal({ id, onClose }: { id: string | null; onClose: (
 
           {(notes?.summary || notes?.nextAction) && (
             <div className="rounded-[7px] border border-[#fdc89c] bg-[#fff8f1] p-[10px]">
-              <p className="text-[8.5px] font-bold uppercase tracking-wide text-[#e85a05]">Vidya&apos;s case notes</p>
+              <p className="text-[8.5px] font-semibold uppercase tracking-wide text-[#e85a05]">Vidya&apos;s case notes</p>
               {notes?.summary && <p className={`mt-[4px] ${rowText} !font-medium`}>{notes.summary}</p>}
               {notes?.nextAction && (
                 <p className={`mt-[4px] ${mutedText}`}>

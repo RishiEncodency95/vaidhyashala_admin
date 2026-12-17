@@ -58,7 +58,7 @@ export default function ReviewUpdateModal({ source, onClose, onApprove, onKeep }
           {/* Header */}
           <div className="flex items-start justify-between">
             <div>
-              <h2 id="review-update-title" className="text-[15.2px] font-bold leading-tight text-[#0f2a52]">
+              <h2 id="review-update-title" className="text-[15.2px] font-semibold leading-tight text-[#0f2a52]">
                 Review Content Update
               </h2>
               <p className="mt-[2px] text-[12.2px] text-[#475569]">Compare the change and approve it for your chatbot draft.</p>
@@ -74,7 +74,7 @@ export default function ReviewUpdateModal({ source, onClose, onApprove, onKeep }
               <Globe className="h-[26px] w-[26px]" strokeWidth={1.8} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[13.2px] font-bold text-[#0f2a52]">{source.name.replace(/\b\w/g, (c) => c.toUpperCase())}</p>
+              <p className="text-[13.2px] font-semibold text-[#0f2a52]">{source.name.replace(/\b\w/g, (c) => c.toUpperCase())}</p>
               <p className="text-[12.2px] text-[#475569]">{url}</p>
             </div>
             <a
@@ -93,14 +93,14 @@ export default function ReviewUpdateModal({ source, onClose, onApprove, onKeep }
           {/* Before / after */}
           <div className="mt-[9px] grid grid-cols-[1fr_32px_1fr] items-stretch">
             <div className="overflow-hidden rounded-[8px] border border-[#e5e7eb]">
-              <p className="bg-[#f3f5f8] px-[14px] py-[5px] text-[12.2px] font-bold text-[#0f172a]">Current Content</p>
+              <p className="bg-[#f3f5f8] px-[14px] py-[5px] text-[12.2px] font-semibold text-[#0f172a]">Current Content</p>
               <p className="px-[18px] py-[8px] text-[12.2px] leading-snug text-[#0f172a]">{CURRENT}</p>
             </div>
             <span className="grid place-items-center text-[#334155]">
               <ArrowRight className="h-[18px] w-[18px]" />
             </span>
             <div className="overflow-hidden rounded-[8px] border border-[#d6ecdc]">
-              <p className="bg-[#eaf6ee] px-[14px] py-[5px] text-[12.2px] font-bold text-[#0f172a]">Updated Content</p>
+              <p className="bg-[#eaf6ee] px-[14px] py-[5px] text-[12.2px] font-semibold text-[#0f172a]">Updated Content</p>
               <div className="px-[16px] pb-[8px] pt-[8px] text-[12.2px] leading-snug text-[#0f172a]">
                 <p className="px-[2px]">{CURRENT}</p>
                 <p className="mt-[4px] rounded-[5px] bg-[#dcf3e1] px-[8px] py-[4px] text-[#0A2B5E]">{ADDED}</p>

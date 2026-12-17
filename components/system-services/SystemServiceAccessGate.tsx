@@ -127,7 +127,7 @@ export default function SystemServiceAccessGate({ onGranted }: Props) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/bharat-organic-logo.png" alt="Bharat Organic" className="mx-auto h-[100px] w-[100px] object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.15)]" />
           <div className="mx-auto mt-4 h-0.5 w-24 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
-          <h2 className="mt-3 font-serif text-[22px] font-bold leading-tight tracking-tight text-[#075D3D]">Protected System Records</h2>
+          <h2 className="mt-3 font-serif text-[22px] font-semibold leading-tight tracking-tight text-[#075D3D]">Protected System Records</h2>
           <p className="mx-auto mt-2 max-w-[240px] text-[12px] font-medium leading-relaxed text-[#554331]">Only verified team members can access domain, hosting &amp; infrastructure renewal data.</p>
         </aside>
 
@@ -142,14 +142,14 @@ export default function SystemServiceAccessGate({ onGranted }: Props) {
                 <LockKeyhole size={19} strokeWidth={2.2} />
               </span>
               <div className="min-w-0 flex-1">
-                <h2 className="text-[17px] font-bold tracking-tight text-slate-900">
+                <h2 className="text-[17px] font-semibold tracking-tight text-slate-900">
                   Verify before opening this page
                 </h2>
                 <p className="mt-0.5 max-w-[52ch] text-[12.5px] font-medium leading-relaxed text-slate-600">
-                  Enter the 6-digit OTP sent to your WhatsApp number <span className="font-bold text-[#075D3D]">{targetPhone}</span>.
+                  Enter the 6-digit OTP sent to your WhatsApp number <span className="font-semibold text-[#075D3D]">{targetPhone}</span>.
                 </p>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-[11.5px] font-bold text-amber-800">
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-[11.5px] font-semibold text-amber-800">
                 <Clock3 size={14} strokeWidth={2.2} />
                 Access lasts 10 min
               </span>
@@ -166,14 +166,14 @@ export default function SystemServiceAccessGate({ onGranted }: Props) {
               ) : requirements?.requester ? (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-[13px] font-bold text-slate-800">
+                    <p className="text-[13px] font-semibold text-slate-800">
                       WhatsApp OTP Verification
                     </p>
                     <button
                       type="button"
                       onClick={handleSendOtp}
                       disabled={otpSending}
-                      className="inline-flex items-center gap-1 text-[12px] font-bold text-[#075D3D] hover:underline disabled:opacity-50"
+                      className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#075D3D] hover:underline disabled:opacity-50"
                     >
                       {otpSending ? "Sending OTP..." : otpSent ? "📱 Resend WhatsApp OTP" : "📱 Send WhatsApp OTP"}
                     </button>
@@ -210,7 +210,7 @@ export default function SystemServiceAccessGate({ onGranted }: Props) {
 
                             <div className="grid min-w-0 flex-1 gap-3 sm:grid-cols-[minmax(0,1fr)_190px] sm:items-end">
                               <div className="min-w-0">
-                                <p className="text-[13px] font-bold text-slate-900">
+                                <p className="text-[13px] font-semibold text-slate-900">
                                   {title} <span className="text-rose-600">*</span>
                                 </p>
                                 <p className="mb-2 mt-0.5 text-[11px] font-medium text-slate-500">
@@ -220,7 +220,7 @@ export default function SystemServiceAccessGate({ onGranted }: Props) {
                                 {self ? (
                                   <div className="flex min-h-10 min-w-0 items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5">
                                     <UserCheck size={16} className="shrink-0 text-[#075D3D]" />
-                                    <span className="truncate text-[13px] font-bold text-slate-900">
+                                    <span className="truncate text-[13px] font-semibold text-slate-900">
                                       {requirements.requester!.name}
                                     </span>
                                     <span className="ml-auto hidden truncate text-[11.5px] font-medium text-slate-500 md:block">
@@ -265,7 +265,7 @@ export default function SystemServiceAccessGate({ onGranted }: Props) {
                                   disabled={missingApprover}
                                   placeholder="000000"
                                   aria-label={`${title} WhatsApp OTP`}
-                                  className="min-h-10 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-center font-mono text-[15px] font-bold tracking-[.24em] text-slate-900 outline-none transition placeholder:font-normal placeholder:tracking-[.18em] placeholder:text-slate-400 focus:border-[#075D3D] focus:ring-4 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:bg-slate-100"
+                                  className="min-h-10 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-center font-mono text-[15px] font-semibold tracking-[.24em] text-slate-900 outline-none transition placeholder:font-normal placeholder:tracking-[.18em] placeholder:text-slate-400 focus:border-[#075D3D] focus:ring-4 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:bg-slate-100"
                                 />
                               </div>
                             </div>
@@ -285,7 +285,7 @@ export default function SystemServiceAccessGate({ onGranted }: Props) {
                   {error && (
                     <p
                       role="alert"
-                      className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-[12.5px] font-bold text-rose-800"
+                      className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-[12.5px] font-semibold text-rose-800"
                     >
                       {error}
                     </p>
@@ -299,7 +299,7 @@ export default function SystemServiceAccessGate({ onGranted }: Props) {
                     <button
                       onClick={verify}
                       disabled={submitting || !canSubmit}
-                      className="flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#075D3D] px-6 text-[13px] font-bold text-white shadow-md transition hover:bg-[#054930] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#075D3D] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none sm:w-auto"
+                      className="flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#075D3D] px-6 text-[13px] font-semibold text-white shadow-md transition hover:bg-[#054930] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#075D3D] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none sm:w-auto"
                     >
                       <LockKeyhole size={16} strokeWidth={2.2} />
                       {submitting ? "Verifying…" : "Verify and open page"}
@@ -308,7 +308,7 @@ export default function SystemServiceAccessGate({ onGranted }: Props) {
                 </div>
               ) : (
                 <div className="grid min-h-[240px] place-items-center text-center">
-                  <p className="max-w-sm rounded-xl border border-rose-200 bg-rose-50 p-4 text-[13px] font-bold text-rose-800">
+                  <p className="max-w-sm rounded-xl border border-rose-200 bg-rose-50 p-4 text-[13px] font-semibold text-rose-800">
                     {error || "Secure access is unavailable. Refresh the page or contact an administrator."}
                   </p>
                 </div>

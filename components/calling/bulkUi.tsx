@@ -56,7 +56,7 @@ export const OUTCOME_HELP: Record<BulkDisposition, string> = {
 
 export function OutcomeBadge({ outcome, label }: { outcome: BulkDisposition; label: string }) {
   return (
-    <span title={OUTCOME_HELP[outcome]} className={`inline-flex h-[19px] items-center whitespace-nowrap rounded-[4px] border px-[6px] text-[7.5px] font-bold ${OUTCOME_TONE[outcome] || OUTCOME_TONE.pending}`}>
+    <span title={OUTCOME_HELP[outcome]} className={`inline-flex h-[19px] items-center whitespace-nowrap rounded-[4px] border px-[6px] text-[7.5px] font-semibold ${OUTCOME_TONE[outcome] || OUTCOME_TONE.pending}`}>
       {label}
     </span>
   );
@@ -124,7 +124,7 @@ export function BulkCapacityCard({ data }: { data?: BulkOverview | null }) {
         <div className="grid gap-[12px] p-[14px] md:grid-cols-2">
           <div className="space-y-[8px]">
             <div className="flex items-baseline gap-[8px]">
-              <span className="text-[26px] font-bold leading-none text-[#0A2B5E]">{best}</span>
+              <span className="text-[26px] font-semibold leading-none text-[#0A2B5E]">{best}</span>
               <span className="text-[9.5px] font-semibold text-[#334155]">calls together is best (the most a list can have: {view.capacity.most})</span>
             </div>
             <p className="text-[9px] leading-[1.55] text-[#475569]">
@@ -151,7 +151,7 @@ export function BulkCapacityCard({ data }: { data?: BulkOverview | null }) {
             </p>
           </div>
           <div className="rounded-[8px] border border-[#e2e8f0] p-[10px]">
-            <p className="mb-[8px] flex items-center gap-[6px] text-[9.5px] font-bold text-[#0A2B5E]">
+            <p className="mb-[8px] flex items-center gap-[6px] text-[9.5px] font-semibold text-[#0A2B5E]">
               <Calculator className="h-[12px] w-[12px]" /> How long a list takes
             </p>
             <div className="grid grid-cols-3 gap-[8px]">
@@ -202,7 +202,7 @@ export function BulkCapacityCard({ data }: { data?: BulkOverview | null }) {
                 {rounds} {rounds === 1 ? "round" : "rounds"} × {secondsText(perRound)} = the whole list in
               </p>
             </div>
-            <p className="mt-[8px] text-[18px] font-bold leading-none text-[#0A2B5E]">≈ {minutesText(total)}</p>
+            <p className="mt-[8px] text-[18px] font-semibold leading-none text-[#0A2B5E]">≈ {minutesText(total)}</p>
             <p className={`mt-[4px] ${mutedText}`}>
               within the list&apos;s calling hours. Those who don&apos;t pick up are tried again later (the list&apos;s retries), which adds to this.
             </p>

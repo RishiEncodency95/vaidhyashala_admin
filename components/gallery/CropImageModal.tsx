@@ -133,11 +133,10 @@ export default function CropImageModal({
           <button
             type="button"
             onClick={() => switchAspect("free")}
-            className={`inline-flex h-[26px] items-center gap-1.5 rounded-[4px] border px-2.5 text-[9.5px] font-bold transition ${
-              aspectMode === "free"
+            className={`inline-flex h-[26px] items-center gap-1.5 rounded-[4px] border px-2.5 text-[9.5px] font-semibold transition ${aspectMode === "free"
                 ? "border-[#16a34a] bg-[#ecfdf3] text-[#15803d]"
                 : "border-[#cbd5e1] bg-white text-[#334155] hover:bg-slate-50"
-            }`}
+              }`}
           >
             <Maximize2 className="h-3 w-3" />
             Free Crop
@@ -145,11 +144,10 @@ export default function CropImageModal({
           <button
             type="button"
             onClick={() => switchAspect("locked")}
-            className={`inline-flex h-[26px] items-center gap-1.5 rounded-[4px] border px-2.5 text-[9.5px] font-bold transition ${
-              aspectMode === "locked"
+            className={`inline-flex h-[26px] items-center gap-1.5 rounded-[4px] border px-2.5 text-[9.5px] font-semibold transition ${aspectMode === "locked"
                 ? "border-[#16a34a] bg-[#ecfdf3] text-[#15803d]"
                 : "border-[#cbd5e1] bg-white text-[#334155] hover:bg-slate-50"
-            }`}
+              }`}
           >
             <RectangleHorizontal className="h-3 w-3" />
             4:3 (Gallery Card)

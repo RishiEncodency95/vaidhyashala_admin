@@ -22,7 +22,7 @@ function SectionCard({ title, icon, children, note }: { title: string; icon: Rea
           {icon}
         </div>
         <div>
-          <h4 className="text-[15px] font-bold text-white tracking-wide">{title}</h4>
+          <h4 className="text-[15px] font-semibold text-white tracking-wide">{title}</h4>
           {note && <p className="text-[11px] text-slate-400 mt-0.5">{note}</p>}
         </div>
       </div>
@@ -77,7 +77,7 @@ export function AuditAiFixesSection({
           </button>
 
           {aiLoading && (
-            <div className="flex items-center gap-2 text-[12px] font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/80 px-4 py-2.5 rounded-xl animate-pulse">
+            <div className="flex items-center gap-2 text-[12px] font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-800/80 px-4 py-2.5 rounded-xl animate-pulse">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
               Crawling live page facts & running multi-point technical audit...
             </div>
@@ -93,7 +93,7 @@ export function AuditAiFixesSection({
         {!aiLoading && !aiState?.recommendation && (
           <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-950/50 p-8 text-center">
             <Sparkles className="mx-auto mb-3 h-10 w-10 text-emerald-400" />
-            <h5 className="text-[14px] font-bold text-white">No Audit Report Generated Yet</h5>
+            <h5 className="text-[14px] font-semibold text-white">No Audit Report Generated Yet</h5>
             <p className="mt-1 text-[12px] text-slate-400">
               Click <strong>⚡ Generate Full Audit Report</strong> above for a deep, real-time technical analysis.
             </p>
@@ -114,13 +114,13 @@ export function AuditAiFixesSection({
         {Array.isArray(aiState?.recommendation?.positiveSignals) && aiState.recommendation.positiveSignals.length > 0 && (
           <div className="mb-6 rounded-2xl border border-teal-500/30 bg-[#0f172a] p-5 shadow-lg">
             <h5 className="text-[13.5px] font-black uppercase tracking-wider text-teal-400 flex items-center gap-2 mb-3">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-teal-500/20 text-teal-300 font-bold text-[11px]">✓</span>
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-teal-500/20 text-teal-300 font-semibold text-[11px]">✓</span>
               What&apos;s Working Well (Positive Signals)
             </h5>
             <div className="grid gap-2 sm:grid-cols-2">
               {aiState.recommendation.positiveSignals.map((sig: string, idx: number) => (
                 <div key={idx} className="flex items-start gap-2.5 rounded-xl border border-slate-800 bg-slate-900/60 p-3 text-[12px] text-slate-200">
-                  <span className="text-emerald-400 shrink-0 font-bold">✔</span>
+                  <span className="text-emerald-400 shrink-0 font-semibold">✔</span>
                   <span>{sig}</span>
                 </div>
               ))}
@@ -138,17 +138,16 @@ export function AuditAiFixesSection({
             className="mb-4 rounded-2xl border border-slate-700/60 bg-[#0f172a] p-5 shadow-xl transition-all hover:border-emerald-500/60"
           >
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/60 pb-3">
-              <span className="text-[14px] font-bold text-white">{item.title}</span>
+              <span className="text-[14px] font-semibold text-white">{item.title}</span>
               <div className="flex items-center gap-2">
                 <span
-                  className={`rounded-full px-3 py-0.5 text-[10.5px] font-black uppercase tracking-wider ${
-                    item.priority === "high" ? "bg-red-500/20 text-red-300 border border-red-500/40" : "bg-amber-500/20 text-amber-300 border border-amber-500/40"
-                  }`}
+                  className={`rounded-full px-3 py-0.5 text-[10.5px] font-black uppercase tracking-wider ${item.priority === "high" ? "bg-red-500/20 text-red-300 border border-red-500/40" : "bg-amber-500/20 text-amber-300 border border-amber-500/40"
+                    }`}
                 >
                   {item.priority} Priority
                 </span>
                 {item.ruleId && (
-                  <span className="rounded-md bg-slate-800 border border-slate-700 px-2 py-0.5 font-mono text-[10.5px] font-bold text-slate-300">
+                  <span className="rounded-md bg-slate-800 border border-slate-700 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-slate-300">
                     {item.ruleId}
                   </span>
                 )}
@@ -163,7 +162,7 @@ export function AuditAiFixesSection({
 
             {item.implementation && (
               <div className="my-3 overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
-                <div className="bg-slate-900 border-b border-slate-800 px-4 py-1.5 text-[10.5px] font-bold text-slate-300 uppercase tracking-wider">
+                <div className="bg-slate-900 border-b border-slate-800 px-4 py-1.5 text-[10.5px] font-semibold text-slate-300 uppercase tracking-wider">
                   Suggested Code Implementation
                 </div>
                 <pre className="p-4 text-[11.5px] font-mono text-cyan-300 whitespace-pre-wrap break-words max-w-full">
@@ -173,7 +172,7 @@ export function AuditAiFixesSection({
             )}
 
             {item.suggestedTitle && (
-              <DarkRow label="Suggested Title" value={<span className="font-bold text-emerald-300">{item.suggestedTitle}</span>} />
+              <DarkRow label="Suggested Title" value={<span className="font-semibold text-emerald-300">{item.suggestedTitle}</span>} />
             )}
             {item.suggestedDescription && (
               <DarkRow label="Suggested Meta" value={<span className="text-slate-200">{item.suggestedDescription}</span>} />
@@ -226,12 +225,12 @@ export function AuditHistorySection({ history }: { history: SeoPageDetail["histo
             <table className="w-full text-[12.5px]">
               <thead className="bg-[#1e293b]/80 border-b border-slate-700/60 text-slate-300">
                 <tr>
-                  <th className="py-2.5 px-4 text-left font-bold">Crawl Date</th>
-                  <th className="py-2.5 px-4 text-right font-bold">SEO Score</th>
-                  <th className="py-2.5 px-4 text-right font-bold">Issues</th>
-                  <th className="py-2.5 px-4 text-right font-bold">Words</th>
-                  <th className="py-2.5 px-4 text-right font-bold">Clicks</th>
-                  <th className="py-2.5 px-4 text-right font-bold">Avg Position</th>
+                  <th className="py-2.5 px-4 text-left font-semibold">Crawl Date</th>
+                  <th className="py-2.5 px-4 text-right font-semibold">SEO Score</th>
+                  <th className="py-2.5 px-4 text-right font-semibold">Issues</th>
+                  <th className="py-2.5 px-4 text-right font-semibold">Words</th>
+                  <th className="py-2.5 px-4 text-right font-semibold">Clicks</th>
+                  <th className="py-2.5 px-4 text-right font-semibold">Avg Position</th>
                 </tr>
               </thead>
               <tbody>
@@ -241,12 +240,12 @@ export function AuditHistorySection({ history }: { history: SeoPageDetail["histo
                     <td className="py-2.5 px-4 text-right tabular-nums font-black text-emerald-400">
                       {entry.score ?? "—"}
                     </td>
-                    <td className="py-2.5 px-4 text-right tabular-nums text-red-400 font-bold">
+                    <td className="py-2.5 px-4 text-right tabular-nums text-red-400 font-semibold">
                       {entry.issueCounts?.total ?? 0}
                     </td>
                     <td className="py-2.5 px-4 text-right tabular-nums text-slate-400">{entry.wordCount ?? 0}</td>
                     <td className="py-2.5 px-4 text-right tabular-nums text-slate-400">{entry.clicks ?? "—"}</td>
-                    <td className="py-2.5 px-4 text-right tabular-nums text-blue-400 font-bold">
+                    <td className="py-2.5 px-4 text-right tabular-nums text-blue-400 font-semibold">
                       {entry.position ? entry.position.toFixed(1) : "—"}
                     </td>
                   </tr>

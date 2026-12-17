@@ -217,7 +217,7 @@ export default function SeoPageDetail({ pageId, onClose }: { pageId: string; onC
                 </h3>
 
                 {pageSpeedLoading && !pageSpeed?.ok ? (
-                  <p className="mt-1.5 flex items-center gap-1.5 text-[11px] font-bold text-indigo-100">
+                  <p className="mt-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-indigo-100">
                     <RefreshCw className="h-3 w-3 animate-spin" />
                     Running Google PageSpeed Insights…
                   </p>
@@ -237,15 +237,14 @@ export default function SeoPageDetail({ pageId, onClose }: { pageId: string; onC
                       <span
                         key={label}
                         title={`Google PageSpeed ${label} score`}
-                        className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-black ring-1 ${
-                          value == null
+                        className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-black ring-1 ${value == null
                             ? "bg-white/5 text-slate-300 ring-white/15"
                             : value >= 90
                               ? "bg-emerald-500/20 text-emerald-200 ring-emerald-400/40"
                               : value >= 50
                                 ? "bg-amber-500/20 text-amber-200 ring-amber-400/40"
                                 : "bg-red-500/20 text-red-200 ring-red-400/40"
-                        }`}
+                          }`}
                       >
                         {label}
                         <b className="font-mono">{value == null ? "—" : value}</b>
@@ -264,11 +263,10 @@ export default function SeoPageDetail({ pageId, onClose }: { pageId: string; onC
                           title={`Run PageSpeed Insights for ${strategy}`}
                           disabled={pageSpeedLoading}
                           onClick={() => void runPageSpeed(strategy, undefined, true)}
-                          className={`grid h-5 w-5 cursor-pointer place-items-center rounded transition disabled:opacity-50 ${
-                            pageSpeedStrategy === strategy
+                          className={`grid h-5 w-5 cursor-pointer place-items-center rounded transition disabled:opacity-50 ${pageSpeedStrategy === strategy
                               ? "bg-indigo-400 text-indigo-950"
                               : "text-indigo-100 hover:bg-white/10"
-                          }`}
+                            }`}
                         >
                           <Icon className="h-3 w-3" />
                         </button>
@@ -290,11 +288,10 @@ export default function SeoPageDetail({ pageId, onClose }: { pageId: string; onC
               <button
                 type="button"
                 onClick={() => setReportView("checkup")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                  reportView === "checkup"
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${reportView === "checkup"
                     ? "bg-emerald-600 text-white shadow-sm"
                     : "text-slate-300 hover:text-white"
-                }`}
+                  }`}
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 SEOSiteCheckup Report
@@ -302,11 +299,10 @@ export default function SeoPageDetail({ pageId, onClose }: { pageId: string; onC
               <button
                 type="button"
                 onClick={() => setReportView("telemetry")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                  reportView === "telemetry"
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${reportView === "telemetry"
                     ? "bg-emerald-600 text-white shadow-sm"
                     : "text-slate-300 hover:text-white"
-                }`}
+                  }`}
               >
                 <FileText className="w-3.5 h-3.5" />
                 Technical Telemetry
@@ -361,11 +357,10 @@ export default function SeoPageDetail({ pageId, onClose }: { pageId: string; onC
                     key={sec.id}
                     type="button"
                     onClick={() => scrollToSection(sec.id)}
-                    className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-[11.5px] font-extrabold transition-all cursor-pointer ${
-                      isActive
+                    className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-[11.5px] font-extrabold transition-all cursor-pointer ${isActive
                         ? "bg-emerald-500 text-slate-950 shadow-md border border-emerald-400 font-black scale-[1.02]"
                         : "bg-slate-800 text-slate-200 hover:bg-slate-700 hover:text-white border border-slate-700"
-                    }`}
+                      }`}
                   >
                     {sec.label}
                   </button>
@@ -380,14 +375,14 @@ export default function SeoPageDetail({ pageId, onClose }: { pageId: string; onC
               {loading && (
                 <div className="flex flex-col items-center justify-center py-28 space-y-4">
                   <Spinner />
-                  <p className="text-xs font-bold text-emerald-400 uppercase tracking-widest animate-pulse">
+                  <p className="text-xs font-semibold text-emerald-400 uppercase tracking-widest animate-pulse">
                     Loading Technical Telemetry...
                   </p>
                 </div>
               )}
 
               {error && (
-                <div className="flex items-center gap-3 rounded-2xl border border-red-500/50 bg-red-950/60 p-5 text-sm font-bold text-red-200">
+                <div className="flex items-center gap-3 rounded-2xl border border-red-500/50 bg-red-950/60 p-5 text-sm font-semibold text-red-200">
                   <AlertTriangle className="h-5 w-5 shrink-0 text-red-400" />
                   {error}
                 </div>

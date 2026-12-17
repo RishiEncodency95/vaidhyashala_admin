@@ -91,11 +91,10 @@ export default function SlideTimingField({ compact = false }: { compact?: boolea
                 type="button"
                 disabled={saving}
                 onClick={() => save(s)}
-                className={`inline-flex h-[28px] items-center gap-1 rounded-full border px-3 text-[11.5px] font-bold transition disabled:opacity-60 ${
-                  saved === s
+                className={`inline-flex h-[28px] items-center gap-1 rounded-full border px-3 text-[11.5px] font-semibold transition disabled:opacity-60 ${saved === s
                     ? "border-[#166b40] bg-[#166b40] text-white"
                     : "border-[#e5e6e2] bg-white text-[#414b5e] hover:border-[#166b40] hover:text-[#166b40]"
-                }`}
+                  }`}
               >
                 {saved === s && <Check className="h-3 w-3" />}
                 {s} sec
@@ -118,7 +117,7 @@ export default function SlideTimingField({ compact = false }: { compact?: boolea
                 type="button"
                 disabled={saving}
                 onClick={() => save(customNumber)}
-                className="inline-flex h-[28px] items-center rounded-[5px] bg-[#166b40] px-3 text-[11px] font-bold text-white hover:bg-[#12593a] disabled:opacity-60"
+                className="inline-flex h-[28px] items-center rounded-[5px] bg-[#166b40] px-3 text-[11px] font-semibold text-white hover:bg-[#12593a] disabled:opacity-60"
               >
                 Save
               </button>

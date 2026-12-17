@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import { SectionFieldsEditor, SectionItemsEditor, SectionTitle } from "../section-editor";
 import { Toggle } from "../fields";
 import type { CmsRecord } from "@/lib/cmsJson";
+import type { ItemsEditorProps } from "@/components/cms-home/CmsPageEditorShell";
 
 export function PageSectionsPanel({
   sectionsDraft,
@@ -27,12 +28,7 @@ export function PageSectionsPanel({
   removeSectionItem: (sectionIndex: number, itemIndex: number) => void;
   resetToWebsiteDefaults: () => void;
   /** Extra props for a section's items list (dropdown fields, labels) */
-  getItemsEditorProps?: (section: CmsRecord) => {
-    fieldOptions?: Record<string, Array<{ label: string; value: string }>>;
-    title?: string;
-    addLabel?: string;
-    canAdd?: boolean;
-  };
+  getItemsEditorProps?: (section: CmsRecord) => ItemsEditorProps;
 }) {
   return (
     <section
@@ -66,7 +62,7 @@ export function PageSectionsPanel({
 
       {/* EXPAND / COLLAPSE GLOBAL ACTIONS */}
       <div className="mt-[10px] flex items-center justify-between border-b border-[#f1f5f9] pb-[8px] mb-[12px]">
-        <span className="text-[10.5px] font-bold text-[#1e293b]">
+        <span className="text-[10.5px] font-semibold text-[#1e293b]">
           Page Landing Sections ({sectionsDraft.length})
         </span>
         <div className="flex items-center gap-[6px]">
@@ -95,7 +91,7 @@ export function PageSectionsPanel({
           <button
             type="button"
             onClick={resetToWebsiteDefaults}
-            className="px-4 py-1.5 bg-[#4B1426] text-white text-[11px] font-bold rounded hover:bg-[#380e1c] transition-colors shadow-sm"
+            className="px-4 py-1.5 bg-[#4B1426] text-white text-[11px] font-semibold rounded hover:bg-[#380e1c] transition-colors shadow-sm"
           >
             Load Live Website Defaults
           </button>
@@ -130,7 +126,7 @@ export function PageSectionsPanel({
                     {section.name ?? section.key}
                   </span>
                   {section.enabled === false && (
-                    <span className="rounded-[4px] bg-rose-50 border border-rose-200 px-[6px] py-[1px] text-[8px] font-bold text-rose-600">
+                    <span className="rounded-[4px] bg-rose-50 border border-rose-200 px-[6px] py-[1px] text-[8px] font-semibold text-rose-600">
                       Disabled
                     </span>
                   )}

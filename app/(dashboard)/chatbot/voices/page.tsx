@@ -103,7 +103,7 @@ export default function VoiceSeparationPage() {
         title={
           <span className="flex items-center gap-[8px]">
             Voice Separation
-            <span className="rounded-full bg-[#fd6e15] px-[8px] py-[1px] text-[9px] font-bold tracking-wide text-white uppercase">Developer test</span>
+            <span className="rounded-full bg-[#fd6e15] px-[8px] py-[1px] text-[9px] font-semibold tracking-wide text-white uppercase">Developer test</span>
           </span>
         }
         sub="Two people talking near the mic: Vidya answers only the visitor — the first voice she hears — and leaves the other voice out (as in the website's voice call)."
@@ -113,7 +113,7 @@ export default function VoiceSeparationPage() {
         {/* Record */}
         <section className={panel} style={ringShadow}>
           <div className="border-b border-[#f0f0ec] px-[14px] py-[10px]">
-            <p className="text-[10px] font-bold text-[#0A2B5E] uppercase">Record a test</p>
+            <p className="text-[10px] font-semibold text-[#0A2B5E] uppercase">Record a test</p>
             <p className="mt-[2px] text-[8px] text-[#68758d]">Speak first (you are the visitor), then let someone else talk, or play a TV — up to {MAX_SECONDS} seconds.</p>
           </div>
           <div className="flex flex-col items-center gap-[12px] px-[14px] py-[18px]">
@@ -158,7 +158,7 @@ export default function VoiceSeparationPage() {
         {/* Result */}
         <section className={panel} style={ringShadow}>
           <div className="flex flex-wrap items-center justify-between gap-[8px] border-b border-[#f0f0ec] px-[14px] py-[10px]">
-            <p className="text-[10px] font-bold text-[#0A2B5E] uppercase">What Deepgram heard</p>
+            <p className="text-[10px] font-semibold text-[#0A2B5E] uppercase">What Deepgram heard</p>
             {result && (
               <p className="text-[8px] text-[#68758d]">
                 {result.speakers} voice{result.speakers === 1 ? "" : "s"} · {result.seconds.toFixed(1)} s of sound · {result.model} · {(result.tookMs / 1000).toFixed(1)} s
@@ -182,7 +182,7 @@ export default function VoiceSeparationPage() {
                     const color = colorOf(t.speaker, result.main);
                     return (
                       <div key={i} className={`flex gap-[8px] rounded-[8px] border px-[10px] py-[7px] ${visitor ? "border-[#a5d6a7] bg-[#e8f5e9]" : "border-[#e8e5df] bg-[#fafafa]"}`}>
-                        <span className="w-[70px] shrink-0 pt-[1px] text-[8px] font-bold" style={{ color }}>
+                        <span className="w-[70px] shrink-0 pt-[1px] text-[8px] font-semibold" style={{ color }}>
                           {visitor ? "Visitor" : `Voice ${t.speaker + 1}`}
                           <span className="block font-medium text-[#94a3b8]">
                             {clock(t.start)}–{clock(t.end)}
@@ -196,13 +196,13 @@ export default function VoiceSeparationPage() {
                 </div>
                 <div className="grid gap-[10px] md:grid-cols-2">
                   <div className="rounded-[8px] border border-[#a5d6a7] bg-white px-[10px] py-[8px]">
-                    <p className="mb-[3px] flex items-center gap-[5px] text-[8.5px] font-bold text-[#15803d] uppercase">
+                    <p className="mb-[3px] flex items-center gap-[5px] text-[8.5px] font-semibold text-[#15803d] uppercase">
                       <CheckCircle2 className="h-[11px] w-[11px]" /> Vidya hears
                     </p>
                     <p className="text-[10px] leading-[1.55] text-[#19274a]">{result.kept || "—"}</p>
                   </div>
                   <div className="rounded-[8px] border border-[#fdc89c] bg-white px-[10px] py-[8px]">
-                    <p className="mb-[3px] flex items-center gap-[5px] text-[8.5px] font-bold text-[#b45309] uppercase">
+                    <p className="mb-[3px] flex items-center gap-[5px] text-[8.5px] font-semibold text-[#b45309] uppercase">
                       <VolumeX className="h-[11px] w-[11px]" /> Left out (another voice)
                     </p>
                     <p className="text-[10px] leading-[1.55] text-[#475569]">{result.left || "Nothing — only one voice was heard."}</p>

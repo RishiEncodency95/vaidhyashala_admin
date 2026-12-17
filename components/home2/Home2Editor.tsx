@@ -49,7 +49,7 @@ const SECTIONS: Array<{
     name: "Explore Care by Concern",
     itemsTitle: "Health Concerns",
     addLabel: "Add Concern",
-    blank: { label: "", iconImage: "", link: "/treatments" },
+    blank: { label: "", iconImage: "", link: "" },
     required: [["label", "Every health concern needs a name."]],
   },
   { key: "products", name: "Authentic Products Banner" },
@@ -86,6 +86,10 @@ const home2CmsPage = cmsPages.find((p) => p.configKey === "home2Page") ?? cmsPag
 function toDrafts(sections: Home2Sections): CmsRecord[] {
   return SECTIONS.map(({ key, name }) => {
     const { isActive, ...fields } = (sections[key] ?? {}) as CmsRecord;
+    if (key === "concerns") {
+      delete fields.image;
+      delete fields.imageAlt;
+    }
     // The hero's slides and timing have their own page (Home Banners), so only its switch is here
     return { key: `${DRAFT_PREFIX}${key}`, name, enabled: isActive !== false, ...(key === "hero" ? {} : fields) };
   });

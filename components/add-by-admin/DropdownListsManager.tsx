@@ -76,14 +76,13 @@ const inputClass =
   "h-[30px] w-full rounded-[5px] border border-[#e5e6e2] bg-white px-[9px] text-[9.5px] font-medium text-[#414b5e] outline-none placeholder:text-[#9aa0aa] focus:border-[#8fa98e]";
 const selectClass =
   "h-[30px] cursor-pointer appearance-none rounded-[5px] border border-[#e5e6e2] bg-white pl-[9px] pr-[24px] text-[9.5px] font-medium text-[#414b5e] outline-none focus:border-[#8fa98e]";
-const th = "overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-bold uppercase text-white";
+const th = "overflow-hidden truncate px-[6px] py-[5px] text-[7px] font-semibold uppercase text-white";
 const iconButton = (tone: "blue" | "red" | "slate") =>
-  `flex h-[25px] w-[25px] items-center justify-center rounded-[6px] border backdrop-blur-md transition-all hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-30 ${
-    tone === "blue"
-      ? "border-blue-400/30 bg-blue-500/10 text-blue-600 shadow-[0_2px_6px_rgba(37,99,235,0.12)] hover:bg-blue-500/20"
-      : tone === "red"
-        ? "border-red-400/30 bg-red-500/10 text-red-600 shadow-[0_2px_6px_rgba(220,38,38,0.12)] hover:bg-red-500/20"
-        : "border-slate-300 bg-white text-[#334155] hover:bg-slate-50"
+  `flex h-[25px] w-[25px] items-center justify-center rounded-[6px] border backdrop-blur-md transition-all hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-30 ${tone === "blue"
+    ? "border-blue-400/30 bg-blue-500/10 text-blue-600 shadow-[0_2px_6px_rgba(37,99,235,0.12)] hover:bg-blue-500/20"
+    : tone === "red"
+      ? "border-red-400/30 bg-red-500/10 text-red-600 shadow-[0_2px_6px_rgba(220,38,38,0.12)] hover:bg-red-500/20"
+      : "border-slate-300 bg-white text-[#334155] hover:bg-slate-50"
   }`;
 
 export default function DropdownListsManager<K extends string>({
@@ -143,7 +142,7 @@ export default function DropdownListsManager<K extends string>({
     fetchLists();
   }, [fetchLists]);
 
-  const refreshCounts = () => dropdownsApi.lists().then(setLists).catch(() => {});
+  const refreshCounts = () => dropdownsApi.lists().then(setLists).catch(() => { });
 
   // Keyed on the list (not the list object) so refreshing the counts does not reload the options.
   useEffect(() => {
@@ -451,7 +450,7 @@ export default function DropdownListsManager<K extends string>({
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[10.2px] font-semibold leading-tight text-[#0f172a]">{item.title}</span>
                 <span className="mt-[2px] flex items-baseline gap-[6px]">
-                  <span className="text-[15px] font-bold leading-none tracking-[-0.03em]" style={{ color: item.numColor }}>
+                  <span className="text-[15px] font-semibold leading-none tracking-[-0.03em]" style={{ color: item.numColor }}>
                     {listsLoading ? "–" : item.value}
                   </span>
                   <span className="truncate text-[9.8px] font-medium leading-none text-[#64748b]">{item.footer}</span>
@@ -480,7 +479,7 @@ export default function DropdownListsManager<K extends string>({
                     setPageTab(name);
                     setListPage(1);
                   }}
-                  className={`relative pb-[9px] text-[9.5px] font-bold transition-colors ${active ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
+                  className={`relative pb-[9px] text-[9.5px] font-semibold transition-colors ${active ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
                 >
                   {name || "All Pages"} ({count})
                   {active && <span className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#166b40]" />}
@@ -582,7 +581,7 @@ export default function DropdownListsManager<K extends string>({
                   <tr>
                     <td colSpan={8} className="py-12 text-center text-[10px] text-[#6c7587]">
                       No dropdown matches your filters.{" "}
-                      <button type="button" onClick={() => setFilter("")} className="font-bold text-[#166b40] hover:underline">
+                      <button type="button" onClick={() => setFilter("")} className="font-semibold text-[#166b40] hover:underline">
                         Clear filters
                       </button>
                     </td>
@@ -596,16 +595,16 @@ export default function DropdownListsManager<K extends string>({
                         <tr key={`manager-${tile.key}`} className="cursor-pointer transition hover:bg-slate-50/80" onClick={open}>
                           <td className="py-[7px] pl-[12px] pr-[6px] text-[7px] font-semibold text-[#6c7587]">{listStart + i + 1}</td>
                           <td className="px-[6px] py-[7px]">
-                            <span className="block truncate text-[8.5px] font-bold text-[#4B1426]">{tile.label}</span>
+                            <span className="block truncate text-[8.5px] font-semibold text-[#4B1426]">{tile.label}</span>
                             <span className="block truncate text-[7px] font-medium text-[#9aa0aa]">{tile.description}</span>
                           </td>
-                          <td className="truncate px-[6px] py-[7px] text-[7px] font-bold text-[#166534]">{tile.page}</td>
+                          <td className="truncate px-[6px] py-[7px] text-[7px] font-semibold text-[#166534]">{tile.page}</td>
                           <td className="truncate px-[6px] py-[7px] text-[7px] font-medium text-[#334155]" title={tile.usedIn.join(" · ")}>
                             {tile.usedIn.join(" · ") || "—"}
                           </td>
                           <td className="px-[6px] py-[7px] text-[7.5px] font-medium text-[#9aa0aa]">Managed on its own screen</td>
                           <td className="px-[6px] py-[7px]">
-                            <span className="inline-flex h-[20px] items-center rounded-[4px] bg-sky-50 px-[6px] text-[7px] font-bold text-sky-700">Own screen</span>
+                            <span className="inline-flex h-[20px] items-center rounded-[4px] bg-sky-50 px-[6px] text-[7px] font-semibold text-sky-700">Own screen</span>
                           </td>
                           <td className="px-[6px] py-[7px] text-[7px] font-medium text-[#9aa0aa]">—</td>
                           <td className="py-[7px] pl-[6px] pr-[12px]">
@@ -616,7 +615,7 @@ export default function DropdownListsManager<K extends string>({
                                   e.stopPropagation();
                                   open();
                                 }}
-                                className="flex h-[25px] items-center gap-[4px] rounded-[6px] border border-blue-400/30 bg-blue-500/10 px-[8px] text-[8px] font-bold text-blue-600 shadow-[0_2px_6px_rgba(37,99,235,0.12)] transition-all hover:bg-blue-500/20 active:scale-95"
+                                className="flex h-[25px] items-center gap-[4px] rounded-[6px] border border-blue-400/30 bg-blue-500/10 px-[8px] text-[8px] font-semibold text-blue-600 shadow-[0_2px_6px_rgba(37,99,235,0.12)] transition-all hover:bg-blue-500/20 active:scale-95"
                               >
                                 <ChevronRight className="h-[11px] w-[11px]" /> Open
                               </button>
@@ -632,17 +631,17 @@ export default function DropdownListsManager<K extends string>({
                       <tr key={list.key} className="cursor-pointer transition hover:bg-slate-50/80" onClick={() => openManage(list.key)}>
                         <td className="py-[7px] pl-[12px] pr-[6px] text-[7px] font-semibold text-[#6c7587]">{listStart + i + 1}</td>
                         <td className="px-[6px] py-[7px]">
-                          <span className="block truncate text-[8.5px] font-bold text-[#4B1426]">{list.name}</span>
+                          <span className="block truncate text-[8.5px] font-semibold text-[#4B1426]">{list.name}</span>
                           <span className="block truncate text-[7px] font-medium text-[#9aa0aa]">
                             {list.parentName ? `Depends on ${list.parentName}` : list.key}
                           </span>
                         </td>
-                        <td className="truncate px-[6px] py-[7px] text-[7px] font-bold text-[#166534]">{list.group}</td>
+                        <td className="truncate px-[6px] py-[7px] text-[7px] font-semibold text-[#166534]">{list.group}</td>
                         <td className="truncate px-[6px] py-[7px] text-[7px] font-medium text-[#334155]" title={list.usedIn.join(" · ")}>
                           {list.usedIn.join(" · ") || "—"}
                         </td>
                         <td className="px-[6px] py-[7px]">
-                          <span className="text-[8px] font-bold text-[#334155]">
+                          <span className="text-[8px] font-semibold text-[#334155]">
                             {list.active} <span className="font-medium text-[#9aa0aa]">/ {list.total} shown</span>
                           </span>
                           <span className="mt-[3px] block h-[4px] w-[80px] overflow-hidden rounded-full bg-[#eef0f2]" aria-hidden="true">
@@ -651,9 +650,8 @@ export default function DropdownListsManager<K extends string>({
                         </td>
                         <td className="px-[6px] py-[7px]">
                           <span
-                            className={`inline-flex h-[20px] items-center rounded-[4px] px-[6px] text-[7px] font-bold ${
-                              needsAttention(list) ? "bg-rose-50 text-rose-700" : hidden ? "bg-amber-50 text-amber-700" : "bg-emerald-50 text-emerald-700"
-                            }`}
+                            className={`inline-flex h-[20px] items-center rounded-[4px] px-[6px] text-[7px] font-semibold ${needsAttention(list) ? "bg-rose-50 text-rose-700" : hidden ? "bg-amber-50 text-amber-700" : "bg-emerald-50 text-emerald-700"
+                              }`}
                           >
                             {list.total === 0 ? "Empty" : list.active === 0 ? "All hidden" : list.active === 1 ? "Only 1 shown" : hidden ? `${hidden} hidden` : "All shown"}
                           </span>
@@ -661,7 +659,7 @@ export default function DropdownListsManager<K extends string>({
                         <td className="px-[6px] py-[7px]">
                           {list.updatedBy ? (
                             <>
-                              <span className="block truncate text-[8px] font-bold text-[#334155]" title={list.updatedBy}>
+                              <span className="block truncate text-[8px] font-semibold text-[#334155]" title={list.updatedBy}>
                                 {list.updatedBy}
                               </span>
                               {list.updatedAt && <span className="block truncate text-[7px] font-medium text-[#9aa0aa]">{updatedDate(list.updatedAt)}</span>}
@@ -680,7 +678,7 @@ export default function DropdownListsManager<K extends string>({
                                 e.stopPropagation();
                                 openManage(list.key);
                               }}
-                              className="flex h-[25px] items-center gap-[4px] rounded-[6px] border border-blue-400/30 bg-blue-500/10 px-[8px] text-[8px] font-bold text-blue-600 shadow-[0_2px_6px_rgba(37,99,235,0.12)] transition-all hover:bg-blue-500/20 active:scale-95"
+                              className="flex h-[25px] items-center gap-[4px] rounded-[6px] border border-blue-400/30 bg-blue-500/10 px-[8px] text-[8px] font-semibold text-blue-600 shadow-[0_2px_6px_rgba(37,99,235,0.12)] transition-all hover:bg-blue-500/20 active:scale-95"
                             >
                               <Pencil className="h-[11px] w-[11px]" /> Manage
                             </button>
@@ -714,7 +712,7 @@ export default function DropdownListsManager<K extends string>({
           <div className={`${typography.pages} text-[#18233b]`}>
             {/* About */}
             <div className="flex flex-wrap items-center gap-x-[10px] gap-y-[4px] text-[8px] font-medium text-[#6c7587]">
-              <span className="rounded-[4px] bg-[#eef6f1] px-[6px] py-[2px] font-bold text-[#166b40]">{selected.group}</span>
+              <span className="rounded-[4px] bg-[#eef6f1] px-[6px] py-[2px] font-semibold text-[#166b40]">{selected.group}</span>
               <span>
                 {selected.active} shown · {selected.total - selected.active} hidden
               </span>
@@ -728,11 +726,11 @@ export default function DropdownListsManager<K extends string>({
 
             {/* Add / edit */}
             <form onSubmit={handleSubmit} className={`mt-[10px] rounded-[6px] border p-[10px] ${editingId ? "border-amber-300 bg-amber-50/60" : "border-[#e8e5df] bg-[#fafafa]"}`}>
-              <p className="mb-[6px] text-[9.5px] font-bold text-[#263148]">{editingId ? "Edit option" : "Add a new option"}</p>
+              <p className="mb-[6px] text-[9.5px] font-semibold text-[#263148]">{editingId ? "Edit option" : "Add a new option"}</p>
               <div className="flex flex-wrap items-end gap-[8px]">
                 {isDependent && (
                   <label className="block w-[150px]">
-                    <span className="mb-[2px] block text-[7px] font-bold uppercase text-[#6c7587]">{selected.parentName} *</span>
+                    <span className="mb-[2px] block text-[7px] font-semibold uppercase text-[#6c7587]">{selected.parentName} *</span>
                     <span className="relative block">
                       <select className={`${selectClass} w-full`} value={form.parentValue} onChange={(e) => setForm({ ...form, parentValue: e.target.value })}>
                         <option value="">Select…</option>
@@ -747,11 +745,11 @@ export default function DropdownListsManager<K extends string>({
                   </label>
                 )}
                 <label className="block min-w-[160px] flex-1">
-                  <span className="mb-[2px] block text-[7px] font-bold uppercase text-[#6c7587]">Option name *</span>
+                  <span className="mb-[2px] block text-[7px] font-semibold uppercase text-[#6c7587]">Option name *</span>
                   <input className={inputClass} value={form.label} maxLength={200} placeholder="e.g. Organic Foods & Beverages" onChange={(e) => setForm({ ...form, label: e.target.value })} />
                 </label>
                 <label className="block w-[140px]">
-                  <span className="mb-[2px] block text-[7px] font-bold uppercase text-[#6c7587]">Saved value</span>
+                  <span className="mb-[2px] block text-[7px] font-semibold uppercase text-[#6c7587]">Saved value</span>
                   <input className={inputClass} value={form.value} maxLength={200} placeholder="Same as name" onChange={(e) => setForm({ ...form, value: e.target.value })} />
                 </label>
                 <label className="flex h-[30px] cursor-pointer items-center gap-[5px] text-[8.5px] font-semibold text-[#414b5e]">
@@ -867,7 +865,7 @@ export default function DropdownListsManager<K extends string>({
                             </div>
                           </td>
                           {isDependent && <td className="truncate px-[6px] py-[5px] text-[7px] font-medium text-[#6c7587]">{parentLabel(option.parentValue)}</td>}
-                          <td className={`truncate px-[6px] py-[5px] text-[8.5px] font-bold ${option.isActive ? "text-[#18233b]" : "text-[#9aa0aa] line-through"}`}>{option.label}</td>
+                          <td className={`truncate px-[6px] py-[5px] text-[8.5px] font-semibold ${option.isActive ? "text-[#18233b]" : "text-[#9aa0aa] line-through"}`}>{option.label}</td>
                           <td className="truncate px-[6px] py-[5px] font-mono text-[7px] text-[#6c7587]">{option.value}</td>
                           <td className="px-[6px] py-[5px]">
                             <button
@@ -875,9 +873,8 @@ export default function DropdownListsManager<K extends string>({
                               disabled={busy}
                               onClick={() => toggleActive(option)}
                               title={option.isActive ? "Shown on the website — click to hide" : "Hidden — click to show"}
-                              className={`inline-flex h-[20px] items-center rounded-[4px] px-[6px] text-[7px] font-bold transition ${
-                                option.isActive ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                              }`}
+                              className={`inline-flex h-[20px] items-center rounded-[4px] px-[6px] text-[7px] font-semibold transition ${option.isActive ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                                }`}
                             >
                               {option.isActive ? "Shown" : "Hidden"}
                             </button>

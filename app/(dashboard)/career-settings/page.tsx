@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { 
+import {
   Settings, Brain, FileText, MessageSquare, Users, Bell, Mail, Eye,
   RefreshCcw, Save
 } from "lucide-react";
@@ -32,10 +32,10 @@ export default function CareerSettingsPage() {
       <div className="px-[16px] pt-[12px] bg-white border-b border-[#E1E6EC]">
         <div className="flex items-center justify-between mb-[10px]">
           <div>
-            <h1 className="text-[16px] font-bold text-[#172762]">Career Settings</h1>
+            <h1 className="text-[16px] font-semibold text-[#172762]">Career Settings</h1>
             <p className="mt-[2px] text-[9px] font-semibold text-[#506083]">Configure application settings, AI eligibility, documents, HR workflow and notifications for career module.</p>
           </div>
-          <button className="flex items-center gap-[6px] rounded-[6px] border border-[#D5E6FA] bg-white px-[10px] py-[4px] text-[9px] font-bold text-[#2563EB] shadow-sm">
+          <button className="flex items-center gap-[6px] rounded-[6px] border border-[#D5E6FA] bg-white px-[10px] py-[4px] text-[9px] font-semibold text-[#2563EB] shadow-sm">
             <Eye size={10} />
             Preview Career Page
           </button>
@@ -50,11 +50,10 @@ export default function CareerSettingsPage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-[4px] pb-[6px] text-[9.5px] font-bold transition-colors relative ${
-                  isActive 
-                    ? 'text-[#148943]' 
+                className={`flex items-center gap-[4px] pb-[6px] text-[9.5px] font-semibold transition-colors relative ${isActive
+                    ? 'text-[#148943]'
                     : 'text-[#172762] hover:text-[#2563EB]'
-                }`}
+                  }`}
               >
                 <Icon size={12} className={isActive ? 'text-[#148943]' : 'text-[#172762]'} />
                 {tab.id}
@@ -76,7 +75,7 @@ export default function CareerSettingsPage() {
         {activeTab === "Notifications" && <NotificationsTab />}
         {activeTab === "Email Templates" && <EmailTemplatesTab />}
         {activeTab === "HR & Workflow" && <HRWorkflowSettings />}
-        
+
         {/* Placeholder for other tabs */}
         {activeTab !== "General Settings" && activeTab !== "AI Eligibility & Screening" && activeTab !== "Documents & Application Form" && activeTab !== "Email Templates" && activeTab !== "Notifications" && activeTab !== "HR & Workflow" && activeTab !== "Result Messages" && (
           <div className="flex items-center justify-center h-[200px] text-[#506083] text-[12px] font-semibold bg-white border border-[#E1E6EC] rounded-[8px] mt-[10px]">
@@ -84,14 +83,14 @@ export default function CareerSettingsPage() {
           </div>
         )}
       </div>
-      
+
       {/* Bottom Action Bar */}
       <div className="flex items-center justify-end gap-[10px] p-[10px] bg-white border-t border-[#E1E6EC]">
-        <button className="flex items-center gap-[4px] px-[12px] py-[6px] border border-[#E1E6EC] rounded-[6px] text-[#506083] text-[9px] font-bold hover:bg-gray-50 transition-colors">
+        <button className="flex items-center gap-[4px] px-[12px] py-[6px] border border-[#E1E6EC] rounded-[6px] text-[#506083] text-[9px] font-semibold hover:bg-gray-50 transition-colors">
           <RefreshCcw size={10} />
           Reset to Default
         </button>
-        <button className="flex items-center gap-[4px] px-[12px] py-[6px] bg-[#148943] text-white rounded-[6px] text-[9px] font-bold hover:bg-[#117639] transition-colors shadow-sm">
+        <button className="flex items-center gap-[4px] px-[12px] py-[6px] bg-[#148943] text-white rounded-[6px] text-[9px] font-semibold hover:bg-[#117639] transition-colors shadow-sm">
           <Save size={10} />
           Save Settings
         </button>

@@ -476,7 +476,7 @@ function FooterButton({
         gap-1.5
         rounded-md
         text-[8.5px]
-        font-bold
+        font-semibold
         transition
 
         ${dark
@@ -614,7 +614,7 @@ function RangeDropdown({
           items-center
           gap-1
           text-[8px]
-          font-bold
+          font-semibold
         "
       >
         {value}
@@ -683,7 +683,7 @@ function RangeDropdown({
                     py-2
                     text-left
                     text-[10px]
-                    font-bold
+                    font-semibold
                     transition
 
                     ${value ===
@@ -1030,8 +1030,8 @@ export default function DashboardPage() {
           setEnquiriesList(res.enquiries);
         }
       })
-      .catch(() => {});
-      
+      .catch(() => { });
+
     return () => {
       active = false;
     };
@@ -1235,12 +1235,12 @@ export default function DashboardPage() {
         date: isNaN(item.dateObj.getTime())
           ? item.createdAt
           : item.dateObj.toLocaleDateString("en-IN", {
-              weekday: "short",
-              day: "2-digit",
-              month: "short",
-              hour: "2-digit",
-              minute: "2-digit",
-            }),
+            weekday: "short",
+            day: "2-digit",
+            month: "short",
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
       };
     });
   }, [internal, submissionFilter]);
@@ -1765,7 +1765,7 @@ export default function DashboardPage() {
                             py-2
                             text-left
                             text-[10px]
-                            font-bold
+                            font-semibold
                             transition
 
                             ${activeMenuItem ===
@@ -1951,7 +1951,7 @@ export default function DashboardPage() {
                             </span>
 
                             {item.suffix && (
-                              <span className="mb-0.5 text-[9.5px] font-bold">
+                              <span className="mb-0.5 text-[9.5px] font-semibold">
                                 {
                                   item.suffix
                                 }
@@ -1963,7 +1963,7 @@ export default function DashboardPage() {
                             className={`
                               mt-0.5
                               text-[8.5px]
-                              font-bold
+                              font-semibold
 
                               ${item.title ===
                                 "INDEXED PAGES"
@@ -2018,7 +2018,7 @@ export default function DashboardPage() {
                     <button
                       type="button"
                       onClick={() => window.open("/seo", "_blank")}
-                      className="flex items-center gap-1 text-[10px] font-bold text-blue-600 hover:text-blue-700"
+                      className="flex items-center gap-1 text-[10px] font-semibold text-blue-600 hover:text-blue-700"
                     >
                       View Data
 
@@ -2082,7 +2082,7 @@ export default function DashboardPage() {
                           />
                         </div>
 
-                        <div className="mt-0.5 text-[9px] font-bold text-emerald-700">
+                        <div className="mt-0.5 text-[9px] font-semibold text-emerald-700">
                           {pageSpeed
                             ? seoScore >=
                               90
@@ -2176,7 +2176,7 @@ export default function DashboardPage() {
                       <button
                         type="button"
                         onClick={() => window.open("/seo", "_blank")}
-                        className="flex items-center gap-1 text-[10px] font-bold text-blue-600 hover:text-blue-700"
+                        className="flex items-center gap-1 text-[10px] font-semibold text-blue-600 hover:text-blue-700"
                       >
                         View Console
 
@@ -2318,7 +2318,7 @@ export default function DashboardPage() {
                             "rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.08) 0px 0px 0px 1px",
                         }}
                       >
-                        <p className="text-[9px] font-bold text-[#334666]">
+                        <p className="text-[9px] font-semibold text-[#334666]">
                           {
                             item.label
                           }
@@ -2340,7 +2340,7 @@ export default function DashboardPage() {
                         </p>
 
                         {item.change && (
-                          <p className="mt-0.5 text-[9px] font-bold text-emerald-700">
+                          <p className="mt-0.5 text-[9px] font-semibold text-emerald-700">
                             {
                               item.change
                             }
@@ -2520,7 +2520,7 @@ export default function DashboardPage() {
                 <PanelTitle
                   right={
                     <div className="flex items-center gap-2">
-                      <select 
+                      <select
                         className="rounded border border-slate-200 text-[10px] px-1 py-0.5 font-semibold text-slate-600 outline-none focus:border-blue-500"
                         value={submissionFilter}
                         onChange={(e) => setSubmissionFilter(e.target.value)}
@@ -2534,7 +2534,7 @@ export default function DashboardPage() {
                       <button
                         type="button"
                         onClick={() => window.open("/submissions", "_blank")}
-                        className="flex items-center gap-1 text-[10px] font-bold text-blue-600 hover:text-blue-700"
+                        className="flex items-center gap-1 text-[10px] font-semibold text-blue-600 hover:text-blue-700"
                       >
                         View All
                         <ArrowRight className="h-3.5 w-3.5 text-blue-600" />
@@ -2567,21 +2567,21 @@ export default function DashboardPage() {
                           // Red — High Priority (Top)
                           bg: "bg-red-100/90 hover:bg-red-100 border-red-300 text-red-950",
                           iconBg: "bg-red-200 text-red-800",
-                          badge: "bg-red-200/90 text-red-900 border-red-300 font-bold",
+                          badge: "bg-red-200/90 text-red-900 border-red-300 font-semibold",
                           dateColor: "text-red-800 font-semibold",
                         },
                         orange: {
                           // Orange — Medium Priority (Middle)
                           bg: "bg-orange-100/90 hover:bg-orange-100 border-orange-300 text-orange-950",
                           iconBg: "bg-orange-200 text-orange-800",
-                          badge: "bg-orange-200/90 text-orange-900 border-orange-300 font-bold",
+                          badge: "bg-orange-200/90 text-orange-900 border-orange-300 font-semibold",
                           dateColor: "text-orange-800 font-semibold",
                         },
                         yellow: {
                           // Yellow — Low Priority (Bottom)
                           bg: "bg-amber-100/90 hover:bg-amber-100 border-amber-300 text-amber-950",
                           iconBg: "bg-amber-200 text-amber-800",
-                          badge: "bg-amber-200/90 text-amber-900 border-amber-300 font-bold",
+                          badge: "bg-amber-200/90 text-amber-900 border-amber-300 font-semibold",
                           dateColor: "text-amber-800 font-semibold",
                         },
                       };
@@ -2621,7 +2621,7 @@ export default function DashboardPage() {
                               <FileText className="h-3 w-3" />
                             </div>
 
-                            <span className="truncate font-bold text-[10.5px] max-w-[110px]">
+                            <span className="truncate font-semibold text-[10.5px] max-w-[110px]">
                               {row.name}
                             </span>
 
@@ -2676,7 +2676,7 @@ export default function DashboardPage() {
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
-                          className="flex items-center gap-1 text-[10px] font-bold text-blue-600 hover:text-blue-700"
+                          className="flex items-center gap-1 text-[10px] font-semibold text-blue-600 hover:text-blue-700"
                         >
                           View Report
 
@@ -2830,7 +2830,7 @@ export default function DashboardPage() {
                               "rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.08) 0px 0px 0px 1px",
                           }}
                         >
-                          <p className="text-[9px] font-bold text-[#334666]">
+                          <p className="text-[9px] font-semibold text-[#334666]">
                             {
                               item.label
                             }
@@ -2858,7 +2858,7 @@ export default function DashboardPage() {
                             className={`
                               mt-0.5
                               text-[9px]
-                              font-bold
+                              font-semibold
 
                               ${item.good
                                 ? "text-emerald-700"
@@ -3037,7 +3037,7 @@ export default function DashboardPage() {
                       <button
                         type="button"
                         onClick={() => window.open("/analytics", "_blank")}
-                        className="flex items-center gap-1 text-[10px] font-bold text-blue-600 hover:text-blue-700"
+                        className="flex items-center gap-1 text-[10px] font-semibold text-blue-600 hover:text-blue-700"
                       >
                         View Performance
 
@@ -3221,7 +3221,7 @@ export default function DashboardPage() {
                         }}
                       >
                         <p
-                          className="text-[9.5px] font-bold text-slate-900"
+                          className="text-[9.5px] font-semibold text-slate-900"
                           style={{
                             color:
                               "#0f172a",
@@ -3256,7 +3256,7 @@ export default function DashboardPage() {
                           className={`
                             mt-0.5
                             text-[9px]
-                            font-bold
+                            font-semibold
 
                             ${item.status ===
                               "Good"
@@ -3295,7 +3295,7 @@ export default function DashboardPage() {
                             mt-0.5
                             text-right
                             text-[8px]
-                            font-bold
+                            font-semibold
                             ${item.scoreColor}
                           `}
                         >
@@ -3323,7 +3323,7 @@ export default function DashboardPage() {
                     Metrics
                   </p>
 
-                  <div className="grid grid-cols-[1fr_64px_64px] text-[9px] font-bold">
+                  <div className="grid grid-cols-[1fr_64px_64px] text-[9px] font-semibold">
                     <div className="rounded-l-[4px] bg-[#eaeff5] px-2 py-1 text-black">
                       Metric
                     </div>
@@ -3397,7 +3397,7 @@ export default function DashboardPage() {
                           </div>
 
                           <div
-                            className="px-2 py-1 text-center font-bold"
+                            className="px-2 py-1 text-center font-semibold"
                             style={{
                               color:
                                 row[3] ||
@@ -3410,7 +3410,7 @@ export default function DashboardPage() {
                           </div>
 
                           <div
-                            className="px-2 py-1 text-center font-bold"
+                            className="px-2 py-1 text-center font-semibold"
                             style={{
                               color:
                                 row[3] ||
@@ -3437,7 +3437,7 @@ export default function DashboardPage() {
                   right={
                     <Link
                       href="#"
-                      className="text-[9px] font-bold text-blue-600 hover:underline"
+                      className="text-[9px] font-semibold text-blue-600 hover:underline"
                     >
                       View Site Health
                     </Link>
@@ -3545,13 +3545,13 @@ export default function DashboardPage() {
                       >
                         <Icon className="h-4 w-4 text-[#3b4d70]" />
 
-                        <span className="font-bold">
+                        <span className="font-semibold">
                           {label as string}
                         </span>
 
                         <span
                           className={`
-                            font-bold
+                            font-semibold
 
                             ${label ===
                               "Last Backup"
@@ -3608,7 +3608,7 @@ export default function DashboardPage() {
                       href="/pages"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[9px] font-bold text-blue-600 hover:underline"
+                      className="text-[9px] font-semibold text-blue-600 hover:underline"
                     >
                       View All
                     </a>
@@ -3634,7 +3634,7 @@ export default function DashboardPage() {
                           items-center
                           gap-2
                           py-1.5
-                          font-bold
+                          font-semibold
                         "
                       >
                         <span>
@@ -3679,7 +3679,7 @@ export default function DashboardPage() {
                       href="/seo"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[9px] font-bold text-blue-600 hover:underline"
+                      className="text-[9px] font-semibold text-blue-600 hover:underline"
                     >
                       View Data
                     </a>
@@ -3688,7 +3688,7 @@ export default function DashboardPage() {
                   Keyword Performance
                 </PanelTitle>
 
-                <div className="grid grid-cols-[1fr_42px_62px_50px] gap-1 px-3 text-[9px] font-bold">
+                <div className="grid grid-cols-[1fr_42px_62px_50px] gap-1 px-3 text-[9px] font-semibold">
                   <span>
                     Keyword
                   </span>
@@ -3754,7 +3754,7 @@ export default function DashboardPage() {
                       href="/analytics"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[9px] font-bold text-blue-600 hover:underline"
+                      className="text-[9px] font-semibold text-blue-600 hover:underline"
                     >
                       View Report
                     </a>
@@ -3785,7 +3785,7 @@ export default function DashboardPage() {
                           items-center
                           gap-1.5
                           text-[9px]
-                          font-bold
+                          font-semibold
                         "
                       >
                         <span className="text-[#4B1426]">
@@ -3836,7 +3836,7 @@ export default function DashboardPage() {
                       href="/seo"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[9px] font-bold text-blue-600 hover:underline"
+                      className="text-[9px] font-semibold text-blue-600 hover:underline"
                     >
                       View Indexing
                     </a>
@@ -3848,11 +3848,11 @@ export default function DashboardPage() {
                 <div className="px-3 pt-2 space-y-2 text-[9px] font-semibold">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
                     <span className="text-slate-600 font-medium">Total Submitted</span>
-                    <span className="font-bold text-slate-900">{indexCoverage?.total ?? 42} Pages</span>
+                    <span className="font-semibold text-slate-900">{indexCoverage?.total ?? 42} Pages</span>
                   </div>
                   <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
                     <span className="text-slate-600 font-medium">Indexed Pages</span>
-                    <span className="font-bold text-emerald-700">
+                    <span className="font-semibold text-emerald-700">
                       {indexCoverage?.indexed ?? 42} (
                       {indexCoverage?.total
                         ? Math.round(((indexCoverage.indexed ?? 42) / indexCoverage.total) * 100)
@@ -3862,15 +3862,15 @@ export default function DashboardPage() {
                   </div>
                   <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
                     <span className="text-slate-600 font-medium">Crawl Errors</span>
-                    <span className="font-bold text-slate-900">{indexCoverage?.notIndexed ?? 0}</span>
+                    <span className="font-semibold text-slate-900">{indexCoverage?.notIndexed ?? 0}</span>
                   </div>
                   <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
                     <span className="text-slate-600 font-medium">Sitemap Status</span>
-                    <span className="font-bold text-emerald-700">Indexed ✓</span>
+                    <span className="font-semibold text-emerald-700">Indexed ✓</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-slate-600 font-medium">Robots.txt</span>
-                    <span className="font-bold text-emerald-700">Valid ✓</span>
+                    <span className="font-semibold text-emerald-700">Valid ✓</span>
                   </div>
                 </div>
               </Panel>

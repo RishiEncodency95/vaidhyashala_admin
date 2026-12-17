@@ -138,7 +138,7 @@ export default function PreviewChatModal({ open, buttons, hindi, onClose }: Prop
             <p className="text-[13.2px] font-semibold leading-tight">Vidya</p>
             <p className="text-[11.2px] text-white/80">Draft preview — not live</p>
           </div>
-          <div className="flex items-center rounded-full bg-white/15 p-[2px] text-[11.2px] font-bold">
+          <div className="flex items-center rounded-full bg-white/15 p-[2px] text-[11.2px] font-semibold">
             {(["en", "hi"] as const).map((l) => (
               <button
                 key={l}

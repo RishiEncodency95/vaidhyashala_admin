@@ -118,7 +118,7 @@ export default function AlertRulesTab({ value, onChange }: { value: AlertSetting
     <div className="flex flex-col gap-[12px]">
       {/* Team alerts */}
       <div className={`${cardClass} px-[18px] pb-[10px] pt-[8px]`}>
-        <p className="text-[21.5px] font-bold leading-tight text-[#0f2a1c]">Team Alerts</p>
+        <p className="text-[21.5px] font-semibold leading-tight text-[#0f2a1c]">Team Alerts</p>
         <p className="mt-[1px] text-[14.6px] text-[#64748b]">Choose who is notified, how and when.</p>
 
         <div className="mt-[8px] overflow-hidden rounded-[8px] border border-[#eef0f2]">
@@ -194,7 +194,7 @@ export default function AlertRulesTab({ value, onChange }: { value: AlertSetting
       <div className="grid grid-cols-[620px_1fr] gap-[14px]">
         {/* Timing & escalation */}
         <div className={`${cardClass} flex flex-col px-[18px] pb-[8px] pt-[7px]`}>
-          <p className="text-[19.5px] font-bold leading-tight text-[#0f2a1c]">Timing &amp; Escalation</p>
+          <p className="text-[19.5px] font-semibold leading-tight text-[#0f2a1c]">Timing &amp; Escalation</p>
           <div className="mt-[4px] grid grid-cols-2 gap-x-[24px] gap-y-[4px]">
             <div>
               <span className={labelClass}>Working Hours</span>
@@ -226,7 +226,7 @@ export default function AlertRulesTab({ value, onChange }: { value: AlertSetting
 
         {/* Delivery & summary */}
         <div className={`${cardClass} flex flex-col px-[18px] pb-[8px] pt-[7px]`}>
-          <p className="text-[19.5px] font-bold leading-tight text-[#0f2a1c]">Delivery &amp; Summary</p>
+          <p className="text-[19.5px] font-semibold leading-tight text-[#0f2a1c]">Delivery &amp; Summary</p>
           <div className="mt-[2px] grid grid-cols-[1fr_164px] items-end gap-x-[30px]">
             <div className="flex items-center gap-[22px]">
               <div className="min-w-0">

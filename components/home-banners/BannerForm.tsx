@@ -109,7 +109,7 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
   return (
     <section className="rounded-[8px] border border-[#e8e5df] bg-white">
       <div className="border-b border-[#f0f0ec] px-4 py-3">
-        <h2 className="text-[14px] font-bold text-[#23471d]">{title}</h2>
+        <h2 className="text-[14px] font-semibold text-[#23471d]">{title}</h2>
         {hint && <p className="mt-0.5 text-[11.5px] font-medium text-[#6c7587]">{hint}</p>}
       </div>
       <div className="space-y-4 px-4 py-4">{children}</div>
@@ -132,7 +132,7 @@ function OverLimit({ value, max }: { value: string; max: number }) {
   const over = value.trim().length - max;
   if (over <= 0) return null;
   return (
-    <p className="mt-1 text-[10.5px] font-bold text-red-600">
+    <p className="mt-1 text-[10.5px] font-semibold text-red-600">
       {over} character{over === 1 ? "" : "s"} too long — shorten it to {max} or fewer.
     </p>
   );
@@ -148,9 +148,8 @@ function LinkShortcuts({ value, onPick, consultation }: { value: string; onPick:
             key={s.label}
             type="button"
             onClick={() => onPick(s.value)}
-            className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-bold transition ${
-              active ? "border-[#166b40] bg-[#f0fdf4] text-[#166b40]" : "border-[#e5e6e2] bg-white text-[#6c7587] hover:bg-slate-50"
-            }`}
+            className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold transition ${active ? "border-[#166b40] bg-[#f0fdf4] text-[#166b40]" : "border-[#e5e6e2] bg-white text-[#6c7587] hover:bg-slate-50"
+              }`}
           >
             {s.label}
           </button>
@@ -173,7 +172,7 @@ function DateTimeField({ value, onChange, placeholder }: { value: string; onChan
         <button
           type="button"
           onClick={() => onChange("")}
-          className="inline-flex h-[35px] shrink-0 items-center gap-1 whitespace-nowrap border border-[#e5e6e2] bg-white px-2.5 text-[11px] font-bold text-[#6c7587] hover:bg-slate-50"
+          className="inline-flex h-[35px] shrink-0 items-center gap-1 whitespace-nowrap border border-[#e5e6e2] bg-white px-2.5 text-[11px] font-semibold text-[#6c7587] hover:bg-slate-50"
         >
           <X className="h-3.5 w-3.5" /> Clear
         </button>
@@ -303,7 +302,7 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center">
         <p className="text-[13px] font-semibold text-red-600">{loadError}</p>
-        <Link href="/home-banners" className="text-[12px] font-bold text-[#166b40] hover:underline">
+        <Link href="/home-banners" className="text-[12px] font-semibold text-[#166b40] hover:underline">
           ← Back to Home Banners
         </Link>
       </div>
@@ -318,15 +317,15 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
         {/* HEADER */}
         <div className="mb-[14px] flex flex-wrap items-center justify-between gap-3 border-b-[2px] border-[#293681] pb-[10px]">
           <div className="min-w-0">
-            <Link href="/home-banners" className="inline-flex items-center gap-1 text-[11.5px] font-bold text-[#6c7587] hover:text-[#166b40]">
+            <Link href="/home-banners" className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#6c7587] hover:text-[#166b40]">
               <ArrowLeft className="h-3.5 w-3.5" /> Home Banners
             </Link>
-            <h1 className="mt-0.5 flex items-center gap-2 truncate text-[22px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]">
+            <h1 className="mt-0.5 flex items-center gap-2 truncate text-[22px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]">
               {isEdit ? "Edit Banner" : "Add Banner"}
               {status && (
                 <span
                   title={STATUS_STYLE[status].hint}
-                  className={`rounded-full border px-2 py-0.5 text-[10.5px] font-bold tracking-normal ${STATUS_STYLE[status].className}`}
+                  className={`rounded-full border px-2 py-0.5 text-[10.5px] font-semibold tracking-normal ${STATUS_STYLE[status].className}`}
                 >
                   {STATUS_STYLE[status].label}
                 </span>
@@ -338,13 +337,13 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
               href={`${PUBLIC_SITE_URL}/`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-bold text-[#414b5e] hover:bg-slate-50"
+              className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-semibold text-[#414b5e] hover:bg-slate-50"
             >
               <ExternalLink className="h-3.5 w-3.5" /> View Home page
             </a>
             <Link
               href="/home-banners"
-              className="inline-flex h-[34px] items-center rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-bold text-[#414b5e] hover:bg-slate-50"
+              className="inline-flex h-[34px] items-center rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-semibold text-[#414b5e] hover:bg-slate-50"
             >
               Cancel
             </Link>
@@ -352,7 +351,7 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
               type="button"
               onClick={save}
               disabled={saving}
-              className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-bold text-white shadow-sm transition hover:bg-[#12593a] disabled:opacity-60"
+              className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-semibold text-white shadow-sm transition hover:bg-[#12593a] disabled:opacity-60"
             >
               {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
               {isEdit ? "Save Changes" : "Add Banner"}
@@ -370,12 +369,12 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
               {overLimitFields.length > 0 && (
                 <div className="rounded-[6px] border border-red-200 bg-red-50 px-3 py-2.5 text-[11.5px] font-medium text-red-800">
                   This banner was saved before the character limits, so some text is too long for the design:{" "}
-                  <span className="font-bold">{overLimitFields.join(", ")}</span>. Shorten the fields marked in red to save it.
+                  <span className="font-semibold">{overLimitFields.join(", ")}</span>. Shorten the fields marked in red to save it.
                 </div>
               )}
               <Field label="Eyebrow (small text above the title)" help="Optional. e.g. Rooted in Ayurveda. Focused on you.">
                 <TextInput value={values.eyebrow} onChange={set("eyebrow")} placeholder="e.g. Rooted in Ayurveda. Focused on you." maxLength={BANNER_LIMITS.eyebrow} strict />
-                  <OverLimit value={values.eyebrow} max={BANNER_LIMITS.eyebrow} />
+                <OverLimit value={values.eyebrow} max={BANNER_LIMITS.eyebrow} />
               </Field>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <Field label="Title line 1">
@@ -487,7 +486,7 @@ export default function BannerForm({ bannerId }: { bannerId?: string }) {
                 <FieldLabel>Show on website</FieldLabel>
                 <div className="flex items-center gap-2">
                   <Toggle checked={values.isActive} onChange={set("isActive")} />
-                  <span className={`text-[12px] font-bold ${values.isActive ? "text-[#16a34a]" : "text-[#dc2626]"}`}>
+                  <span className={`text-[12px] font-semibold ${values.isActive ? "text-[#16a34a]" : "text-[#dc2626]"}`}>
                     {values.isActive ? "On" : "Off"}
                   </span>
                 </div>

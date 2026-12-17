@@ -163,7 +163,7 @@ function AddFormDialog({ open, current, taken, onClose, onCreate }: { open: bool
       <div aria-hidden="true" className="absolute inset-0 bg-[#0A1F44]/55 backdrop-blur-[2px]" />
       <div role="dialog" aria-modal="true" aria-labelledby="add-form-title" className="relative w-[420px] max-w-full rounded-[14px] bg-white px-[18px] pb-[12px] pt-[12px] text-[#0f172a] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)]">
         <div className="flex items-start justify-between">
-          <h2 id="add-form-title" className="text-[13.2px] font-bold leading-tight text-[#0A2B5E]">
+          <h2 id="add-form-title" className="text-[13.2px] font-semibold leading-tight text-[#0A2B5E]">
             Add Form
           </h2>
           <button type="button" onClick={onClose} aria-label="Close" className="-mr-[6px] -mt-[4px] grid h-[28px] w-[28px] place-items-center rounded-full transition hover:bg-slate-100">

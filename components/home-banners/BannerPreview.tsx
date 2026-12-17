@@ -41,9 +41,8 @@ export default function BannerPreview({ values }: { values: BannerPreviewValues 
     <button
       type="button"
       onClick={() => setView(key)}
-      className={`inline-flex h-[28px] items-center gap-1.5 rounded-[5px] px-2.5 text-[11.5px] font-bold transition ${
-        view === key ? "bg-[#166b40] text-white" : "text-[#6c7587] hover:bg-slate-100"
-      }`}
+      className={`inline-flex h-[28px] items-center gap-1.5 rounded-[5px] px-2.5 text-[11.5px] font-semibold transition ${view === key ? "bg-[#166b40] text-white" : "text-[#6c7587] hover:bg-slate-100"
+        }`}
     >
       <Icon className="h-3.5 w-3.5" /> {label}
     </button>
@@ -52,7 +51,7 @@ export default function BannerPreview({ values }: { values: BannerPreviewValues 
   return (
     <div>
       <div className="mb-3 flex items-center justify-between gap-2">
-        <p className="text-[13px] font-bold text-[#23471d]">Live preview</p>
+        <p className="text-[13px] font-semibold text-[#23471d]">Live preview</p>
         <div className="flex items-center gap-1 rounded-[6px] border border-[#e5e6e2] p-0.5">
           {tab("desktop", "Desktop", Monitor)}
           {tab("mobile", "Mobile", Smartphone)}
@@ -66,7 +65,7 @@ export default function BannerPreview({ values }: { values: BannerPreviewValues 
             <div className="relative flex h-full flex-col justify-center px-[2.3cqw]">
               <div className="max-w-[48cqw]">
                 {values.eyebrow && (
-                  <p className="text-[0.96cqw] font-bold uppercase tracking-[0.14cqw] text-[#A58351]">{values.eyebrow}</p>
+                  <p className="text-[0.96cqw] font-semibold uppercase tracking-[0.14cqw] text-[#A58351]">{values.eyebrow}</p>
                 )}
                 {hasTitle && (
                   <p className={`mt-[0.7cqw] text-[4.85cqw] font-medium leading-[1.06] tracking-[-0.02em] ${GREEN}`}>
@@ -107,7 +106,7 @@ export default function BannerPreview({ values }: { values: BannerPreviewValues 
             {hasText && <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/90 to-transparent" />}
             <div className="relative flex min-h-[428px] flex-col justify-center px-4 py-10">
               {values.eyebrow && (
-                <p className="text-[12.5px] font-bold uppercase tracking-[2px] text-[#A58351]">{values.eyebrow}</p>
+                <p className="text-[12.5px] font-semibold uppercase tracking-[2px] text-[#A58351]">{values.eyebrow}</p>
               )}
               {hasTitle && (
                 <p className={`mt-2.5 text-[40px] font-medium leading-[1.06] tracking-[-0.02em] ${GREEN}`}>

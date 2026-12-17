@@ -59,7 +59,7 @@ export function VideoUploadField({
           placeholder="https://... YouTube / Instagram link or upload a video"
           hideLimit={true}
         />
-        <label className="flex shrink-0 cursor-pointer items-center gap-1 rounded border border-[#7c3aed] bg-[#f5f3ff] px-2.5 py-1.5 text-[9px] font-bold text-[#6d28d9] hover:bg-[#ede9fe] transition-colors shadow-2xs">
+        <label className="flex shrink-0 cursor-pointer items-center gap-1 rounded border border-[#7c3aed] bg-[#f5f3ff] px-2.5 py-1.5 text-[9px] font-semibold text-[#6d28d9] hover:bg-[#ede9fe] transition-colors shadow-2xs">
           <Upload className="h-3 w-3" />
           {uploading ? "Uploading..." : "Upload Video"}
           <input
@@ -75,7 +75,7 @@ export function VideoUploadField({
             type="button"
             onClick={handleRemove}
             title="Remove Video"
-            className="flex shrink-0 items-center gap-1 rounded border border-[#fca5a5] bg-[#fef2f2] px-2 py-1.5 text-[9px] font-bold text-[#dc2626] hover:bg-[#fee2e2] transition-colors shadow-2xs"
+            className="flex shrink-0 items-center gap-1 rounded border border-[#fca5a5] bg-[#fef2f2] px-2 py-1.5 text-[9px] font-semibold text-[#dc2626] hover:bg-[#fee2e2] transition-colors shadow-2xs"
           >
             <Trash2 className="h-3 w-3" />
             Delete
@@ -84,7 +84,7 @@ export function VideoUploadField({
       </div>
       {displayUrl && (
         <div className="flex items-center gap-2 bg-white p-1.5 rounded border border-[#e2e8f0] text-[9.5px]">
-          <span className="font-bold text-[#6d28d9] bg-[#ede9fe] px-1.5 py-0.5 rounded">Active Video</span>
+          <span className="font-semibold text-[#6d28d9] bg-[#ede9fe] px-1.5 py-0.5 rounded">Active Video</span>
           <a href={displayUrl} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline flex items-center gap-0.5 truncate font-mono">
             <ExternalLink className="h-3 w-3 inline" /> {value}
           </a>

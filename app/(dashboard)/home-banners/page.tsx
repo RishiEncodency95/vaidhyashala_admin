@@ -36,7 +36,7 @@ const Toast = Swal.mixin({
 const errorText = (err: unknown, fallback: string) =>
   err instanceof ApiRequestError || err instanceof Error ? err.message || fallback : fallback;
 
-const TH = "whitespace-nowrap px-[10px] py-[7px] text-[10.5px] font-bold uppercase tracking-wide text-white";
+const TH = "whitespace-nowrap px-[10px] py-[7px] text-[10.5px] font-semibold uppercase tracking-wide text-white";
 const TABS: Array<{ key: "all" | BannerStatus; label: string }> = [
   { key: "all", label: "All Banners" },
   { key: "live", label: "Live" },
@@ -185,7 +185,7 @@ export default function HomeBannersPage() {
   };
 
   const headerButton =
-    "inline-flex h-[34px] items-center gap-1.5 rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-bold text-[#414b5e] transition hover:bg-slate-50";
+    "inline-flex h-[34px] items-center gap-1.5 rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-semibold text-[#414b5e] transition hover:bg-slate-50";
   const iconButton = "flex h-[26px] w-[26px] items-center justify-center rounded-[6px] border transition disabled:opacity-40";
 
   return (
@@ -194,7 +194,7 @@ export default function HomeBannersPage() {
         {/* HEADER */}
         <div className="mb-[14px] flex flex-wrap items-start justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
           <div>
-            <h1 className="text-[22px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]">Home Banners</h1>
+            <h1 className="text-[22px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]">Home Banners</h1>
             <p className="mt-0.5 text-[12px] font-medium text-[#6c7587]">
               The big banner at the top of the website&apos;s Home page. Add several to show them as a slideshow, and schedule
               when each one starts and ends.
@@ -206,7 +206,7 @@ export default function HomeBannersPage() {
             </a>
             <Link
               href="/home-banners/new"
-              className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-bold text-white shadow-sm transition hover:bg-[#12593a]"
+              className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-semibold text-white shadow-sm transition hover:bg-[#12593a]"
             >
               <Plus className="h-3.5 w-3.5" /> Add Banner
             </Link>
@@ -220,7 +220,7 @@ export default function HomeBannersPage() {
               <FieldLabel>Show banners on the Home page</FieldLabel>
               <div className="flex h-[28px] items-center gap-2">
                 <Toggle checked={heroOn} onChange={toggleHero} />
-                <span className={`text-[12px] font-bold ${heroOn ? "text-[#16a34a]" : "text-[#dc2626]"}`}>{heroOn ? "On" : "Off"}</span>
+                <span className={`text-[12px] font-semibold ${heroOn ? "text-[#16a34a]" : "text-[#dc2626]"}`}>{heroOn ? "On" : "Off"}</span>
                 {savingHero && <Loader2 className="h-3.5 w-3.5 animate-spin text-[#6c7587]" />}
               </div>
             </div>
@@ -252,7 +252,7 @@ export default function HomeBannersPage() {
                 key={t.key}
                 type="button"
                 onClick={() => setTab(t.key)}
-                className={`relative pb-[9px] text-[12.5px] font-bold transition-colors ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
+                className={`relative pb-[9px] text-[12.5px] font-semibold transition-colors ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
               >
                 {t.label} ({counts[t.key]})
                 {tab === t.key && <span className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#166b40]" />}
@@ -340,7 +340,7 @@ export default function HomeBannersPage() {
                           </div>
                         </td>
                         <td className="max-w-[340px] px-[10px] py-[8px]">
-                          <p className="truncate text-[13px] font-bold text-[#18233b]">{bannerTitle(b)}</p>
+                          <p className="truncate text-[13px] font-semibold text-[#18233b]">{bannerTitle(b)}</p>
                           <p className="truncate text-[11.5px] font-medium text-[#6c7587]" title={b.subtitle}>
                             {b.eyebrow || b.subtitle || "—"}
                           </p>
@@ -356,7 +356,7 @@ export default function HomeBannersPage() {
                         <td className="px-[10px] py-[8px] text-center">
                           <span
                             title={STATUS_STYLE[status].hint}
-                            className={`inline-block rounded-full border px-2 py-0.5 text-[10.5px] font-bold ${STATUS_STYLE[status].className}`}
+                            className={`inline-block rounded-full border px-2 py-0.5 text-[10.5px] font-semibold ${STATUS_STYLE[status].className}`}
                           >
                             {STATUS_STYLE[status].label}
                           </span>

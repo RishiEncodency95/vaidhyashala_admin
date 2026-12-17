@@ -42,12 +42,12 @@ export default function HomeBannersSectionLink() {
             <Images className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-[13px] font-bold text-[#18233b]">The banners are managed on the Home Banners page</p>
+            <p className="text-[13px] font-semibold text-[#18233b]">The banners are managed on the Home Banners page</p>
             <p className="mt-0.5 text-[11.5px] font-medium text-[#6c7587]">
               Add several banners, schedule when each one shows, change their order and the slide timing there. The switch
               above turns the whole banner section on or off.
             </p>
-            <p className="mt-1.5 text-[11.5px] font-bold text-[#414b5e]">
+            <p className="mt-1.5 text-[11.5px] font-semibold text-[#414b5e]">
               {error ? (
                 <span className="text-red-600">{error}</span>
               ) : banners === null ? (
@@ -63,13 +63,13 @@ export default function HomeBannersSectionLink() {
         <div className="flex items-center gap-2">
           <Link
             href="/home-banners/new"
-            className="inline-flex h-[32px] items-center gap-1.5 rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-bold text-[#414b5e] hover:bg-slate-50"
+            className="inline-flex h-[32px] items-center gap-1.5 rounded-[6px] border border-[#e5e6e2] bg-white px-3 text-[12px] font-semibold text-[#414b5e] hover:bg-slate-50"
           >
             <Plus className="h-3.5 w-3.5" /> Add Banner
           </Link>
           <Link
             href="/home-banners"
-            className="inline-flex h-[32px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-bold text-white shadow-sm hover:bg-[#12593a]"
+            className="inline-flex h-[32px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-semibold text-white shadow-sm hover:bg-[#12593a]"
           >
             Manage Home Banners <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -99,8 +99,8 @@ export default function HomeBannersSectionLink() {
                   />
                 </div>
                 <div className="px-2 py-1.5">
-                  <p className="truncate text-[11px] font-bold text-[#18233b] group-hover:text-[#166b40]">{bannerTitle(b)}</p>
-                  <span className={`mt-1 inline-block rounded-full border px-1.5 text-[9.5px] font-bold ${STATUS_STYLE[status].className}`}>
+                  <p className="truncate text-[11px] font-semibold text-[#18233b] group-hover:text-[#166b40]">{bannerTitle(b)}</p>
+                  <span className={`mt-1 inline-block rounded-full border px-1.5 text-[9.5px] font-semibold ${STATUS_STYLE[status].className}`}>
                     {STATUS_STYLE[status].label}
                   </span>
                 </div>

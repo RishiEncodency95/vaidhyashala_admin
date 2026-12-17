@@ -1,11 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ChevronRight, Plus, Trash2 } from "lucide-react";
+import { useId, useRef, useState } from "react";
+import { ArrowDown, ArrowUp, ChevronRight, Plus, Trash2 } from "lucide-react";
 import { FieldLabel, ImageUploadField, SelectField, TextInput, Textarea, Toggle, VideoUploadField } from "../fields";
 import RichTextEditor from "@/components/RichTextEditor";
 import { IMAGE_KEY_PATTERN, LONG_TEXT_KEY_PATTERN, VIDEO_KEY_PATTERN, humanizeKey } from "./sectionFieldHelpers";
 import type { CmsRecord } from "@/lib/cmsJson";
+
+export type ItemNumberFields = Record<string, { label: string; min: number; max: number }>;
 
 /* =========================================================
    GENERIC SECTION ITEMS EDITOR
@@ -19,8 +21,10 @@ export function SectionItemsEditor({
   onChangeItem,
   onAddItem,
   onRemoveItem,
+  onMoveItem,
   sectionId,
   fieldOptions,
+  numberFields,
   title,
   addLabel,
   canAdd = true,
@@ -29,15 +33,18 @@ export function SectionItemsEditor({
   onChangeItem: (index: number, key: string, value: unknown) => void;
   onAddItem: () => void;
   onRemoveItem: (index: number) => void;
+  onMoveItem?: (from: number, to: number) => void;
   sectionId?: string;
   /** Fields shown as a dropdown instead of a text box, e.g. { category: [{ label, value }] } */
   fieldOptions?: Record<string, Array<{ label: string; value: string }>>;
+  numberFields?: ItemNumberFields;
   /** Overrides for the list heading and the add button label */
   title?: string;
   addLabel?: string;
   canAdd?: boolean;
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const fieldsId = useId();
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const handleToggle = (index: number) => {
@@ -51,9 +58,19 @@ export function SectionItemsEditor({
     }
   };
 
+  const moveItem = (from: number, to: number) => {
+    onMoveItem?.(from, to);
+    if (openIndex === from) setOpenIndex(to);
+    if (openIndex === to) setOpenIndex(from);
+  };
+
   const FIELD_ORDER_PRIORITY: Record<string, number> = {
     iconImage: 0.8,
+    iconWidth: 0.81,
+    iconHeight: 0.82,
     image: 0.9,
+    imageWidth: 0.91,
+    imageHeight: 0.92,
     img: 1.1,
     tagline: 1.2,
     titlePrimary: 2,
@@ -134,7 +151,7 @@ export function SectionItemsEditor({
     <div className="flex flex-col gap-[8px]">
       <div className="flex items-center justify-between border-t border-[#e2e8f0] pt-[8px]">
         <div className="flex items-center gap-[6px]">
-          <span className="text-[11px] font-bold text-[#1e40af]">
+          <span className="text-[11px] font-semibold text-[#1e40af]">
             {title ? title : sectionId === "hero" ? "Hero Carousel Slides" :
               sectionId === "audience-strip" ? "Target Audience List" :
                 sectionId === "introduction-section" ? "Key Feature Cards" :
@@ -147,11 +164,11 @@ export function SectionItemsEditor({
                               sectionId === "buyer-seller-meet" ? "Matchmaking Process Steps" :
                                 sectionId === "testimonials-carousel" ? "Exhibitor & Visitor Reviews" :
                                   sectionId === "exhibition-hero" ? "Hero Features (Stats Bar)" :
-                                  sectionId === "nominate-hero" ? "Hero Features (Icon Row)" :
-                                  sectionId === "navbar" ? "Header Navigation Links" :
-                                    sectionId === "footer" ? "Footer Quick Links" : "Section Content Blocks"}
+                                    sectionId === "nominate-hero" ? "Hero Features (Icon Row)" :
+                                      sectionId === "navbar" ? "Header Navigation Links" :
+                                        sectionId === "footer" ? "Footer Quick Links" : "Section Content Blocks"}
           </span>
-          <span className="rounded-full bg-blue-50 border border-blue-200 px-[7px] py-[1px] text-[8.5px] font-bold text-blue-700">
+          <span className="rounded-full bg-blue-50 border border-blue-200 px-[7px] py-[1px] text-[8.5px] font-semibold text-blue-700">
             {items.length} Total
           </span>
         </div>
@@ -241,8 +258,8 @@ export function SectionItemsEditor({
             const currentFeatures = Array.isArray(item.features) && item.features.length > 0
               ? item.features
               : Array.isArray(item.points) && item.points.length > 0
-              ? item.points
-              : defaultFeatures[index % defaultFeatures.length];
+                ? item.points
+                : defaultFeatures[index % defaultFeatures.length];
 
             if (itemToEdit.feature1 === undefined) itemToEdit.feature1 = item.feature1 ?? currentFeatures[0] ?? "";
             if (itemToEdit.feature2 === undefined) itemToEdit.feature2 = item.feature2 ?? currentFeatures[1] ?? "";
@@ -373,7 +390,7 @@ export function SectionItemsEditor({
               >
                 <div className="flex items-center gap-[6px]">
                   <ChevronRight className={`h-3.5 w-3.5 text-[#64748b] transition-transform ${isOpen ? "rotate-90 text-[#1e40af]" : ""}`} />
-                  <span className="text-[11px] font-bold text-[#1e40af]">
+                  <span className="text-[11px] font-semibold text-[#1e40af]">
                     {getItemLabel(item, index)}
                     {item.value ? <span className="ml-[6px] font-semibold text-[#1e293b]">({item.value})</span> : ""}
                   </span>
@@ -381,6 +398,30 @@ export function SectionItemsEditor({
 
                 {sectionId !== "reasons-to-exhibit" && sectionId !== "industry-segments" && (
                   <div className="flex items-center gap-[8px]" onClick={(e) => e.stopPropagation()}>
+                    {onMoveItem && (
+                      <>
+                        <button
+                          type="button"
+                          aria-label={`Move ${getItemLabel(item, index)} up`}
+                          title="Move up"
+                          disabled={index === 0}
+                          onClick={() => moveItem(index, index - 1)}
+                          className="rounded p-1 text-[#475569] hover:bg-slate-200 disabled:opacity-35"
+                        >
+                          <ArrowUp aria-hidden="true" className="size-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={`Move ${getItemLabel(item, index)} down`}
+                          title="Move down"
+                          disabled={index === items.length - 1}
+                          onClick={() => moveItem(index, index + 1)}
+                          className="rounded p-1 text-[#475569] hover:bg-slate-200 disabled:opacity-35"
+                        >
+                          <ArrowDown aria-hidden="true" className="size-3.5" />
+                        </button>
+                      </>
+                    )}
                     <button
                       type="button"
                       onClick={() => onRemoveItem(index)}
@@ -396,14 +437,16 @@ export function SectionItemsEditor({
               {isOpen && (
                 <div className="p-[12px] grid grid-cols-2 gap-[10px] bg-white">
                   {fieldEntries.map(([key, value]) => {
-                    const isImageKey = IMAGE_KEY_PATTERN.test(key) && key !== "imageAlt";
+                    const numberField = numberFields?.[key];
+                    const inputId = numberField ? `${fieldsId}-${index}-${key}` : undefined;
+                    const isImageKey = !numberField && IMAGE_KEY_PATTERN.test(key) && key !== "imageAlt";
                     const isVideoKey = VIDEO_KEY_PATTERN.test(key);
                     const isLong = (LONG_TEXT_KEY_PATTERN.test(key) || Array.isArray(value)) && !key.startsWith("feature");
 
                     return (
                       <div key={key} className={isImageKey || isVideoKey || isLong ? "col-span-2 w-full" : "col-span-1"}>
-                        <FieldLabel>
-                          {sectionId === "industry-segments" && key === "image"
+                        <FieldLabel htmlFor={inputId}>
+                          {numberField?.label ?? (sectionId === "industry-segments" && key === "image"
                             ? "Main Image (Upload / URL)"
                             : sectionId === "industry-segments" && key === "iconImage"
                               ? "Top Image / Icon (Upload / URL)"
@@ -423,10 +466,21 @@ export function SectionItemsEditor({
                                             ? "Feature Label (e.g. Exhibitors Expected)"
                                             : sectionId === "nominate-hero" && key === "title"
                                               ? "Feature Label (e.g. Expertise)"
-                                            : humanizeKey(key)}
+                                              : humanizeKey(key))}
                         </FieldLabel>
 
-                        {fieldOptions?.[key] ? (
+                        {numberField ? (
+                          <input
+                            id={inputId}
+                            type="number"
+                            min={numberField.min}
+                            max={numberField.max}
+                            step={1}
+                            value={String(value)}
+                            onChange={(event) => onChangeItem(index, key, event.target.value)}
+                            className="h-[35px] w-full bg-white px-[10px] text-[11px] font-medium text-[#414b5e] shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(27,31,35,0.15)]"
+                          />
+                        ) : fieldOptions?.[key] ? (
                           <SelectField
                             value={String(value)}
                             options={fieldOptions[key]}
@@ -500,40 +554,40 @@ export function SectionItemsEditor({
                                 ? `/uploads/icons/x${(index % 4) + 1}.png`
                                 : sectionId === "reasons-to-exhibit"
                                   ? [
-                                      "/uploads/icons/11og.webp",
-                                      "/uploads/icons/12og.webp",
-                                      "/uploads/icons/13og.webp",
-                                      "/uploads/icons/14og.webp",
-                                      "/uploads/icons/15og.webp",
-                                      "/uploads/icons/i6.png",
-                                    ][index % 6]
+                                    "/uploads/icons/11og.webp",
+                                    "/uploads/icons/12og.webp",
+                                    "/uploads/icons/13og.webp",
+                                    "/uploads/icons/14og.webp",
+                                    "/uploads/icons/15og.webp",
+                                    "/uploads/icons/i6.png",
+                                  ][index % 6]
                                   : sectionId === "why-visit-matters"
                                     ? [
-                                        "/uploads/icons/v1og.png",
-                                        "/uploads/icons/v2og.png",
-                                        "/uploads/icons/v3og.png",
-                                        "/uploads/icons/v4og.png",
-                                        "/uploads/icons/v5og.png",
-                                        "/uploads/icons/v6og.png",
-                                      ][index % 6]
+                                      "/uploads/icons/v1og.png",
+                                      "/uploads/icons/v2og.png",
+                                      "/uploads/icons/v3og.png",
+                                      "/uploads/icons/v4og.png",
+                                      "/uploads/icons/v5og.png",
+                                      "/uploads/icons/v6og.png",
+                                    ][index % 6]
                                     : sectionId === "industry-segments"
                                       ? key === "iconImage"
                                         ? [
-                                            "/uploads/icons/x1og.png",
-                                            "/uploads/icons/x2og.png",
-                                            "/uploads/icons/x3og.png",
-                                            "/uploads/icons/x4og.png",
-                                            "/uploads/icons/x5og.png",
-                                            "/uploads/icons/x6og.png",
-                                          ][index % 6]
+                                          "/uploads/icons/x1og.png",
+                                          "/uploads/icons/x2og.png",
+                                          "/uploads/icons/x3og.png",
+                                          "/uploads/icons/x4og.png",
+                                          "/uploads/icons/x5og.png",
+                                          "/uploads/icons/x6og.png",
+                                        ][index % 6]
                                         : [
-                                            "/uploads/icons/x1.webp",
-                                            "/uploads/icons/x2.webp",
-                                            "/uploads/icons/x3.webp",
-                                            "/uploads/icons/x4.webp",
-                                            "/uploads/icons/x5.webp",
-                                            "/uploads/icons/x6.webp",
-                                          ][index % 6]
+                                          "/uploads/icons/x1.webp",
+                                          "/uploads/icons/x2.webp",
+                                          "/uploads/icons/x3.webp",
+                                          "/uploads/icons/x4.webp",
+                                          "/uploads/icons/x5.webp",
+                                          "/uploads/icons/x6.webp",
+                                        ][index % 6]
                                       : undefined
                             }
                           />

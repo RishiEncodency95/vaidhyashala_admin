@@ -97,9 +97,8 @@ function SidebarContent({
             onClick={() => setOpenGroups((g) => ({ ...g, [item.label]: !open }))}
             aria-expanded={open}
             title={item.label}
-            className={`flex h-[31px] w-full items-center gap-[7px] rounded-[7px] px-[9px] text-left text-[12px] font-medium transition-all duration-150 ${
-              childActive ? "text-white" : "text-[#E8EFE9] hover:bg-white/[0.07] hover:text-white"
-            }`}
+            className={`flex h-[31px] w-full items-center gap-[7px] rounded-[7px] px-[9px] text-left text-[12px] font-medium transition-all duration-150 ${childActive ? "text-white" : "text-[#E8EFE9] hover:bg-white/[0.07] hover:text-white"
+              }`}
           >
             <span className="grid h-[21px] w-[21px] shrink-0 place-items-center">
               <Icon className="h-[15px] w-[15px]" strokeWidth={1.8} />
@@ -157,7 +156,7 @@ function SidebarContent({
                 bg-[#8B2626]
                 px-[5px]
                 text-[9px]
-                font-bold
+                font-semibold
                 leading-none
                 text-white
                 shadow-[0_2px_5px_rgba(0,0,0,0.25)]
@@ -327,7 +326,7 @@ function SidebarContent({
               className={`mb-[4px] ${index > 0 ? "border-t border-[#c9a227]/20 pt-[4px]" : ""}`}
             >
               {index === 0 ? (
-                <h2 className="mb-[3px] px-[6px] py-[4px] text-[9.5px] font-bold uppercase leading-[13px] tracking-[0.06em] text-[#e0b84a]">
+                <h2 className="mb-[3px] px-[6px] py-[4px] text-[9.5px] font-semibold uppercase leading-[13px] tracking-[0.06em] text-[#e0b84a]">
                   {section.title}
                 </h2>
               ) : (
@@ -337,7 +336,7 @@ function SidebarContent({
                   aria-expanded={open}
                   className="group mb-[2px] flex w-full items-center gap-[6px] rounded-[6px] px-[6px] py-[5px] text-left transition-colors hover:bg-white/[0.05]"
                 >
-                  <span className="min-w-0 flex-1 truncate text-[9.5px] font-bold uppercase leading-[13px] tracking-[0.06em] text-[#e0b84a]">
+                  <span className="min-w-0 flex-1 truncate text-[9.5px] font-semibold uppercase leading-[13px] tracking-[0.06em] text-[#e0b84a]">
                     {section.title}
                   </span>
                   {!open && (
@@ -415,7 +414,7 @@ function SidebarContent({
               className="
                 block
                 text-[11px]
-                font-bold
+                font-semibold
                 leading-[15px]
                 text-white
               "

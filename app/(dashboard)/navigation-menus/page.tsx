@@ -298,7 +298,7 @@ function StructureRow({
         <Icon className="h-[13px] w-[13px] shrink-0 text-[#075b33]" strokeWidth={1.8} />
 
         <div className="flex flex-1 items-center gap-[6px] min-w-0">
-          <span className="truncate text-[9.5px] font-bold text-[#1a2b4c]">
+          <span className="truncate text-[9.5px] font-semibold text-[#1a2b4c]">
             {item.label}
           </span>
           {item.url && (
@@ -312,14 +312,14 @@ function StructureRow({
           <button
             type="button"
             onClick={() => onNavigateEdit(item.url)}
-            className="shrink-0 inline-flex items-center gap-[3px] rounded-[4px] bg-[#075b33] px-[6px] py-[2px] text-[8px] font-bold text-white hover:bg-[#054828] transition"
+            className="shrink-0 inline-flex items-center gap-[3px] rounded-[4px] bg-[#075b33] px-[6px] py-[2px] text-[8px] font-semibold text-white hover:bg-[#054828] transition"
           >
             <Pencil className="h-[9px] w-[9px]" />
             Edit Page
           </button>
         )}
 
-        <span className="shrink-0 rounded-[3px] bg-[#f1f5f9] px-[5px] py-[1px] text-[8px] font-bold text-[#64748b]">
+        <span className="shrink-0 rounded-[3px] bg-[#f1f5f9] px-[5px] py-[1px] text-[8px] font-semibold text-[#64748b]">
           {item.type}
         </span>
 
@@ -514,7 +514,7 @@ export default function NavigationMenusPage() {
 
                           <td className="px-[8px]">
                             <div className="min-w-[160px]">
-                              <p className="text-[10px] font-bold text-[#19274a]">
+                              <p className="text-[10px] font-semibold text-[#19274a]">
                                 {item.name}
                               </p>
                               <p className="mt-[2px] text-[8.5px] font-semibold text-[#68758d]">
@@ -524,7 +524,7 @@ export default function NavigationMenusPage() {
                           </td>
 
                           <td className="px-[8px]">
-                            <span className="inline-flex rounded-[4px] border border-[#dce1e6] bg-white px-[7px] py-[2.5px] text-[8px] font-bold text-[#075b33]">
+                            <span className="inline-flex rounded-[4px] border border-[#dce1e6] bg-white px-[7px] py-[2.5px] text-[8px] font-semibold text-[#075b33]">
                               {item.location}
                             </span>
                           </td>
@@ -586,7 +586,7 @@ export default function NavigationMenusPage() {
           {/* RIGHT PREVIEW */}
           <section className="flex flex-col justify-between rounded-[8px] border border-[#e7e9ec] bg-white p-[10px] shadow-[0_1px_2px_rgba(15,23,42,0.02)]">
             <div className="flex items-center justify-between gap-[12px]">
-              <h2 className="text-[12px] font-bold text-[#19274a]">
+              <h2 className="text-[12px] font-semibold text-[#19274a]">
                 Menu Structure & Live Preview ({selectedMenu.name})
               </h2>
 

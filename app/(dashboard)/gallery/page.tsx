@@ -158,19 +158,19 @@ const toneClass = {
 const saveMediaToLocal = (items: MediaItem[]) => {
   try {
     localStorage.setItem("bharat_media_library_items", JSON.stringify(items));
-  } catch {}
+  } catch { }
 };
 
 const saveCatsToLocal = (cats: string[]) => {
   try {
     localStorage.setItem("bharat_gallery_categories", JSON.stringify(cats));
-  } catch {}
+  } catch { }
 };
 
 const saveYearsToLocal = (yrs: string[]) => {
   try {
     localStorage.setItem("bharat_gallery_years", JSON.stringify(yrs));
-  } catch {}
+  } catch { }
 };
 
 export default function MediaLibraryPage() {
@@ -190,7 +190,7 @@ export default function MediaLibraryPage() {
             return parsed.admin.name.trim();
           }
         }
-      } catch {}
+      } catch { }
       try {
         const rawUser = localStorage.getItem("admin_user");
         if (rawUser) {
@@ -199,7 +199,7 @@ export default function MediaLibraryPage() {
             return parsed.name.trim();
           }
         }
-      } catch {}
+      } catch { }
     }
     return "Vansh Chaudhary";
   };
@@ -284,7 +284,7 @@ export default function MediaLibraryPage() {
         if (clean.length > 0) setSelectedId(clean[0].id);
         else setSelectedId(null);
       }
-    } catch {}
+    } catch { }
 
     const fetchBackendData = async () => {
       try {
@@ -966,19 +966,19 @@ export default function MediaLibraryPage() {
     const updated = sortByDisplayOrder(mediaItems.map((item) =>
       item.id === editingItem.id
         ? {
-            ...item,
-            title: finalTitle,
-            imageAlt: formImageAlt.trim(),
-            order: formOrder,
-            year: formYear,
-            category: formCategory,
-            status: formStatus,
-            image: formImageUrl || item.image,
-            size: formFileSize || item.size,
-            uploadedBy: loggedInAdminName,
-            date: ts.date,
-            time: ts.time,
-          }
+          ...item,
+          title: finalTitle,
+          imageAlt: formImageAlt.trim(),
+          order: formOrder,
+          year: formYear,
+          category: formCategory,
+          status: formStatus,
+          image: formImageUrl || item.image,
+          size: formFileSize || item.size,
+          uploadedBy: loggedInAdminName,
+          date: ts.date,
+          time: ts.time,
+        }
         : item
     ));
 
@@ -1017,13 +1017,13 @@ export default function MediaLibraryPage() {
       const updated = mediaItems.map((item) =>
         item.id === selected.id
           ? {
-              ...item,
-              image: newUrl,
-              size: sizeStr,
-              uploadedBy: loggedInAdminName,
-              date: ts.date,
-              time: ts.time,
-            }
+            ...item,
+            image: newUrl,
+            size: sizeStr,
+            uploadedBy: loggedInAdminName,
+            date: ts.date,
+            time: ts.time,
+          }
           : item
       );
       setMediaItems(updated);
@@ -1090,13 +1090,13 @@ export default function MediaLibraryPage() {
       const updated = mediaItems.map((item) =>
         item.id === selected.id
           ? {
-              ...item,
-              image: newUrl,
-              size: `${(file.size / 1024).toFixed(1)} KB`,
-              uploadedBy: loggedInAdminName,
-              date: ts.date,
-              time: ts.time,
-            }
+            ...item,
+            image: newUrl,
+            size: `${(file.size / 1024).toFixed(1)} KB`,
+            uploadedBy: loggedInAdminName,
+            date: ts.date,
+            time: ts.time,
+          }
           : item
       );
       setMediaItems(updated);
@@ -1178,7 +1178,7 @@ export default function MediaLibraryPage() {
         <div className="mb-[18px] flex shrink-0 items-center justify-between border-b-[2px] border-[#293681] pb-[8px]">
           <div>
             <h1
-              className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
+              className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
               style={{ color: "#23471d" }}
             >
               Media Library
@@ -1252,9 +1252,8 @@ export default function MediaLibraryPage() {
               >
                 <div className="flex items-start gap-1.5">
                   <div
-                    className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${
-                      toneClass[item.tone as keyof typeof toneClass]
-                    }`}
+                    className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${toneClass[item.tone as keyof typeof toneClass]
+                      }`}
                   >
                     <Icon className="h-4 w-4" />
                   </div>
@@ -1282,7 +1281,7 @@ export default function MediaLibraryPage() {
                       </span>
 
                       {item.suffix && (
-                        <span className="mb-0.5 text-[9.5px] font-bold">
+                        <span className="mb-0.5 text-[9.5px] font-semibold">
                           {item.suffix}
                         </span>
                       )}
@@ -1374,11 +1373,10 @@ export default function MediaLibraryPage() {
                 <button
                   type="button"
                   onClick={() => setViewMode("table")}
-                  className={`flex h-[32px] w-[32px] items-center justify-center rounded-[4px] transition ${
-                    viewMode === "table"
+                  className={`flex h-[32px] w-[32px] items-center justify-center rounded-[4px] transition ${viewMode === "table"
                       ? "bg-[#233D4D] text-white shadow-xs"
                       : "text-[#59657a] hover:bg-slate-100"
-                  }`}
+                    }`}
                   title="Table View"
                 >
                   <List className="h-[15px] w-[15px]" />
@@ -1386,11 +1384,10 @@ export default function MediaLibraryPage() {
                 <button
                   type="button"
                   onClick={() => setViewMode("grid")}
-                  className={`flex h-[32px] w-[32px] items-center justify-center rounded-[4px] transition ${
-                    viewMode === "grid"
+                  className={`flex h-[32px] w-[32px] items-center justify-center rounded-[4px] transition ${viewMode === "grid"
                       ? "bg-[#233D4D] text-white shadow-xs"
                       : "text-[#59657a] hover:bg-slate-100"
-                  }`}
+                    }`}
                   title="Grid View"
                 >
                   <Grid className="h-[15px] w-[15px]" />
@@ -1398,11 +1395,10 @@ export default function MediaLibraryPage() {
                 <button
                   type="button"
                   onClick={() => setViewMode("skeleton")}
-                  className={`flex h-[32px] w-[32px] items-center justify-center rounded-[4px] transition ${
-                    viewMode === "skeleton"
+                  className={`flex h-[32px] w-[32px] items-center justify-center rounded-[4px] transition ${viewMode === "skeleton"
                       ? "bg-[#233D4D] text-white shadow-xs"
                       : "text-[#59657a] hover:bg-slate-100"
-                  }`}
+                    }`}
                   title="Live Website Layout Preview"
                 >
                   <LayoutTemplate className="h-[15px] w-[15px]" />
@@ -1421,7 +1417,7 @@ export default function MediaLibraryPage() {
 
             {selectedIds.length > 0 && (
               <div className="mt-[10px] flex flex-wrap items-center gap-[10px] rounded-[6px] border border-[#fecaca] bg-[#fef2f2] px-[12px] py-[8px]">
-                <span className="text-[10.5px] font-bold text-[#991b1b]">
+                <span className="text-[10.5px] font-semibold text-[#991b1b]">
                   {selectedIds.length} of {filteredRows.length} selected
                 </span>
                 {selectedIds.length < filteredRows.length && (
@@ -1444,7 +1440,7 @@ export default function MediaLibraryPage() {
                   type="button"
                   onClick={handleBulkDelete}
                   disabled={bulkDeleting}
-                  className="ml-auto inline-flex h-[32px] items-center justify-center gap-[6px] rounded-[6px] bg-[#dc2626] px-[14px] text-[10.5px] font-bold text-white shrink-0 hover:bg-[#b91c1c] disabled:opacity-60"
+                  className="ml-auto inline-flex h-[32px] items-center justify-center gap-[6px] rounded-[6px] bg-[#dc2626] px-[14px] text-[10.5px] font-semibold text-white shrink-0 hover:bg-[#b91c1c] disabled:opacity-60"
                 >
                   <Trash2 className="h-[13px] w-[13px]" />
                   {bulkDeleting ? "Deleting..." : `Delete Selected (${selectedIds.length})`}
@@ -1467,22 +1463,22 @@ export default function MediaLibraryPage() {
                             onChange={handleToggleSelectAll}
                           />
                         </th>
-                        <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Order
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Photo Asset
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Category
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Updated By
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Status
                         </th>
-                        <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Actions
                         </th>
                       </tr>
@@ -1505,9 +1501,8 @@ export default function MediaLibraryPage() {
                             <tr
                               key={item.id}
                               onClick={() => setSelectedId(item.id)}
-                              className={`transition hover:bg-slate-50/80 cursor-pointer ${
-                                isCurrent ? "bg-[#f4faf6]" : ""
-                              }`}
+                              className={`transition hover:bg-slate-50/80 cursor-pointer ${isCurrent ? "bg-[#f4faf6]" : ""
+                                }`}
                             >
                               <td className="px-[12px] py-[8px] text-center">
                                 <input
@@ -1540,7 +1535,7 @@ export default function MediaLibraryPage() {
                                   <span className="text-[8.5px] font-semibold text-[#006199]">
                                     {item.category}
                                   </span>
-                                  <span className="inline-flex items-center rounded-[3px] bg-[#fff7ed] border border-[#fed7aa] px-[5px] py-[0.5px] text-[7.5px] font-bold text-[#c2410c]">
+                                  <span className="inline-flex items-center rounded-[3px] bg-[#fff7ed] border border-[#fed7aa] px-[5px] py-[0.5px] text-[7.5px] font-semibold text-[#c2410c]">
                                     {item.year}
                                   </span>
                                 </div>
@@ -1567,19 +1562,18 @@ export default function MediaLibraryPage() {
                                   onChange={(e) => {
                                     handleStatusChange(item.id, e.target.value as MediaStatus);
                                   }}
-                                  className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-bold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${
-                                    item.status === "Published"
+                                  className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-semibold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${item.status === "Published"
                                       ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                                       : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                                  }`}
+                                    }`}
                                   style={{
                                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                                   }}
                                 >
-                                  <option value="Published" className="bg-white text-[#23714a] font-bold">
+                                  <option value="Published" className="bg-white text-[#23714a] font-semibold">
                                     Published
                                   </option>
-                                  <option value="Draft" className="bg-white text-[#c62828] font-bold">
+                                  <option value="Draft" className="bg-white text-[#c62828] font-semibold">
                                     Draft
                                   </option>
                                 </select>
@@ -1666,57 +1660,56 @@ export default function MediaLibraryPage() {
                   pageSize={LIVE_PAGE_SIZE}
                   totalCount={layoutRows.length}
                   onPageChange={setCurrentPage}
-                  onPageSizeChange={() => {}}
+                  onPageSizeChange={() => { }}
                   hidePageSize
                 />
               </div>
             ) : (
               /* GRID VIEW */
               <div className="mt-[12px] rounded-[7px] bg-white border border-[#e8e5df] p-3">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-                {paginatedRows.map((item) => {
-                  const isCurrent = selectedId === item.id;
-                  return (
-                    <div
-                      key={item.id}
-                      onClick={() => setSelectedId(item.id)}
-                      className={`group relative flex flex-col items-center justify-center rounded-[10px] border bg-white p-2.5 shadow-sm transition-all cursor-pointer ${
-                        isCurrent
-                          ? "border-[#075b33] ring-2 ring-[#075b33]/20"
-                          : "border-[#e4e7eb] hover:border-slate-300"
-                      }`}
-                    >
-                      <div className="relative flex h-[110px] w-full items-center justify-center overflow-hidden rounded-[6px] bg-slate-50">
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className="h-full w-full object-cover group-hover:scale-105 transition-all duration-300"
-                        />
-                        <span className="absolute top-1.5 left-1.5 rounded-[4px] bg-black/60 px-1.5 py-0.5 text-[7.5px] font-bold text-white backdrop-blur-xs">
-                          {item.year}
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+                  {paginatedRows.map((item) => {
+                    const isCurrent = selectedId === item.id;
+                    return (
+                      <div
+                        key={item.id}
+                        onClick={() => setSelectedId(item.id)}
+                        className={`group relative flex flex-col items-center justify-center rounded-[10px] border bg-white p-2.5 shadow-sm transition-all cursor-pointer ${isCurrent
+                            ? "border-[#075b33] ring-2 ring-[#075b33]/20"
+                            : "border-[#e4e7eb] hover:border-slate-300"
+                          }`}
+                      >
+                        <div className="relative flex h-[110px] w-full items-center justify-center overflow-hidden rounded-[6px] bg-slate-50">
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            className="h-full w-full object-cover group-hover:scale-105 transition-all duration-300"
+                          />
+                          <span className="absolute top-1.5 left-1.5 rounded-[4px] bg-black/60 px-1.5 py-0.5 text-[7.5px] font-semibold text-white backdrop-blur-xs">
+                            {item.year}
+                          </span>
+                        </div>
+                        <p className="mt-2 text-center text-[9.5px] font-semibold text-[#19274a] line-clamp-1 w-full">
+                          {item.title}
+                        </p>
+                        <span className="text-[8px] font-semibold text-[#006199]">
+                          {item.category}
                         </span>
                       </div>
-                      <p className="mt-2 text-center text-[9.5px] font-bold text-[#19274a] line-clamp-1 w-full">
-                        {item.title}
-                      </p>
-                      <span className="text-[8px] font-semibold text-[#006199]">
-                        {item.category}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-              <GalleryPagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                pageSize={pageSize}
-                totalCount={filteredRows.length}
-                onPageChange={setCurrentPage}
-                onPageSizeChange={(size) => {
-                  setPageSize(size);
-                  setCurrentPage(1);
-                }}
-              />
+                    );
+                  })}
+                </div>
+                <GalleryPagination
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  pageSize={pageSize}
+                  totalCount={filteredRows.length}
+                  onPageChange={setCurrentPage}
+                  onPageSizeChange={(size) => {
+                    setPageSize(size);
+                    setCurrentPage(1);
+                  }}
+                />
               </div>
             )}
           </div>
@@ -1733,7 +1726,7 @@ export default function MediaLibraryPage() {
               }}
             >
               <div className="flex items-center justify-between">
-                <h2 className="text-[12px] font-bold text-[#19274a]">
+                <h2 className="text-[12px] font-semibold text-[#19274a]">
                   Photo Details
                 </h2>
                 <ChevronDown className="h-[14px] w-[14px] rotate-180 text-[#59657a]" />
@@ -1752,15 +1745,14 @@ export default function MediaLibraryPage() {
 
                   {/* TITLE AND STATUS */}
                   <div className="mt-[12px] flex items-center justify-between gap-[8px]">
-                    <p className="truncate text-[11px] font-bold text-[#19274a]">
+                    <p className="truncate text-[11px] font-semibold text-[#19274a]">
                       {selected.title}
                     </p>
                     <span
-                      className={`shrink-0 rounded-[4px] px-[8px] py-[2px] text-[8.5px] font-bold ${
-                        selected.status === "Published"
+                      className={`shrink-0 rounded-[4px] px-[8px] py-[2px] text-[8.5px] font-semibold ${selected.status === "Published"
                           ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                           : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                      }`}
+                        }`}
                     >
                       {selected.status}
                     </span>
@@ -1770,13 +1762,13 @@ export default function MediaLibraryPage() {
                   <div className="mt-[12px] space-y-[7px] text-[9px]">
                     <p>
                       <span className="font-semibold text-[#69758c]">Category:</span>{" "}
-                      <span className="font-bold" style={{ color: "#006199" }}>
+                      <span className="font-semibold" style={{ color: "#006199" }}>
                         {selected.category}
                       </span>
                     </p>
                     <p>
                       <span className="font-semibold text-[#69758c]">Event Year:</span>{" "}
-                      <span className="font-bold text-[#c2410c]">{selected.year}</span>
+                      <span className="font-semibold text-[#c2410c]">{selected.year}</span>
                     </p>
                     <p>
                       <span className="font-semibold text-[#69758c]">Updated on:</span>{" "}
@@ -1801,14 +1793,14 @@ export default function MediaLibraryPage() {
                   {/* ASSET URL DISPLAY WITH COPY BUTTON */}
                   <div className="mt-[12px]">
                     <div className="flex items-center justify-between mb-1">
-                      <p className="text-[9px] font-bold text-[#34425e]">Asset CDN URL:</p>
+                      <p className="text-[9px] font-semibold text-[#34425e]">Asset CDN URL:</p>
                       <button
                         type="button"
                         onClick={() => {
                           navigator.clipboard?.writeText(selected.image);
                           showSuccess("Asset CDN URL copied to clipboard!");
                         }}
-                        className="inline-flex items-center gap-1 text-[8px] font-bold text-[#0284c7] hover:underline"
+                        className="inline-flex items-center gap-1 text-[8px] font-semibold text-[#0284c7] hover:underline"
                       >
                         <Copy className="h-2.5 w-2.5" />
                         Copy URL
@@ -1824,7 +1816,7 @@ export default function MediaLibraryPage() {
                     <button
                       type="button"
                       onClick={() => handleOpenEdit(selected)}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-bold text-[#334155] shadow-xs transition hover:bg-slate-50"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-semibold text-[#334155] shadow-xs transition hover:bg-slate-50"
                     >
                       <Pencil className="h-3 w-3 text-blue-600" />
                       Edit
@@ -1833,7 +1825,7 @@ export default function MediaLibraryPage() {
                     <button
                       type="button"
                       onClick={handleOpenCropForExisting}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-bold text-[#334155] shadow-xs transition hover:bg-slate-50"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-semibold text-[#334155] shadow-xs transition hover:bg-slate-50"
                     >
                       <Crop className="h-3 w-3 text-violet-600" />
                       Crop
@@ -1851,7 +1843,7 @@ export default function MediaLibraryPage() {
                       type="button"
                       onClick={() => replaceFileRef.current?.click()}
                       disabled={isUploading}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-bold text-[#334155] shadow-xs transition hover:bg-slate-50 disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-[#d8dce2] bg-white py-1.5 text-[8.5px] font-semibold text-[#334155] shadow-xs transition hover:bg-slate-50 disabled:opacity-50"
                     >
                       <RefreshCw className={`h-3 w-3 text-emerald-600 ${isUploading ? "animate-spin" : ""}`} />
                       {isUploading ? "Uploading..." : "Replace"}
@@ -1860,7 +1852,7 @@ export default function MediaLibraryPage() {
                     <button
                       type="button"
                       onClick={() => handleDelete(selected)}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-rose-200 bg-rose-50 py-1.5 text-[8.5px] font-bold text-rose-700 shadow-xs transition hover:bg-rose-100"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-rose-200 bg-rose-50 py-1.5 text-[8.5px] font-semibold text-rose-700 shadow-xs transition hover:bg-rose-100"
                     >
                       <Trash2 className="h-3 w-3 text-rose-600" />
                       Delete
@@ -1872,7 +1864,7 @@ export default function MediaLibraryPage() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-400 mb-2.5">
                     <ImageIcon className="h-5 w-5" />
                   </div>
-                  <p className="text-[11px] font-bold text-[#19274a]">No Photo Selected</p>
+                  <p className="text-[11px] font-semibold text-[#19274a]">No Photo Selected</p>
                   <p className="text-[8.5px] text-[#69758c] mt-1 max-w-[210px] leading-relaxed">
                     Upload a photo using the button below or select an asset from the table.
                   </p>
@@ -1889,7 +1881,7 @@ export default function MediaLibraryPage() {
                   "rgba(0, 0, 0, 0.05) 0px 0px 0px 1px, rgb(209, 213, 219) 0px 0px 0px 1px inset",
               }}
             >
-              <h2 className="text-[12px] font-bold text-[#19274a]">
+              <h2 className="text-[12px] font-semibold text-[#19274a]">
                 Quick Actions
               </h2>
 
@@ -1897,7 +1889,7 @@ export default function MediaLibraryPage() {
                 <button
                   type="button"
                   onClick={handleOpenUploadModal}
-                  className="flex h-[32px] items-center justify-center gap-[6px] rounded-[5px] bg-[#4B1426] text-[8.5px] font-bold text-white shadow-xs transition hover:bg-[#3a0f1d] active:scale-95"
+                  className="flex h-[32px] items-center justify-center gap-[6px] rounded-[5px] bg-[#4B1426] text-[8.5px] font-semibold text-white shadow-xs transition hover:bg-[#3a0f1d] active:scale-95"
                 >
                   <Plus className="h-3 w-3" />
                   Upload Photo
@@ -1907,7 +1899,7 @@ export default function MediaLibraryPage() {
                   href="http://localhost:3002/gallery"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-[32px] items-center justify-center gap-[6px] rounded-[5px] border border-[#cbd5e1] bg-white text-[8.5px] font-bold text-[#334155] shadow-xs transition hover:bg-slate-50 active:scale-95"
+                  className="flex h-[32px] items-center justify-center gap-[6px] rounded-[5px] border border-[#cbd5e1] bg-white text-[8.5px] font-semibold text-[#334155] shadow-xs transition hover:bg-slate-50 active:scale-95"
                 >
                   <ExternalLink className="h-3 w-3 text-[#ea580c]" />
                   Live Preview
@@ -2038,19 +2030,18 @@ export default function MediaLibraryPage() {
               <select
                 value={formStatus}
                 onChange={(e) => setFormStatus(e.target.value as MediaStatus)}
-                className={`h-[38px] w-full cursor-pointer appearance-none rounded-[4px] px-[12px] pr-[28px] text-[11px] font-bold outline-none bg-no-repeat bg-[right_10px_center] shadow-xs transition ${
-                  formStatus === "Published"
+                className={`h-[38px] w-full cursor-pointer appearance-none rounded-[4px] px-[12px] pr-[28px] text-[11px] font-semibold outline-none bg-no-repeat bg-[right_10px_center] shadow-xs transition ${formStatus === "Published"
                     ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                     : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                }`}
+                  }`}
                 style={{
                   backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                 }}
               >
-                <option value="Published" className="bg-white text-[#23714a] font-bold">
+                <option value="Published" className="bg-white text-[#23714a] font-semibold">
                   Published
                 </option>
-                <option value="Draft" className="bg-white text-[#c62828] font-bold">
+                <option value="Draft" className="bg-white text-[#c62828] font-semibold">
                   Draft
                 </option>
               </select>
@@ -2175,14 +2166,14 @@ export default function MediaLibraryPage() {
             <div className="rounded-[6px] border border-[#e2e8f0] bg-[#f8fafc] p-3">
               <div className="flex items-center justify-between mb-2">
                 <div>
-                  <h3 className="text-[12px] font-bold text-[#0f172a]">
+                  <h3 className="text-[12px] font-semibold text-[#0f172a]">
                     Photo Categories / Activities
                   </h3>
                   <p className="text-[9.5px] text-[#64748b]">
                     Manage categories visible on the gallery frontend & dropdowns
                   </p>
                 </div>
-                <span className="rounded-[4px] bg-[#e0f2fe] px-2 py-0.5 text-[8.5px] font-bold text-[#0284c7]">
+                <span className="rounded-[4px] bg-[#e0f2fe] px-2 py-0.5 text-[8.5px] font-semibold text-[#0284c7]">
                   {categories.length} Total
                 </span>
               </div>
@@ -2225,7 +2216,7 @@ export default function MediaLibraryPage() {
                 <button
                   type="button"
                   onClick={handleAddCategory}
-                  className="h-[34px] px-3.5 rounded-[4px] bg-[#0284c7] text-white text-[10px] font-bold hover:bg-[#0369a1] transition shadow-xs flex items-center gap-1 active:scale-95"
+                  className="h-[34px] px-3.5 rounded-[4px] bg-[#0284c7] text-white text-[10px] font-semibold hover:bg-[#0369a1] transition shadow-xs flex items-center gap-1 active:scale-95"
                 >
                   <Plus className="h-3 w-3" />
                   Add Category
@@ -2237,14 +2228,14 @@ export default function MediaLibraryPage() {
             <div className="rounded-[6px] border border-[#e2e8f0] bg-[#f8fafc] p-3">
               <div className="flex items-center justify-between mb-2">
                 <div>
-                  <h3 className="text-[12px] font-bold text-[#0f172a]">
+                  <h3 className="text-[12px] font-semibold text-[#0f172a]">
                     Event Years
                   </h3>
                   <p className="text-[9.5px] text-[#64748b]">
                     Manage years available for past expo editions
                   </p>
                 </div>
-                <span className="rounded-[4px] bg-[#fed7aa] px-2 py-0.5 text-[8.5px] font-bold text-[#c2410c]">
+                <span className="rounded-[4px] bg-[#fed7aa] px-2 py-0.5 text-[8.5px] font-semibold text-[#c2410c]">
                   {years.length} Total
                 </span>
               </div>
@@ -2254,7 +2245,7 @@ export default function MediaLibraryPage() {
                 {years.map((yr) => (
                   <span
                     key={yr}
-                    className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#fed7aa] bg-white px-2.5 py-1 text-[10px] font-bold text-[#c2410c] shadow-xs"
+                    className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#fed7aa] bg-white px-2.5 py-1 text-[10px] font-semibold text-[#c2410c] shadow-xs"
                   >
                     <span>{yr}</span>
                     <button
@@ -2287,7 +2278,7 @@ export default function MediaLibraryPage() {
                 <button
                   type="button"
                   onClick={handleAddYear}
-                  className="h-[34px] px-3.5 rounded-[4px] bg-[#ea580c] text-white text-[10px] font-bold hover:bg-[#c2410c] transition shadow-xs flex items-center gap-1 active:scale-95"
+                  className="h-[34px] px-3.5 rounded-[4px] bg-[#ea580c] text-white text-[10px] font-semibold hover:bg-[#c2410c] transition shadow-xs flex items-center gap-1 active:scale-95"
                 >
                   <Plus className="h-3 w-3" />
                   Add Year

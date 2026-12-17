@@ -17,57 +17,57 @@ export default function GeneralSettings() {
             <Settings size={16} />
           </div>
           <div>
-            <h3 className="text-[10px] font-bold text-[#172762]">Basic Settings</h3>
+            <h3 className="text-[10px] font-semibold text-[#172762]">Basic Settings</h3>
             <p className="text-[8px] font-semibold text-[#506083] mt-[1px]">Manage general settings for the career module.</p>
           </div>
         </div>
-        
+
         <div className="space-y-[6px] flex-1">
           <div className="flex items-start justify-between">
-            <span className="text-[9px] font-bold text-[#172762] w-[110px]">Career Module Status</span>
+            <span className="text-[9px] font-semibold text-[#172762] w-[110px]">Career Module Status</span>
             <div className="flex-1 flex flex-col gap-[3px] items-start">
               <div className="flex items-center gap-[4px]">
                 <Toggle2 checked={true} />
-                <span className="text-[9px] font-bold text-[#172762]">Active</span>
+                <span className="text-[9px] font-semibold text-[#172762]">Active</span>
               </div>
-              <div className="bg-[#E4F4E7] text-[#148943] px-[6px] py-[2px] rounded-[3px] text-[8px] font-bold w-full">Career page is live on website.</div>
+              <div className="bg-[#E4F4E7] text-[#148943] px-[6px] py-[2px] rounded-[3px] text-[8px] font-semibold w-full">Career page is live on website.</div>
             </div>
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-[9px] font-bold text-[#172762] w-[110px]">Career Page Title</span>
+            <span className="text-[9px] font-semibold text-[#172762] w-[110px]">Career Page Title</span>
             <input type="text" defaultValue="Careers at Vaidhyashala" className="flex-1 border border-[#E1E6EC] rounded-[4px] px-[6px] py-[3px] text-[9px] font-semibold text-[#172762] outline-none" />
           </div>
 
           <div className="flex items-start justify-between">
-            <span className="text-[9px] font-bold text-[#172762] w-[110px] pt-[4px]">Career Page URL Slug</span>
+            <span className="text-[9px] font-semibold text-[#172762] w-[110px] pt-[4px]">Career Page URL Slug</span>
             <div className="flex-1 flex flex-col gap-[3px]">
               <input type="text" defaultValue="careers" className="w-full border border-[#E1E6EC] rounded-[4px] px-[6px] py-[3px] text-[9px] font-semibold text-[#172762] outline-none" />
               <div className="flex items-center justify-between">
                 <span className="text-[8px] font-semibold text-[#506083] truncate max-w-[120px]">https://bharatorganicexpo.com/careers</span>
-                <button className="text-[8px] font-bold text-[#2563EB] flex items-center gap-[2px] hover:underline whitespace-nowrap"><Eye size={10} /> View Page</button>
+                <button className="text-[8px] font-semibold text-[#2563EB] flex items-center gap-[2px] hover:underline whitespace-nowrap"><Eye size={10} /> View Page</button>
               </div>
             </div>
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-[9px] font-bold text-[#172762] w-[110px]">Default From Email</span>
+            <span className="text-[9px] font-semibold text-[#172762] w-[110px]">Default From Email</span>
             <input type="text" defaultValue="careers@bharatorganicexpo.com" className="flex-1 border border-[#E1E6EC] rounded-[4px] px-[6px] py-[3px] text-[9px] font-semibold text-[#172762] outline-none" />
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-[9px] font-bold text-[#172762] w-[110px]">Reply To Email</span>
+            <span className="text-[9px] font-semibold text-[#172762] w-[110px]">Reply To Email</span>
             <input type="text" defaultValue="hr@bharatorganicexpo.com" className="flex-1 border border-[#E1E6EC] rounded-[4px] px-[6px] py-[3px] text-[9px] font-semibold text-[#172762] outline-none" />
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-[9px] font-bold text-[#172762] w-[110px]">Application Auto<br/>Acknowledgement</span>
+            <span className="text-[9px] font-semibold text-[#172762] w-[110px]">Application Auto<br />Acknowledgement</span>
             <div className="flex-1 flex items-center justify-between">
               <div className="flex items-center gap-[4px]">
                 <Toggle2 checked={true} />
-                <span className="text-[9px] font-bold text-[#172762]">Enable</span>
+                <span className="text-[9px] font-semibold text-[#172762]">Enable</span>
               </div>
-              <button className="text-[9px] font-bold text-[#2563EB] border border-[#2563EB] rounded-[3px] px-[6px] py-[3px] flex items-center gap-[3px] hover:bg-[#EEF4FF] transition-colors whitespace-nowrap"><Mail size={10} /> Preview Email</button>
+              <button className="text-[9px] font-semibold text-[#2563EB] border border-[#2563EB] rounded-[3px] px-[6px] py-[3px] flex items-center gap-[3px] hover:bg-[#EEF4FF] transition-colors whitespace-nowrap"><Mail size={10} /> Preview Email</button>
             </div>
           </div>
         </div>
@@ -80,26 +80,26 @@ export default function GeneralSettings() {
             <Brain size={16} />
           </div>
           <div>
-            <h3 className="text-[10px] font-bold text-[#172762]">AI Eligibility Settings</h3>
+            <h3 className="text-[10px] font-semibold text-[#172762]">AI Eligibility Settings</h3>
             <p className="text-[8px] font-semibold text-[#506083] mt-[1px]">Set eligibility criteria for AI screening and application.</p>
           </div>
         </div>
-        
+
         <div className="space-y-[8px] flex-1">
           <div>
-            <label className="block text-[9px] font-bold text-[#172762] mb-[4px]">Minimum AI Eligibility Score (%)</label>
+            <label className="block text-[9px] font-semibold text-[#172762] mb-[4px]">Minimum AI Eligibility Score (%)</label>
             <div className="relative">
-              <input type="text" defaultValue="40" className="w-full border border-[#E1E6EC] rounded-[4px] px-[8px] py-[4px] text-[9px] font-bold text-[#172762] outline-none" />
+              <input type="text" defaultValue="40" className="w-full border border-[#E1E6EC] rounded-[4px] px-[8px] py-[4px] text-[9px] font-semibold text-[#172762] outline-none" />
               <div className="absolute right-[8px] top-1/2 -translate-y-1/2 flex flex-col cursor-pointer">
                 <ChevronDown size={8} className="text-[#506083] rotate-180" />
                 <ChevronDown size={8} className="text-[#506083]" />
               </div>
             </div>
-            <p className="mt-[4px] text-[8px] font-semibold text-[#506083] leading-tight">Candidates with score 40% or above<br/>can proceed to application form.</p>
+            <p className="mt-[4px] text-[8px] font-semibold text-[#506083] leading-tight">Candidates with score 40% or above<br />can proceed to application form.</p>
           </div>
 
           <div>
-            <label className="block text-[9px] font-bold text-[#172762] mb-[4px]">AI Screening Areas</label>
+            <label className="block text-[9px] font-semibold text-[#172762] mb-[4px]">AI Screening Areas</label>
             <div className="bg-[#F8FAFC] border border-[#E1E6EC] rounded-[4px] p-[8px] space-y-[4px]">
               {['Skills Match', 'Experience Match', 'Education Match', 'Role Relevance', 'Industry Fit'].map(item => (
                 <div key={item} className="flex items-center gap-[6px]">
@@ -128,14 +128,14 @@ export default function GeneralSettings() {
             <FileText size={16} />
           </div>
           <div>
-            <h3 className="text-[10px] font-bold text-[#172762]">Documents & Application Form</h3>
+            <h3 className="text-[10px] font-semibold text-[#172762]">Documents & Application Form</h3>
             <p className="text-[8px] font-semibold text-[#506083] mt-[1px]">Configure required documents and form fields.</p>
           </div>
         </div>
-        
+
         <div className="space-y-[10px] flex-1 flex flex-col">
           <div>
-            <h4 className="text-[9px] font-bold text-[#172762] mb-[6px]">Required Documents</h4>
+            <h4 className="text-[9px] font-semibold text-[#172762] mb-[6px]">Required Documents</h4>
             <div className="space-y-[4px]">
               {[
                 { label: 'Resume / CV', desc: 'PDF, DOC, DOCX (Max 5 MB)' },
@@ -156,10 +156,10 @@ export default function GeneralSettings() {
           </div>
 
           <div>
-            <h4 className="text-[9px] font-bold text-[#172762] mb-[6px]">Application Form Fields</h4>
+            <h4 className="text-[9px] font-semibold text-[#172762] mb-[6px]">Application Form Fields</h4>
             <div className="grid grid-cols-2 gap-y-[4px] gap-x-[8px]">
               {[
-                'Current Location', 'Expected CTC', 'Total Experience', 'Total Experience', 
+                'Current Location', 'Expected CTC', 'Total Experience', 'Total Experience',
                 'Willing to Relocate', 'Current Company'
               ].map((field, i) => (
                 <div key={i} className="flex items-center gap-[4px]">
@@ -173,9 +173,9 @@ export default function GeneralSettings() {
               <span className="text-[9px] font-semibold text-[#172762]">Portfolio / Work Samples <span className="text-[#506083]">(For specific roles)</span></span>
             </div>
           </div>
-          
+
           <div className="flex justify-end mt-auto pt-[6px]">
-            <button className="text-[9px] font-bold text-[#2563EB] border border-[#2563EB] rounded-[3px] px-[8px] py-[4px] flex items-center gap-[3px] hover:bg-[#EEF4FF] transition-colors">
+            <button className="text-[9px] font-semibold text-[#2563EB] border border-[#2563EB] rounded-[3px] px-[8px] py-[4px] flex items-center gap-[3px] hover:bg-[#EEF4FF] transition-colors">
               <Settings size={10} /> Configure Form Fields
             </button>
           </div>
@@ -189,7 +189,7 @@ export default function GeneralSettings() {
             <MessageSquare size={16} />
           </div>
           <div>
-            <h3 className="text-[10px] font-bold text-[#172762]">Result Messages</h3>
+            <h3 className="text-[10px] font-semibold text-[#172762]">Result Messages</h3>
             <p className="text-[8px] font-semibold text-[#506083] mt-[1px]">Set custom messages for candidate result screens.</p>
           </div>
         </div>
@@ -201,11 +201,11 @@ export default function GeneralSettings() {
                 <Check size={10} strokeWidth={3} />
               </div>
               <div>
-                <h4 className="text-[9px] font-bold text-[#148943]">Eligible (Pass)</h4>
+                <h4 className="text-[9px] font-semibold text-[#148943]">Eligible (Pass)</h4>
                 <p className="text-[8px] font-semibold text-[#172762] mt-[1px]">Message shown to candidates with score ≥ 40%.</p>
               </div>
             </div>
-            <button className="bg-white border border-[#CDEBD4] text-[#2563EB] px-[6px] py-[2px] rounded-[3px] text-[9px] font-bold hover:bg-[#F8FAFC]">Edit</button>
+            <button className="bg-white border border-[#CDEBD4] text-[#2563EB] px-[6px] py-[2px] rounded-[3px] text-[9px] font-semibold hover:bg-[#F8FAFC]">Edit</button>
           </div>
 
           <div className="bg-[#FFF1D8] rounded-[4px] p-[8px] flex items-start justify-between border border-[#FDE0A6]">
@@ -214,11 +214,11 @@ export default function GeneralSettings() {
                 <AlertTriangle size={10} strokeWidth={2.5} />
               </div>
               <div>
-                <h4 className="text-[9px] font-bold text-[#E29515]">Not Eligible (Fail)</h4>
+                <h4 className="text-[9px] font-semibold text-[#E29515]">Not Eligible (Fail)</h4>
                 <p className="text-[8px] font-semibold text-[#172762] mt-[1px]">Message shown to candidates with score &lt; 40%.</p>
               </div>
             </div>
-            <button className="bg-white border border-[#FDE0A6] text-[#2563EB] px-[6px] py-[2px] rounded-[3px] text-[9px] font-bold hover:bg-[#F8FAFC]">Edit</button>
+            <button className="bg-white border border-[#FDE0A6] text-[#2563EB] px-[6px] py-[2px] rounded-[3px] text-[9px] font-semibold hover:bg-[#F8FAFC]">Edit</button>
           </div>
 
           <div className="bg-[#E8F1FF] rounded-[4px] p-[8px] flex items-start justify-between border border-[#D5E6FA]">
@@ -227,11 +227,11 @@ export default function GeneralSettings() {
                 <Info size={10} strokeWidth={3} />
               </div>
               <div>
-                <h4 className="text-[9px] font-bold text-[#2563EB]">Incomplete Application</h4>
+                <h4 className="text-[9px] font-semibold text-[#2563EB]">Incomplete Application</h4>
                 <p className="text-[8px] font-semibold text-[#172762] mt-[1px]">Message for incomplete or abandoned application.</p>
               </div>
             </div>
-            <button className="bg-white border border-[#D5E6FA] text-[#2563EB] px-[6px] py-[2px] rounded-[3px] text-[9px] font-bold hover:bg-[#F8FAFC]">Edit</button>
+            <button className="bg-white border border-[#D5E6FA] text-[#2563EB] px-[6px] py-[2px] rounded-[3px] text-[9px] font-semibold hover:bg-[#F8FAFC]">Edit</button>
           </div>
         </div>
       </div>
@@ -243,17 +243,17 @@ export default function GeneralSettings() {
             <Users size={16} />
           </div>
           <div>
-            <h3 className="text-[10px] font-bold text-[#172762]">HR & Workflow Settings</h3>
+            <h3 className="text-[10px] font-semibold text-[#172762]">HR & Workflow Settings</h3>
             <p className="text-[8px] font-semibold text-[#506083] mt-[1px]">Manage HR recipients and application workflow.</p>
           </div>
         </div>
 
         <div className="space-y-[10px] flex-1">
           <div>
-            <label className="block text-[9px] font-bold text-[#172762] mb-[4px]">Default HR Recipients</label>
+            <label className="block text-[9px] font-semibold text-[#172762] mb-[4px]">Default HR Recipients</label>
             <div className="border border-[#E1E6EC] rounded-[4px] p-[4px] flex flex-wrap gap-[3px] relative">
               {['HR Team (General)', 'Srujana Paidi (CHRO)', 'Vijay Sharma (CHRO)'].map(chip => (
-                <div key={chip} className="bg-[#E8F1FF] text-[#2563EB] text-[9px] font-bold px-[4px] py-[2px] rounded-[3px] flex items-center gap-[3px]">
+                <div key={chip} className="bg-[#E8F1FF] text-[#2563EB] text-[9px] font-semibold px-[4px] py-[2px] rounded-[3px] flex items-center gap-[3px]">
                   {chip}
                   <button className="hover:text-blue-800 text-[10px]">&times;</button>
                 </div>
@@ -264,7 +264,7 @@ export default function GeneralSettings() {
           </div>
 
           <div>
-            <label className="block text-[9px] font-bold text-[#172762] mb-[4px]">Application Workflow</label>
+            <label className="block text-[9px] font-semibold text-[#172762] mb-[4px]">Application Workflow</label>
             <div className="space-y-[4px]">
               {[
                 'Application Submitted (Auto)',
@@ -275,7 +275,7 @@ export default function GeneralSettings() {
                 'Shortlisted / Interview / Selected / Rejected (By HR)'
               ].map((step, i) => (
                 <div key={i} className="flex items-center gap-[6px]">
-                  <div className={`w-[12px] h-[12px] rounded-full text-[8px] font-bold flex items-center justify-center flex-shrink-0 ${i < 4 ? 'bg-[#E4F4E7] text-[#148943]' : 'bg-[#FFF1D8] text-[#E29515]'}`}>
+                  <div className={`w-[12px] h-[12px] rounded-full text-[8px] font-semibold flex items-center justify-center flex-shrink-0 ${i < 4 ? 'bg-[#E4F4E7] text-[#148943]' : 'bg-[#FFF1D8] text-[#E29515]'}`}>
                     {i + 1}
                   </div>
                   <span className="text-[9px] font-semibold text-[#172762]">{step}</span>
@@ -293,7 +293,7 @@ export default function GeneralSettings() {
             <Bell size={16} />
           </div>
           <div>
-            <h3 className="text-[10px] font-bold text-[#172762]">Notification Settings</h3>
+            <h3 className="text-[10px] font-semibold text-[#172762]">Notification Settings</h3>
             <p className="text-[8px] font-semibold text-[#506083] mt-[1px]">Manage email notifications for different stages.</p>
           </div>
         </div>
@@ -321,9 +321,9 @@ export default function GeneralSettings() {
           ))}
 
           <div className="pt-[4px]">
-            <label className="block text-[9px] font-bold text-[#172762] mb-[4px]">Notification Recipients (Admin)</label>
+            <label className="block text-[9px] font-semibold text-[#172762] mb-[4px]">Notification Recipients (Admin)</label>
             <div className="border border-[#E1E6EC] rounded-[4px] p-[4px] flex flex-wrap gap-[3px] relative">
-              <div className="bg-[#E8F1FF] text-[#2563EB] text-[9px] font-bold px-[4px] py-[2px] rounded-[3px] flex items-center gap-[3px]">
+              <div className="bg-[#E8F1FF] text-[#2563EB] text-[9px] font-semibold px-[4px] py-[2px] rounded-[3px] flex items-center gap-[3px]">
                 vijay@bharatorganicexpo.com
                 <button className="hover:text-blue-800 text-[10px]">&times;</button>
               </div>

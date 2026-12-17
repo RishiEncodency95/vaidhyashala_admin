@@ -129,7 +129,7 @@ export default function TrustedLeadersPage() {
             return parsed.admin.name.trim();
           }
         }
-      } catch {}
+      } catch { }
       try {
         const rawUser = localStorage.getItem("admin_user");
         if (rawUser) {
@@ -138,7 +138,7 @@ export default function TrustedLeadersPage() {
             return parsed.name.trim();
           }
         }
-      } catch {}
+      } catch { }
     }
     return "Vansh Chaudhary";
   };
@@ -192,7 +192,7 @@ export default function TrustedLeadersPage() {
           if (parsed && typeof parsed === "object") {
             setPartnersData(parsed);
           }
-        } catch {}
+        } catch { }
       }
 
       const data = await trustedLeadersApi.get();
@@ -200,7 +200,7 @@ export default function TrustedLeadersPage() {
         setPartnersData(data);
         try {
           localStorage.setItem("bharat_partners_brands_data", JSON.stringify(data));
-        } catch {}
+        } catch { }
       }
     } catch (err) {
       console.error("Error loading partners:", err);
@@ -217,7 +217,7 @@ export default function TrustedLeadersPage() {
     setPartnersData(newData);
     try {
       localStorage.setItem("bharat_partners_brands_data", JSON.stringify(newData));
-    } catch {}
+    } catch { }
     const success = await trustedLeadersApi.update(newData);
     if (!success) {
       showError("Could not sync changes to server.");
@@ -521,12 +521,12 @@ export default function TrustedLeadersPage() {
         const updatedList = currentList.map((item) =>
           item.id === selected.id
             ? {
-                ...item,
-                image: uploadedUrl,
-                fileSize: sizeStr,
-                updatedAt: timeNow,
-                updatedBy: activeAdmin,
-              }
+              ...item,
+              image: uploadedUrl,
+              fileSize: sizeStr,
+              updatedAt: timeNow,
+              updatedBy: activeAdmin,
+            }
             : item
         );
 
@@ -716,11 +716,11 @@ export default function TrustedLeadersPage() {
     const updatedList = currentList.map((x) =>
       x.id === item.id
         ? {
-            ...x,
-            status: newStatus,
-            updatedAt: timeNow,
-            updatedBy: activeAdmin,
-          }
+          ...x,
+          status: newStatus,
+          updatedAt: timeNow,
+          updatedBy: activeAdmin,
+        }
         : x
     );
 
@@ -764,7 +764,7 @@ export default function TrustedLeadersPage() {
         <div className="mb-[18px] flex shrink-0 items-center justify-between border-b-[2px] border-[#293681] pb-[8px]">
           <div>
             <h1
-              className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
+              className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]"
               style={{ color: "#23471d" }}
             >
               Trusted Leaders &amp; Brand Partners
@@ -819,9 +819,8 @@ export default function TrustedLeadersPage() {
               >
                 <div className="flex items-start gap-1.5">
                   <div
-                    className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${
-                      toneClass[item.tone as keyof typeof toneClass]
-                    }`}
+                    className={`grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full ring-1 bg-white/80 shadow-xs ${toneClass[item.tone as keyof typeof toneClass]
+                      }`}
                   >
                     <Icon className="h-4 w-4" />
                   </div>
@@ -849,7 +848,7 @@ export default function TrustedLeadersPage() {
                       </span>
 
                       {item.suffix && (
-                        <span className="mb-0.5 text-[9.5px] font-bold">
+                        <span className="mb-0.5 text-[9.5px] font-semibold">
                           {item.suffix}
                         </span>
                       )}
@@ -882,19 +881,17 @@ export default function TrustedLeadersPage() {
                   setSelectedCategory(cat);
                   setCurrentPage(1);
                 }}
-                className={`inline-flex h-[32px] shrink-0 items-center gap-1.5 rounded-[5px] px-3 text-[9px] font-bold transition-all ${
-                  isSelected
+                className={`inline-flex h-[32px] shrink-0 items-center gap-1.5 rounded-[5px] px-3 text-[9px] font-semibold transition-all ${isSelected
                     ? "bg-[#233D4D] text-white shadow-xs"
                     : "border border-[#e2e8f0] bg-white text-[#334155] hover:bg-slate-50"
-                }`}
+                  }`}
               >
                 <span>{cat}</span>
                 <span
-                  className={`inline-grid h-[18px] min-w-[18px] place-items-center rounded-full px-1 text-[8px] font-bold ${
-                    isSelected
+                  className={`inline-grid h-[18px] min-w-[18px] place-items-center rounded-full px-1 text-[8px] font-semibold ${isSelected
                       ? "bg-white/20 text-white"
                       : "bg-[#f1f5f9] text-[#475569]"
-                  }`}
+                    }`}
                 >
                   {count}
                 </span>
@@ -941,9 +938,8 @@ export default function TrustedLeadersPage() {
                   type="button"
                   title="Table View"
                   onClick={() => setViewMode("table")}
-                  className={`grid h-[30px] w-[30px] place-items-center rounded-[4px] ${
-                    viewMode === "table" ? "bg-[#075b33] text-white" : "text-[#586782] hover:bg-slate-100"
-                  }`}
+                  className={`grid h-[30px] w-[30px] place-items-center rounded-[4px] ${viewMode === "table" ? "bg-[#075b33] text-white" : "text-[#586782] hover:bg-slate-100"
+                    }`}
                 >
                   <List className="h-[14px] w-[14px]" />
                 </button>
@@ -951,9 +947,8 @@ export default function TrustedLeadersPage() {
                   type="button"
                   title="Grid View"
                   onClick={() => setViewMode("grid")}
-                  className={`grid h-[30px] w-[30px] place-items-center rounded-[4px] ${
-                    viewMode === "grid" ? "bg-[#075b33] text-white" : "text-[#586782] hover:bg-slate-100"
-                  }`}
+                  className={`grid h-[30px] w-[30px] place-items-center rounded-[4px] ${viewMode === "grid" ? "bg-[#075b33] text-white" : "text-[#586782] hover:bg-slate-100"
+                    }`}
                 >
                   <Grid className="h-[14px] w-[14px]" />
                 </button>
@@ -984,25 +979,25 @@ export default function TrustedLeadersPage() {
                             onChange={handleToggleSelectAll}
                           />
                         </th>
-                        <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] whitespace-nowrap text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Order
                         </th>
                         <th
-                          className="py-[6px] pr-[12px] text-[8.5px] font-bold text-white uppercase tracking-wider"
+                          className="py-[6px] pr-[12px] text-[8.5px] font-semibold text-white uppercase tracking-wider"
                           style={{ paddingLeft: "52px" }}
                         >
                           Partner &amp; Logo
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Category
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Updated By
                         </th>
-                        <th className="px-[12px] py-[6px] text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="px-[12px] py-[6px] text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Status
                         </th>
-                        <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-bold text-white uppercase tracking-wider">
+                        <th className="rounded-tr-[6px] px-[12px] py-[6px] text-right text-[8.5px] font-semibold text-white uppercase tracking-wider">
                           Actions
                         </th>
                       </tr>
@@ -1025,9 +1020,8 @@ export default function TrustedLeadersPage() {
                             <tr
                               key={item.id}
                               onClick={() => setSelectedId(item.id)}
-                              className={`transition hover:bg-slate-50/80 cursor-pointer ${
-                                isCurrent ? "bg-[#f4faf6]" : ""
-                              }`}
+                              className={`transition hover:bg-slate-50/80 cursor-pointer ${isCurrent ? "bg-[#f4faf6]" : ""
+                                }`}
                             >
                               <td className="px-[12px] py-[8px] text-center">
                                 <input
@@ -1068,9 +1062,8 @@ export default function TrustedLeadersPage() {
                               {/* CATEGORY BADGE */}
                               <td className="px-[12px] py-[8px]">
                                 <span
-                                  className={`inline-block rounded-[4px] border px-[6px] py-[2px] text-[7.5px] font-bold ${
-                                    CATEGORY_STYLES[item.category]?.badge || "bg-slate-100 text-slate-700 border-slate-200"
-                                  }`}
+                                  className={`inline-block rounded-[4px] border px-[6px] py-[2px] text-[7.5px] font-semibold ${CATEGORY_STYLES[item.category]?.badge || "bg-slate-100 text-slate-700 border-slate-200"
+                                    }`}
                                 >
                                   {item.category}
                                 </span>
@@ -1097,19 +1090,18 @@ export default function TrustedLeadersPage() {
                                   onChange={(e) => {
                                     handleStatusChange(item, e.target.value as "Published" | "Draft");
                                   }}
-                                  className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-bold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${
-                                    item.status === "Published"
+                                  className={`h-[24px] cursor-pointer appearance-none rounded-[4px] px-[8px] pr-[22px] text-[8px] font-semibold outline-none bg-no-repeat bg-[right_6px_center] shadow-xs transition ${item.status === "Published"
                                       ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                                       : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                                  }`}
+                                    }`}
                                   style={{
                                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                                   }}
                                 >
-                                  <option value="Published" className="bg-white text-[#23714a] font-bold">
+                                  <option value="Published" className="bg-white text-[#23714a] font-semibold">
                                     Published
                                   </option>
-                                  <option value="Draft" className="bg-white text-[#c62828] font-bold">
+                                  <option value="Draft" className="bg-white text-[#c62828] font-semibold">
                                     Draft
                                   </option>
                                 </select>
@@ -1170,7 +1162,7 @@ export default function TrustedLeadersPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e5df] bg-[#fafafa] px-[12px] py-[6px] text-[8px]">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-[#2563eb]">
-                      Total Partners: <strong className="font-bold text-[#1d4ed8]">{filteredRows.length}</strong>
+                      Total Partners: <strong className="font-semibold text-[#1d4ed8]">{filteredRows.length}</strong>
                     </span>
                     <span className="text-[7.5px] text-[#8a92a0]">
                       (Showing {filteredRows.length > 0 ? (currentPage - 1) * pageSize + 1 : 0}–{Math.min(currentPage * pageSize, filteredRows.length)} of {filteredRows.length})
@@ -1193,11 +1185,10 @@ export default function TrustedLeadersPage() {
                         key={pageNum}
                         type="button"
                         onClick={() => setCurrentPage(pageNum)}
-                        className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-bold transition ${
-                          currentPage === pageNum
+                        className={`flex h-[22px] min-w-[22px] px-1.5 items-center justify-center rounded-[4px] border text-[8px] font-semibold transition ${currentPage === pageNum
                             ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs"
                             : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-                        }`}
+                          }`}
                       >
                         {pageNum}
                       </button>
@@ -1237,11 +1228,10 @@ export default function TrustedLeadersPage() {
                     <div
                       key={item.id}
                       onClick={() => setSelectedId(item.id)}
-                      className={`group relative flex flex-col items-center justify-center rounded-[10px] border bg-white p-3 shadow-sm transition-all cursor-pointer ${
-                        isCurrent
+                      className={`group relative flex flex-col items-center justify-center rounded-[10px] border bg-white p-3 shadow-sm transition-all cursor-pointer ${isCurrent
                           ? "border-[#075b33] ring-2 ring-[#075b33]/20"
                           : "border-[#e4e7eb] hover:border-slate-300"
-                      }`}
+                        }`}
                     >
                       <div className="relative flex h-[90px] w-full items-center justify-center">
                         <img
@@ -1250,7 +1240,7 @@ export default function TrustedLeadersPage() {
                           className="max-h-[80px] max-w-full object-contain"
                         />
                       </div>
-                      <p className="mt-2 text-center text-[10px] font-bold text-[#19274a] line-clamp-1">
+                      <p className="mt-2 text-center text-[10px] font-semibold text-[#19274a] line-clamp-1">
                         {item.name}
                       </p>
                       <span className="mt-1 text-[7.5px] font-medium text-[#64748b]">
@@ -1275,7 +1265,7 @@ export default function TrustedLeadersPage() {
               }}
             >
               <div className="flex items-center justify-between">
-                <h2 className="text-[12px] font-bold text-[#19274a]">
+                <h2 className="text-[12px] font-semibold text-[#19274a]">
                   Partner Details
                 </h2>
                 <ChevronDown className="h-[14px] w-[14px] rotate-180 text-[#59657a]" />
@@ -1293,15 +1283,14 @@ export default function TrustedLeadersPage() {
 
                 {/* NAME AND STATUS */}
                 <div className="mt-[12px] flex items-center justify-between gap-[8px]">
-                  <p className="truncate text-[11px] font-bold text-[#19274a]">
+                  <p className="truncate text-[11px] font-semibold text-[#19274a]">
                     {selected.name}
                   </p>
                   <span
-                    className={`shrink-0 rounded-[4px] px-[8px] py-[2px] text-[8.5px] font-bold ${
-                      selected.status === "Published"
+                    className={`shrink-0 rounded-[4px] px-[8px] py-[2px] text-[8.5px] font-semibold ${selected.status === "Published"
                         ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                         : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                    }`}
+                      }`}
                   >
                     {selected.status}
                   </span>
@@ -1311,15 +1300,15 @@ export default function TrustedLeadersPage() {
                 <div className="mt-[12px] space-y-[7px] text-[9px]">
                   <p>
                     <span className="font-semibold text-[#69758c]">Brand Name:</span>{" "}
-                    <span className="font-bold text-[#142347]">{selected.name}</span>
+                    <span className="font-semibold text-[#142347]">{selected.name}</span>
                   </p>
                   <p>
                     <span className="font-semibold text-[#69758c]">Category:</span>{" "}
-                    <span className="font-bold text-[#0284c7]">{selected.category}</span>
+                    <span className="font-semibold text-[#0284c7]">{selected.category}</span>
                   </p>
                   <p>
                     <span className="font-semibold text-[#69758c]">Display Order:</span>{" "}
-                    <span className="font-bold" style={{ color: "#006199" }}>Position #{selected.order}</span>
+                    <span className="font-semibold" style={{ color: "#006199" }}>Position #{selected.order}</span>
                   </p>
                   <p>
                     <span className="font-semibold text-[#69758c]">Updated on:</span>{" "}
@@ -1338,7 +1327,7 @@ export default function TrustedLeadersPage() {
                 {/* LOGO ALT TEXT TAG DISPLAY */}
                 <div className="mt-[12px]">
                   <div className="flex items-center justify-between mb-1">
-                    <p className="text-[9px] font-bold text-[#34425e]">Logo Alt Tag (SEO):</p>
+                    <p className="text-[9px] font-semibold text-[#34425e]">Logo Alt Tag (SEO):</p>
                     <button
                       type="button"
                       onClick={() => {
@@ -1410,7 +1399,7 @@ export default function TrustedLeadersPage() {
                   <button
                     type="button"
                     onClick={() => handleDelete(selected)}
-                    className="inline-flex h-[34px] items-center justify-center gap-[6px] rounded-[5px] border border-red-400/30 bg-red-500/10 text-[8.5px] font-bold text-red-600 transition-all hover:bg-red-500/20 hover:border-red-400/50 active:scale-95 cursor-pointer"
+                    className="inline-flex h-[34px] items-center justify-center gap-[6px] rounded-[5px] border border-red-400/30 bg-red-500/10 text-[8.5px] font-semibold text-red-600 transition-all hover:bg-red-500/20 hover:border-red-400/50 active:scale-95 cursor-pointer"
                   >
                     <Trash2 className="h-[12px] w-[12px] text-red-600" />
                     Delete
@@ -1421,7 +1410,7 @@ export default function TrustedLeadersPage() {
 
             {/* QUICK ACTIONS CARD */}
             <section className="rounded-[8px] border border-[#e7e9ec] bg-white px-[14px] py-[13px] shadow-[0_1px_3px_rgba(15,23,42,0.025)]">
-              <h2 className="text-[12px] font-bold text-[#19274a]">
+              <h2 className="text-[12px] font-semibold text-[#19274a]">
                 Quick Actions
               </h2>
 
@@ -1498,7 +1487,7 @@ export default function TrustedLeadersPage() {
               <select
                 value={formCategory}
                 onChange={(e) => setFormCategory(e.target.value)}
-                className="h-[38px] w-full rounded-[4px] border border-surface-border bg-surface-card px-[12px] text-[11px] font-bold text-[#142347] outline-none [box-shadow:rgba(0,0,0,0.02)_0px_1px_3px_0px,rgba(27,31,35,0.15)_0px_0px_0px_1px]"
+                className="h-[38px] w-full rounded-[4px] border border-surface-border bg-surface-card px-[12px] text-[11px] font-semibold text-[#142347] outline-none [box-shadow:rgba(0,0,0,0.02)_0px_1px_3px_0px,rgba(27,31,35,0.15)_0px_0px_0px_1px]"
               >
                 <option value="TRUSTED BY INDUSTRY LEADERS">TRUSTED BY INDUSTRY LEADERS</option>
                 <option value="Knowledge Partners">Knowledge Partners</option>
@@ -1521,19 +1510,18 @@ export default function TrustedLeadersPage() {
                 <select
                   value={formStatus}
                   onChange={(e) => setFormStatus(e.target.value as "Published" | "Draft")}
-                  className={`h-[38px] w-full cursor-pointer appearance-none rounded-[4px] px-[12px] pr-[28px] text-[11px] font-bold outline-none bg-no-repeat bg-[right_10px_center] shadow-xs transition ${
-                    formStatus === "Published"
+                  className={`h-[38px] w-full cursor-pointer appearance-none rounded-[4px] px-[12px] pr-[28px] text-[11px] font-semibold outline-none bg-no-repeat bg-[right_10px_center] shadow-xs transition ${formStatus === "Published"
                       ? "bg-[#e8f5e9] text-[#23714a] border border-[#a5d6a7]"
                       : "bg-[#ffebee] text-[#c62828] border border-[#ef9a9a]"
-                  }`}
+                    }`}
                   style={{
                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                   }}
                 >
-                  <option value="Published" className="bg-white text-[#23714a] font-bold">
+                  <option value="Published" className="bg-white text-[#23714a] font-semibold">
                     Published
                   </option>
-                  <option value="Draft" className="bg-white text-[#c62828] font-bold">
+                  <option value="Draft" className="bg-white text-[#c62828] font-semibold">
                     Draft
                   </option>
                 </select>

@@ -121,7 +121,7 @@ export default function BulkOverviewPage() {
                       <Link key={o.key} href={o.key === "pending" ? "/calling/campaigns" : `/calling/bulk/calls?outcome=${o.key}${listId ? `&list=${listId}` : ""}`} className="block rounded-[6px] p-[4px] transition hover:bg-[#f8fafc]" title={OUTCOME_HELP[o.key]}>
                         <div className="mb-[3px] flex items-center justify-between text-[9px]">
                           <span className="font-semibold text-[#0f172a]">{o.label}</span>
-                          <span className="font-bold text-[#0A2B5E]">
+                          <span className="font-semibold text-[#0A2B5E]">
                             {o.count} <span className="font-normal text-[#94a3b8]">· {pct}%</span>
                           </span>
                         </div>

@@ -131,7 +131,7 @@ export default function BulkCallingPage() {
                     ) : (
                       <>
                         No lists yet.{" "}
-                        <button type="button" onClick={() => setCreating(true)} className="font-bold text-[#e85a05] hover:underline">
+                        <button type="button" onClick={() => setCreating(true)} className="font-semibold text-[#e85a05] hover:underline">
                           Upload the first one
                         </button>
                       </>

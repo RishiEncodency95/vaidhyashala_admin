@@ -405,7 +405,7 @@ export default function AdminSocialRail() {
                     py-[6px]
 
                     text-[10px]
-                    font-bold
+                    font-semibold
                     uppercase
                     tracking-[0.05em]
                     text-white

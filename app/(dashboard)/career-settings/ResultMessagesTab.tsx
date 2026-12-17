@@ -36,11 +36,11 @@ const TYPES: {
   color: string;
   icon: React.ReactNode;
 }[] = [
-  { key: "eligible", label: "Eligible (Pass)", hint: "Shown to candidates with a strong match (70% and above).", color: "#16A34A", icon: <Star size={14} /> },
-  { key: "partial", label: "Partial Match", hint: "Shown to candidates close to the requirements (50–69%).", color: "#D97706", icon: <CircleDot size={14} /> },
-  { key: "notEligible", label: "Not Eligible (Fail)", hint: "Shown to candidates below 50%.", color: "#DC2626", icon: <AlertTriangle size={14} /> },
-  { key: "incomplete", label: "Incomplete Application", hint: "For candidates who have not completed the application.", color: "#2563EB", icon: <Info size={14} /> },
-];
+    { key: "eligible", label: "Eligible (Pass)", hint: "Shown to candidates with a strong match (70% and above).", color: "#16A34A", icon: <Star size={14} /> },
+    { key: "partial", label: "Partial Match", hint: "Shown to candidates close to the requirements (50–69%).", color: "#D97706", icon: <CircleDot size={14} /> },
+    { key: "notEligible", label: "Not Eligible (Fail)", hint: "Shown to candidates below 50%.", color: "#DC2626", icon: <AlertTriangle size={14} /> },
+    { key: "incomplete", label: "Incomplete Application", hint: "For candidates who have not completed the application.", color: "#2563EB", icon: <Info size={14} /> },
+  ];
 
 const VARIABLES = [
   { name: "{{candidate_name}}", desc: "Candidate's full name", sample: "Vansh Chaudhary" },
@@ -79,9 +79,8 @@ const EditorTabs = ({ activeTab, onChange }: { activeTab: Channel; onChange: (ta
         key={tab}
         type="button"
         onClick={() => onChange(tab)}
-        className={`flex-1 text-center pb-[4px] text-[8.5px] font-bold transition-colors relative ${
-          activeTab === tab ? "text-[#172762]" : "text-[#506083] hover:text-[#172762]"
-        }`}
+        className={`flex-1 text-center pb-[4px] text-[8.5px] font-semibold transition-colors relative ${activeTab === tab ? "text-[#172762]" : "text-[#506083] hover:text-[#172762]"
+          }`}
       >
         {tab}
         {activeTab === tab && <div className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#2563EB]" />}
@@ -131,14 +130,14 @@ function MessageCard({
             {type.icon}
           </div>
           <div>
-            <h3 className="text-[11px] font-bold" style={{ color: type.key === "eligible" ? "#172762" : type.color }}>
+            <h3 className="text-[11px] font-semibold" style={{ color: type.key === "eligible" ? "#172762" : type.color }}>
               {type.label}
             </h3>
             <p className="text-[8px] font-semibold text-[#506083]">{type.hint}</p>
           </div>
         </div>
         <div className="flex items-center gap-[6px]">
-          <span className={`text-[9px] font-bold ${value.active ? "text-[#16A34A]" : "text-[#94A3B8]"}`}>
+          <span className={`text-[9px] font-semibold ${value.active ? "text-[#16A34A]" : "text-[#94A3B8]"}`}>
             {value.active ? "Active" : "Off"}
           </span>
           <Toggle checked={value.active} onChange={() => onChange({ active: !value.active })} />
@@ -175,17 +174,17 @@ function MessageCard({
             {channel === "Web Page Message" && (
               <>
                 <div>
-                  <label className="block text-[8px] font-bold text-[#506083] mb-[2px]">Heading</label>
+                  <label className="block text-[8px] font-semibold text-[#506083] mb-[2px]">Heading</label>
                   <input value={value.title} onFocus={(e) => remember("title", e.currentTarget)} onChange={(e) => onChange({ title: e.target.value })} className={inputCls} />
                 </div>
                 <div>
-                  <label className="block text-[8px] font-bold text-[#506083] mb-[2px]">Sub-heading</label>
+                  <label className="block text-[8px] font-semibold text-[#506083] mb-[2px]">Sub-heading</label>
                   <input value={value.subtitle} onFocus={(e) => remember("subtitle", e.currentTarget)} onChange={(e) => onChange({ subtitle: e.target.value })} className={inputCls} />
                 </div>
               </>
             )}
             <div>
-              {channel === "Web Page Message" && <label className="block text-[8px] font-bold text-[#506083] mb-[2px]">Message</label>}
+              {channel === "Web Page Message" && <label className="block text-[8px] font-semibold text-[#506083] mb-[2px]">Message</label>}
               <textarea
                 value={String(value[bodyField] ?? "")}
                 onFocus={(e) => remember(bodyField, e.currentTarget)}
@@ -263,13 +262,13 @@ export default function ResultMessagesTab() {
               </div>
             </div>
             <div className="flex-1 min-w-0 pr-[20px]">
-              <h2 className="text-[13px] font-bold text-[#172762] mb-[1px]">Result Messages</h2>
+              <h2 className="text-[13px] font-semibold text-[#172762] mb-[1px]">Result Messages</h2>
               <p className="text-[8px] font-semibold text-[#506083] whitespace-nowrap overflow-hidden text-ellipsis">Set custom messages for different application results and candidate communication.</p>
               <button
                 type="button"
                 onClick={save}
                 disabled={!messages || saving}
-                className="mt-[8px] inline-flex items-center gap-[4px] bg-[#148943] text-white px-[10px] py-[5px] rounded-[4px] text-[9px] font-bold hover:bg-[#117639] transition-colors disabled:opacity-50"
+                className="mt-[8px] inline-flex items-center gap-[4px] bg-[#148943] text-white px-[10px] py-[5px] rounded-[4px] text-[9px] font-semibold hover:bg-[#117639] transition-colors disabled:opacity-50"
               >
                 <Save size={11} />
                 {saving ? "Saving..." : "Save Messages"}
@@ -292,7 +291,7 @@ export default function ResultMessagesTab() {
               <Lightbulb size={8} />
             </div>
             <div>
-              <h3 className="text-[9.5px] font-bold text-[#2563EB]">Tips for Better Messages</h3>
+              <h3 className="text-[9.5px] font-semibold text-[#2563EB]">Tips for Better Messages</h3>
               <div className="flex items-center gap-[4px] mt-[2px]">
                 <CheckCircle size={8} className="text-[#148943]" />
                 <span className="text-[8px] font-semibold text-[#506083]">Keep messages short and positive.</span>
@@ -307,7 +306,7 @@ export default function ResultMessagesTab() {
             <select
               value={previewType}
               onChange={(e) => setPreviewType(e.target.value as MessageType)}
-              className="w-full border border-[#E1E6EC] rounded-[4px] px-[8px] py-[3px] text-[8.5px] font-bold text-[#172762] appearance-none outline-none bg-white pr-[20px] cursor-pointer"
+              className="w-full border border-[#E1E6EC] rounded-[4px] px-[8px] py-[3px] text-[8.5px] font-semibold text-[#172762] appearance-none outline-none bg-white pr-[20px] cursor-pointer"
             >
               {TYPES.map((t) => (
                 <option key={t.key} value={t.key}>Preview: {t.label}</option>
@@ -340,7 +339,7 @@ export default function ResultMessagesTab() {
                 <Eye size={12} />
               </div>
               <div>
-                <h3 className="text-[10px] font-bold text-[#172762]">Live Preview (Web Page)</h3>
+                <h3 className="text-[10px] font-semibold text-[#172762]">Live Preview (Web Page)</h3>
                 <p className="text-[7.5px] font-semibold text-[#506083] mt-[1px]">How the message looks to candidates on the website (sample values).</p>
               </div>
             </div>
@@ -352,7 +351,7 @@ export default function ResultMessagesTab() {
                 </div>
                 <div className="flex-1 flex flex-col justify-center min-w-0">
                   {!preview.active && (
-                    <span className="mb-[4px] self-start rounded-[4px] bg-[#FEF3C7] px-[6px] py-[1px] text-[7.5px] font-bold text-[#B45309]">
+                    <span className="mb-[4px] self-start rounded-[4px] bg-[#FEF3C7] px-[6px] py-[1px] text-[7.5px] font-semibold text-[#B45309]">
                       Off — the website shows its built-in text
                     </span>
                   )}
@@ -360,7 +359,7 @@ export default function ResultMessagesTab() {
                     {fillSample(preview.title, messages)}
                   </h3>
                   {preview.subtitle && (
-                    <p className="text-[9px] font-bold mb-[4px]" style={{ color: previewColor }}>
+                    <p className="text-[9px] font-semibold mb-[4px]" style={{ color: previewColor }}>
                       {fillSample(preview.subtitle, messages)}
                     </p>
                   )}
@@ -370,7 +369,7 @@ export default function ResultMessagesTab() {
                   <p className="text-[8px] italic text-[#164232] mb-[8px]">— Talent Acquisition Team, Vaidhyashala</p>
                   {previewType !== "notEligible" && (
                     <div>
-                      <span className="inline-flex bg-[#148943] text-white px-[12px] py-[6px] rounded-[4px] text-[9px] font-bold items-center gap-[4px]">
+                      <span className="inline-flex bg-[#148943] text-white px-[12px] py-[6px] rounded-[4px] text-[9px] font-semibold items-center gap-[4px]">
                         Continue Application →
                       </span>
                     </div>
@@ -384,7 +383,7 @@ export default function ResultMessagesTab() {
           {messages && (
             <div className="bg-white rounded-[6px] border border-[#E1E6EC] p-[8px] grid grid-cols-2 gap-[6px]">
               <div>
-                <label className="block text-[8px] font-bold text-[#506083] mb-[2px]">Support Email</label>
+                <label className="block text-[8px] font-semibold text-[#506083] mb-[2px]">Support Email</label>
                 <input
                   value={messages.supportEmail}
                   onChange={(e) => setMessages((p) => (p ? { ...p, supportEmail: e.target.value } : p))}
@@ -392,7 +391,7 @@ export default function ResultMessagesTab() {
                 />
               </div>
               <div>
-                <label className="block text-[8px] font-bold text-[#506083] mb-[2px]">Support Phone</label>
+                <label className="block text-[8px] font-semibold text-[#506083] mb-[2px]">Support Phone</label>
                 <input
                   value={messages.supportPhone}
                   onChange={(e) => setMessages((p) => (p ? { ...p, supportPhone: e.target.value } : p))}
@@ -409,15 +408,15 @@ export default function ResultMessagesTab() {
                 <span className="text-[12px] font-black">{"{}"}</span>
               </div>
               <div>
-                <h3 className="text-[10px] font-bold text-[#172762]">Available Variables</h3>
+                <h3 className="text-[10px] font-semibold text-[#172762]">Available Variables</h3>
                 <p className="text-[7.5px] font-semibold text-[#506083] mt-[1px]">Use these variables in your messages. They will be replaced automatically.</p>
               </div>
             </div>
 
             <div className="border border-[#E1E6EC] rounded-[6px] overflow-hidden flex-1">
               <div className="grid grid-cols-[130px_1fr] bg-[#F8FAFC] border-b border-[#E1E6EC] p-[6px]">
-                <div className="text-[8.5px] font-bold text-[#172762]">Variable</div>
-                <div className="text-[8.5px] font-bold text-[#172762]">Replaced With</div>
+                <div className="text-[8.5px] font-semibold text-[#172762]">Variable</div>
+                <div className="text-[8.5px] font-semibold text-[#172762]">Replaced With</div>
               </div>
               <div className="divide-y divide-[#E1E6EC]">
                 {VARIABLES.map((v) => (

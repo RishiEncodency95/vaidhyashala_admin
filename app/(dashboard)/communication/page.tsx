@@ -437,7 +437,7 @@ function StatCard({
     >
       {/* TOP: Full Label Content */}
       <div className="w-full min-w-0 overflow-hidden text-left">
-        <p className="truncate text-[7.5px] font-bold uppercase tracking-wider text-[#172863]" title={item.label}>
+        <p className="truncate text-[7.5px] font-semibold uppercase tracking-wider text-[#172863]" title={item.label}>
           {item.label}
         </p>
       </div>
@@ -471,7 +471,7 @@ function StatCard({
           className="
             truncate
             text-2xl
-            font-bold
+            font-semibold
             leading-none
             text-[#00642F]
             text-left
@@ -1105,39 +1105,39 @@ export default function CommunicationsFollowUps() {
                     text-white
                   "
                 >
-                  <th className="px-[6px] text-[9px] font-bold uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-[6px] text-[9px] font-semibold uppercase tracking-wider whitespace-nowrap">
                     ID
                   </th>
 
-                  <th className="px-[6px] text-[9px] font-bold uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-[6px] text-[9px] font-semibold uppercase tracking-wider whitespace-nowrap">
                     CONTACT / ORGANIZATION
                   </th>
 
-                  <th className="px-[4px] text-[9px] font-bold uppercase tracking-wider whitespace-nowrap text-center">
+                  <th className="px-[4px] text-[9px] font-semibold uppercase tracking-wider whitespace-nowrap text-center">
                     CHANNEL
                   </th>
 
-                  <th className="px-[6px] text-[9px] font-bold uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-[6px] text-[9px] font-semibold uppercase tracking-wider whitespace-nowrap">
                     SUBJECT / CONVERSATION
                   </th>
 
-                  <th className="px-[5px] text-[9px] font-bold uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-[5px] text-[9px] font-semibold uppercase tracking-wider whitespace-nowrap">
                     ENQUIRY TYPE
                   </th>
 
-                  <th className="px-[5px] text-[9px] font-bold uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-[5px] text-[9px] font-semibold uppercase tracking-wider whitespace-nowrap">
                     STATUS
                   </th>
 
-                  <th className="px-[6px] text-[9px] font-bold uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-[6px] text-[9px] font-semibold uppercase tracking-wider whitespace-nowrap">
                     LAST ACTIVITY
                   </th>
 
-                  <th className="px-[6px] text-[9px] font-bold uppercase tracking-wider whitespace-nowrap">
+                  <th className="px-[6px] text-[9px] font-semibold uppercase tracking-wider whitespace-nowrap">
                     NEXT FOLLOW-UP
                   </th>
 
-                  <th className="px-[6px] text-[9px] font-bold uppercase tracking-wider whitespace-nowrap text-center">
+                  <th className="px-[6px] text-[9px] font-semibold uppercase tracking-wider whitespace-nowrap text-center">
                     ACTIONS
                   </th>
                 </tr>

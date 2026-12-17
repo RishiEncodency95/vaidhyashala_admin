@@ -121,7 +121,7 @@ const TABS: { key: "all" | ProductEnquiryStatus; label: string }[] = [
   { key: "closed", label: "Closed" },
 ];
 
-const TH = "whitespace-nowrap px-[8px] py-[5px] text-[7.5px] font-bold text-white uppercase tracking-wide";
+const TH = "whitespace-nowrap px-[8px] py-[5px] text-[7.5px] font-semibold text-white uppercase tracking-wide";
 const DATE_INPUT =
   "h-[26px] rounded-[5px] border border-[#e5e6e2] bg-white px-[6px] text-[9.5px] font-medium normal-case text-[#414b5e] outline-none focus:border-[#8fa98e]";
 
@@ -290,14 +290,13 @@ export default function ProductEnquiriesPage() {
       disabled={updatingId === enquiry._id}
       onClick={(e) => e.stopPropagation()}
       onChange={(e) => handleStatusChange(enquiry._id, e.target.value as ProductEnquiryStatus)}
-      className={`cursor-pointer appearance-none rounded-[4px] font-bold outline-none bg-no-repeat shadow-xs transition disabled:opacity-50 ${
-        big ? "h-[26px] px-[10px] pr-[24px] text-[9px] bg-[right_7px_center]" : "h-[18px] px-[6px] pr-[18px] text-[7px] bg-[right_5px_center]"
-      } ${STATUS_STYLES[enquiry.status]}`}
+      className={`cursor-pointer appearance-none rounded-[4px] font-semibold outline-none bg-no-repeat shadow-xs transition disabled:opacity-50 ${big ? "h-[26px] px-[10px] pr-[24px] text-[9px] bg-[right_7px_center]" : "h-[18px] px-[6px] pr-[18px] text-[7px] bg-[right_5px_center]"
+        } ${STATUS_STYLES[enquiry.status]}`}
       style={{ backgroundImage: SELECT_ARROW(big ? 9 : 8) }}
     >
-      <option value="new" className="bg-white font-bold text-[#b78103]">New</option>
-      <option value="contacted" className="bg-white font-bold text-[#0369a1]">Contacted</option>
-      <option value="closed" className="bg-white font-bold text-[#23714a]">Closed</option>
+      <option value="new" className="bg-white font-semibold text-[#b78103]">New</option>
+      <option value="contacted" className="bg-white font-semibold text-[#0369a1]">Contacted</option>
+      <option value="closed" className="bg-white font-semibold text-[#23714a]">Closed</option>
     </select>
   );
 
@@ -307,7 +306,7 @@ export default function ProductEnquiriesPage() {
         {/* HEADER */}
         <div className="mb-[14px] flex flex-wrap items-start justify-between gap-[10px] border-b-[2px] border-[#293681] pb-[10px]">
           <div>
-            <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#23471d]">Product Enquiries</h1>
+            <h1 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.018em] text-[#23471d]">Product Enquiries</h1>
             <p className="mt-0.5 text-[9px] font-medium text-[#6c7587]">
               Submissions from the website&apos;s Products page: the &quot;Enquire about a product&quot; form and the product popup&apos;s
               enquiry form.
@@ -317,7 +316,7 @@ export default function ProductEnquiriesPage() {
           {/* DATE FILTER */}
           <div className="flex flex-wrap items-center gap-[6px]">
             <CalendarDays className="h-[13px] w-[13px] text-[#6c7587]" />
-            <label className="flex items-center gap-1 text-[8.5px] font-bold uppercase tracking-wide text-[#6c7587]">
+            <label className="flex items-center gap-1 text-[8.5px] font-semibold uppercase tracking-wide text-[#6c7587]">
               From
               <input
                 type="date"
@@ -330,7 +329,7 @@ export default function ProductEnquiriesPage() {
                 className={DATE_INPUT}
               />
             </label>
-            <label className="flex items-center gap-1 text-[8.5px] font-bold uppercase tracking-wide text-[#6c7587]">
+            <label className="flex items-center gap-1 text-[8.5px] font-semibold uppercase tracking-wide text-[#6c7587]">
               To
               <input
                 type="date"
@@ -351,7 +350,7 @@ export default function ProductEnquiriesPage() {
                   setDateTo("");
                   setPage(1);
                 }}
-                className="inline-flex h-[26px] items-center gap-1 rounded-[5px] border border-[#e5e6e2] bg-white px-[8px] text-[9px] font-bold text-[#6c7587] transition hover:bg-slate-50 hover:text-[#18233b]"
+                className="inline-flex h-[26px] items-center gap-1 rounded-[5px] border border-[#e5e6e2] bg-white px-[8px] text-[9px] font-semibold text-[#6c7587] transition hover:bg-slate-50 hover:text-[#18233b]"
               >
                 <X className="h-[10px] w-[10px]" />
                 Clear
@@ -410,7 +409,7 @@ export default function ProductEnquiriesPage() {
                 key={t.key}
                 type="button"
                 onClick={() => changeTab(t.key)}
-                className={`relative pb-[9px] text-[10px] font-bold transition-colors ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
+                className={`relative pb-[9px] text-[10px] font-semibold transition-colors ${tab === t.key ? "text-[#166b40]" : "text-[#6c7587] hover:text-[#18233b]"}`}
               >
                 {t.label} ({counts[t.key]})
                 {tab === t.key && <span className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#166b40]" />}
@@ -476,12 +475,12 @@ export default function ProductEnquiriesPage() {
                     <tr key={enquiry._id} className="transition hover:bg-slate-50/80">
                       <td className="whitespace-nowrap px-[8px] py-[5px] text-[8px] font-semibold text-[#6c7587]">{startIndex + rowIndex + 1}</td>
                       <td className="whitespace-nowrap px-[8px] py-[5px]">
-                        <button type="button" onClick={() => openEnquiry(enquiry)} className="text-[8px] font-bold text-[#4B1426] hover:underline">
+                        <button type="button" onClick={() => openEnquiry(enquiry)} className="text-[8px] font-semibold text-[#4B1426] hover:underline">
                           {enquiry.name}
                         </button>
                       </td>
                       <td className="whitespace-nowrap px-[8px] py-[5px] text-[8px] font-medium text-[#334155]">{enquiry.email || "—"}</td>
-                      <td className="whitespace-nowrap px-[8px] py-[5px] text-[8px] font-bold text-[#166534]">{enquiry.mobile}</td>
+                      <td className="whitespace-nowrap px-[8px] py-[5px] text-[8px] font-semibold text-[#166534]">{enquiry.mobile}</td>
                       <td className="max-w-[150px] truncate px-[8px] py-[5px] text-[8px] font-medium text-[#334155]" title={enquiry.productName}>
                         {enquiry.productName}
                       </td>
@@ -549,9 +548,8 @@ export default function ProductEnquiriesPage() {
                     key={pageNum}
                     type="button"
                     onClick={() => setPage(pageNum)}
-                    className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-bold transition ${
-                      safePage === pageNum ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs" : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
-                    }`}
+                    className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-[4px] border px-1.5 text-[8px] font-semibold transition ${safePage === pageNum ? "border-[#233D4D] bg-[#233D4D] text-white shadow-xs" : "border-[#d8dce2] bg-white text-[#334155] hover:bg-slate-50"
+                      }`}
                   >
                     {pageNum}
                   </button>
@@ -606,7 +604,7 @@ export default function ProductEnquiriesPage() {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[13px] font-bold text-[#18233b]">{viewing.name}</p>
+                <p className="text-[13px] font-semibold text-[#18233b]">{viewing.name}</p>
                 <p className="text-[10px] font-medium text-[#6c7587]">{formatDateTime(viewing.createdAt)}</p>
               </div>
               {statusSelect(viewing, true)}
@@ -622,7 +620,7 @@ export default function ProductEnquiriesPage() {
               ].map(({ label, value, icon: FieldIcon, copy }) => (
                 <div key={label} className="rounded-[4px] border border-[#e4e7eb] bg-[#f8fafc] px-2.5 py-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="flex items-center gap-1 text-[8px] font-bold uppercase tracking-wide text-[#94a3b8]">
+                    <p className="flex items-center gap-1 text-[8px] font-semibold uppercase tracking-wide text-[#94a3b8]">
                       <FieldIcon className="h-2.5 w-2.5" />
                       {label}
                     </p>
@@ -640,14 +638,14 @@ export default function ProductEnquiriesPage() {
             </div>
 
             <div>
-              <p className="mb-1 text-[8px] font-bold uppercase tracking-wide text-[#94a3b8]">Message</p>
+              <p className="mb-1 text-[8px] font-semibold uppercase tracking-wide text-[#94a3b8]">Message</p>
               <div className="rounded-[4px] border border-[#e4e7eb] bg-[#f8fafc] p-3 text-[11px] leading-relaxed text-[#334155] whitespace-pre-wrap">
                 {viewing.message || "—"}
               </div>
             </div>
 
             <div>
-              <p className="mb-1 text-[8px] font-bold uppercase tracking-wide text-[#94a3b8]">Internal Note</p>
+              <p className="mb-1 text-[8px] font-semibold uppercase tracking-wide text-[#94a3b8]">Internal Note</p>
               <textarea
                 rows={3}
                 maxLength={1000}
