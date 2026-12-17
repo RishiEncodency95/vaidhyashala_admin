@@ -319,7 +319,7 @@ export const CONTENT_PAGES: ContentPageConfig[] = [
       { key: "categoryFilter", name: "Category Filter & Search", itemsTitle: "Categories (filter pills)", addLabel: "Add Category" },
       { key: "catalog", name: "Product Catalogue", itemsTitle: "Products", addLabel: "Add Product" },
       { key: "productDetails", name: "Product Details Popup (labels)" },
-      { key: "productPage", name: "Product Page (texts on every product's page)" },
+      { key: "productPage", name: "Product Page (shared settings)" },
       {
         key: "guidance",
         name: "Choose with the Right Guidance",
