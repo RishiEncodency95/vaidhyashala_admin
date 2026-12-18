@@ -72,7 +72,7 @@ export function humanizeKey(key: string) {
   if (key === "noReviewsText") return "Reviews Tab: text when there are no reviews";
   if (key === "reviewsDescription") return "Reviews Tab: text before the email";
   if (key === "guideHeading") return "Usage Guide Heading";
-  if (key === "guideImage") return "Usage Guide Artwork (single image)";
+  if (key === "guideImage") return "Shared fallback artwork for the Usage Guide";
   if (key === "exploreHighlight") return "Explore Title (green part)";
   return key
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")

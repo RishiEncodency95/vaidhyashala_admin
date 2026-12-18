@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ExternalLink, Loader2, Plus, Save } from "lucide-react";
@@ -36,6 +36,7 @@ interface FormValues {
   howToStep1: string;
   howToStep2: string;
   howToStep3: string;
+  guideImage: string;
   keyIngredients: string;
   precautions: string;
   netQuantity: string;
@@ -75,6 +76,7 @@ const BLANK: FormValues = {
   howToStep1: "",
   howToStep2: "",
   howToStep3: "",
+  guideImage: "",
   keyIngredients: "",
   precautions: "",
   netQuantity: "",
@@ -114,6 +116,7 @@ const fromProduct = (p: Product): FormValues => ({
   howToStep1: p.howToStep1 ?? "",
   howToStep2: p.howToStep2 ?? "",
   howToStep3: p.howToStep3 ?? "",
+  guideImage: p.guideImage ?? "",
   keyIngredients: p.keyIngredients ?? "",
   precautions: p.precautions ?? "",
   netQuantity: p.netQuantity ?? "",
@@ -175,10 +178,12 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
   /** Editing one of the website's built-in products: shown on the website as it is until it is saved here */
   const [builtinCategory, setBuiltinCategory] = useState<{ slug: string; name: string } | null>(null);
   const [values, setValues] = useState<FormValues>(BLANK);
+  const loadedProduct = useRef<FormValues>(BLANK);
   const [categories, setCategories] = useState<ProductCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [uploadingGuideImage, setUploadingGuideImage] = useState(false);
   const [slug, setSlug] = useState("");
 
   useEffect(() => {
@@ -206,7 +211,9 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
           setValues({ ...loaded, category: inList ? inList._id : builtinCategoryValue(original.category) });
           setSlug(original.slug);
         } else if (product) {
-          setValues(fromProduct(product));
+          const loaded = fromProduct(product);
+          loadedProduct.current = loaded;
+          setValues(loaded);
           setSlug(product.slug);
         } else {
           setValues((v) => ({ ...v, category: v.category || cats.find((c) => c.isActive)?._id || cats[0]?._id || "" }));
@@ -272,7 +279,12 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
   };
 
   const save = async () => {
-    const problem = validate();
+    if (uploadingGuideImage) return;
+    const artworkOnly = productId && values.guideImage !== loadedProduct.current.guideImage &&
+      (Object.keys(values) as (keyof FormValues)[]).every(
+        (key) => key === "guideImage" || values[key] === loadedProduct.current[key],
+      );
+    const problem = artworkOnly ? null : validate();
     if (problem) {
       Swal.fire({ title: "Please check the form", text: problem, icon: "warning", confirmButtonColor: "#166b40" });
       return;
@@ -304,6 +316,7 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
       howToStep1: t(values.howToStep1),
       howToStep2: t(values.howToStep2),
       howToStep3: t(values.howToStep3),
+      guideImage: t(values.guideImage),
       keyIngredients: values.keyIngredients
         .split("\n")
         .map((l) => l.trim())
@@ -338,7 +351,9 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
         // A built-in category not in the list yet goes as its slug; the backend adds it
         const category = values.category.startsWith("builtin:") ? values.category.slice("builtin:".length) : values.category;
         await productsApi.saveWebsiteDefault(websiteSlug, { ...payload, category });
-      } else if (productId) await productsApi.updateProduct(productId, payload);
+      } else if (productId) {
+        await productsApi.updateProduct(productId, artworkOnly ? { guideImage: payload.guideImage } : payload);
+      }
       else await productsApi.createProduct(payload);
       Toast.fire({ icon: "success", iconColor: "#34d399", title: isEdit ? "Product updated" : "Product added" });
       router.push("/products");
@@ -407,7 +422,7 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
             <button
               type="button"
               onClick={save}
-              disabled={saving}
+              disabled={saving || uploadingGuideImage}
               className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-semibold text-white shadow-sm transition hover:bg-[#12593a] disabled:opacity-60"
             >
               {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
@@ -529,6 +544,17 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
               title="Specifications & Usage Guide"
               hint="Shown on the product detail page under 'Product Specifications & Usage Guide' (How to Use, Key Ingredients, Precautions, Specifications table)."
             >
+              <Field
+                label="Usage Guide Artwork"
+                help="Upload one portrait image. Width 600 px, height 1200 px. Leave blank to use the default artwork."
+              >
+                <ImageUploadField
+                  value={values.guideImage}
+                  onChange={set("guideImage")}
+                  onUploadingChange={setUploadingGuideImage}
+                />
+              </Field>
+
               <div className="space-y-3">
                 <FieldLabel>How to Use (3 Steps)</FieldLabel>
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-3">

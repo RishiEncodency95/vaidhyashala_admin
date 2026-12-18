@@ -12,10 +12,12 @@ export function ImageUploadField({
   value,
   onChange,
   defaultValue,
+  onUploadingChange,
 }: {
   value: string;
   onChange: (url: string) => void;
   defaultValue?: string;
+  onUploadingChange?: (uploading: boolean) => void;
 }) {
   const [uploading, setUploading] = useState(false);
 
@@ -23,6 +25,7 @@ export function ImageUploadField({
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
+    onUploadingChange?.(true);
     try {
       const res = await uploadApi.file(file, "bharat-organic/content");
       const uploadedUrl = res?.url || (res as { data?: { url?: string } })?.data?.url;
@@ -37,6 +40,7 @@ export function ImageUploadField({
       });
     } finally {
       setUploading(false);
+      onUploadingChange?.(false);
       e.target.value = "";
     }
   };
