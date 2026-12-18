@@ -8,8 +8,10 @@ import Swal from "sweetalert2";
 import { ApiRequestError } from "@/lib/api";
 import { PUBLIC_SITE_URL } from "@/lib/cmsPages";
 import { productsApi, type Product, type ProductCategory, type ProductInput } from "@/lib/productsApi";
+import { uploadApi } from "@/lib/uploadApi";
 import { FieldLabel, ImageUploadField, SelectField, TextInput, Textarea, Toggle, VideoUploadField } from "@/components/pages-cms/fields";
 import ProductPreview, { POPUP_DEFAULTS } from "./ProductPreview";
+import ProductMediaEditor from "./ProductMediaEditor";
 
 /* Add / edit one product of the website's Products page: its card and its product page (/products/<slug>).
    Text limits match the backend (modules/products/products.schema.ts). */
@@ -36,6 +38,7 @@ interface FormValues {
   howToStep1: string;
   howToStep2: string;
   howToStep3: string;
+  additionalHowToSteps: string;
   guideImage: string;
   keyIngredients: string;
   precautions: string;
@@ -45,11 +48,13 @@ interface FormValues {
   shelfLife: string;
   batchExpiry: string;
   countryOfOrigin: string;
+  additionalSpecifications: string;
   benefits: string;
   rating: string;
   reviewCount: string;
   happyCustomers: string;
   aboutImage: string;
+  mediaOverrides: Record<string, string>;
   isActive: boolean;
   order: string;
 }
@@ -76,6 +81,7 @@ const BLANK: FormValues = {
   howToStep1: "",
   howToStep2: "",
   howToStep3: "",
+  additionalHowToSteps: "",
   guideImage: "",
   keyIngredients: "",
   precautions: "",
@@ -85,14 +91,19 @@ const BLANK: FormValues = {
   shelfLife: "",
   batchExpiry: "",
   countryOfOrigin: "India",
+  additionalSpecifications: "",
   benefits: "",
   rating: "",
   reviewCount: "",
   happyCustomers: "",
   aboutImage: "",
+  mediaOverrides: {},
   isActive: true,
   order: "",
 };
+
+const imageFields = ["image", "imageAlt", "galleryImage1", "galleryImage2", "galleryImage3", "guideImage", "aboutImage"] as const;
+const mediaFields = new Set<keyof FormValues>([...imageFields, "mediaOverrides"]);
 
 const fromProduct = (p: Product): FormValues => ({
   title: p.title ?? "",
@@ -116,6 +127,7 @@ const fromProduct = (p: Product): FormValues => ({
   howToStep1: p.howToStep1 ?? "",
   howToStep2: p.howToStep2 ?? "",
   howToStep3: p.howToStep3 ?? "",
+  additionalHowToSteps: p.additionalHowToSteps ?? "",
   guideImage: p.guideImage ?? "",
   keyIngredients: p.keyIngredients ?? "",
   precautions: p.precautions ?? "",
@@ -125,11 +137,13 @@ const fromProduct = (p: Product): FormValues => ({
   shelfLife: p.shelfLife ?? "",
   batchExpiry: p.batchExpiry ?? "",
   countryOfOrigin: p.countryOfOrigin ?? "India",
+  additionalSpecifications: p.additionalSpecifications ?? "",
   benefits: p.benefits ?? "",
   rating: p.rating ? String(p.rating) : "",
   reviewCount: p.reviewCount ? String(p.reviewCount) : "",
   happyCustomers: p.happyCustomers ?? "",
   aboutImage: p.aboutImage ?? "",
+  mediaOverrides: p.mediaOverrides ?? {},
   isActive: p.isActive !== false,
   order: p.order ? String(p.order) : "",
 });
@@ -183,7 +197,7 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [saving, setSaving] = useState(false);
-  const [uploadingGuideImage, setUploadingGuideImage] = useState(false);
+  const [pendingImageUploads, setPendingImageUploads] = useState(0);
   const [slug, setSlug] = useState("");
 
   useEffect(() => {
@@ -227,6 +241,9 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
   }, [productId, websiteSlug]);
 
   const set = <K extends keyof FormValues>(key: K) => (value: FormValues[K]) => setValues((v) => ({ ...v, [key]: value }));
+  const trackImageUpload = (uploading: boolean) => {
+    setPendingImageUploads((count) => count + (uploading ? 1 : -1));
+  };
 
   const categoryOptions = useMemo(
     () => [
@@ -275,14 +292,29 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
       return "Rating must be a number from 0 to 5, e.g. 4.8.";
     }
     if (values.reviewCount.trim() && !/^\d+$/.test(values.reviewCount.trim())) return "Number of reviews must be a whole number.";
+    if (values.additionalSpecifications.split("\n").some((line) => line.trim() && !/^[^:]+:\s*\S/.test(line.trim()))) {
+      return "Enter each additional specification as Label: Value.";
+    }
     return null;
   };
 
   const save = async () => {
-    if (uploadingGuideImage) return;
-    const artworkOnly = productId && values.guideImage !== loadedProduct.current.guideImage &&
+    if (saving || pendingImageUploads > 0) return;
+    const original = loadedProduct.current;
+    const originalMedia = original.mediaOverrides;
+    const mediaChanges = Object.fromEntries(
+      Array.from(new Set([...Object.keys(originalMedia), ...Object.keys(values.mediaOverrides)]))
+        .map((slot) => [slot, (values.mediaOverrides[slot] ?? "").trim()] as const)
+        .filter(([slot, url]) => url !== (originalMedia[slot] ?? "")),
+    );
+    const imageChanges = Object.fromEntries(imageFields
+      .filter((field) => values[field] !== original[field])
+      .map((field) => [field, values[field].trim()]));
+    const changedMedia = Object.keys(mediaChanges).length > 0;
+    const artworkOnly = productId && (changedMedia || Object.keys(imageChanges).length > 0) &&
+      (values.image === original.image || values.image.trim()) &&
       (Object.keys(values) as (keyof FormValues)[]).every(
-        (key) => key === "guideImage" || values[key] === loadedProduct.current[key],
+        (key) => mediaFields.has(key) || values[key] === original[key],
       );
     const problem = artworkOnly ? null : validate();
     if (problem) {
@@ -316,6 +348,7 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
       howToStep1: t(values.howToStep1),
       howToStep2: t(values.howToStep2),
       howToStep3: t(values.howToStep3),
+      additionalHowToSteps: values.additionalHowToSteps.split("\n").map(t).filter(Boolean).join("\n"),
       guideImage: t(values.guideImage),
       keyIngredients: values.keyIngredients
         .split("\n")
@@ -333,6 +366,7 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
       shelfLife: t(values.shelfLife),
       batchExpiry: t(values.batchExpiry),
       countryOfOrigin: t(values.countryOfOrigin) || "India",
+      additionalSpecifications: values.additionalSpecifications.split("\n").map(t).filter(Boolean).join("\n"),
       benefits: values.benefits
         .split("\n")
         .map((l) => l.trim())
@@ -342,6 +376,7 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
       reviewCount: Number(values.reviewCount) || 0,
       happyCustomers: t(values.happyCustomers),
       aboutImage: t(values.aboutImage),
+      ...(changedMedia ? { mediaOverrides: mediaChanges } : {}),
       isActive: values.isActive,
       ...(values.order.trim() ? { order: Number(values.order.trim()) } : {}),
     };
@@ -352,9 +387,11 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
         const category = values.category.startsWith("builtin:") ? values.category.slice("builtin:".length) : values.category;
         await productsApi.saveWebsiteDefault(websiteSlug, { ...payload, category });
       } else if (productId) {
-        await productsApi.updateProduct(productId, artworkOnly ? { guideImage: payload.guideImage } : payload);
-      }
-      else await productsApi.createProduct(payload);
+        await productsApi.updateProduct(productId, artworkOnly ? {
+          ...imageChanges,
+          ...(changedMedia ? { mediaOverrides: mediaChanges } : {}),
+        } : payload);
+      } else await productsApi.createProduct(payload);
       Toast.fire({ icon: "success", iconColor: "#34d399", title: isEdit ? "Product updated" : "Product added" });
       router.push("/products");
     } catch (err) {
@@ -422,7 +459,7 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
             <button
               type="button"
               onClick={save}
-              disabled={saving || uploadingGuideImage}
+              disabled={saving || pendingImageUploads > 0}
               className="inline-flex h-[34px] items-center gap-1.5 rounded-[6px] bg-[#166b40] px-4 text-[12px] font-semibold text-white shadow-sm transition hover:bg-[#12593a] disabled:opacity-60"
             >
               {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
@@ -476,20 +513,20 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
               hint="Best size: 1200 × 900 px (4:3), WebP or JPG. Keep the product in the centre — the product page crops the sides to a square."
             >
               <Field label="Main image" required help="Shown on the card and as the first picture on the product page.">
-                <ImageUploadField value={values.image} onChange={set("image")} />
+                <ImageUploadField value={values.image} onChange={set("image")} upload={uploadApi.productImage} onUploadingChange={trackImageUpload} />
               </Field>
               <Field label="Image description (alt text)" help="Describes the picture for search engines and screen readers. Leave empty to use the product name.">
                 <TextInput value={values.imageAlt} onChange={set("imageAlt")} placeholder="e.g. Bottle of Ayurvedic massage oil with herbs" maxLength={300} />
               </Field>
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
                 <Field label="Product image 2" help="Optional. Another view of the product (pack, label, texture…).">
-                  <ImageUploadField value={values.galleryImage1} onChange={set("galleryImage1")} />
+                  <ImageUploadField value={values.galleryImage1} onChange={set("galleryImage1")} upload={uploadApi.productImage} onUploadingChange={trackImageUpload} />
                 </Field>
                 <Field label="Product image 3" help="Optional. A related image, e.g. the product in use.">
-                  <ImageUploadField value={values.galleryImage2} onChange={set("galleryImage2")} />
+                  <ImageUploadField value={values.galleryImage2} onChange={set("galleryImage2")} upload={uploadApi.productImage} onUploadingChange={trackImageUpload} />
                 </Field>
                 <Field label="Product image 4" help="Optional. One more picture, e.g. ingredients or the back of the pack.">
-                  <ImageUploadField value={values.galleryImage3} onChange={set("galleryImage3")} />
+                  <ImageUploadField value={values.galleryImage3} onChange={set("galleryImage3")} upload={uploadApi.productImage} onUploadingChange={trackImageUpload} />
                 </Field>
               </div>
               <Field
@@ -498,6 +535,17 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
               >
                 <VideoUploadField value={values.video} onChange={set("video")} />
               </Field>
+            </Section>
+
+            <Section title="Product page images and icons" hint="Upload replacements for this product. Transparent 128 × 128 px images work well for icons.">
+              <ProductMediaEditor
+                values={values.mediaOverrides}
+                onChange={(slot, url) => setValues((current) => ({
+                  ...current,
+                  mediaOverrides: { ...current.mediaOverrides, [slot]: url },
+                }))}
+                onUploadingChange={trackImageUpload}
+              />
             </Section>
 
             <Section title="Product page details" hint="Price and details shown on the product page next to the images.">
@@ -551,12 +599,13 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
                 <ImageUploadField
                   value={values.guideImage}
                   onChange={set("guideImage")}
-                  onUploadingChange={setUploadingGuideImage}
+                  upload={uploadApi.productImage}
+                  onUploadingChange={trackImageUpload}
                 />
               </Field>
 
               <div className="space-y-3">
-                <FieldLabel>How to Use (3 Steps)</FieldLabel>
+                <FieldLabel>How to Use</FieldLabel>
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                   <div>
                     <label className="mb-1 block text-[11px] font-medium text-[#6c7587]">Step 1</label>
@@ -586,6 +635,18 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
                     />
                   </div>
                 </div>
+                <Field
+                  label="Additional How to Use steps"
+                  help="Enter one step per line. These appear after the first three steps."
+                >
+                  <Textarea
+                    value={values.additionalHowToSteps}
+                    onChange={set("additionalHowToSteps")}
+                    placeholder="Enter additional steps in order"
+                    rows={3}
+                    maxLength={3000}
+                  />
+                </Field>
               </div>
 
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -675,11 +736,20 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
                   </div>
                 </div>
               </div>
+              <Field label="Additional product specifications" help="Enter one Label: Value pair per line. These rows appear after Country of Origin.">
+                <Textarea
+                  value={values.additionalSpecifications}
+                  onChange={set("additionalSpecifications")}
+                  placeholder={"Packaging: Glass bottle\nStorage: Keep in a cool, dry place"}
+                  rows={4}
+                  maxLength={3000}
+                />
+              </Field>
             </Section>
 
             <Section
               title="Benefits, rating & About picture"
-              hint="Optional. Left empty, the website works these out from the product's text (benefits) or leaves them out (rating, picture)."
+              hint="Leave benefits blank to use the product's existing highlights. A blank rating hides the rating row."
             >
               <Field
                 label="Benefits"
@@ -704,8 +774,8 @@ export default function ProductForm({ productId, websiteSlug }: { productId?: st
                   <TextInput value={values.happyCustomers} onChange={set("happyCustomers")} placeholder="e.g. 10,000+" maxLength={60} />
                 </Field>
               </div>
-              <Field label="About picture" help="Optional. A small picture beside the text of the About tab.">
-                <ImageUploadField value={values.aboutImage} onChange={set("aboutImage")} />
+              <Field label="About picture" help="Upload a landscape image for the About tab. Leave blank to use the product’s default artwork.">
+                <ImageUploadField value={values.aboutImage} onChange={set("aboutImage")} upload={uploadApi.productImage} onUploadingChange={trackImageUpload} />
               </Field>
             </Section>
 

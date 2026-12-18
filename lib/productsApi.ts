@@ -12,6 +12,7 @@ export interface ProductCategory {
 }
 
 export interface Product {
+  mediaOverrides?: Record<string, string>;
   _id: string;
   title: string;
   slug: string;
@@ -36,6 +37,7 @@ export interface Product {
   howToStep1?: string;
   howToStep2?: string;
   howToStep3?: string;
+  additionalHowToSteps?: string;
   guideImage?: string;
   keyIngredients?: string;
   precautions?: string;
@@ -45,6 +47,7 @@ export interface Product {
   shelfLife?: string;
   batchExpiry?: string;
   countryOfOrigin?: string;
+  additionalSpecifications?: string;
   /** One per line: badges under the product name (first three) and the Benefits tab */
   benefits?: string;
   /** Out of 5; 0 hides the rating row */

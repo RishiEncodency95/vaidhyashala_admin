@@ -7,22 +7,24 @@ export interface UploadResult {
   publicId: string;
 }
 
-export const uploadApi = {
-  file: async (file: File, folder = "moksha-sewa/avatars") => {
-    let upload = file;
-    // A photo over the "max image upload size" setting is made smaller here instead of being
-    // refused, so large banner and product pictures still go up to Cloudinary
-    if (file.type.startsWith("image/")) {
-      const maxKB = await getMaxImageUploadKB();
-      const fileKB = file.size / 1024;
-      if (fileKB > maxKB) {
-        const smaller = await shrinkImageToFit(file, maxKB);
-        if (!smaller) throw new Error(imageTooLargeMessage(fileKB, maxKB));
-        upload = smaller;
-      }
+const uploadFile = async (file: File, endpoint: string) => {
+  let upload = file;
+  // Shrink large photos to the site's upload limit before sending them.
+  if (file.type.startsWith("image/")) {
+    const maxKB = await getMaxImageUploadKB();
+    const fileKB = file.size / 1024;
+    if (fileKB > maxKB) {
+      const smaller = await shrinkImageToFit(file, maxKB);
+      if (!smaller) throw new Error(imageTooLargeMessage(fileKB, maxKB));
+      upload = smaller;
     }
-    const formData = new FormData();
-    formData.append("file", upload);
-    return api.postForm<UploadResult>(`/uploads?folder=${encodeURIComponent(folder)}`, formData, { timeoutMs: 60_000 });
-  },
+  }
+  const formData = new FormData();
+  formData.append("file", upload);
+  return api.postForm<UploadResult>(endpoint, formData, { timeoutMs: 60_000 });
+};
+
+export const uploadApi = {
+  file: (file: File, folder = "moksha-sewa/avatars") => uploadFile(file, `/uploads?folder=${encodeURIComponent(folder)}`),
+  productImage: (file: File) => uploadFile(file, "/cms/products/media"),
 };

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ExternalLink, ImageIcon, RotateCcw, Trash2, Upload } from "lucide-react";
 import Swal from "sweetalert2";
-import { uploadApi } from "@/lib/uploadApi";
+import { uploadApi, type UploadResult } from "@/lib/uploadApi";
 import { ApiRequestError, getBackendUrl } from "@/lib/api";
 import { PUBLIC_SITE_URL } from "@/lib/cmsPages";
 import { TextInput } from "./TextInput";
@@ -12,11 +12,13 @@ export function ImageUploadField({
   value,
   onChange,
   defaultValue,
+  upload,
   onUploadingChange,
 }: {
   value: string;
   onChange: (url: string) => void;
   defaultValue?: string;
+  upload?: (file: File) => Promise<UploadResult>;
   onUploadingChange?: (uploading: boolean) => void;
 }) {
   const [uploading, setUploading] = useState(false);
@@ -27,7 +29,7 @@ export function ImageUploadField({
     setUploading(true);
     onUploadingChange?.(true);
     try {
-      const res = await uploadApi.file(file, "bharat-organic/content");
+      const res = await (upload ? upload(file) : uploadApi.file(file, "bharat-organic/content"));
       const uploadedUrl = res?.url || (res as { data?: { url?: string } })?.data?.url;
       if (!uploadedUrl) throw new Error("Server did not return an image URL.");
       onChange(uploadedUrl);
@@ -59,7 +61,7 @@ export function ImageUploadField({
 
   return (
     <div className="flex flex-col gap-2 p-2 bg-[#f8fafc] border border-[#e2e8f0] rounded-[6px]">
-      <div className="flex items-center gap-1.5 flex-wrap">
+      <fieldset disabled={uploading} className="flex min-w-0 items-center gap-1.5 flex-wrap disabled:opacity-70">
         <div className="flex-1 min-w-[140px]">
           <TextInput
             value={value}
@@ -101,23 +103,26 @@ export function ImageUploadField({
             Reset Image
           </button>
         )}
-      </div>
+      </fieldset>
 
       {value && typeof value === "string" ? (() => {
-        const directUrl = value.startsWith("http")
+        const isRemote = /^https?:\/\//i.test(value);
+        const directUrl = isRemote
           ? value
           : value.startsWith("/")
             ? value
             : `/${value}`;
         // Not in the admin's own /public: try the website's /public, then the backend
         const path = value.startsWith("/") ? value : `/${value}`;
-        const fallbackUrls = value.startsWith("http") ? [] : [`${PUBLIC_SITE_URL}${path}`, `${getBackendUrl()}${path}`];
+        const fallbackUrls = isRemote ? [] : [`${PUBLIC_SITE_URL}${path}`, `${getBackendUrl()}${path}`];
         const displayUrl = fallbackUrls[0] ?? value;
 
         return (
           <div className="flex items-center gap-3 bg-white p-1.5 rounded border border-[#e2e8f0]">
             <div className="relative h-[60px] w-[100px] shrink-0 overflow-hidden rounded border border-[#cbd5e1] bg-slate-50 flex items-center justify-center group">
+              {/* eslint-disable-next-line @next/next/no-img-element -- preview arbitrary CMS URLs before saving */}
               <img
+                key={directUrl}
                 src={directUrl}
                 alt="Preview"
                 className="h-full w-full object-contain transition-transform group-hover:scale-105"
@@ -134,6 +139,7 @@ export function ImageUploadField({
                 type="button"
                 onClick={handleRemove}
                 title="Delete Image"
+                disabled={uploading}
                 className="absolute top-1 right-1 bg-black/70 hover:bg-red-600 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow cursor-pointer"
               >
                 <Trash2 className="h-2.5 w-2.5" />
@@ -158,6 +164,7 @@ export function ImageUploadField({
                   <button
                     type="button"
                     onClick={handleReset}
+                    disabled={uploading}
                     className="flex items-center gap-1 text-[8.5px] font-semibold text-amber-700 hover:text-amber-900 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 cursor-pointer transition-colors ml-auto"
                     title="Reset to default image"
                   >
