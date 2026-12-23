@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Bot, Check, Clock3, ImageUp, IndianRupee, MessageCircleQuestion, Mic, Palette, PhoneCall, RotateCcw, Save, Settings2, Volume2 } from "lucide-react";
+import { Bot, Check, Clock3, Eye, EyeOff, ImageUp, IndianRupee, MessageCircleQuestion, Mic, Palette, PhoneCall, RotateCcw, Save, Settings2, Volume2 } from "lucide-react";
 import typography from "../../pages/PagesTypography.module.css";
 import {
   chatbotApi,
@@ -87,6 +87,7 @@ const complete = (s: Partial<ChatbotSiteSettings>): ChatbotSiteSettings => {
     callback: { ...BUILT_IN_CALLBACK, ...defaults.callback, ...s.callback },
     generalLimit: s.generalLimit ?? defaults.generalLimit,
     background: s.background === "white" ? "white" : "default",
+    showOnWebsite: s.showOnWebsite !== false,
     budget: { ...BUILT_IN_BUDGET, ...defaults.budget, ...s.budget },
     fairUse: { ...BUILT_IN_FAIR_USE, ...defaults.fairUse, ...s.fairUse },
     offTopicBlock: { ...BUILT_IN_OFFTOPIC_BLOCK, ...defaults.offTopicBlock, ...s.offTopicBlock },
@@ -160,6 +161,7 @@ const formOf = (s: ChatbotSiteSettings): ChatbotSettingsUpdate => ({
   callback: { ...s.callback },
   generalLimit: s.generalLimit,
   background: s.background,
+  showOnWebsite: s.showOnWebsite !== false,
   budget: { ...BUILT_IN_BUDGET, ...s.budget, alertEmails: [...(s.budget?.alertEmails || [])] },
   fairUse: { ...BUILT_IN_FAIR_USE, ...s.fairUse },
   offTopicBlock: { ...BUILT_IN_OFFTOPIC_BLOCK, ...s.offTopicBlock },
@@ -324,6 +326,30 @@ export default function ChatbotSettingsPage() {
           <div className="grid max-w-[1100px] items-start gap-[12px] lg:grid-cols-2">
             {/* Two columns, each stacked on its own: a tall section on one side leaves no gap on the other */}
             <div className="space-y-[12px]">
+              {/* ON THE WEBSITE: show or hide the whole chatbot */}
+              <Section icon={form.showOnWebsite === false ? EyeOff : Eye} iconBg={form.showOnWebsite === false ? "bg-[#64748b]" : undefined} title="Show on Website" sub="Hide the chatbot from every page of the website">
+                <label className="flex cursor-pointer items-start gap-[10px]">
+                  <input
+                    type="checkbox"
+                    checked={form.showOnWebsite !== false}
+                    onChange={(e) => set("showOnWebsite", e.target.checked)}
+                    className="mt-[2px] h-[14px] w-[14px] accent-[#8f2433]"
+                  />
+                  <span>
+                    <span className={`block ${rowText}`}>Show the chatbot on the website</span>
+                    <span className={mutedText}>
+                      Off: {saved.name} (her video, the chat button and the chat window) is hidden for every visitor, so she makes no AI or voice calls.
+                      Switch it on again to bring her back. Click Save after changing it.
+                    </span>
+                  </span>
+                </label>
+                {saved.showOnWebsite === false && (
+                  <p className="rounded-[6px] border border-amber-300 bg-amber-50 px-[10px] py-[6px] text-[8.5px] font-semibold text-amber-800">
+                    The chatbot is hidden on the website right now.
+                  </p>
+                )}
+              </Section>
+
               {/* IDENTITY */}
               <Section icon={Bot} title="Chatbot Identity" sub="How the chatbot appears to visitors">
                 <div>
